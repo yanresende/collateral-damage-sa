@@ -1,0 +1,90 @@
+[
+  {
+    "id": "captain-comet",
+    "name": "Capitão Cometa",
+    "alignment": "hero",
+    "affiliation": "vanguard",
+    "tagline": "O sorriso mais caro da cidade.",
+    "damageType": "laser",
+    "visualSignatures": [
+      {
+        "id": "comet-molten-edge",
+        "description": "Corte reto e limpo, com bordas fundidas."
+      },
+      {
+        "id": "comet-red-glow",
+        "description": "Brilho avermelhado no metal fundido."
+      },
+      {
+        "id": "comet-no-debris",
+        "description": "Nenhum estilhaço: o raio derrete tudo o que toca."
+      }
+    ],
+    "catalogNote": "Raio laser vermelho. Se houver dentes de serra ou estilhaços, procure outro culpado.",
+    "portraitId": "super-captain-comet",
+    "unlockDay": 2
+  },
+  {
+    "id": "absolute-zero",
+    "name": "Zero Absoluto",
+    "alignment": "hero",
+    "affiliation": "vanguard",
+    "tagline": "Frio, eficiente e péssimo para encanamentos.",
+    "damageType": "ice",
+    "visualSignatures": [
+      {
+        "id": "zero-crystal-ice",
+        "description": "Gelo cristalino em pontas afiadas."
+      },
+      {
+        "id": "zero-brittle-metal",
+        "description": "Metal quebradiço, rachado como vidro e sem amassados."
+      }
+    ],
+    "catalogNote": "Congelamento instantâneo. Gelo comum, derretendo em poça, não conta.",
+    "portraitId": "super-absolute-zero",
+    "unlockDay": 2
+  },
+  {
+    "id": "arachno-vigil",
+    "name": "Aracno-Vigia",
+    "alignment": "hero",
+    "affiliation": "independent",
+    "tagline": "De olho em você. Com os oito.",
+    "damageType": "web",
+    "visualSignatures": [
+      {
+        "id": "arachno-chemical-residue",
+        "description": "Teia sintética com resíduo químico brilhante."
+      },
+      {
+        "id": "arachno-fused-anchor",
+        "description": "Pontas fundidas à superfície, sem cola nem emenda."
+      }
+    ],
+    "catalogNote": "Alvo favorito de fraudadores. O Aracno-Vigia não usa fita adesiva.",
+    "portraitId": "super-arachno-vigil",
+    "unlockDay": 2
+  },
+  {
+    "id": "mecha-doom",
+    "name": "Mecha-Doom",
+    "alignment": "villain",
+    "affiliation": "syndicate",
+    "tagline": "Quarenta toneladas de ressentimento.",
+    "damageType": "mechanical",
+    "visualSignatures": [
+      {
+        "id": "mecha-saw-cut",
+        "description": "Cortes de serra, com bordas dentadas."
+      },
+      {
+        "id": "mecha-giant-footprint",
+        "description": "Pegadas metálicas gigantes afundadas no chão."
+      }
+    ],
+    "catalogNote": "Serras e pisoteio. O corte é sempre áspero, nunca fundido.",
+    "portraitId": "super-mecha-doom",
+    "unlockDay": 2
+  }
+]

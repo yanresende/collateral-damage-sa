@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-terminal: 'VT323', monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-neutral-950 font-terminal text-neutral-200;
+  }
+
+  img,
+  canvas {
+    image-rendering: pixelated;
+  }
+}

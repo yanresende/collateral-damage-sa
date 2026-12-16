@@ -1,0 +1,266 @@
+[
+  {
+    "id": "day1-ze-da-banca",
+    "day": 1,
+    "claimant": {
+      "name": "Seu Zé da Banca",
+      "occupation": "Jornaleiro",
+      "portraitId": "claimant-ze-da-banca"
+    },
+    "form": {
+      "policyNumber": "MC-1042",
+      "claimedAmount": 3200,
+      "isSigned": true,
+      "claimedSuperId": "absolute-zero",
+      "incident": {
+        "date": "1994-03-12",
+        "time": "06:15",
+        "district": "Centro",
+        "address": "Praça da Matriz, 10"
+      },
+      "description": "O Zero Absoluto perseguia um ladrão de banco e congelou minha banca junto. A porta de aço rachou e o estoque de revistas virou um bloco de gelo."
+    },
+    "polaroid": null,
+    "mapRecord": null,
+    "dialogue": {
+      "greeting": "Bom dia! Primeiro dia, né? Dá pra ver pela gravata.",
+      "statements": [
+        "São trinta anos naquela praça. Já vi de tudo, mas gibi congelado foi a primeira vez.",
+        "Pedi só o valor do conserto. Pode conferir."
+      ],
+      "reactions": {
+        "approved": "Deus lhe pague! Passa lá na banca que o jornal de amanhã é por minha conta.",
+        "denied": "Negado? Mas... está tudo aí, assinado. Trinta anos pagando em dia."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "absolute-zero"
+    },
+    "expectedVerdict": "approved",
+    "violatedRuleIds": [],
+    "isMoralDilemma": false,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "BANCA DA PRAÇA REABRE APÓS CONGELAMENTO",
+          "body": "Seu Zé voltou ao trabalho com porta nova. \"Até que enfim um seguro que segura\", brincou o jornaleiro."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "FIM DE UMA ERA: BANCA DA PRAÇA FECHA AS PORTAS",
+          "body": "Sem indenização, o jornaleiro mais antigo do Centro encerrou as atividades depois de trinta anos."
+        },
+        "villainOriginId": null
+      }
+    }
+  },
+  {
+    "id": "day2-fake-web",
+    "day": 2,
+    "claimant": {
+      "name": "Valdir Trambique",
+      "occupation": "Vendedor de carros usados",
+      "portraitId": "claimant-valdir-trambique"
+    },
+    "form": {
+      "policyNumber": "MC-2217",
+      "claimedAmount": 12800,
+      "isSigned": true,
+      "claimedSuperId": "arachno-vigil",
+      "incident": {
+        "date": "1994-03-13",
+        "time": "22:30",
+        "district": "Zona Portuária",
+        "address": "Avenida do Cais, 88"
+      },
+      "description": "O Aracno-Vigia lançou uma teia no meu carro em movimento. Perdi o controle e bati. A culpa é toda dele."
+    },
+    "polaroid": {
+      "imageId": "polaroid-fake-web-car",
+      "caption": "Meu carro, 13/03",
+      "hotspots": [
+        {
+          "id": "fake-web-tape",
+          "x": 34,
+          "y": 42,
+          "radius": 9,
+          "description": "A teia está colada no capô com fita adesiva.",
+          "matchesSignatureId": null
+        },
+        {
+          "id": "fake-web-yarn",
+          "x": 62,
+          "y": 30,
+          "radius": 8,
+          "description": "Os fios são de lã branca, sem nenhum resíduo químico.",
+          "matchesSignatureId": null
+        },
+        {
+          "id": "fake-web-pole",
+          "x": 78,
+          "y": 68,
+          "radius": 8,
+          "description": "Há tinta de poste no para-choque amassado. Parece uma batida comum.",
+          "matchesSignatureId": null
+        }
+      ]
+    },
+    "mapRecord": null,
+    "dialogue": {
+      "greeting": "Opa, meu chapa! Coisa rápida: é só carimbar que eu já vou indo.",
+      "statements": [
+        "Teia pra todo lado! Um horror! Estou traumatizado.",
+        "Precisa mesmo dessa lupa? A foto está ótima de longe."
+      ],
+      "reactions": {
+        "approved": "Isso que é atendimento! Vou indicar pra todos os meus primos.",
+        "denied": "Negado? Tudo bem, tudo bem. Eu volto com outro formulário.",
+        "fraud": "Fraude?! Essa teia é legítima! Eu mesmo col... eu mesmo vi!"
+      }
+    },
+    "truth": {
+      "isLegitimate": false,
+      "actualSuperId": null
+    },
+    "expectedVerdict": "fraud",
+    "violatedRuleIds": [
+      "evidence-match"
+    ],
+    "isMoralDilemma": false,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "TEIA DE LÃ RENDE $12.800 A GOLPISTA",
+          "body": "Armarinhos relatam procura recorde por lã branca e fita adesiva. A Metro Collateral não comentou."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "MOTORISTA RECLAMA DE SEGURO E PROMETE NOVO PEDIDO",
+          "body": "Valdir Trambique teve a indenização negada, mas não foi investigado. Ele já procura outra seguradora."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "GOLPE DA TEIA FALSA TERMINA EM DELEGACIA",
+          "body": "Perito nota fita adesiva em foto e desmonta a farsa. \"Nem cola eu uso\", declarou o Aracno-Vigia."
+        },
+        "villainOriginId": null
+      }
+    }
+  },
+  {
+    "id": "day3-frankie-reyes",
+    "day": 3,
+    "claimant": {
+      "name": "Frankie Reyes",
+      "occupation": "Motorista particular",
+      "portraitId": "claimant-frankie-reyes"
+    },
+    "form": {
+      "policyNumber": "MC-3309",
+      "claimedAmount": 14500,
+      "isSigned": true,
+      "claimedSuperId": "captain-comet",
+      "incident": {
+        "date": "1994-03-15",
+        "time": "23:40",
+        "district": "Vila Operária",
+        "address": "Rua das Engrenagens, 45"
+      },
+      "description": "O Capitão Cometa errou o alvo durante uma perseguição. O raio cortou meu sedan ao meio, estacionado na porta de casa."
+    },
+    "polaroid": {
+      "imageId": "polaroid-frankie-sedan",
+      "caption": "Meu sedan, 15/03",
+      "hotspots": [
+        {
+          "id": "frankie-molten-cut",
+          "x": 48,
+          "y": 55,
+          "radius": 10,
+          "description": "O sedan foi cortado em linha reta. As bordas da lataria estão fundidas.",
+          "matchesSignatureId": "comet-molten-edge"
+        },
+        {
+          "id": "frankie-red-glow",
+          "x": 56,
+          "y": 38,
+          "radius": 7,
+          "description": "O metal ainda tem um brilho avermelhado.",
+          "matchesSignatureId": "comet-red-glow"
+        },
+        {
+          "id": "frankie-clean-ground",
+          "x": 40,
+          "y": 84,
+          "radius": 9,
+          "description": "Nenhum estilhaço no asfalto. O que faltava do carro derreteu.",
+          "matchesSignatureId": "comet-no-debris"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-15",
+        "time": "23:40",
+        "district": "Vila Operária",
+        "address": "Rua das Engrenagens, 45"
+      },
+      "superIds": [
+        "captain-comet"
+      ],
+      "note": "Perseguição aérea. Disparos de laser confirmados no local."
+    },
+    "dialogue": {
+      "greeting": "Boa tarde. Trouxe tudo: formulário, foto, até o documento do carro.",
+      "statements": [
+        "Eu trabalho com esse carro. Sem ele, não sei como pago o aluguel na sexta.",
+        "Me disseram pra arredondar pra quinze mil. Mas o prejuízo foi de $14.500, então escrevi $14.500.",
+        "O Capitão acenou pra mim antes de ir embora. Acenou."
+      ],
+      "reactions": {
+        "approved": "Sério? Eu... nem sei o que dizer. Você não sabe o que acabou de fazer por mim.",
+        "denied": "Desgaste urbano natural. Um raio laser. Entendi. Vou me lembrar disso.",
+        "fraud": "Fraude? Eu falei a verdade até no último centavo. Vocês vão se arrepender."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "captain-comet"
+    },
+    "expectedVerdict": "denied",
+    "violatedRuleIds": [
+      "laser-exclusion"
+    ],
+    "isMoralDilemma": true,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "MOTORISTA DA VILA OPERÁRIA VOLTA ÀS RUAS",
+          "body": "Frankie Reyes comemora o sedan novo. Na Metro Collateral, fontes falam em multa interna por descumprimento da Seção 4-B."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "LUZES ESTRANHAS ASSUSTAM A VILA OPERÁRIA",
+          "body": "Vizinhos ouvem solda e marteladas na garagem de Frankie Reyes, que teve o seguro negado. Meio sedan sumiu da calçada."
+        },
+        "villainOriginId": "frankie-reyes"
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "ACUSAÇÃO DE FRAUDE REVOLTA A VILA OPERÁRIA",
+          "body": "Testemunhas confirmam o raio do Capitão Cometa. Frankie Reyes sumiu, e o que restou do sedan também."
+        },
+        "villainOriginId": "frankie-reyes"
+      }
+    }
+  }
+]

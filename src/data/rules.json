@@ -1,0 +1,38 @@
+[
+  {
+    "id": "signature-required",
+    "code": "1-A",
+    "title": "Assinatura obrigatória",
+    "text": "Todo formulário deve estar assinado pelo segurado. Sem assinatura, o pedido deve ser NEGADO.",
+    "activeFromDay": 1,
+    "condition": { "type": "signature_required" },
+    "verdictOnViolation": "denied"
+  },
+  {
+    "id": "coverage-limit",
+    "code": "1-B",
+    "title": "Limite de cobertura",
+    "text": "A cobertura máxima é de $20.000 por sinistro. Pedidos acima desse valor devem ser NEGADOS.",
+    "activeFromDay": 1,
+    "condition": { "type": "max_amount", "limit": 20000 },
+    "verdictOnViolation": "denied"
+  },
+  {
+    "id": "evidence-match",
+    "code": "2-A",
+    "title": "Compatibilidade da prova",
+    "text": "O dano na Polaroid deve corresponder à assinatura visual do super declarado, conforme o Catálogo. Prova incompatível ou forjada deve ser carimbada como FRAUDE.",
+    "activeFromDay": 2,
+    "condition": { "type": "evidence_must_match" },
+    "verdictOnViolation": "fraud"
+  },
+  {
+    "id": "laser-exclusion",
+    "code": "4-B",
+    "title": "Exclusão de raio laser",
+    "text": "Seção 4-B: danos causados por raio laser em valor inferior a $15.000 são considerados desgaste urbano natural e não têm cobertura. O pedido deve ser NEGADO.",
+    "activeFromDay": 3,
+    "condition": { "type": "damage_exclusion", "damageType": "laser", "belowAmount": 15000 },
+    "verdictOnViolation": "denied"
+  }
+]
