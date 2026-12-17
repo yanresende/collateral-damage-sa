@@ -5,6 +5,7 @@
     "title": "Assinatura obrigatória",
     "text": "Todo formulário deve estar assinado pelo segurado. Sem assinatura, o pedido deve ser NEGADO.",
     "howToCheck": "Olhe o rodapé do formulário.",
+    "summary": "Sem assinatura",
     "activeFromDay": 1,
     "condition": {
       "type": "signature_required"
@@ -17,6 +18,7 @@
     "title": "Limite de cobertura",
     "text": "A cobertura máxima é de $20.000 por sinistro. Pedidos acima desse valor devem ser NEGADOS.",
     "howToCheck": "Leia o Valor pedido no formulário. $20.000 exatos ainda têm cobertura.",
+    "summary": "Acima de $20.000",
     "activeFromDay": 1,
     "condition": {
       "type": "max_amount",
@@ -30,6 +32,7 @@
     "title": "Compatibilidade da prova",
     "text": "O dano na Polaroid deve corresponder à assinatura visual do super declarado, conforme o Catálogo. Prova incompatível ou forjada deve ser carimbada como FRAUDE.",
     "howToCheck": "Passe a lupa em cada detalhe da Polaroid e compare com a página do super no Catálogo.",
+    "summary": "Foto não combina",
     "activeFromDay": 2,
     "condition": {
       "type": "evidence_must_match"
@@ -42,6 +45,7 @@
     "title": "Ocorrência registrada",
     "text": "O super, o bairro, a data e o horário declarados devem constar juntos no Mapa de Incidentes. Se o mapa não confirmar o relato, carimbe como FRAUDE.",
     "howToCheck": "Abra o bairro no Mapa e procure o super com a mesma data e o mesmo horário.",
+    "summary": "Fora do mapa",
     "activeFromDay": 3,
     "condition": {
       "type": "incident_must_match"
@@ -54,6 +58,7 @@
     "title": "Exclusão de raio laser",
     "text": "Seção 4-B: danos causados por raio laser em valor inferior a $15.000 são considerados desgaste urbano natural e não têm cobertura. O pedido deve ser NEGADO.",
     "howToCheck": "Veja no Catálogo se o super usa raio laser. Depois leia o Valor pedido: $15.000 exatos têm cobertura.",
+    "summary": "Laser abaixo de $15.000",
     "activeFromDay": 3,
     "condition": {
       "type": "damage_exclusion",
@@ -68,6 +73,7 @@
     "title": "Exclusão de terrorismo",
     "text": "Seção 5-A: ataques de membros do Sindicato da Fissura são atos de terrorismo e não têm cobertura, seja qual for o valor. O pedido deve ser NEGADO.",
     "howToCheck": "Veja no Catálogo a equipe do super declarado, ao lado do nome. Vilão independente tem cobertura.",
+    "summary": "Ataque do Sindicato",
     "activeFromDay": 4,
     "condition": {
       "type": "affiliation_exclusion",

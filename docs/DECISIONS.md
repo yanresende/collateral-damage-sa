@@ -284,3 +284,16 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - Dinheiro: transporte de $20 por dia desde o dia 4. Conta causada pela história não é avisada na véspera. Na simulação, o manual à risca termina com cerca de $269, e aprovar todo honesto leva ao despejo em cerca de 3 de cada 4 partidas.
 - O jornal comporta 3 notícias. A da moral só entra se sobrar lugar.
 - `SAVE_VERSION` passou a 3: partidas salvas antes disso são descartadas.
+
+## D-036 — Loja do escritório (2026-12-17)
+
+**Decisão:** depois das contas, e antes do jornal seguinte, o jogador pode gastar o que sobrou em quatro itens. Valem desde o dia seguinte até o fim da partida. Itens e preços em `src/data/shop.json`; a tela é a fase `shop` da store.
+
+- **Quadro organizado ($60):** um lembrete por cláusula no mural, com o `summary` de `rules.json` e as cores das abas do manual.
+- **Café da firma ($75):** uma vez por dia, diz qual papel merece atenção (formulário, foto ou mapa) ou que está tudo certo. Nunca diz a cláusula nem o carimbo. Difere do GDD, em que o café desacelera o relógio: o relógio do jogo é decorativo e não há limite de tempo.
+- **Vidro blindado ($110):** conta com `preventedBy` não é cobrada de quem tem o item. Hoje só a do Cobrador, que passou da porta de casa para o guichê; ele rende mais quando houver mais dias. No GDD custa pelo menos $220.
+- **Terminal de busca ($150):** procura uma palavra no manual e no catálogo do dia. O super traz junto a cláusula que o exclui. As notas do catálogo ficam fora da busca, porque costumam citar o que o super não faz.
+- A loja avisa quando o saldo não cobre as contas já conhecidas do dia seguinte, mas não impede a compra nem revela contas que a história vai criar.
+- Em 400 partidas simuladas por estilo, quem acerta tudo compra 2 itens e termina com cerca de $134. Com 80% de acerto, gastar tudo leva ao despejo em metade das partidas, e guardar $30 de reserva, em uma de cada cinco.
+- `SAVE_VERSION` continua 3: partida salva antes da loja abre sem itens.
+- Desenhos em `scripts/draw_shop_items.py`.

@@ -12,10 +12,11 @@
     { "id": "transport", "label": "Transporte (a ponte caiu)", "amount": 20, "everyDays": 1, "fromDay": 4, "isOptional": false },
     {
       "id": "collector-visit",
-      "label": "Sua porta, soldada pelo Cobrador",
+      "label": "Seu guichê, soldado pelo Cobrador",
       "amount": 30,
       "everyDays": 5,
       "isOptional": false,
+      "preventedBy": "armored-glass",
       "requires": { "caseId": "day3-frankie-reyes", "verdicts": ["denied", "fraud"] }
     }
   ]

@@ -9,6 +9,7 @@ import { CatalogDocument } from '../tools/CatalogDocument'
 import { ManualDocument } from '../tools/ManualDocument'
 import { MapDocument } from '../tools/MapDocument'
 import { PolaroidDocument } from '../tools/PolaroidDocument'
+import { TerminalDocument } from '../tools/TerminalDocument'
 import { ClaimFormDocument } from './ClaimFormDocument'
 import { ClausePicker } from './ClausePicker'
 import { DocumentTray, type ClientPaperId } from './DocumentTray'
@@ -18,7 +19,7 @@ import { StampDock, type Point } from './StampDock'
 import { StampImprint } from './StampImprint'
 import { ToolShelf, type ToggleToolId } from './ToolShelf'
 
-type DocumentId = ClientPaperId | 'manual' | 'catalog' | 'map' | 'notice'
+type DocumentId = ClientPaperId | 'manual' | 'catalog' | 'map' | 'terminal' | 'notice'
 
 /** Where the current form was stamped. A denial waits here until a clause is cited. */
 interface StampMark {
@@ -211,6 +212,11 @@ export function Desk() {
         {openTools.includes('map') && (
           <DraggableDocument {...documentProps('map', 'mapa_ocorrencias')}>
             <MapDocument />
+          </DraggableDocument>
+        )}
+        {openTools.includes('terminal') && (
+          <DraggableDocument {...documentProps('terminal', 'catalogo_supers')} x={1110} y={560}>
+            <TerminalDocument />
           </DraggableDocument>
         )}
         {claimCase?.polaroid && onDesk.includes('polaroid') && (

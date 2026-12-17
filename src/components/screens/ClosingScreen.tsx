@@ -25,11 +25,14 @@ export function ClosingScreen() {
   const results = useGameStore((state) => state.results)
   const balance = useGameStore((state) => state.balance)
   const verdicts = useGameStore((state) => state.storyVerdicts)
+  const ownedItems = useGameStore((state) => state.ownedItems)
   const closeDay = useGameStore((state) => state.closeDay)
   const [skippedIds, setSkippedIds] = useState<string[]>([])
 
-  const report = buildDayReport(day, results, balance, skippedIds, verdicts)
-  const dueExpenses = getDueExpenses(day, verdicts)
+  const report = buildDayReport(day, results, balance, skippedIds, verdicts, ownedItems)
+  const dueExpenses = getDueExpenses(day, verdicts).filter(
+    ({ id }) => !report.preventedExpenses.some((prevented) => prevented.id === id),
+  )
   const upcoming = getUpcomingExpenses(day)
   const isBroke = report.balanceAfter < 0
 
@@ -88,6 +91,12 @@ export function ClosingScreen() {
                 <Line key={id} label={label} amount={-amount} />
               ),
             )}
+            {report.preventedExpenses.map(({ id, label }) => (
+              <li key={id} className="flex items-baseline justify-between text-2xl leading-tight text-approved">
+                <span>{label}</span>
+                <span>O vidro aguentou</span>
+              </li>
+            ))}
           </ul>
           <p className="mt-5 flex items-center justify-between border-t-[0.1875rem] border-ink pt-4 font-pixel text-base leading-none">
             <span>SALDO</span>

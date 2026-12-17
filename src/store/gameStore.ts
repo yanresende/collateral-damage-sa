@@ -4,7 +4,16 @@ import { generateDayCases } from '../engine/caseGenerator'
 import { buildDayReport, getDayConfig } from '../engine/economy'
 import { applyMorale, getMoraleChange, getPublicMood } from '../engine/morale'
 import { evaluateDecision } from '../engine/rules'
-import type { CaseResult, ClaimCase, DayReport, Decision, GameDay, StoryVerdicts } from '../types/game'
+import { canBuy, getShopItem } from '../engine/shop'
+import type {
+  CaseResult,
+  ClaimCase,
+  DayReport,
+  Decision,
+  GameDay,
+  ShopItemId,
+  StoryVerdicts,
+} from '../types/game'
 import { loadSavedGame, saveGame } from './savedGame'
 
 export type GamePhase =
@@ -14,6 +23,8 @@ export type GamePhase =
   | 'shift'
   /** All clients served; the player reviews the bills. */
   | 'closing'
+  /** Bills paid; the player may spend what is left. `day` is still the one that ended. */
+  | 'shop'
   /** Balance fell below zero. */
   | 'game_over'
   /** Last day closed. `previousResults` feeds the final newspaper. */
@@ -35,6 +46,10 @@ export interface GameState {
   storyVerdicts: StoryVerdicts
   /** 0 to 100. Never shown as a number: the city reacts to it (see morale.ts). */
   publicMorale: number
+  /** Bought at the shop, for good. */
+  ownedItems: ShopItemId[]
+  /** The case on which today's coffee was drunk. */
+  coffeeCaseId: string | null
 }
 
 export interface GameActions {
@@ -48,8 +63,13 @@ export interface GameActions {
   decide: (decision: Decision) => void
   /** Dismisses the decided client; after the last one, the day moves to closing. */
   callNextClient: () => void
-  /** Pays the bills and moves on. */
+  /** Pays the bills and opens the shop, unless the game ends here. */
   closeDay: (skippedExpenseIds?: string[]) => void
+  buyItem: (id: ShopItemId) => void
+  /** Starts the next day. */
+  leaveShop: () => void
+  /** Once a day, for a hint on the current case (see coffee.ts). */
+  drinkCoffee: () => void
 }
 
 function createInitialState(seed: number): GameState {
@@ -66,8 +86,13 @@ function createInitialState(seed: number): GameState {
     villainOriginIds: [],
     storyVerdicts: {},
     publicMorale: moraleConfig.starting,
+    ownedItems: [],
+    coffeeCaseId: null,
   }
 }
+
+const getNextDay = (today: GameDay): GameDay | undefined =>
+  days.find(({ day }) => day === today + 1)?.day
 
 // Actions called in the wrong phase are ignored, so double clicks are harmless.
 export const useGameStore = create<GameState & GameActions>()((set, get) => ({
@@ -124,29 +149,47 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
       state.balance,
       skippedExpenseIds,
       state.storyVerdicts,
+      state.ownedItems,
     )
     const closed = {
       balance: report.balanceAfter,
       reports: [...state.reports, report],
       previousResults: state.results,
     }
-    const nextDay = days.find(({ day }) => day === state.day + 1)?.day
 
     if (report.balanceAfter < 0) set({ ...closed, phase: 'game_over' })
-    else if (!nextDay) set({ ...closed, phase: 'finished' })
-    else {
-      set({
-        ...closed,
-        phase: 'briefing',
-        day: nextDay,
-        cases: generateDayCases(nextDay, state.seed, {
-          mood: getPublicMood(state.publicMorale),
-          verdicts: state.storyVerdicts,
-        }),
-        caseIndex: 0,
-        results: [],
-      })
-    }
+    else set({ ...closed, phase: getNextDay(state.day) ? 'shop' : 'finished' })
+  },
+
+  buyItem: (id) => {
+    const { phase, balance, ownedItems } = get()
+    const item = getShopItem(id)
+    if (phase !== 'shop' || !canBuy(item, balance, ownedItems)) return
+    set({ balance: balance - item.price, ownedItems: [...ownedItems, id] })
+  },
+
+  leaveShop: () => {
+    const state = get()
+    const nextDay = getNextDay(state.day)
+    if (state.phase !== 'shop' || !nextDay) return
+    set({
+      phase: 'briefing',
+      day: nextDay,
+      cases: generateDayCases(nextDay, state.seed, {
+        mood: getPublicMood(state.publicMorale),
+        verdicts: state.storyVerdicts,
+      }),
+      caseIndex: 0,
+      results: [],
+      coffeeCaseId: null,
+    })
+  },
+
+  drinkCoffee: () => {
+    const state = get()
+    if (state.phase !== 'shift' || selectIsCurrentCaseDecided(state)) return
+    if (!state.ownedItems.includes('coffee') || state.coffeeCaseId) return
+    set({ coffeeCaseId: state.cases[state.caseIndex].id })
   },
 }))
 

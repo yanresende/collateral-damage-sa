@@ -19,13 +19,18 @@ function playDay(choose: (claim: ClaimCase) => Decision) {
   game().closeDay()
 }
 
+function playDayAndSkipShop(choose: (claim: ClaimCase) => Decision) {
+  playDay(choose)
+  game().leaveShop()
+}
+
 describe('game store', () => {
   beforeEach(() => game().startGame(42))
 
   it('finishes every day when playing by the manual, creating a villain', () => {
     for (let day = 1; day <= 5; day++) {
       expect(game()).toMatchObject({ phase: 'briefing', day })
-      playDay(byTheManual)
+      playDayAndSkipShop(byTheManual)
     }
     expect(game().phase).toBe('finished')
     expect(game().reports.every(({ errorCount }) => errorCount === 0)).toBe(true)
@@ -34,9 +39,9 @@ describe('game store', () => {
   })
 
   it('lets the player spare Frankie at the cost of one error', () => {
-    playDay(byTheManual)
-    playDay(byTheManual)
-    playDay((claim) => (claim.isMoralDilemma ? { verdict: 'approved' } : byTheManual(claim)))
+    playDayAndSkipShop(byTheManual)
+    playDayAndSkipShop(byTheManual)
+    playDayAndSkipShop((claim) => (claim.isMoralDilemma ? { verdict: 'approved' } : byTheManual(claim)))
     expect(game().storyVerdicts['day3-frankie-reyes']).toBe('approved')
     expect(game().cases[0].id).toBe('day4-frankie-returns')
     expect(game().reports[2]).toMatchObject({ errorCount: 1, fines: 0, isQuotaMet: true })
@@ -61,5 +66,43 @@ describe('game store', () => {
     game().decide({ verdict: 'approved' })
     game().decide({ verdict: 'approved' })
     expect(game().results).toHaveLength(1)
+  })
+
+  it('sells each item once, and only for money the player has', () => {
+    game().buyItem('cork-notes')
+    expect(game().ownedItems).toEqual([])
+
+    playDay(byTheManual)
+    expect(game()).toMatchObject({ phase: 'shop', day: 1 })
+    useGameStore.setState({ balance: 130 })
+    game().buyItem('search-terminal')
+    game().buyItem('cork-notes')
+    game().buyItem('cork-notes')
+    expect(game()).toMatchObject({ balance: 70, ownedItems: ['cork-notes'] })
+
+    game().leaveShop()
+    expect(game()).toMatchObject({ phase: 'briefing', day: 2, balance: 70 })
+    playDay(byTheManual)
+    expect(game().reports[1].balanceBefore).toBe(70)
+    expect(game().ownedItems).toEqual(['cork-notes'])
+  })
+
+  it('serves one coffee a day, if bought', () => {
+    game().startShift()
+    game().drinkCoffee()
+    expect(game().coffeeCaseId).toBeNull()
+
+    useGameStore.setState({ ownedItems: ['coffee'] })
+    const [first, second] = game().cases
+    game().drinkCoffee()
+    expect(game().coffeeCaseId).toBe(first.id)
+    game().decide(byTheManual(first))
+    game().callNextClient()
+    game().drinkCoffee()
+    expect(game().cases[game().caseIndex].id).toBe(second.id)
+    expect(game().coffeeCaseId).toBe(first.id)
+
+    playDayAndSkipShop(byTheManual)
+    expect(game().coffeeCaseId).toBeNull()
   })
 })

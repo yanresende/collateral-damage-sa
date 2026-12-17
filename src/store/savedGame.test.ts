@@ -44,6 +44,15 @@ describe('saved game', () => {
     expect(loadSavedGame()).toBeNull()
   })
 
+  it('resumes a game saved before the shop existed', () => {
+    game().startGame(42)
+    const saved = JSON.parse(storage.get(KEY) ?? '')
+    delete saved.game.ownedItems
+    delete saved.game.coffeeCaseId
+    storage.set(KEY, JSON.stringify(saved))
+    expect(loadSavedGame()).toMatchObject({ day: 1, ownedItems: [], coffeeCaseId: null })
+  })
+
   it('ignores damaged saves and saves of another version', () => {
     for (const content of ['{oops', '"text"', '{"version":0,"game":{"day":1}}', '{"version":1}']) {
       storage.set(KEY, content)

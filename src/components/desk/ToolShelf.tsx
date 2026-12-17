@@ -1,46 +1,24 @@
 import { getDayConfig } from '../../engine/economy'
 import { useGameStore } from '../../store/gameStore'
 import type { ToolId } from '../../types/game'
-import { box, getPiece, getSpriteUrl, pieceBox, px, type OfficePieceId } from '../office'
+import { box, getPiece, getSpriteUrl, pieceBox, type OfficePieceId } from '../office'
 import { OfficeSprite, PieceArt } from '../OfficeSprite'
+import { CoffeeMug } from './CoffeeMug'
+import { ToolGlow, ToolLabel } from './ToolParts'
 
 /** Tools the player opens and closes. The other ones arrive with the client. */
-export type ToggleToolId = Extract<ToolId, 'magnifier' | 'manual' | 'catalog' | 'map'>
+type ShelfToolId = Extract<ToolId, 'magnifier' | 'manual' | 'catalog' | 'map'>
+export type ToggleToolId = ShelfToolId | 'terminal'
 
-const TOGGLE_TOOLS: { id: ToggleToolId; label: string; piece: OfficePieceId }[] = [
+const TOGGLE_TOOLS: { id: ShelfToolId; label: string; piece: OfficePieceId }[] = [
   { id: 'magnifier', label: 'Lupa', piece: 'ferramenta_lupa' },
   { id: 'manual', label: 'Manual', piece: 'ferramenta_manual' },
   { id: 'catalog', label: 'Catálogo', piece: 'ferramenta_catalogo' },
   { id: 'map', label: 'Mapa', piece: 'ferramenta_mapa' },
 ]
 
-function ToolLabel({ isActive = false, children }: { isActive?: boolean; children: string }) {
-  return (
-    <span
-      className={`absolute inset-x-0 text-center ${isActive ? 'text-[#ffb13a]' : 'text-[#f1e4c4]'}`}
-      style={{ top: px(125), fontSize: px(25), lineHeight: 1 }}
-    >
-      {children}
-    </span>
-  )
-}
-
-/** Lights a tool up under the pointer, or for as long as it is in use. */
-function ToolGlow({ isOn }: { isOn: boolean }) {
-  const { file, x, y, width, height } = getPiece('brilho_ferramenta')
-  const firstTool = getPiece('ferramenta_interfone')
-  return (
-    <img
-      src={getSpriteUrl(file)}
-      alt=""
-      draggable={false}
-      className={`pointer-events-none max-w-none ${
-        isOn ? '' : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'
-      }`}
-      style={box(x - firstTool.x, y - firstTool.y, width, height)}
-    />
-  )
-}
+/** On the right end of the desk, over the papers like the stamp drawer. */
+const TERMINAL_BOX = { ...box(1674, 436, 210, 105), zIndex: 44 }
 
 /** Calls the next client once the current one has their papers back. */
 function IntercomButton({ isReady }: { isReady: boolean }) {
@@ -75,15 +53,13 @@ interface ToolShelfProps {
 export function ToolShelf({ openTools, onToggle, canCallNext }: ToolShelfProps) {
   const day = useGameStore((state) => state.day)
   const { tools } = getDayConfig(day)
+  const hasTerminal = useGameStore((state) => state.ownedItems.includes('search-terminal'))
 
   return (
     <>
       <OfficeSprite id="painel_ferramentas" />
       <IntercomButton isReady={canCallNext} />
-      <div style={pieceBox('ferramenta_cafe')}>
-        <PieceArt file={getPiece('ferramenta_cafe').file} />
-        <ToolLabel>Café</ToolLabel>
-      </div>
+      <CoffeeMug />
       {TOGGLE_TOOLS.filter(({ id }) => tools.includes(id)).map(({ id, label, piece }) => {
         const isOpen = openTools.includes(id)
         return (
@@ -102,6 +78,24 @@ export function ToolShelf({ openTools, onToggle, canCallNext }: ToolShelfProps) 
           </button>
         )
       })}
+      {hasTerminal && (
+        <button
+          type="button"
+          aria-label="Terminal"
+          aria-pressed={openTools.includes('terminal')}
+          data-sound="toggle"
+          onClick={() => onToggle('terminal')}
+          className="hover:brightness-125"
+          style={TERMINAL_BOX}
+        >
+          <img
+            src={getSpriteUrl('balcao/terminal.png')}
+            alt=""
+            draggable={false}
+            className="size-full max-w-none"
+          />
+        </button>
+      )}
     </>
   )
 }

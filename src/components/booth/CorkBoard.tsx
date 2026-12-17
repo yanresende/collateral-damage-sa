@@ -1,16 +1,66 @@
 import { getDayConfig } from '../../engine/economy'
+import { getActiveRules } from '../../engine/rules'
 import { useGameStore } from '../../store/gameStore'
 import { formatDate } from '../format'
+import { box, getSpriteUrl, pieceBox, px } from '../office'
 import { OfficeSprite, OfficeText } from '../OfficeSprite'
+import { VERDICT_STYLES } from '../verdicts'
+
+/** The same colors as the tabs of the manual. */
+const NOTE_COLORS = ['#f1ead2', '#f0c24e', '#ee9257', '#7cc596', '#86b4e4', '#c3a0ea']
+const NOTE_STEP = 50
+
+/** One reminder for each clause in force. */
+function ClauseNotes() {
+  const day = useGameStore((state) => state.day)
+  return (
+    <ul aria-label="Lembretes das cláusulas">
+      {getActiveRules(day).map(({ id, code, summary, verdictOnViolation }, index) => (
+        <li
+          key={id}
+          className="whitespace-nowrap text-[#2a2018]"
+          style={{
+            ...box(1507, 105 + index * NOTE_STEP, 224, 45),
+            backgroundColor: NOTE_COLORS[index],
+            boxShadow: `${px(3)} ${px(3)} 0 #00000059`,
+            padding: `${px(2)} ${px(8)}`,
+          }}
+        >
+          <p
+            className="flex justify-between font-display"
+            style={{ fontSize: px(23), lineHeight: px(20) }}
+          >
+            <span>{code}</span>
+            <span style={{ color: VERDICT_STYLES[verdictOnViolation].ink }}>
+              {VERDICT_STYLES[verdictOnViolation].label}
+            </span>
+          </p>
+          <p style={{ fontSize: px(23), lineHeight: px(20) }}>{summary}</p>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 export function CorkBoard() {
   const day = useGameStore((state) => state.day)
   const clientCount = useGameStore((state) => state.cases.length)
+  const isTidy = useGameStore((state) => state.ownedItems.includes('cork-notes'))
   const { date, quota } = getDayConfig(day)
 
   return (
     <>
-      <OfficeSprite id="mural" />
+      {isTidy ? (
+        <img
+          src={getSpriteUrl('cenario/mural_organizado.png')}
+          alt=""
+          draggable={false}
+          className="pointer-events-none max-w-none"
+          style={pieceBox('mural')}
+        />
+      ) : (
+        <OfficeSprite id="mural" />
+      )}
       <div className="absolute z-20 text-center">
         <OfficeText x={1332} y={137} width={150} size={23} font="display" color="#fff">
           HOJE
@@ -22,16 +72,30 @@ export function CorkBoard() {
           {formatDate(date)}
         </OfficeText>
       </div>
-      <div className="absolute z-20">
-        <OfficeText x={1524} y={160} width={180} size={28} leading={34} color="#3a3010">
-          {clientCount} clientes na fila.
-          <br />
-          Cota: {quota} acertos.
-        </OfficeText>
-        <OfficeText x={1524} y={304} size={28} color="#3a3010">
-          — Sr. Vance
-        </OfficeText>
-      </div>
+      {isTidy ? (
+        <div className="absolute z-20">
+          <OfficeText x={1335} y={314} width={130} size={26} leading={28} color="#3a3010">
+            {clientCount} clientes.
+            <br />
+            Cota: {quota}.
+          </OfficeText>
+          <OfficeText x={1335} y={372} size={22} color="#3a3010">
+            Sr. Vance
+          </OfficeText>
+          <ClauseNotes />
+        </div>
+      ) : (
+        <div className="absolute z-20">
+          <OfficeText x={1524} y={160} width={180} size={28} leading={34} color="#3a3010">
+            {clientCount} clientes na fila.
+            <br />
+            Cota: {quota} acertos.
+          </OfficeText>
+          <OfficeText x={1524} y={304} size={28} color="#3a3010">
+            — Sr. Vance
+          </OfficeText>
+        </div>
+      )}
     </>
   )
 }

@@ -1,5 +1,5 @@
 import { selectCurrentCase, selectWaitingClients, useGameStore } from '../../store/gameStore'
-import { box } from '../office'
+import { box, getSpriteUrl, pieceBox } from '../office'
 import { OfficeSprite, OfficeText } from '../OfficeSprite'
 import { BoothPortrait } from './ClaimantPortrait'
 import { DialogueBox } from './DialogueBox'
@@ -7,6 +7,7 @@ import { DialogueBox } from './DialogueBox'
 export function Booth() {
   const claimCase = useGameStore(selectCurrentCase)
   const verdict = useGameStore((state) => state.results[state.caseIndex]?.decision.verdict ?? null)
+  const hasArmoredGlass = useGameStore((state) => state.ownedItems.includes('armored-glass'))
   const waiting = useGameStore(selectWaitingClients)
 
   return (
@@ -14,6 +15,15 @@ export function Booth() {
       <OfficeSprite id="guiche_moldura" />
       {claimCase && <BoothPortrait claimant={claimCase.claimant} />}
       <OfficeSprite id="guiche_vidro_e_bancada" />
+      {hasArmoredGlass && (
+        <img
+          src={getSpriteUrl('cliente/vidro_blindado.png')}
+          alt=""
+          draggable={false}
+          className="pointer-events-none max-w-none"
+          style={pieceBox('guiche_vidro_e_bancada')}
+        />
+      )}
       {/* Above the window, since the speech bubble reaches over it. */}
       <div style={{ ...box(0, 0), zIndex: 25 }}>
         <OfficeText

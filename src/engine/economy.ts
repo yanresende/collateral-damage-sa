@@ -1,5 +1,13 @@
 import { days, economy } from '../data'
-import type { CaseResult, DayConfig, DayReport, Expense, GameDay, StoryVerdicts } from '../types/game'
+import type {
+  CaseResult,
+  DayConfig,
+  DayReport,
+  Expense,
+  GameDay,
+  ShopItemId,
+  StoryVerdicts,
+} from '../types/game'
 import { isMet } from './story'
 
 export function getDayConfig(day: GameDay): DayConfig {
@@ -28,6 +36,7 @@ export function buildDayReport(
   balanceBefore: number,
   skippedExpenseIds: string[] = [],
   verdicts: StoryVerdicts = {},
+  ownedItems: ShopItemId[] = [],
 ): DayReport {
   const correct = results.filter((result) => result.isCorrect)
   const fraudsCaught = correct.filter(({ decision }) => decision.verdict === 'fraud').length
@@ -38,8 +47,12 @@ export function buildDayReport(
   const fraudBonus = fraudsCaught * economy.fraudBonus
   const quotaBonus = isQuotaMet ? economy.quotaBonus : 0
   const fines = Math.max(0, errorCount - economy.freeErrorsPerDay) * economy.errorFine
-  const paidExpenses = getDueExpenses(day, verdicts).filter(
-    ({ id, isOptional }) => !(isOptional && skippedExpenseIds.includes(id)),
+  const isPrevented = ({ preventedBy }: Expense) =>
+    preventedBy !== undefined && ownedItems.includes(preventedBy)
+  const dueExpenses = getDueExpenses(day, verdicts)
+  const paidExpenses = dueExpenses.filter(
+    (expense) =>
+      !isPrevented(expense) && !(expense.isOptional && skippedExpenseIds.includes(expense.id)),
   )
   const expenseTotal = paidExpenses.reduce((total, { amount }) => total + amount, 0)
 
@@ -53,6 +66,7 @@ export function buildDayReport(
     quotaBonus,
     fines,
     paidExpenses,
+    preventedExpenses: dueExpenses.filter(isPrevented),
     balanceBefore,
     balanceAfter: balanceBefore + casePay + fraudBonus + quotaBonus - fines - expenseTotal,
   }

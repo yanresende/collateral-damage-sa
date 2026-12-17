@@ -5,6 +5,7 @@ import { ClosingScreen } from './components/screens/ClosingScreen'
 import { EndingScreen } from './components/screens/EndingScreen'
 import { GameOverScreen } from './components/screens/GameOverScreen'
 import { ShiftScreen } from './components/screens/ShiftScreen'
+import { ShopScreen } from './components/screens/ShopScreen'
 import { TitleScreen } from './components/screens/TitleScreen'
 import { Stage } from './components/Stage'
 import { useGameStore, type GamePhase } from './store/gameStore'
@@ -14,6 +15,7 @@ const SCREENS: Record<GamePhase, ComponentType> = {
   briefing: BriefingScreen,
   shift: ShiftScreen,
   closing: ClosingScreen,
+  shop: ShopScreen,
   game_over: GameOverScreen,
   finished: EndingScreen,
 }

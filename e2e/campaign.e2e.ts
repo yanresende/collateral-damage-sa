@@ -37,7 +37,7 @@ for (const random of [0.1, 0.42, 0.87]) {
     for (const day of [1, 2, 3, 4, 5]) {
       expect(await playDay(page, { day })).toBe(0)
       if (day === 2) await expect(page.getByText('Vence amanhã')).toBeVisible()
-      if (day === 5) await expect(page.getByText('soldada pelo Cobrador')).toBeVisible()
+      if (day === 5) await expect(page.getByText('soldado pelo Cobrador')).toBeVisible()
       await closeDay(page)
       await expectPhotoInFrame(page)
       // Denying Frankie is correct, and makes a villain.

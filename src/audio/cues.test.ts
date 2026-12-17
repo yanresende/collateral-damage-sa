@@ -34,7 +34,10 @@ describe('getCues', () => {
       const cues = cuesOf(() => game().callNextClient())
       expect(cues).toEqual([game().phase === 'shift' ? 'intercom' : 'cash'])
     }
-    expect(cuesOf(() => game().closeDay())).toEqual(['newspaper'])
+    expect(cuesOf(() => game().closeDay())).toEqual(['paper'])
+    useGameStore.setState({ balance: 60 })
+    expect(cuesOf(() => game().buyItem('cork-notes'))).toEqual(['cash'])
+    expect(cuesOf(() => game().leaveShop())).toEqual(['newspaper'])
   })
 
   it('follows a wrong stamp with the error slip', () => {
@@ -52,8 +55,10 @@ describe('getCues', () => {
   it('calls security when a fraud is caught', () => {
     while (game().day === 1 || currentCase().expectedVerdict !== 'fraud') {
       game().startShift()
-      if (game().phase === 'closing') game().closeDay()
-      else if (currentCase().expectedVerdict === 'fraud') break
+      if (game().phase === 'closing') {
+        game().closeDay()
+        game().leaveShop()
+      } else if (currentCase().expectedVerdict === 'fraud') break
       else {
         decide(currentCase().expectedVerdict)
         game().callNextClient()

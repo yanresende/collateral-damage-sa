@@ -74,6 +74,8 @@ export interface Rule {
   text: string
   /** Advice printed on the facing page of the manual. */
   howToCheck: string
+  /** The violation in a few words, for the notes on the cork board. */
+  summary: string
   /** Rules accumulate: active on this day and every later one. */
   activeFromDay: GameDay
   condition: RuleCondition
@@ -332,6 +334,19 @@ export interface Expense {
   fromDay?: number
   isOptional: boolean
   requires?: StoryCondition
+  /** Not charged to whoever owns this item. */
+  preventedBy?: ShopItemId
+}
+
+export type ShopItemId = 'cork-notes' | 'coffee' | 'armored-glass' | 'search-terminal'
+
+/** Office supplies sold between days. They last for the whole game. */
+export interface ShopItem {
+  id: ShopItemId
+  name: string
+  price: number
+  description: string
+  tagline: string
 }
 
 export interface EconomyConfig {
@@ -355,6 +370,8 @@ export interface DayReport {
   quotaBonus: number
   fines: number
   paidExpenses: Expense[]
+  /** Bills that an item from the shop spared the player. */
+  preventedExpenses: Expense[]
   balanceBefore: number
   balanceAfter: number
 }

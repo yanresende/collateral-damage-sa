@@ -199,6 +199,16 @@ export async function playDay(page: Page, { day, override }: DayOptions): Promis
   return errors
 }
 
-export async function closeDay(page: Page) {
+/** Pays the bills. Stops at the shop, or at the ending. */
+export async function payBills(page: Page) {
   await page.getByRole('button', { name: 'FECHAR O DIA' }).click()
+}
+
+/** Pays the bills and goes on to the next newspaper, buying nothing. */
+export async function closeDay(page: Page) {
+  await payBills(page)
+  const shop = page.getByRole('heading', { name: 'MATERIAL DE ESCRITÓRIO' })
+  const ending = page.getByRole('heading', { name: /AVALIAÇÃO DE EXPERIÊNCIA|ORDEM DE DESPEJO/ })
+  await expect(shop.or(ending)).toBeVisible()
+  if (await shop.isVisible()) await page.getByRole('button', { name: 'PRÓXIMO DIA' }).click()
 }

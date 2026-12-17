@@ -61,3 +61,4 @@
 - **2026-12-16 (Claude Code):** salvamento automático da partida, com CONTINUAR no menu e SAIR PARA O MENU na pausa. 41 testes de unidade, 19 E2E e `npm run build` sem erros.
 - **2026-12-17 (Claude Code):** Moral Pública: muda manchetes, falas dos clientes sorteados e final. 48 testes de unidade, 19 E2E e `npm run build` sem erros.
 - **2026-12-17 (Claude Code):** dias 4 e 5: Origem de Vilão, 3 supers, 8 clientes desenhados, cláusula 5-A e transporte. 53 testes de unidade, 19 E2E e `npm run build` sem erros.
+- **2026-12-17 (Claude Code):** loja do escritório entre os dias: quadro organizado, café, vidro blindado e terminal de busca. 65 testes de unidade, 21 E2E e `npm run build` sem erros.

@@ -18,6 +18,8 @@ export function getCues(previous: GameState, next: GameState): Cue[] {
         return now('newspaper')
       case 'shift':
         return now('intercom')
+      case 'shop':
+        return now('paper')
       case 'closing':
         return now('cash')
       case 'game_over':
@@ -26,6 +28,7 @@ export function getCues(previous: GameState, next: GameState): Cue[] {
         return []
     }
   }
+  if (next.ownedItems.length > previous.ownedItems.length) return now('cash')
   if (next.phase !== 'shift') return []
   if (next.caseIndex !== previous.caseIndex) return now('intercom')
 
