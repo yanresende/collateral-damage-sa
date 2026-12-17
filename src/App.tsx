@@ -1,10 +1,31 @@
-// Placeholder until the 16:9 layout (item 4 in docs/PROGRESS.md).
+import { useEffect, type ComponentType } from 'react'
+import { startAudio } from './audio/startAudio'
+import { BriefingScreen } from './components/screens/BriefingScreen'
+import { ClosingScreen } from './components/screens/ClosingScreen'
+import { EndingScreen } from './components/screens/EndingScreen'
+import { GameOverScreen } from './components/screens/GameOverScreen'
+import { ShiftScreen } from './components/screens/ShiftScreen'
+import { TitleScreen } from './components/screens/TitleScreen'
+import { Stage } from './components/Stage'
+import { useGameStore, type GamePhase } from './store/gameStore'
+
+const SCREENS: Record<GamePhase, ComponentType> = {
+  title: TitleScreen,
+  briefing: BriefingScreen,
+  shift: ShiftScreen,
+  closing: ClosingScreen,
+  game_over: GameOverScreen,
+  finished: EndingScreen,
+}
+
 function App() {
+  const Screen = SCREENS[useGameStore((state) => state.phase)]
+  useEffect(startAudio, [])
+
   return (
-    <main className="flex h-dvh flex-col items-center justify-center gap-4 overflow-hidden">
-      <h1 className="font-pixel text-2xl">Collateral Damage S.A.</h1>
-      <p className="text-2xl">Em construção</p>
-    </main>
+    <Stage>
+      <Screen />
+    </Stage>
   )
 }
 

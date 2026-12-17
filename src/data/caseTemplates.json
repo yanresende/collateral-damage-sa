@@ -1,0 +1,195 @@
+{
+  "claimants": [
+    { "name": "Dona Marlene Prado", "occupation": "Costureira", "portraitId": "claimant-marlene-prado" },
+    { "name": "Osvaldo Pinheiro", "occupation": "Taxista", "portraitId": "claimant-osvaldo-pinheiro" },
+    { "name": "Célia Nakamura", "occupation": "Dentista", "portraitId": "claimant-celia-nakamura" },
+    { "name": "Tobias Ferraz", "occupation": "Professor de música", "portraitId": "claimant-tobias-ferraz" },
+    { "name": "Ivone Batista", "occupation": "Confeiteira", "portraitId": "claimant-ivone-batista" },
+    { "name": "Rubens Calado", "occupation": "Locutor de rádio", "portraitId": "claimant-rubens-calado" },
+    { "name": "Graça Monteiro", "occupation": "Florista", "portraitId": "claimant-graca-monteiro" },
+    { "name": "Edgar Wolff", "occupation": "Relojoeiro", "portraitId": "claimant-edgar-wolff" },
+    { "name": "Sônia Duarte", "occupation": "Contadora", "portraitId": "claimant-sonia-duarte" },
+    { "name": "Nelson Brito", "occupation": "Pescador", "portraitId": "claimant-nelson-brito" },
+    { "name": "Yara Campos", "occupation": "Veterinária", "portraitId": "claimant-yara-campos" },
+    { "name": "Heitor Salles", "occupation": "Açougueiro", "portraitId": "claimant-heitor-salles" },
+    { "name": "Lúcia Andrade", "occupation": "Bibliotecária", "portraitId": "claimant-lucia-andrade" },
+    { "name": "Mauro Teles", "occupation": "Pizzaiolo", "portraitId": "claimant-mauro-teles" }
+  ],
+  "locations": [
+    { "district": "Centro", "address": "Rua do Comércio, 212" },
+    { "district": "Centro", "address": "Avenida Central, 1500" },
+    { "district": "Zona Portuária", "address": "Travessa das Âncoras, 31" },
+    { "district": "Zona Portuária", "address": "Rua do Farol, 9" },
+    { "district": "Vila Operária", "address": "Rua das Caldeiras, 77" },
+    { "district": "Vila Operária", "address": "Rua do Apito, 140" },
+    { "district": "Jardim Planalto", "address": "Alameda dos Ipês, 63" },
+    { "district": "Jardim Planalto", "address": "Rua das Acácias, 418" }
+  ],
+  "subjects": [
+    {
+      "id": "car",
+      "phrase": "meu carro",
+      "caption": "Meu carro",
+      "minAmount": 4000,
+      "maxAmount": 18000,
+      "hotspotSpots": [
+        { "x": 45, "y": 48, "radius": 10 },
+        { "x": 68, "y": 34, "radius": 8 },
+        { "x": 30, "y": 80, "radius": 9 }
+      ]
+    },
+    {
+      "id": "shop-window",
+      "phrase": "a vitrine da minha loja",
+      "caption": "Minha loja",
+      "minAmount": 2500,
+      "maxAmount": 16000,
+      "hotspotSpots": [
+        { "x": 38, "y": 40, "radius": 10 },
+        { "x": 74, "y": 52, "radius": 8 },
+        { "x": 52, "y": 84, "radius": 9 }
+      ]
+    },
+    {
+      "id": "roof",
+      "phrase": "o telhado da minha casa",
+      "caption": "Minha casa",
+      "minAmount": 5000,
+      "maxAmount": 19000,
+      "hotspotSpots": [
+        { "x": 50, "y": 22, "radius": 10 },
+        { "x": 25, "y": 38, "radius": 8 },
+        { "x": 70, "y": 78, "radius": 9 }
+      ]
+    },
+    {
+      "id": "van",
+      "phrase": "minha van de entregas",
+      "caption": "Minha van",
+      "minAmount": 6000,
+      "maxAmount": 19500,
+      "hotspotSpots": [
+        { "x": 56, "y": 44, "radius": 10 },
+        { "x": 28, "y": 56, "radius": 8 },
+        { "x": 72, "y": 82, "radius": 9 }
+      ]
+    },
+    {
+      "id": "garage-door",
+      "phrase": "o portão da minha garagem",
+      "caption": "Minha garagem",
+      "minAmount": 1800,
+      "maxAmount": 15500,
+      "hotspotSpots": [
+        { "x": 48, "y": 36, "radius": 10 },
+        { "x": 78, "y": 28, "radius": 8 },
+        { "x": 36, "y": 86, "radius": 9 }
+      ]
+    },
+    {
+      "id": "snack-stand",
+      "phrase": "meu quiosque de lanches",
+      "caption": "Meu quiosque",
+      "minAmount": 3000,
+      "maxAmount": 17000,
+      "hotspotSpots": [
+        { "x": 42, "y": 52, "radius": 10 },
+        { "x": 64, "y": 24, "radius": 8 },
+        { "x": 58, "y": 82, "radius": 9 }
+      ]
+    }
+  ],
+  "superTemplates": {
+    "captain-comet": {
+      "descriptions": [
+        "O Capitão Cometa perseguia um assaltante, errou o tiro e acertou {subject}.",
+        "O Capitão Cometa posava para fotos, disparou o laser sem querer e atingiu {subject}."
+      ],
+      "signatureEvidence": {
+        "comet-molten-edge": "O corte é reto e limpo. As bordas fundiram.",
+        "comet-red-glow": "O metal fundido brilha em vermelho.",
+        "comet-no-debris": "Não há nenhum estilhaço por perto. Tudo derreteu."
+      },
+      "forgedEvidence": [
+        "O brilho vermelho escorre. É esmalte de unha.",
+        "O corte é torto e tem marcas de maçarico.",
+        "Há um estilete caído ao lado do corte."
+      ]
+    },
+    "absolute-zero": {
+      "descriptions": [
+        "O Zero Absoluto congelou um vilão e congelou {subject} junto.",
+        "O Zero Absoluto estourou o encanamento da rua, e o gelo tomou {subject}."
+      ],
+      "signatureEvidence": {
+        "zero-crystal-ice": "O gelo é cristalino e termina em pontas afiadas.",
+        "zero-brittle-metal": "O metal rachou como vidro, sem nenhum amassado."
+      },
+      "forgedEvidence": [
+        "O gelo tem formato de cubinhos de bandeja.",
+        "O \"gelo\" é plástico-bolha. Dá para ver as bolhas.",
+        "O gelo comum já derrete em uma poça no chão."
+      ]
+    },
+    "arachno-vigil": {
+      "descriptions": [
+        "O Aracno-Vigia se balançava pelo bairro e usou {subject} como apoio.",
+        "O Aracno-Vigia prendeu um ladrão com teia, e {subject} foi junto."
+      ],
+      "signatureEvidence": {
+        "arachno-chemical-residue": "A teia sintética solta um resíduo químico brilhante.",
+        "arachno-fused-anchor": "As pontas da teia fundiram na superfície, sem emenda."
+      },
+      "forgedEvidence": [
+        "A teia está presa com fita adesiva.",
+        "Os fios são de algodão, sem resíduo químico.",
+        "A teia ainda está com a etiqueta da loja de festas."
+      ]
+    },
+    "mecha-doom": {
+      "descriptions": [
+        "O Mecha-Doom marchou pelo quarteirão e esmagou {subject}.",
+        "O Mecha-Doom lutava na rua, girou a serra e acertou {subject}."
+      ],
+      "signatureEvidence": {
+        "mecha-saw-cut": "O corte é áspero, com bordas dentadas de serra.",
+        "mecha-giant-footprint": "Há uma pegada metálica gigante afundada no chão."
+      },
+      "forgedEvidence": [
+        "A pegada gigante foi desenhada com giz.",
+        "O amassado tem o formato exato de um martelo.",
+        "A pegada é rasa e tem marca de pá nas bordas."
+      ]
+    }
+  },
+  "dialogue": {
+    "greetings": [
+      "Boa tarde. É aqui que resolve sinistro?",
+      "Finalmente! Estou na fila desde cedo.",
+      "Com licença. Trouxe o formulário.",
+      "Oi. Me disseram que era no guichê do fundo."
+    ],
+    "honestStatements": [
+      "Aconteceu tudo muito rápido. Só ouvi o estrondo.",
+      "Meu vizinho viu tudo, se precisar.",
+      "Pago esse seguro há anos. É a primeira vez que uso.",
+      "Só quero consertar e voltar à minha vida."
+    ],
+    "dishonestStatements": [
+      "Pode confiar, não precisa olhar com tanta atenção.",
+      "Meu cunhado disse que aqui aprovam rápido.",
+      "Foi exatamente assim. Eu ensaiei... quer dizer, eu lembro bem.",
+      "Essa foto? Tirei na hora. Ou no dia seguinte. Tanto faz."
+    ],
+    "honestReactions": {
+      "approved": ["Que alívio. Nem sei como agradecer.", "Já posso ligar para o conserto. Valeu mesmo!"],
+      "denied": ["Negado? E agora, o que eu faço?", "Tantos anos pagando, para isso."],
+      "fraud": ["Fraude? Eu nunca menti na minha vida!", "Me solta! Eu falei a verdade!"]
+    },
+    "dishonestReactions": {
+      "approved": ["Sério? Digo, claro. Como esperado.", "Maravilha! Até semana que vem."],
+      "denied": ["Tudo bem. Tem outra seguradora na esquina.", "Negado? Vou tentar de novo amanhã."],
+      "fraud": ["Segurança? Não precisa, eu sei a saída!", "Foi ideia do meu cunhado!"]
+    }
+  }
+}

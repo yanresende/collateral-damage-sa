@@ -1,4 +1,18 @@
-import type { FixedCase, Rule, Super } from '../types/game'
+import type {
+  Briefings,
+  CaseTemplates,
+  ClaimCase,
+  DayConfig,
+  District,
+  EconomyConfig,
+  Rule,
+  Super,
+} from '../types/game'
+import briefingsJson from './briefings.json'
+import caseTemplatesJson from './caseTemplates.json'
+import daysJson from './days.json'
+import districtsJson from './districts.json'
+import economyJson from './economy.json'
 import fixedCasesJson from './fixedCases.json'
 import heroesJson from './heroes.json'
 import rulesJson from './rules.json'
@@ -6,4 +20,9 @@ import rulesJson from './rules.json'
 // JSON imports widen literals to `string`, hence the assertions (see D-003).
 export const supers = heroesJson as Super[]
 export const rules = rulesJson as Rule[]
-export const fixedCases = fixedCasesJson as FixedCase[]
+export const fixedCases = fixedCasesJson as ClaimCase[]
+export const days = daysJson as DayConfig[]
+export const briefings = briefingsJson as Briefings
+export const districts = districtsJson as District[]
+export const economy: EconomyConfig = economyJson
+export const caseTemplates: CaseTemplates = caseTemplatesJson

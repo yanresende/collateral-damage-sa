@@ -1,23 +1,58 @@
 # Progresso — MVP (3 dias)
 
-**Próximo item:** 3. Engine e Store
+**MVP concluído, com sons.** Em andamento: visual definitivo da tela principal, com o pacote de arte do autor (`tela/collateral-damage-pecas/`). O autor testa e aprova cada etapa antes da próxima.
 
 - [x] **1. Setup Vite/deps**
 - [x] **2. Schemas e JSONs em `src/data/`**
-- [ ] **3. Engine e Store**: avaliação de regras, gerador de casos procedurais, economia, store Zustand
-- [ ] **4. Layout 16:9**
-- [ ] **5. Drag-and-drop + Carimbos**
-- [ ] **6. Lupa e Mapa**
-- [ ] **7. Telas de Jornal e Fechamento do Dia**
-- [ ] **8. Teste E2E dos 3 dias**
+- [x] **3. Engine e Store**: avaliação de regras, gerador de casos procedurais, economia, store Zustand
+- [x] **4. Layout 16:9**
+- [x] **5. Drag-and-drop + Carimbos**
+- [x] **6. Lupa e Mapa**
+- [x] **7. Telas de Jornal e Fechamento do Dia**
+- [x] **8. Teste E2E dos 3 dias** (`npm run test:e2e`)
+
+### Visual da tela principal
+
+- [x] **1. Tela parada** (aprovada)
+- [x] **2. Arrastar os papéis** (aprovada)
+- [x] **3. Carimbos e decisão** (aprovada)
+- [x] **4. Manual, catálogo e mapa** (aprovada)
+- [x] **5. Lupa e interfone** (aprovada)
+- [x] **6. Eventos na janela** (aprovada)
 
 ## Pendências conhecidas
 
-- O MVP tem 14 clientes e 3 são casos fixos. Os outros **11** (3 no Dia 1, 4 no Dia 2, 4 no Dia 3) virão do gerador procedural do item 3.
-- Os campos `portraitId` e `imageId` dos JSONs são identificadores: a arte ainda não existe.
-- A confirmar com o autor antes da economia (item 3): a cota diária que libera o bônus de $25 no MVP e se o transporte ($10/dia) já entra no MVP. A seção 5 do GDD o lista, a seção 7 não.
-- A confirmar com o autor antes do mapa (item 6): qual veredito vale quando local ou horário não bate com o mapa. Nenhuma regra do MVP cobre isso.
+- O pacote de arte veio sem a pasta `referencia/`, citada pelo autor. O autor mandou seguir sem ela; os textos do catálogo e do mapa vêm dos dados do jogo.
+- Só a Dona Marlene tem retrato definitivo; os outros clientes usam o provisório.
+
+- Os campos `portraitId` e `imageId` dos JSONs são identificadores: a arte ainda não existe (ver D-012).
+- Ainda sem regras definidas: Moral Pública e penalidade em dinheiro por recusar o seguro.
+- Os sons foram conferidos por teste, mas o autor ainda precisa ouvir e ajustar o gosto.
+
+## Como usar a store (itens 4 a 7)
+
+`useGameStore` em `src/store/gameStore.ts`. Fases: `title` → `briefing` → `shift` → `closing` → próximo `briefing`, `game_over` ou `finished`.
+
+- `startGame()`, `startShift()`
+- `decide(decision)` carimba; o cliente continua no guichê para reagir (`dialogue.reactions`)
+- `callNextClient()` chama o próximo ou encerra o turno
+- `closeDay(skippedExpenseIds)` paga as contas; para a prévia na tela, use `buildDayReport`
+- O jornal usa `getDayEdition` e `getFinalEdition`, de `src/engine/newspaper.ts`
 
 ## Histórico
 
 - **2026-12-16 (Claude Code):** documentação multi-IA criada, GDD do autor adotado em `docs/GDD.md`, itens 1 e 2 concluídos. `npm run build` sem erros.
+- **2026-12-16 (Claude Code):** item 3 concluído: regras, gerador procedural, economia e store. 20 testes passando e `npm run build` sem erros.
+- **2026-12-16 (Claude Code):** item 4 concluído: palco 16:9, HUD, guichê, TV, mural, mesa e pausa. Conferido no navegador em 1280×720, 1920×1080 e 1024×768. `npm run build` sem erros.
+- **2026-12-16 (Claude Code):** item 5 concluído: documentos arrastáveis, carimbos, escolha de cláusula, bilhete de erro e interfone. Os 3 dias rodam pela interface com telas provisórias. `npm run build` sem erros.
+- **2026-12-16 (Gemini):** criado `docs/IDEAS.md` com backlog criativo (primeira ideia: bobbleheads colecionáveis de heróis e vilões para o escritório). `npm run build` sem erros.
+- **2026-12-16 (Claude Code):** item 6 concluído: Polaroid, lupa, catálogo, mapa e regra 3-A. Os 3 dias podem ser resolvidos só com o que está na mesa. `npm run build` sem erros.
+- **2026-12-16 (Claude Code):** item 7 concluído: jornal, memorando, fechamento do dia, despejo e final. Telas provisórias removidas. `npm run build` sem erros.
+- **2026-12-16 (Claude Code):** item 8 concluído: 7 cenários E2E e correção do deslocamento da mesa. 28 testes de unidade e `npm run build` sem erros.
+- **2026-12-16 (Claude Code):** sons: 13 efeitos, ambiente do escritório, tema musical, vozes dos clientes e controle de volume. 32 testes de unidade, 9 E2E e `npm run build` sem erros.
+- **2026-12-16 (Claude Code):** visual novo, etapa 1: tela parada com a arte do autor. 32 testes de unidade, 9 E2E e `npm run build` sem erros.
+- **2026-12-16 (Claude Code):** visual novo, etapa 2: foto puxada do balcão e devolvida, limites da mesa e cursor de mão. 32 testes de unidade, 11 E2E e `npm run build` sem erros.
+- **2026-12-16 (Claude Code):** visual novo, etapa 3: gaveta de carimbos, alvo, marca, escolha de cláusula e bilhete de erro. 32 testes de unidade, 12 E2E e `npm run build` sem erros.
+- **2026-12-16 (Claude Code):** visual novo, etapa 4: catálogo em páginas e mapa com alfinetes das ocorrências do dia. 32 testes de unidade, 13 E2E e `npm run build` sem erros.
+- **2026-12-16 (Claude Code):** visual novo, etapa 5: lupa com o aro do pacote, interfone piscando e brilho nas ferramentas. 32 testes de unidade, 14 E2E e `npm run build` sem erros.
+- **2026-12-16 (Claude Code):** visual novo, etapa 6: fila andando, prisão de golpistas e visita do herói. 34 testes de unidade, 16 E2E e `npm run build` sem erros.

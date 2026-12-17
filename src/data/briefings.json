@@ -1,0 +1,57 @@
+{
+  "days": [
+    {
+      "day": 1,
+      "stories": [
+        {
+          "headline": "ZERO ABSOLUTO CONGELA ASSALTANTE E MEIA PRAÇA",
+          "body": "O herói da Vanguarda prendeu um ladrão de banco no Centro na manhã de sábado. Comerciantes ainda descongelam o estoque. A prefeitura agradeceu e não comentou a conta."
+        },
+        {
+          "headline": "METRO COLLATERAL CONTRATA",
+          "body": "Seguradora abre vaga de perito. O anterior pediu demissão por escrito, em letra trêmula."
+        }
+      ],
+      "memo": [
+        "Boas-vindas à Metro Collateral. Seu trabalho é simples: leia o formulário, consulte o manual e carimbe.",
+        "O primeiro erro do dia rende só um aviso. Os outros saem do seu bolso."
+      ]
+    },
+    {
+      "day": 2,
+      "stories": [
+        {
+          "headline": "TEIA DE FESTA ESGOTA NAS LOJAS DA CIDADE",
+          "body": "Lojistas comemoram a procura fora de época. \"Nem é Dia das Bruxas\", estranhou uma vendedora. Seguradoras acompanham o caso."
+        }
+      ],
+      "memo": [
+        "Chegou golpista na fila. A partir de hoje os pedidos vêm com Polaroid: use a lupa e compare o dano com o Catálogo.",
+        "Você também recebeu o carimbo de FRAUDE. Cada golpe flagrado rende bônus."
+      ]
+    },
+    {
+      "day": 3,
+      "stories": [
+        {
+          "headline": "CAPITÃO COMETA PERSEGUE LADRÃO ATÉ A VILA OPERÁRIA",
+          "body": "A perseguição terminou perto da meia-noite. O herói posou para fotos. Moradores relatam clarões vermelhos e pelo menos um carro atingido."
+        }
+      ],
+      "memo": [
+        "A diretoria aprovou a Seção 4-B. Laser barato agora é desgaste urbano. Não discuta, aplique.",
+        "O Mapa de Incidentes está na sua mesa. Se o mapa não confirma, o cliente está mentindo."
+      ]
+    }
+  ],
+  "epilogue": {
+    "homeInsured": {
+      "headline": "BATALHA QUEBRA JANELAS NO BAIRRO DOS PERITOS",
+      "body": "Um voo supersônico estilhaçou vidraças de madrugada. Quem estava com o seguro em dia já chamou o vidraceiro."
+    },
+    "homeUninsured": {
+      "headline": "BATALHA QUEBRA JANELAS NO BAIRRO DOS PERITOS",
+      "body": "Um voo supersônico estilhaçou vidraças de madrugada. Um perito da Metro Collateral, sem seguro, dormiu de casaco."
+    }
+  }
+}

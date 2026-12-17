@@ -1,0 +1,124 @@
+import { useState } from 'react'
+import { getActiveRules } from '../../engine/rules'
+import { useGameStore } from '../../store/gameStore'
+import { box, getPiece, getSpriteUrl, px, type OfficePieceId } from '../office'
+import { OfficeText, PieceArt } from '../OfficeSprite'
+
+const INK = '#2e261c'
+const LABEL = '#6a5a40'
+const TAB_WIDTH = 63
+
+/** Splits "... . Last sentence with the VERDICT." so the verdict can be printed large. */
+function splitRuleText(text: string) {
+  const body = text.match(/^(.*\.) (.*?) ([A-Z]{5,}\.)$/)
+  return body ? { intro: body[1], order: body[2], verdict: body[3] } : null
+}
+
+export function ManualDocument() {
+  const day = useGameStore((state) => state.day)
+  const rules = getActiveRules(day)
+  const [selectedId, setSelectedId] = useState(rules[0].id)
+  const selected = rules.find(({ id }) => id === selectedId) ?? rules[0]
+  const book = getPiece('manual_livro')
+
+  const text = splitRuleText(selected.text)
+  const isLong = selected.text.length > 110
+  const size = isLong ? 24 : 28
+  const leading = isLong ? 25 : 29
+  const showsSignature = selected.condition.type === 'signature_required'
+
+  return (
+    <article
+      className="relative text-page-ink"
+      style={{ width: px(book.width), height: px(book.height) }}
+    >
+      <PieceArt file="papeis/manual_vazio.png" />
+      <OfficeText x={48} y={36} size={24} color={LABEL}>
+        Manual de Cláusulas
+      </OfficeText>
+      <h2 className="font-display" style={box(48, 66, 270)}>
+        <span className="block text-page-red" style={{ fontSize: px(66), lineHeight: px(62) }}>
+          {selected.code}{' '}
+        </span>
+        <span className="block" style={{ fontSize: px(36), lineHeight: px(32) }}>
+          {selected.title}
+        </span>
+      </h2>
+      <div style={{ ...box(48, 208, isLong ? 306 : 260), fontSize: px(size), lineHeight: px(leading) }}>
+        {text ? (
+          <>
+            <p>{text.intro}</p>
+            <p style={{ marginTop: px(isLong ? 10 : 29) }}>{text.order}</p>
+            <p
+              className="font-display text-page-red"
+              style={{ marginTop: px(isLong ? 4 : 10), fontSize: px(44), lineHeight: px(40) }}
+            >
+              {text.verdict}
+            </p>
+          </>
+        ) : (
+          <p>{selected.text}</p>
+        )}
+      </div>
+
+      <OfficeText x={426} y={48} size={34} font="display" color={INK}>
+        Como conferir
+      </OfficeText>
+      <OfficeText x={426} y={110} width={312} size={29} leading={31} color={INK}>
+        {selected.howToCheck}
+      </OfficeText>
+      {showsSignature && (
+        <>
+          <img
+            src={getSpriteUrl('papeis/manual_assinatura.png')}
+            alt=""
+            draggable={false}
+            className="pointer-events-none max-w-none"
+            style={box(462, 219, 240, 180)}
+          />
+          <OfficeText x={426} y={402} size={26} color={LABEL}>
+            A assinatura fica aqui.
+          </OfficeText>
+        </>
+      )}
+
+      <nav aria-label="Cláusulas">
+        {rules.map(({ id, code }) => {
+          const tab = getPiece(`aba_manual_${code}` as OfficePieceId)
+          const isSelected = id === selected.id
+          return (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={isSelected}
+              data-sound="page"
+              onClick={() => setSelectedId(id)}
+              className="overflow-clip hover:brightness-110"
+              style={box(
+                // The open clause sticks out of the book.
+                tab.x - book.x + (isSelected ? 72 - tab.width : 0),
+                tab.y - book.y,
+                isSelected ? tab.width : TAB_WIDTH,
+                tab.height,
+              )}
+            >
+              <img
+                src={getSpriteUrl(tab.file)}
+                alt=""
+                draggable={false}
+                className="pointer-events-none max-w-none"
+                style={{ ...box(0, 0, tab.width, tab.height), left: undefined, right: 0 }}
+              />
+              <span
+                className="relative text-outline"
+                style={{ fontSize: px(25), lineHeight: 1 }}
+              >
+                {code}
+              </span>
+            </button>
+          )
+        })}
+      </nav>
+    </article>
+  )
+}

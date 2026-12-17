@@ -1,0 +1,39 @@
+[
+  {
+    "day": 1,
+    "date": "1994-03-14",
+    "quota": 3,
+    "tools": ["form", "manual"],
+    "stamps": ["approved", "denied"],
+    "fixedCasePosition": 0,
+    "proceduralSlots": [["valid"], ["missing_signature"], ["over_limit"]]
+  },
+  {
+    "day": 2,
+    "date": "1994-03-15",
+    "quota": 4,
+    "tools": ["form", "manual", "polaroid", "magnifier", "catalog"],
+    "stamps": ["approved", "denied", "fraud"],
+    "fixedCasePosition": 2,
+    "proceduralSlots": [
+      ["valid"],
+      ["valid", "wrong_super"],
+      ["forged_evidence", "wrong_super"],
+      ["missing_signature", "over_limit"]
+    ]
+  },
+  {
+    "day": 3,
+    "date": "1994-03-16",
+    "quota": 4,
+    "tools": ["form", "manual", "polaroid", "magnifier", "catalog", "map"],
+    "stamps": ["approved", "denied", "fraud"],
+    "fixedCasePosition": 4,
+    "proceduralSlots": [
+      ["excluded_damage"],
+      ["map_mismatch"],
+      ["valid", "excluded_type_covered"],
+      ["forged_evidence", "wrong_super", "missing_signature", "over_limit"]
+    ]
+  }
+]

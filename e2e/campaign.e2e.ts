@@ -1,0 +1,104 @@
+import { expect, test } from '@playwright/test'
+import {
+  callNext,
+  closeDay,
+  inspectClient,
+  openStamps,
+  playDay,
+  stampForm,
+  startGame,
+  type Ruling,
+} from './inspector.ts'
+
+for (const random of [0.1, 0.42, 0.87]) {
+  test(`plays the 3 days by the manual without errors (random ${random})`, async ({ page }) => {
+    const pageErrors: Error[] = []
+    page.on('pageerror', (error) => pageErrors.push(error))
+
+    await startGame(page, random)
+    for (const day of [1, 2, 3]) {
+      expect(await playDay(page, { day })).toBe(0)
+      if (day === 2) await expect(page.getByText('Vence amanhã')).toBeVisible()
+      await closeDay(page)
+    }
+
+    await expect(page.getByText('14 de 14')).toBeVisible()
+    await expect(page.getByText('3 de 3')).toBeVisible()
+    // Denying Frankie is correct, and plants the seed of a villain.
+    await expect(page.getByText('LUZES ESTRANHAS ASSUSTAM A VILA OPERÁRIA')).toBeVisible()
+    expect(pageErrors).toEqual([])
+  })
+}
+
+test('sparing Frankie costs one error and changes the final newspaper', async ({ page }) => {
+  await startGame(page, 0.42)
+  const spareFrankie = (claimant: string, ruling: Ruling): Ruling =>
+    claimant === 'Frankie Reyes' ? { stamp: 'APROVADO' } : ruling
+
+  const errors: number[] = []
+  for (const day of [1, 2, 3]) {
+    errors.push(await playDay(page, { day, override: spareFrankie }))
+    if (day === 3) await page.getByRole('checkbox', { name: 'Seu seguro residencial' }).uncheck()
+    await closeDay(page)
+  }
+
+  expect(errors).toEqual([0, 0, 1])
+  await expect(page.getByText('13 de 14')).toBeVisible()
+  await expect(page.getByText('MOTORISTA DA VILA OPERÁRIA VOLTA ÀS RUAS')).toBeVisible()
+  await expect(page.getByText('dormiu de casaco')).toBeVisible()
+})
+
+test('a day of wrong rulings ends in eviction, and the game can restart', async ({ page }) => {
+  await startGame(page, 0.42)
+  const alwaysWrong = (_claimant: string, ruling: Ruling): Ruling =>
+    ruling.stamp === 'APROVADO' ? { stamp: 'NEGADO', clause: '1-A' } : { stamp: 'APROVADO' }
+
+  expect(await playDay(page, { day: 1, override: alwaysWrong })).toBe(4)
+  await expect(page.getByText('você será despejado')).toBeVisible()
+  await closeDay(page)
+  await expect(page.getByRole('heading', { name: 'ORDEM DE DESPEJO' })).toBeVisible()
+
+  await page.getByRole('button', { name: 'RECOMEÇAR' }).click()
+  await expect(page.getByRole('heading', { name: 'MEMORANDO: DIA 1' })).toBeVisible()
+})
+
+test('the stage keeps 16:9 without scrolling in any window', async ({ page }) => {
+  await startGame(page, 0.42)
+  await page.getByRole('button', { name: 'ABRIR GUICHÊ' }).click()
+
+  for (const viewport of [
+    { width: 1920, height: 1080 },
+    { width: 1280, height: 720 },
+    { width: 1024, height: 768 },
+    { width: 1600, height: 600 },
+  ]) {
+    await page.setViewportSize(viewport)
+    const { stage, scroll } = await page.evaluate(() => {
+      const box = document.querySelector('#root > div > div')!.getBoundingClientRect()
+      const { scrollWidth, scrollHeight } = document.documentElement
+      return {
+        stage: { width: box.width, height: box.height },
+        scroll: { width: scrollWidth, height: scrollHeight },
+      }
+    })
+    expect(stage.width / stage.height).toBeCloseTo(16 / 9, 2)
+    expect(stage.width).toBeLessThanOrEqual(viewport.width + 1)
+    expect(stage.height).toBeLessThanOrEqual(viewport.height + 1)
+    expect(scroll).toEqual(viewport)
+  }
+})
+
+test('the desk stays still while papers and stamps are used', async ({ page }) => {
+  await startGame(page, 0.42)
+  await page.getByRole('button', { name: 'ABRIR GUICHÊ' }).click()
+  await openStamps(page)
+  const dock = page.getByRole('group', { name: 'Carimbos' })
+  const before = await dock.getByRole('button').first().boundingBox()
+
+  for (let client = 0; client < 3; client++) {
+    await stampForm(page, await inspectClient(page, 1))
+    await openStamps(page)
+    expect(await dock.getByRole('button').first().boundingBox()).toEqual(before)
+    await callNext(page)
+  }
+})

@@ -35,6 +35,7 @@ Não adicione outra dependência de runtime sem registrar o motivo em `docs/DECI
 | `src/types/` | Tipos de domínio |
 | `src/engine/` | Lógica pura do jogo, sem React |
 | `src/store/` | Estado global (Zustand) |
+| `src/audio/` | Sons e música (ver D-022) |
 | `src/components/hud/` | Dia, dinheiro, relógio |
 | `src/components/booth/` | Guichê e cliente |
 | `src/components/desk/` | Mesa, documentos, carimbos |
@@ -45,7 +46,8 @@ Não adicione outra dependência de runtime sem registrar o motivo em `docs/DECI
 
 - Pixel art retrô anos 90, com `image-rendering: pixelated`.
 - Layout 16:9, **sem scroll** na tela principal.
-- Fontes: `Press Start 2P` (classe `font-pixel`) para títulos e carimbos; `VT323` (classe `font-terminal`) para texto corrido.
+- Fontes: `Press Start 2P` (classe `font-pixel`) para títulos e carimbos; `VT323` (classe `font-terminal`) para texto corrido. Na tela principal, os títulos usam `Jersey 10` (classe `font-display`).
+- A tela principal segue o pacote de arte do autor (ver D-023): posições em `src/data/officeLayout.json`, sprites em `src/assets/office/`.
 
 ## Protocolo obrigatório ao fim de toda tarefa
 

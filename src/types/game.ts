@@ -40,6 +40,8 @@ export type RuleCondition =
   | { type: 'max_amount'; limit: number }
   /** Violated when the photo contradicts the claimed super's signatures. */
   | { type: 'evidence_must_match' }
+  /** Violated when the incident map does not show the claimed super at that place and time. */
+  | { type: 'incident_must_match' }
   /** Violated by this damage type when the amount is strictly below `belowAmount`. */
   | { type: 'damage_exclusion'; damageType: DamageType; belowAmount: number }
 
@@ -49,13 +51,15 @@ export interface Rule {
   code: string
   title: string
   text: string
+  /** Advice printed on the facing page of the manual. */
+  howToCheck: string
   /** Rules accumulate: active on this day and every later one. */
   activeFromDay: GameDay
   condition: RuleCondition
   verdictOnViolation: Exclude<Verdict, 'approved'>
 }
 
-// --- Cases (fixedCases.json) ---
+// --- Cases (fixedCases.json and the procedural generator) ---
 
 export interface Claimant {
   name: string
@@ -89,21 +93,26 @@ export interface PhotoHotspot {
   y: number
   radius: number
   description: string
-  /** Catalog signature this detail confirms, or null when it contradicts the claim. */
+  /**
+   * Catalog signature this detail shows, or null when it is a sign of forgery.
+   * A signature of a super other than the claimed one also contradicts the claim.
+   */
   matchesSignatureId: string | null
 }
 
 export interface Polaroid {
   imageId: string
+  /** What was photographed; picks the placeholder scene (see `ClaimSubject`). */
+  subjectId: string
   caption: string
   hotspots: PhotoHotspot[]
 }
 
-/** What the incident map shows for this case. */
+/** An occurrence on the incident map. */
 export interface MapRecord {
   incident: Incident
-  superIds: string[]
-  note: string
+  superId: string
+  note?: string
 }
 
 export interface CaseDialogue {
@@ -114,20 +123,28 @@ export interface CaseDialogue {
   reactions: Partial<Record<Verdict, string>>
 }
 
+export interface NewsStory {
+  headline: string
+  body: string
+}
+
 export interface CaseOutcome {
-  newspaper: { headline: string; body: string }
+  newspaper: NewsStory
   /** Set when this verdict pushes the claimant toward villainy. */
   villainOriginId: string | null
 }
 
-export interface FixedCase {
+export interface ClaimCase {
   id: string
   day: GameDay
   claimant: Claimant
   form: ClaimForm
   /** Null before the Polaroid unlocks (day 2). */
   polaroid: Polaroid | null
-  /** Null before the map unlocks (day 3). */
+  /**
+   * Where the map places the claimed event, right or wrong. Null when nothing was
+   * recorded, and always before the map unlocks (day 3).
+   */
   mapRecord: MapRecord | null
   dialogue: CaseDialogue
   /** Hidden from the player. */
@@ -141,4 +158,154 @@ export interface FixedCase {
   violatedRuleIds: string[]
   isMoralDilemma: boolean
   outcomes: Partial<Record<Verdict, CaseOutcome>>
+}
+
+// --- Days (days.json) ---
+
+export type ToolId = 'form' | 'manual' | 'polaroid' | 'magnifier' | 'catalog' | 'map'
+
+/** What a generated case is meant to test. */
+export type ProceduralKind =
+  | 'valid'
+  | 'missing_signature'
+  | 'over_limit'
+  /** Photo shows staged damage. */
+  | 'forged_evidence'
+  /** Photo shows real damage, done by a super other than the claimed one. */
+  | 'wrong_super'
+  /** Real photo, but the map places the super elsewhere at that time. */
+  | 'map_mismatch'
+  /** Falls under an active `damage_exclusion` rule. */
+  | 'excluded_damage'
+  /** Excluded damage type, but with an amount high enough to be covered. */
+  | 'excluded_type_covered'
+
+export interface DayConfig {
+  day: GameDay
+  /** ISO date, YYYY-MM-DD. */
+  date: string
+  /** Correct decisions needed for the quota bonus. */
+  quota: number
+  tools: ToolId[]
+  stamps: Verdict[]
+  /** Zero-based place of the fixed case in the queue. */
+  fixedCasePosition: number
+  /** One procedural client per slot; the kind is drawn from the slot's options. */
+  proceduralSlots: ProceduralKind[][]
+}
+
+// --- Briefings (briefings.json) ---
+
+export interface DayBriefing {
+  day: GameDay
+  /** Printed after the consequences of the previous day. */
+  stories: NewsStory[]
+  /** Paragraphs of the memo from the boss. New clauses and the quota are added by the screen. */
+  memo: string[]
+}
+
+export interface Briefings {
+  days: DayBriefing[]
+  /** Closes the final newspaper, depending on the player's own home insurance. */
+  epilogue: { homeInsured: NewsStory; homeUninsured: NewsStory }
+}
+
+// --- Economy (economy.json) ---
+
+export interface Expense {
+  id: string
+  label: string
+  amount: number
+  /** Charged on days divisible by this number. */
+  everyDays: number
+  isOptional: boolean
+}
+
+export interface EconomyConfig {
+  startingBalance: number
+  payPerCorrectCase: number
+  fraudBonus: number
+  quotaBonus: number
+  errorFine: number
+  /** Errors per day that only yield a warning. */
+  freeErrorsPerDay: number
+  expenses: Expense[]
+}
+
+export interface DayReport {
+  day: GameDay
+  correctCount: number
+  errorCount: number
+  isQuotaMet: boolean
+  casePay: number
+  fraudBonus: number
+  quotaBonus: number
+  fines: number
+  paidExpenses: Expense[]
+  balanceBefore: number
+  balanceAfter: number
+}
+
+// --- Procedural templates (caseTemplates.json) ---
+
+export interface ClaimSubject {
+  id: string
+  /** Replaces `{subject}` in descriptions. */
+  phrase: string
+  caption: string
+  minAmount: number
+  maxAmount: number
+  hotspotSpots: Pick<PhotoHotspot, 'x' | 'y' | 'radius'>[]
+}
+
+export interface SuperTemplate {
+  descriptions: string[]
+  /** Photo text by signature id. */
+  signatureEvidence: Record<string, string>
+  forgedEvidence: string[]
+}
+
+export interface CaseTemplates {
+  claimants: Claimant[]
+  locations: Pick<Incident, 'district' | 'address'>[]
+  subjects: ClaimSubject[]
+  /** Keyed by super id. */
+  superTemplates: Record<string, SuperTemplate>
+  dialogue: {
+    greetings: string[]
+    honestStatements: string[]
+    dishonestStatements: string[]
+    honestReactions: Record<Verdict, string[]>
+    dishonestReactions: Record<Verdict, string[]>
+  }
+}
+
+// --- City map (districts.json) ---
+
+/** Positions are in design pixels, relative to the map sprite. */
+export interface District {
+  /** Matches `Incident.district`. */
+  name: string
+  /** Corners of the district on the map. */
+  area: [x: number, y: number][]
+  /** Center of the name. */
+  label: { x: number; y: number }
+  /** Where the point of each pin goes, in order. */
+  pins: [x: number, y: number][]
+}
+
+// --- Decisions ---
+
+/** A denial must cite the violated clause. */
+export type Decision =
+  | { verdict: 'approved' }
+  | { verdict: 'denied'; citedRuleId: string }
+  | { verdict: 'fraud' }
+
+export interface CaseResult {
+  caseId: string
+  decision: Decision
+  isCorrect: boolean
+  /** Story consequence, only for fixed cases. */
+  outcome: CaseOutcome | null
 }

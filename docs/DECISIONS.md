@@ -46,3 +46,174 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 **Decisão:** `docs/GDD.md` é o documento enviado pelo autor, sem alterações. Os dados do MVP seguem o elenco e os casos descritos nele.
 
 **Consequência:** dúvidas sobre o GDD vão para "Pendências conhecidas" em `PROGRESS.md`, não para dentro dele. `heroes.json` guarda heróis e vilões, diferenciados por `alignment`.
+
+## D-007 — Economia do MVP (2026-12-16)
+
+**Aprovado pelo autor:**
+- A cota do bônus de $25 é de 3 acertos no Dia 1 e 4 nos Dias 2 e 3 (`days.json`).
+- O transporte ($10/dia) fica fora do MVP.
+
+**Escolhas de implementação, ajustáveis em `economy.json`:**
+- Saldo inicial de $40: dois erros no Dia 1 zeram o saldo sem encerrar o jogo.
+- O "1º erro é aviso" do GDD reinicia a cada dia.
+- Só o seguro residencial pode ser recusado. Pular comida fica para quando a penalidade for definida.
+- Saldo abaixo de zero após as contas encerra o jogo; zero exato não.
+
+## D-008 — Negar exige citar a cláusula (2026-12-16)
+
+**Decisão:** a decisão `denied` leva `citedRuleId`. Citar uma cláusula que o caso não viola conta como erro técnico, mesmo que negar fosse correto.
+
+**Motivo:** é o que pede a seção 2 do GDD.
+
+**Consequência:** a interface do carimbo NEGADO (item 5) precisa deixar o jogador escolher a cláusula.
+
+## D-009 — Geração procedural com semente (2026-12-16)
+
+**Decisão:** `generateDayCases(day, seed)` é determinística. `days.json` define os tipos de caso de cada dia e `caseTemplates.json` fornece os textos.
+
+**Consequência:**
+- Todo caso procedural tem um único veredito possível, calculado pela própria engine de regras. Só fraudes do Dia 3 podem violar duas regras (2-A e 3-A).
+- Mudar a ordem dos itens nos JSONs ou das chamadas ao RNG muda os casos gerados por uma mesma semente.
+
+## D-010 — Vitest para testes (2026-12-16)
+
+**Decisão:** `npm test` roda o Vitest (dependência só de desenvolvimento). Os testes ficam ao lado do código, em `*.test.ts`.
+
+**Motivo:** a engine é pura e o `npm run build` não detecta erro de lógica nem de conteúdo nos JSONs.
+
+## D-011 — Palco 16:9 escalado por `rem` (2026-12-16)
+
+**Decisão:** `1rem` vale 1/80 da largura do palco (`html` em `src/index.css`). O palco mede sempre 80×45rem e cabe em qualquer janela, com faixas pretas quando a proporção é outra.
+
+**Motivo:** escalar com `transform: scale()` distorce as coordenadas de arraste do Framer Motion, necessárias no item 5.
+
+**Consequência:** use medidas em `rem` (as classes do Tailwind já são). Não use `px`, `vw` nem breakpoints dentro do palco. A 1280×720, `1rem` = 16px.
+
+## D-012 — Pixel art em código até existir arte (2026-12-16)
+
+**Decisão:** `PixelSprite` desenha sprites a partir de linhas de texto. Os retratos são provisórios, montados a partir do `portraitId`, e não correspondem à descrição do personagem.
+
+## D-013 — HUD do MVP (2026-12-16)
+
+- **Eficiência:** porcentagem de decisões corretas no dia.
+- **Relógio:** decorativo, das 09:00 às 17:00 conforme os clientes são atendidos. Não há limite de tempo.
+
+## D-014 — Como carimbar (2026-12-16)
+
+**Decisão:** há dois caminhos: arrastar o carimbo até o formulário, ou clicar no carimbo e depois no formulário (funciona também pelo teclado). NEGADO só vale depois de escolher a cláusula, e dá para cancelar antes disso. Carimbo aplicado é definitivo.
+
+**Consequência:** o cliente reage e só sai quando o jogador aciona o interfone.
+
+## D-015 — Aviso de erro imediato (2026-12-16)
+
+**Decisão:** ao errar, o jogador recebe na hora um bilhete do Sr. Vance com o veredito correto e a multa, se houver.
+
+**Motivo:** a cota e a eficiência do HUD já revelam o erro; o bilhete explica o porquê.
+
+## D-016 — Documentos arrastáveis (2026-12-16)
+
+**Decisão:** todo papel da mesa usa `DraggableDocument`. `Desk` guarda a pilha (`z-index`), e cada papel novo entra por cima. Arrastáveis com botões dentro usam `useDragClickGuard`, para soltar não contar como clique.
+
+## D-017 — O mapa tem regra própria, a 3-A (2026-12-16)
+
+**Aprovado pelo autor:** a partir do Dia 3, super, bairro, data e horário declarados devem constar juntos no Mapa de Incidentes. Se não constarem, o veredito é FRAUDE.
+
+**Motivo:** em *Papers, Please*, ferramenta nova chega com uma regra que obriga a usá-la. Sem isso, o mapa só repetiria o que a foto já mostra.
+
+**Consequência:**
+- Todo Dia 3 tem um caso `map_mismatch`: a foto é verdadeira e só o mapa revela a fraude.
+- `mapRecord` nulo significa "nada registrado". O mapa mostra os registros de todos os clientes do dia, e o jogador precisa procurar o certo.
+- Apontar dois dados conflitantes (Modo Contradição) continua fora do MVP.
+
+## D-018 — Lupa e fotos provisórias (2026-12-16)
+
+**Decisão:** a lupa é ligada na prateleira e segue o ponteiro sobre a Polaroid. O detalhe aparece na legenda. Pelo teclado, Tab percorre os detalhes.
+
+**Consequência:**
+- `PhotoScene` desenha a foto a partir de `subjectId` e das marcas de `damageMarks.ts`. Cada novo `ClaimSubject` precisa de uma cena lá.
+- As marcas forjadas imitam as verdadeiras de propósito: só a lupa as distingue.
+
+## D-019 — Jornal, memorando e fechamento (2026-12-16)
+
+**Decisão:**
+- Notícias fixas e memorandos ficam em `briefings.json`. As consequências das decisões vêm de `outcomes` nos casos fixos e abrem a edição do dia seguinte.
+- O memorando lista sozinho as cláusulas novas e a cota, a partir de `rules.json` e `days.json`.
+- O fechamento mostra a prévia de `buildDayReport`; nada é cobrado até o jogador fechar o dia.
+- Recusar o seguro residencial muda só a notícia final. Uma penalidade em dinheiro fica para quando o GDD a definir.
+- A Origem de Vilão não é anunciada ao jogador: só o jornal dá a pista.
+
+## D-020 — Teste E2E com Playwright (2026-12-16)
+
+**Decisão:** `npm run test:e2e` joga o MVP pela interface, sobre o build de produção. Usa o Edge instalado no Windows; em outro sistema, troque `channel` em `playwright.config.ts`.
+
+- O robô (`e2e/inspector.ts`) decide cada caso só com o que está na mesa: formulário, lupa e mapa. Ele não lê a store nem o veredito esperado. Se um caso ficar impossível de resolver pela tela, o teste falha.
+- A semente da partida é fixada substituindo `Math.random` no navegador.
+- Os limites de $20.000 e $15.000 estão escritos no robô de propósito, como um jogador os leria no manual. Ao mudar uma regra, atualize-o.
+
+## D-021 — `overflow-clip` no palco e na mesa (2026-12-16)
+
+**Decisão:** use `overflow-clip`, não `overflow-hidden`, em áreas com elementos parcialmente fora da tela.
+
+**Motivo:** o navegador ainda rola áreas `hidden` ao focar um elemento, o que deslocava a mesa em 12 px.
+
+## D-022 — Sons gerados por código (2026-12-16)
+
+**Decisão:** todos os sons saem de `scripts/generate_sounds.py` (Python com numpy) e ficam em `src/assets/sounds/`. O jogo não depende do script para rodar.
+
+**Motivo:** sem licença de terceiros, e qualquer som pode ser ajustado mudando números. Para usar uma gravação, basta trocar o `.wav` mantendo o nome.
+
+**Como ligar um som:**
+- Efeito de uma mudança no jogo (carimbo, erro, troca de tela): `src/audio/cues.ts`, função pura e testada.
+- Botão: clica sozinho. `data-sound="page"` troca o som e `data-sound="none"` silencia.
+- Papel e arraste: `playSound` no componente.
+
+**Consequência:**
+- O tema toca no título, jornal, fechamento e final; no turno fica só o ambiente do escritório. O despejo toca sobre silêncio.
+- O navegador só libera áudio depois do primeiro clique do jogador.
+- Volumes e mudo ficam em `settingsStore`, salvos no `localStorage`. A tecla M silencia em qualquer tela.
+
+## D-023 — Arte definitiva da tela principal (2026-12-16)
+
+**Decisão:** a tela principal usa o pacote do autor em `tela/collateral-damage-pecas/`. Os sprites ficam em `src/assets/office/` e as posições em `src/data/officeLayout.json`, gerado por `scripts/prepare_office_sprites.py`.
+
+- As medidas do layout são pixels da tela de 1920x1080. `px()` e `box()`, de `src/components/office.ts`, convertem para `rem` (D-011 continua valendo).
+- Os papéis ficam numa camada própria (z 40), abaixo dos carimbos. Dentro dela, a ordem é a da pilha de D-016.
+- O script também gera `manual_vazio.png`, sem as abas e sem o desenho da assinatura, para o jogo mostrar só as cláusulas do dia.
+- A foto da Polaroid continua sendo desenhada por `PhotoScene`. A van com teia do pacote é fixa e daria pista falsa nos outros casos.
+- O lado direito do manual vem de `howToCheck`, em `rules.json`.
+
+## D-024 — Foto no balcão e limites dos papéis (2026-12-16)
+
+**Decisão:** a Polaroid chega como miniatura no balcão. Puxar com o mouse ou clicar a leva para a mesa; soltá-la sobre a coluna da esquerda, ou clicar no lugar vazio dela, a devolve.
+
+- Os outros papéis não passam para a coluna da esquerda, para nunca cobrir as ferramentas. A foto, se solta na beirada, desliza de volta para a mesa.
+- O gesto de puxar é um só: a miniatura captura o ponteiro e o entrega ao `DraggableDocument` por `grabbedBy`.
+
+## D-025 — Gaveta de carimbos (2026-12-16)
+
+**Decisão:** os carimbos ficam numa gaveta que abre pela aba CARIMBOS. Ela fecha pela própria moldura e sozinha depois de carimbar; cancelar a negativa a reabre. As duas formas de carimbar de D-014 continuam.
+
+- O bilhete de escolha da cláusula deixa à vista o valor e a assinatura do formulário.
+- A cor da tinta de cada veredito fica em `src/components/verdicts.ts`.
+
+## D-026 — Catálogo e mapa (2026-12-16)
+
+**Decisão:** os dois usam versões limpas da arte (`catalogo_vazio.png`, `mapa_vazio.png`, `mapa_alfinete.png`), geradas por `scripts/prepare_office_sprites.py`.
+
+- O catálogo mostra dois supers por página, com a marca de dano no lugar do retrato: os três retratos do pacote são fixos e não batem com o elenco.
+- O mapa tem um alfinete por ocorrência registrada, e clicar num bairro lista as dele. Em `districts.json`, `area`, `label` e `pins` são posições em pixels da arte; um bairro comporta até 5 alfinetes, o máximo de clientes do dia.
+
+## D-027 — Lupa e avisos luminosos (2026-12-16)
+
+**Decisão:** a lente aparece só enquanto o ponteiro está sobre a foto, para não atrapalhar o resto da mesa. Ela é desenhada numa camada acima de tudo (`LENS_LAYER_ID`, em `ShiftScreen`), porque na borda da foto passa por cima da parede.
+
+- Quando a lente cobre a legenda, o texto do detalhe é repetido acima dela.
+- O interfone pisca a cada 500 ms (classe `office-blink`) e fica aceso sem piscar para quem pede menos animação no sistema.
+
+## D-028 — Eventos na janela (2026-12-16)
+
+**Decisão:** tudo o que acontece na rua é cenário e não muda o jogo. As regras de quando acontece ficam em `src/engine/street.ts`.
+
+- **Fila:** uma pessoa por cliente que ainda não foi chamado. Quem é chamado entra pela porta e os outros andam.
+- **Polícia:** só vem quando FRAUDE era o veredito certo, e vai embora com o próximo cliente.
+- **Herói:** passa uma vez por dia, durante o segundo cliente, e derruba a placa, que fica no chão até o fim do dia. Por isso a placa aparece em pé desde o começo, embora o pacote a marque como invisível no início.

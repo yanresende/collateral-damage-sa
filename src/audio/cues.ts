@@ -1,0 +1,45 @@
+import type { GameState } from '../store/gameStore'
+import type { LoopName, SoundName } from './sounds'
+
+export interface Cue {
+  sound: SoundName
+  /** Milliseconds after the change. */
+  delay: number
+}
+
+const now = (sound: SoundName): Cue[] => [{ sound, delay: 0 }]
+
+/** Which sounds a change in the game state makes. */
+export function getCues(previous: GameState, next: GameState): Cue[] {
+  if (next.phase !== previous.phase) {
+    switch (next.phase) {
+      case 'briefing':
+      case 'finished':
+        return now('newspaper')
+      case 'shift':
+        return now('intercom')
+      case 'closing':
+        return now('cash')
+      case 'game_over':
+        return now('eviction')
+      default:
+        return []
+    }
+  }
+  if (next.phase !== 'shift') return []
+  if (next.caseIndex !== previous.caseIndex) return now('intercom')
+
+  if (next.results.length > previous.results.length) {
+    const { isCorrect, decision } = next.results[next.results.length - 1]
+    if (!isCorrect) return [...now('stamp'), { sound: 'error', delay: 450 }]
+    if (decision.verdict === 'fraud') return [...now('stamp'), { sound: 'alarm', delay: 350 }]
+    return now('stamp')
+  }
+  return []
+}
+
+/** Background loop of each phase; the eviction notice plays over silence. */
+export function getLoop(phase: GameState['phase']): LoopName | null {
+  if (phase === 'shift') return 'ambience'
+  return phase === 'game_over' ? null : 'theme'
+}

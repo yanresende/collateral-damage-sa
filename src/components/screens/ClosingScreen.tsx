@@ -1,0 +1,126 @@
+import { useState } from 'react'
+import { economy } from '../../data'
+import {
+  buildDayReport,
+  getDayConfig,
+  getDueExpenses,
+  getUpcomingExpenses,
+} from '../../engine/economy'
+import { useGameStore } from '../../store/gameStore'
+import { formatDate, formatMoney } from '../format'
+import { PrimaryButton } from '../PrimaryButton'
+import { PaperDrop } from './PaperDrop'
+
+function Line({ label, amount }: { label: string; amount: number }) {
+  return (
+    <li className="flex items-baseline justify-between text-2xl leading-tight">
+      <span>{label}</span>
+      <span className={amount < 0 ? 'text-denied' : ''}>{formatMoney(amount)}</span>
+    </li>
+  )
+}
+
+export function ClosingScreen() {
+  const day = useGameStore((state) => state.day)
+  const results = useGameStore((state) => state.results)
+  const balance = useGameStore((state) => state.balance)
+  const closeDay = useGameStore((state) => state.closeDay)
+  const [skippedIds, setSkippedIds] = useState<string[]>([])
+
+  const report = buildDayReport(day, results, balance, skippedIds)
+  const dueExpenses = getDueExpenses(day)
+  const upcoming = getUpcomingExpenses(day)
+  const isBroke = report.balanceAfter < 0
+
+  const toggleExpense = (id: string) =>
+    setSkippedIds((current) =>
+      current.includes(id) ? current.filter((other) => other !== id) : [...current, id],
+    )
+
+  return (
+    <main className="flex h-full items-center justify-center gap-8 bg-wood wood-grain">
+      <PaperDrop>
+        <article className="w-[36rem] bg-paper p-8 text-ink paper-shadow">
+          <header className="border-b-[0.1875rem] border-ink pb-4">
+            <h1 className="font-pixel text-base leading-none">FECHAMENTO DO DIA {day}</h1>
+            <p className="mt-3 text-xl leading-none">
+              {formatDate(getDayConfig(day).date)}. Acertos: {report.correctCount}. Erros:{' '}
+              {report.errorCount}.
+            </p>
+          </header>
+          <ul className="mt-4 flex flex-col gap-1">
+            <Line label="Saldo anterior" amount={report.balanceBefore} />
+            <Line
+              label={`Casos corretos (${report.correctCount} x ${formatMoney(economy.payPerCorrectCase)})`}
+              amount={report.casePay}
+            />
+            {report.fraudBonus > 0 && (
+              <Line label="Bônus por fraudes flagradas" amount={report.fraudBonus} />
+            )}
+            <Line
+              label={report.isQuotaMet ? 'Bônus da cota' : 'Bônus da cota (não atingida)'}
+              amount={report.quotaBonus}
+            />
+            {report.fines > 0 && <Line label="Multas por erro técnico" amount={-report.fines} />}
+          </ul>
+          <h2 className="mt-5 border-b-[0.125rem] border-paper-dark pb-1.5 text-xl leading-none text-denied">
+            Contas
+          </h2>
+          <ul className="mt-2 flex flex-col gap-1">
+            {dueExpenses.map(({ id, label, amount, isOptional }) =>
+              isOptional ? (
+                <li key={id}>
+                  <label className="flex cursor-pointer items-center gap-3 bg-paper-dark/60 px-2 py-1.5 text-2xl leading-tight">
+                    <input
+                      type="checkbox"
+                      checked={!skippedIds.includes(id)}
+                      onChange={() => toggleExpense(id)}
+                      className="size-5 accent-denied"
+                    />
+                    <span className="flex-1">{label}</span>
+                    <span className={skippedIds.includes(id) ? 'line-through' : 'text-denied'}>
+                      {formatMoney(-amount)}
+                    </span>
+                  </label>
+                </li>
+              ) : (
+                <Line key={id} label={label} amount={-amount} />
+              ),
+            )}
+          </ul>
+          <p className="mt-5 flex items-center justify-between border-t-[0.1875rem] border-ink pt-4 font-pixel text-base leading-none">
+            <span>SALDO</span>
+            <span className={isBroke ? 'text-denied' : ''}>{formatMoney(report.balanceAfter)}</span>
+          </p>
+        </article>
+      </PaperDrop>
+      <div className="flex w-[22rem] flex-col items-start gap-8">
+        {isBroke && (
+          <PaperDrop delay={0.2}>
+            <p className="bg-[#f2b8ae] p-5 text-2xl leading-tight text-ink paper-shadow">
+              O dinheiro não cobre as contas. Se fechar o dia assim, você será despejado.
+            </p>
+          </PaperDrop>
+        )}
+        {dueExpenses.some(({ isOptional }) => isOptional) && (
+          <PaperDrop delay={0.2}>
+            <p className="bg-[#f3e27a] p-5 text-2xl leading-tight text-ink paper-shadow">
+              Seu próprio seguro vence hoje. Cancelar economiza, mas deixa o apartamento
+              desprotegido.
+            </p>
+          </PaperDrop>
+        )}
+        {upcoming.map(({ id, label, amount }) => (
+          <PaperDrop key={id} delay={0.2}>
+            <p className="bg-[#f3e27a] p-5 text-2xl leading-tight text-ink paper-shadow">
+              Vence amanhã:
+              <br />
+              {label}, {formatMoney(amount)}.
+            </p>
+          </PaperDrop>
+        ))}
+        <PrimaryButton onClick={() => closeDay(skippedIds)}>FECHAR O DIA</PrimaryButton>
+      </div>
+    </main>
+  )
+}

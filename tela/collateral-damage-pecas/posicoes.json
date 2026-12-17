@@ -1,0 +1,589 @@
+{
+ "tela": [
+  1920,
+  1080
+ ],
+ "escala_dos_sprites": 3,
+ "nota": "x, y, largura e altura em px da tela. PNGs em tamanho nativo: ampliar 3x sem suavizar. z maior fica na frente.",
+ "pecas": [
+  {
+   "id": "parede",
+   "arquivo": "sprites/cenario/parede.png",
+   "x": 0,
+   "y": 60,
+   "largura": 1920,
+   "altura": 372,
+   "z": 0,
+   "visivel_no_inicio": true
+  },
+  {
+   "id": "mesa",
+   "arquivo": "sprites/cenario/mesa.png",
+   "x": 0,
+   "y": 432,
+   "largura": 1920,
+   "altura": 648,
+   "z": 1,
+   "visivel_no_inicio": true
+  },
+  {
+   "id": "guiche_moldura",
+   "arquivo": "sprites/cenario/guiche_moldura.png",
+   "x": 15,
+   "y": 69,
+   "largura": 435,
+   "altura": 363,
+   "z": 10,
+   "visivel_no_inicio": true
+  },
+  {
+   "id": "dona_marlene",
+   "arquivo": "sprites/cliente/dona_marlene.png",
+   "x": 18,
+   "y": 72,
+   "largura": 312,
+   "altura": 354,
+   "z": 11,
+   "visivel_no_inicio": true
+  },
+  {
+   "id": "guiche_vidro_e_bancada",
+   "arquivo": "sprites/cliente/guiche_vidro_e_bancada.png",
+   "x": 18,
+   "y": 72,
+   "largura": 408,
+   "altura": 354,
+   "z": 12,
+   "visivel_no_inicio": true
+  },
+  {
+   "id": "rua_fundo",
+   "arquivo": "sprites/rua/rua_fundo.png",
+   "x": 462,
+   "y": 93,
+   "largura": 372,
+   "altura": 315,
+   "z": 13,
+   "visivel_no_inicio": true
+  },
+  {
+   "id": "fila_pessoa_1",
+   "arquivo": "sprites/rua/fila_pessoa_1.png",
+   "x": 513,
+   "y": 240,
+   "largura": 48,
+   "altura": 105,
+   "z": 14,
+   "visivel_no_inicio": true,
+   "obs": "recortar pela área de rua_fundo"
+  },
+  {
+   "id": "fila_pessoa_2",
+   "arquivo": "sprites/rua/fila_pessoa_2.png",
+   "x": 570,
+   "y": 237,
+   "largura": 48,
+   "altura": 102,
+   "z": 14,
+   "visivel_no_inicio": true,
+   "obs": "recortar pela área de rua_fundo"
+  },
+  {
+   "id": "fila_pessoa_3",
+   "arquivo": "sprites/rua/fila_pessoa_3.png",
+   "x": 627,
+   "y": 240,
+   "largura": 48,
+   "altura": 105,
+   "z": 14,
+   "visivel_no_inicio": true,
+   "obs": "recortar pela área de rua_fundo"
+  },
+  {
+   "id": "fila_pessoa_4",
+   "arquivo": "sprites/rua/fila_pessoa_4.png",
+   "x": 684,
+   "y": 237,
+   "largura": 48,
+   "altura": 102,
+   "z": 14,
+   "visivel_no_inicio": true,
+   "obs": "recortar pela área de rua_fundo"
+  },
+  {
+   "id": "placa_arrancada",
+   "arquivo": "sprites/rua/placa_arrancada.png",
+   "x": 741,
+   "y": 216,
+   "largura": 90,
+   "altura": 138,
+   "z": 15,
+   "visivel_no_inicio": false,
+   "obs": "recortar pela área de rua_fundo"
+  },
+  {
+   "id": "heroi_aracno_vigia",
+   "arquivo": "sprites/rua/heroi_aracno_vigia.png",
+   "x": 630,
+   "y": 93,
+   "largura": 147,
+   "altura": 153,
+   "z": 16,
+   "visivel_no_inicio": false,
+   "obs": "recortar pela área de rua_fundo"
+  },
+  {
+   "id": "viatura",
+   "arquivo": "sprites/rua/viatura.png",
+   "x": 612,
+   "y": 282,
+   "largura": 216,
+   "altura": 126,
+   "z": 17,
+   "visivel_no_inicio": false,
+   "obs": "recortar pela área de rua_fundo"
+  },
+  {
+   "id": "viatura_giroflex",
+   "arquivo": "sprites/rua/viatura_giroflex.png",
+   "x": 654,
+   "y": 237,
+   "largura": 147,
+   "altura": 93,
+   "z": 18,
+   "visivel_no_inicio": false,
+   "obs": "piscar; recortar pela área de rua_fundo"
+  },
+  {
+   "id": "policial_1",
+   "arquivo": "sprites/rua/policial_1.png",
+   "x": 489,
+   "y": 255,
+   "largura": 48,
+   "altura": 105,
+   "z": 18,
+   "visivel_no_inicio": false,
+   "obs": "recortar pela área de rua_fundo"
+  },
+  {
+   "id": "golpista",
+   "arquivo": "sprites/rua/golpista.png",
+   "x": 534,
+   "y": 255,
+   "largura": 63,
+   "altura": 102,
+   "z": 19,
+   "visivel_no_inicio": false,
+   "obs": "recortar pela área de rua_fundo"
+  },
+  {
+   "id": "tv_aparelho",
+   "arquivo": "sprites/cenario/tv_aparelho.png",
+   "x": 855,
+   "y": 63,
+   "largura": 429,
+   "altura": 369,
+   "z": 20,
+   "visivel_no_inicio": true
+  },
+  {
+   "id": "mural",
+   "arquivo": "sprites/cenario/mural.png",
+   "x": 1287,
+   "y": 78,
+   "largura": 477,
+   "altura": 354,
+   "z": 20,
+   "visivel_no_inicio": true
+  },
+  {
+   "id": "abajur",
+   "arquivo": "sprites/cenario/abajur.png",
+   "x": 1752,
+   "y": 135,
+   "largura": 159,
+   "altura": 297,
+   "z": 20,
+   "visivel_no_inicio": true
+  },
+  {
+   "id": "policial_2",
+   "arquivo": "sprites/rua/policial_2.png",
+   "x": 579,
+   "y": 258,
+   "largura": 48,
+   "altura": 105,
+   "z": 20,
+   "visivel_no_inicio": false,
+   "obs": "recortar pela área de rua_fundo"
+  },
+  {
+   "id": "tv_imagem",
+   "arquivo": "sprites/cenario/tv_imagem.png",
+   "x": 885,
+   "y": 114,
+   "largura": 354,
+   "altura": 234,
+   "z": 21,
+   "visivel_no_inicio": true,
+   "obs": "trocar para mudar a notícia; texto por cima"
+  },
+  {
+   "id": "abajur_facho",
+   "arquivo": "sprites/cenario/abajur_facho.png",
+   "x": 1620,
+   "y": 219,
+   "largura": 300,
+   "altura": 210,
+   "z": 22,
+   "visivel_no_inicio": true
+  },
+  {
+   "id": "janela_vidro_e_caixilho",
+   "arquivo": "sprites/rua/janela_vidro_e_caixilho.png",
+   "x": 432,
+   "y": 72,
+   "largura": 444,
+   "altura": 366,
+   "z": 24,
+   "visivel_no_inicio": true
+  },
+  {
+   "id": "barra_topo",
+   "arquivo": "sprites/cenario/barra_topo.png",
+   "x": 0,
+   "y": 0,
+   "largura": 1920,
+   "altura": 60,
+   "z": 30,
+   "visivel_no_inicio": true
+  },
+  {
+   "id": "balcao_documentos",
+   "arquivo": "sprites/balcao/balcao_documentos.png",
+   "x": 9,
+   "y": 447,
+   "largura": 399,
+   "altura": 279,
+   "z": 31,
+   "visivel_no_inicio": true
+  },
+  {
+   "id": "painel_ferramentas",
+   "arquivo": "sprites/balcao/painel_ferramentas.png",
+   "x": 12,
+   "y": 723,
+   "largura": 384,
+   "altura": 348,
+   "z": 31,
+   "visivel_no_inicio": true
+  },
+  {
+   "id": "ferramenta_interfone",
+   "arquivo": "sprites/balcao/ferramenta_interfone.png",
+   "x": 27,
+   "y": 735,
+   "largura": 114,
+   "altura": 162,
+   "z": 32,
+   "visivel_no_inicio": true
+  },
+  {
+   "id": "ferramenta_cafe",
+   "arquivo": "sprites/balcao/ferramenta_cafe.png",
+   "x": 147,
+   "y": 735,
+   "largura": 114,
+   "altura": 162,
+   "z": 32,
+   "visivel_no_inicio": true
+  },
+  {
+   "id": "ferramenta_lupa",
+   "arquivo": "sprites/balcao/ferramenta_lupa.png",
+   "x": 267,
+   "y": 735,
+   "largura": 114,
+   "altura": 162,
+   "z": 32,
+   "visivel_no_inicio": true
+  },
+  {
+   "id": "ferramenta_manual",
+   "arquivo": "sprites/balcao/ferramenta_manual.png",
+   "x": 27,
+   "y": 900,
+   "largura": 114,
+   "altura": 162,
+   "z": 32,
+   "visivel_no_inicio": true
+  },
+  {
+   "id": "ferramenta_catalogo",
+   "arquivo": "sprites/balcao/ferramenta_catalogo.png",
+   "x": 147,
+   "y": 900,
+   "largura": 114,
+   "altura": 162,
+   "z": 32,
+   "visivel_no_inicio": true
+  },
+  {
+   "id": "ferramenta_mapa",
+   "arquivo": "sprites/balcao/ferramenta_mapa.png",
+   "x": 267,
+   "y": 900,
+   "largura": 114,
+   "altura": 162,
+   "z": 32,
+   "visivel_no_inicio": true
+  },
+  {
+   "id": "interfone_aceso",
+   "arquivo": "sprites/estados/interfone_aceso.png",
+   "x": 3,
+   "y": 711,
+   "largura": 162,
+   "altura": 210,
+   "z": 33,
+   "visivel_no_inicio": false,
+   "obs": "piscar a cada 500 ms"
+  },
+  {
+   "id": "brilho_ferramenta",
+   "arquivo": "sprites/estados/brilho_ferramenta.png",
+   "x": 15,
+   "y": 723,
+   "largura": 138,
+   "altura": 186,
+   "z": 33,
+   "visivel_no_inicio": false,
+   "obs": "x: somar 120 px por coluna; y: 165 px por linha"
+  },
+  {
+   "id": "brilho_balcao",
+   "arquivo": "sprites/estados/brilho_balcao.png",
+   "x": 12,
+   "y": 450,
+   "largura": 384,
+   "altura": 264,
+   "z": 34,
+   "visivel_no_inicio": false
+  },
+  {
+   "id": "formulario",
+   "arquivo": "sprites/papeis/formulario.png",
+   "x": 420,
+   "y": 468,
+   "largura": 612,
+   "altura": 612,
+   "z": 40,
+   "visivel_no_inicio": true,
+   "obs": "arrastável"
+  },
+  {
+   "id": "manual_livro",
+   "arquivo": "sprites/papeis/manual_livro.png",
+   "x": 1050,
+   "y": 546,
+   "largura": 840,
+   "altura": 516,
+   "z": 40,
+   "visivel_no_inicio": true,
+   "obs": "arrastável; abas incluídas"
+  },
+  {
+   "id": "polaroid_miniatura",
+   "arquivo": "sprites/papeis/polaroid_miniatura.png",
+   "x": 60,
+   "y": 510,
+   "largura": 132,
+   "altura": 159,
+   "z": 41,
+   "visivel_no_inicio": true,
+   "obs": "no balcão; ao arrastar vira polaroid"
+  },
+  {
+   "id": "aba_manual_1-A",
+   "arquivo": "sprites/papeis/aba_manual_1-A.png",
+   "x": 1815,
+   "y": 573,
+   "largura": 72,
+   "altura": 81,
+   "z": 41,
+   "visivel_no_inicio": false,
+   "obs": "para destacar a aba ativa"
+  },
+  {
+   "id": "aba_manual_1-B",
+   "arquivo": "sprites/papeis/aba_manual_1-B.png",
+   "x": 1815,
+   "y": 660,
+   "largura": 63,
+   "altura": 81,
+   "z": 41,
+   "visivel_no_inicio": false,
+   "obs": "para destacar a aba ativa"
+  },
+  {
+   "id": "aba_manual_2-A",
+   "arquivo": "sprites/papeis/aba_manual_2-A.png",
+   "x": 1815,
+   "y": 747,
+   "largura": 63,
+   "altura": 81,
+   "z": 41,
+   "visivel_no_inicio": false,
+   "obs": "para destacar a aba ativa"
+  },
+  {
+   "id": "aba_manual_3-A",
+   "arquivo": "sprites/papeis/aba_manual_3-A.png",
+   "x": 1815,
+   "y": 834,
+   "largura": 63,
+   "altura": 81,
+   "z": 41,
+   "visivel_no_inicio": false,
+   "obs": "para destacar a aba ativa"
+  },
+  {
+   "id": "aba_manual_4-B",
+   "arquivo": "sprites/papeis/aba_manual_4-B.png",
+   "x": 1815,
+   "y": 921,
+   "largura": 63,
+   "altura": 81,
+   "z": 41,
+   "visivel_no_inicio": false,
+   "obs": "para destacar a aba ativa"
+  },
+  {
+   "id": "polaroid",
+   "arquivo": "sprites/papeis/polaroid.png",
+   "x": 690,
+   "y": 474,
+   "largura": 420,
+   "altura": 540,
+   "z": 42,
+   "visivel_no_inicio": false,
+   "obs": "arrastável"
+  },
+  {
+   "id": "catalogo_supers",
+   "arquivo": "sprites/papeis/catalogo_supers.png",
+   "x": 606,
+   "y": 540,
+   "largura": 660,
+   "altura": 468,
+   "z": 43,
+   "visivel_no_inicio": false,
+   "obs": "arrastável"
+  },
+  {
+   "id": "mapa_ocorrencias",
+   "arquivo": "sprites/papeis/mapa_ocorrencias.png",
+   "x": 564,
+   "y": 534,
+   "largura": 804,
+   "altura": 492,
+   "z": 43,
+   "visivel_no_inicio": false,
+   "obs": "arrastável"
+  },
+  {
+   "id": "aba_carimbos",
+   "arquivo": "sprites/carimbos/aba_carimbos.png",
+   "x": 1197,
+   "y": 435,
+   "largura": 240,
+   "altura": 48,
+   "z": 44,
+   "visivel_no_inicio": true
+  },
+  {
+   "id": "gaveta_aberta",
+   "arquivo": "sprites/carimbos/gaveta_aberta.png",
+   "x": 1026,
+   "y": 447,
+   "largura": 612,
+   "altura": 201,
+   "z": 45,
+   "visivel_no_inicio": false
+  },
+  {
+   "id": "carimbo_aprovado",
+   "arquivo": "sprites/carimbos/carimbo_aprovado.png",
+   "x": 1071,
+   "y": 468,
+   "largura": 168,
+   "altura": 141,
+   "z": 46,
+   "visivel_no_inicio": false
+  },
+  {
+   "id": "carimbo_negado",
+   "arquivo": "sprites/carimbos/carimbo_negado.png",
+   "x": 1248,
+   "y": 468,
+   "largura": 168,
+   "altura": 141,
+   "z": 46,
+   "visivel_no_inicio": false
+  },
+  {
+   "id": "carimbo_fraude",
+   "arquivo": "sprites/carimbos/carimbo_fraude.png",
+   "x": 1425,
+   "y": 468,
+   "largura": 168,
+   "altura": 141,
+   "z": 46,
+   "visivel_no_inicio": false
+  },
+  {
+   "id": "veu_carimbo",
+   "arquivo": "sprites/estados/veu_carimbo.png",
+   "x": 1251,
+   "y": 465,
+   "largura": 162,
+   "altura": 150,
+   "z": 47,
+   "visivel_no_inicio": false,
+   "obs": "sobre os carimbos não escolhidos"
+  },
+  {
+   "id": "brilho_carimbo",
+   "arquivo": "sprites/estados/brilho_carimbo.png",
+   "x": 1056,
+   "y": 447,
+   "largura": 198,
+   "altura": 186,
+   "z": 48,
+   "visivel_no_inicio": false,
+   "obs": "x: somar 177 px por carimbo"
+  },
+  {
+   "id": "lupa_aro",
+   "arquivo": "sprites/estados/lupa_aro.png",
+   "x": 480,
+   "y": 750,
+   "largura": 372,
+   "altura": 372,
+   "z": 60,
+   "visivel_no_inicio": false,
+   "obs": "segue o cursor; lente de 300 px"
+  },
+  {
+   "id": "cursor_mao",
+   "arquivo": "sprites/estados/cursor_mao.png",
+   "x": 900,
+   "y": 600,
+   "largura": 54,
+   "altura": 60,
+   "z": 70,
+   "visivel_no_inicio": false,
+   "obs": "segue o cursor"
+  }
+ ]
+}

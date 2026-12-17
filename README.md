@@ -6,6 +6,8 @@ Jogo web 2D de simulação burocrática: você é perito de seguros em uma cidad
 npm install
 npm run dev
 npm run build
+npm test          # engine e store
+npm run test:e2e  # joga os 3 dias no navegador
 ```
 
 Para contribuir, comece por [AGENTS.md](AGENTS.md).

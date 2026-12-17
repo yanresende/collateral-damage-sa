@@ -1,0 +1,122 @@
+"""Prepares the art of the main screen from the original package (see D-023).
+
+Writes src/data/officeLayout.json and versions of the manual, the catalog and the map without
+the parts that depend on the case, so the game only shows the ones that apply.
+
+Usage: python scripts/prepare_office_sprites.py   (needs Pillow)
+"""
+
+import json
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+PACKAGE = ROOT / "tela" / "collateral-damage-pecas"
+SPRITES = ROOT / "src" / "assets" / "office"
+
+
+def write_layout():
+    pieces = json.loads((PACKAGE / "posicoes.json").read_text(encoding="utf-8"))["pecas"]
+    layout = {
+        piece["id"]: {
+            "file": piece["arquivo"].removeprefix("sprites/"),
+            "x": piece["x"],
+            "y": piece["y"],
+            "width": piece["largura"],
+            "height": piece["altura"],
+            "z": piece["z"],
+        }
+        for piece in pieces
+    }
+    lines = ",\n".join(f"  {json.dumps(key)}: {json.dumps(value)}" for key, value in layout.items())
+    (ROOT / "src" / "data" / "officeLayout.json").write_text(
+        f"{{\n{lines}\n}}\n", encoding="utf-8", newline="\n"
+    )
+
+
+def write_empty_manual():
+    book = Image.open(SPRITES / "papeis" / "manual_livro.png").convert("RGBA")
+    clean = book.copy()
+    # Behind the tabs: repeat the clean rows of the cover found between them.
+    left, right = 255, 280
+    for y in range(9, 152):
+        source = 8 if y <= 12 else 152 if y >= 150 else 36
+        clean.paste(book.crop((left, source, right, source + 1)), (left, y))
+    # Over the drawing: blank paper from the left page.
+    clean.paste(book.crop((20, 73, 100, 133)), (154, 73))
+    clean.save(SPRITES / "papeis" / "manual_vazio.png")
+    # The drawing on its own, at (154, 73) of the book.
+    book.crop((154, 73, 234, 133)).save(SPRITES / "papeis" / "manual_assinatura.png")
+
+
+def write_empty_catalog():
+    """The catalog without its three fixed entries (the game has four supers)."""
+    book = Image.open(SPRITES / "papeis" / "catalogo_supers.png").convert("RGBA")
+    clean = book.copy()
+    blank = (66, 25, 124, 61)  # Paper texture between two dividers.
+    paper = book.crop(blank)
+    for y in range(22, 144, paper.height):
+        for x in range(10, 205, paper.width):
+            piece = paper.crop((0, 0, min(paper.width, 205 - x), min(paper.height, 144 - y)))
+            clean.paste(piece, (x, y))
+    clean.save(SPRITES / "papeis" / "catalogo_vazio.png")
+
+
+PIN_SIZE = (11, 17)
+PIN_CORNERS = [(33, 29), (115, 27), (29, 113), (117, 99)]
+
+
+def write_empty_map():
+    """The map without its fixed pins, and the pin on its own."""
+    art = Image.open(SPRITES / "papeis" / "mapa_ocorrencias.png").convert("RGBA")
+    width, height = PIN_SIZE
+
+    left, top = PIN_CORNERS[0]
+    pin = Image.new("RGBA", PIN_SIZE)
+    for y in range(height):
+        for x in range(width):
+            pixel = art.getpixel((left + x, top + y))
+            is_dark = sum(pixel[:3]) < 160
+            is_red = pixel[0] > 150 and pixel[1] < 90
+            if is_dark or is_red:
+                pin.putpixel((x, y), pixel)
+    pin.save(SPRITES / "papeis" / "mapa_alfinete.png")
+
+    clean = art.copy()
+    for left, top in PIN_CORNERS:
+        around = [(x, y) for x in range(left - 1, left + width + 1) for y in (top - 1, top + height)]
+        around += [(x, y) for y in range(top, top + height) for x in (left - 1, left + width)]
+        colors = [art.getpixel(point) for point in around]
+        ground = max(set(colors), key=colors.count)
+        clean.paste(ground, (left, top, left + width, top + height))
+        # Roads that reach the gap are carried to its middle.
+        for y in range(top, top + height):
+            for x in range(left, left + width):
+                x_edge = left - 1 if x - left <= width // 2 else left + width
+                y_edge = top - 1 if y - top <= height // 2 else top + height
+                for edge in ((x_edge, y), (x, y_edge)):
+                    pixel = art.getpixel(edge)
+                    if sum(pixel[:3]) > 600:  # Roads are cream; the river stays out.
+                        clean.putpixel((x, y), pixel)
+    # The dividers of the list: records have different heights, so the game draws its own.
+    for y in range(50, 122):
+        row = art.crop((176, 45, 255, 46))
+        clean.paste(row, (176, y))
+    clean.save(SPRITES / "papeis" / "mapa_vazio.png")
+
+
+def write_cursor():
+    """CSS cursors are not scaled by the page, so the hand is enlarged here."""
+    hand = Image.open(SPRITES / "estados" / "cursor_mao.png").convert("RGBA")
+    hand.resize((hand.width * 2, hand.height * 2), Image.Resampling.NEAREST).save(
+        SPRITES / "estados" / "cursor_mao_2x.png"
+    )
+
+
+if __name__ == "__main__":
+    write_cursor()
+    write_layout()
+    write_empty_manual()
+    write_empty_catalog()
+    write_empty_map()

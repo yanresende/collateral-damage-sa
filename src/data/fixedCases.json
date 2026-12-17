@@ -80,6 +80,7 @@
     },
     "polaroid": {
       "imageId": "polaroid-fake-web-car",
+      "subjectId": "car",
       "caption": "Meu carro, 13/03",
       "hotspots": [
         {
@@ -177,6 +178,7 @@
     },
     "polaroid": {
       "imageId": "polaroid-frankie-sedan",
+      "subjectId": "car",
       "caption": "Meu sedan, 15/03",
       "hotspots": [
         {
@@ -212,9 +214,7 @@
         "district": "Vila Operária",
         "address": "Rua das Engrenagens, 45"
       },
-      "superIds": [
-        "captain-comet"
-      ],
+      "superId": "captain-comet",
       "note": "Perseguição aérea. Disparos de laser confirmados no local."
     },
     "dialogue": {

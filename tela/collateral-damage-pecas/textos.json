@@ -1,0 +1,506 @@
+[
+ {
+  "texto": "FILA: 4",
+  "x": 300,
+  "y": 97,
+  "fonte": "Jersey 10",
+  "tamanho": 25,
+  "cor": "#ffb13a"
+ },
+ {
+  "texto": "PAUSA",
+  "x": 1788,
+  "y": 13,
+  "fonte": "Jersey 10",
+  "tamanho": 28,
+  "cor": "#fff"
+ },
+ {
+  "texto": "AO VIVO",
+  "x": 894,
+  "y": 124,
+  "fonte": "Jersey 10",
+  "tamanho": 22,
+  "cor": "#fff"
+ },
+ {
+  "texto": "Cidade calma. Por enquanto.",
+  "x": 897,
+  "y": 315,
+  "fonte": "VT323",
+  "tamanho": 25,
+  "cor": "#201608"
+ },
+ {
+  "texto": "METRO TV",
+  "x": 882,
+  "y": 372,
+  "fonte": "Jersey 10",
+  "tamanho": 22,
+  "cor": "#d8d0c0"
+ },
+ {
+  "texto": "HOJE",
+  "x": 1332,
+  "y": 133,
+  "fonte": "Jersey 10",
+  "tamanho": 23,
+  "cor": "#fff"
+ },
+ {
+  "texto": "16",
+  "x": 1323,
+  "y": 170,
+  "fonte": "Jersey 10",
+  "tamanho": 70,
+  "cor": "#2a2018"
+ },
+ {
+  "texto": "16/03/1994",
+  "x": 1323,
+  "y": 244,
+  "fonte": "VT323",
+  "tamanho": 24,
+  "cor": "#3a2e20"
+ },
+ {
+  "texto": "5 clientes na",
+  "x": 1524,
+  "y": 160,
+  "fonte": "VT323",
+  "tamanho": 28,
+  "cor": "#3a3010"
+ },
+ {
+  "texto": "fila.",
+  "x": 1524,
+  "y": 194,
+  "fonte": "VT323",
+  "tamanho": 28,
+  "cor": "#3a3010"
+ },
+ {
+  "texto": "Cota: 4 acertos.",
+  "x": 1524,
+  "y": 228,
+  "fonte": "VT323",
+  "tamanho": 28,
+  "cor": "#3a3010"
+ },
+ {
+  "texto": "— Sr. Vance",
+  "x": 1524,
+  "y": 304,
+  "fonte": "VT323",
+  "tamanho": 28,
+  "cor": "#3a3010"
+ },
+ {
+  "texto": "Interfone",
+  "x": -116,
+  "y": 857,
+  "fonte": "VT323",
+  "tamanho": 25,
+  "cor": "#f1e4c4"
+ },
+ {
+  "texto": "Café",
+  "x": 4,
+  "y": 857,
+  "fonte": "VT323",
+  "tamanho": 25,
+  "cor": "#f1e4c4"
+ },
+ {
+  "texto": "Lupa",
+  "x": 124,
+  "y": 857,
+  "fonte": "VT323",
+  "tamanho": 25,
+  "cor": "#f1e4c4"
+ },
+ {
+  "texto": "Manual",
+  "x": -116,
+  "y": 1022,
+  "fonte": "VT323",
+  "tamanho": 25,
+  "cor": "#f1e4c4"
+ },
+ {
+  "texto": "Catálogo",
+  "x": 4,
+  "y": 1022,
+  "fonte": "VT323",
+  "tamanho": 25,
+  "cor": "#f1e4c4"
+ },
+ {
+  "texto": "Mapa",
+  "x": 124,
+  "y": 1022,
+  "fonte": "VT323",
+  "tamanho": 25,
+  "cor": "#f1e4c4"
+ },
+ {
+  "texto": "Metro Collateral Insurance",
+  "x": 444,
+  "y": 478,
+  "fonte": "VT323",
+  "tamanho": 23,
+  "cor": "#6a5a40"
+ },
+ {
+  "texto": "FORMULÁRIO DE SINISTRO",
+  "x": 444,
+  "y": 502,
+  "fonte": "Jersey 10",
+  "tamanho": 34,
+  "cor": "#2e261c"
+ },
+ {
+  "texto": "Segurado",
+  "x": 444,
+  "y": 550,
+  "fonte": "VT323",
+  "tamanho": 21,
+  "cor": "#6a5a40"
+ },
+ {
+  "texto": "Dona Marlene Prado",
+  "x": 444,
+  "y": 572,
+  "fonte": "VT323",
+  "tamanho": 31,
+  "cor": "#2e261c"
+ },
+ {
+  "texto": "Apólice",
+  "x": 744,
+  "y": 550,
+  "fonte": "VT323",
+  "tamanho": 21,
+  "cor": "#6a5a40"
+ },
+ {
+  "texto": "MC-8532",
+  "x": 744,
+  "y": 572,
+  "fonte": "VT323",
+  "tamanho": 31,
+  "cor": "#2e261c"
+ },
+ {
+  "texto": "Data e hora",
+  "x": 444,
+  "y": 616,
+  "fonte": "VT323",
+  "tamanho": 21,
+  "cor": "#6a5a40"
+ },
+ {
+  "texto": "13/03/1994 22:35",
+  "x": 444,
+  "y": 638,
+  "fonte": "VT323",
+  "tamanho": 31,
+  "cor": "#2e261c"
+ },
+ {
+  "texto": "Valor pedido",
+  "x": 744,
+  "y": 616,
+  "fonte": "VT323",
+  "tamanho": 21,
+  "cor": "#6a5a40"
+ },
+ {
+  "texto": "$6.100",
+  "x": 744,
+  "y": 638,
+  "fonte": "VT323",
+  "tamanho": 31,
+  "cor": "#2e261c"
+ },
+ {
+  "texto": "Local",
+  "x": 444,
+  "y": 685,
+  "fonte": "VT323",
+  "tamanho": 21,
+  "cor": "#6a5a40"
+ },
+ {
+  "texto": "Jardim Planalto, Rua das Acácias, 418",
+  "x": 444,
+  "y": 707,
+  "fonte": "VT323",
+  "tamanho": 31,
+  "cor": "#2e261c"
+ },
+ {
+  "texto": "Causador do dano",
+  "x": 444,
+  "y": 754,
+  "fonte": "VT323",
+  "tamanho": 21,
+  "cor": "#6a5a40"
+ },
+ {
+  "texto": "Aracno-Vigia",
+  "x": 444,
+  "y": 776,
+  "fonte": "VT323",
+  "tamanho": 31,
+  "cor": "#2e261c"
+ },
+ {
+  "texto": "Relato",
+  "x": 444,
+  "y": 824,
+  "fonte": "VT323",
+  "tamanho": 21,
+  "cor": "#6a5a40"
+ },
+ {
+  "texto": "O Aracno-Vigia prendeu um ladrão com",
+  "x": 444,
+  "y": 848,
+  "fonte": "VT323",
+  "tamanho": 29,
+  "cor": "#2e261c"
+ },
+ {
+  "texto": "teia, e minha van de entregas foi",
+  "x": 444,
+  "y": 881,
+  "fonte": "VT323",
+  "tamanho": 29,
+  "cor": "#2e261c"
+ },
+ {
+  "texto": "junto.",
+  "x": 444,
+  "y": 914,
+  "fonte": "VT323",
+  "tamanho": 29,
+  "cor": "#2e261c"
+ },
+ {
+  "texto": "Dona Marlene Prado",
+  "x": 444,
+  "y": 982,
+  "fonte": "VT323",
+  "tamanho": 36,
+  "cor": "#2440a0"
+ },
+ {
+  "texto": "Assinatura do segurado",
+  "x": 444,
+  "y": 1030,
+  "fonte": "VT323",
+  "tamanho": 20,
+  "cor": "#6a5a40"
+ },
+ {
+  "texto": "DOCUMENTOS",
+  "x": 150,
+  "y": 548,
+  "fonte": "Jersey 10",
+  "tamanho": 28,
+  "cor": "#e8dcb8"
+ },
+ {
+  "texto": "do cliente",
+  "x": 150,
+  "y": 580,
+  "fonte": "VT323",
+  "tamanho": 24,
+  "cor": "#c8bc98"
+ },
+ {
+  "texto": "CARIMBOS ▾",
+  "x": 1200,
+  "y": 445,
+  "fonte": "Jersey 10",
+  "tamanho": 24,
+  "cor": "#f1e4c4"
+ },
+ {
+  "texto": "Manual de Cláusulas",
+  "x": 1098,
+  "y": 582,
+  "fonte": "VT323",
+  "tamanho": 24,
+  "cor": "#6a5a40"
+ },
+ {
+  "texto": "1-A",
+  "x": 1098,
+  "y": 612,
+  "fonte": "Jersey 10",
+  "tamanho": 66,
+  "cor": "#8c2f24"
+ },
+ {
+  "texto": "Assinatura",
+  "x": 1098,
+  "y": 674,
+  "fonte": "Jersey 10",
+  "tamanho": 36,
+  "cor": "#2e261c"
+ },
+ {
+  "texto": "obrigatória",
+  "x": 1098,
+  "y": 706,
+  "fonte": "Jersey 10",
+  "tamanho": 36,
+  "cor": "#2e261c"
+ },
+ {
+  "texto": "Todo formulário deve",
+  "x": 1098,
+  "y": 754,
+  "fonte": "VT323",
+  "tamanho": 28,
+  "cor": "#2e261c"
+ },
+ {
+  "texto": "estar assinado pelo",
+  "x": 1098,
+  "y": 783,
+  "fonte": "VT323",
+  "tamanho": 28,
+  "cor": "#2e261c"
+ },
+ {
+  "texto": "segurado.",
+  "x": 1098,
+  "y": 812,
+  "fonte": "VT323",
+  "tamanho": 28,
+  "cor": "#2e261c"
+ },
+ {
+  "texto": "Sem assinatura, o",
+  "x": 1098,
+  "y": 870,
+  "fonte": "VT323",
+  "tamanho": 28,
+  "cor": "#2e261c"
+ },
+ {
+  "texto": "pedido deve ser",
+  "x": 1098,
+  "y": 899,
+  "fonte": "VT323",
+  "tamanho": 28,
+  "cor": "#2e261c"
+ },
+ {
+  "texto": "NEGADO.",
+  "x": 1098,
+  "y": 938,
+  "fonte": "Jersey 10",
+  "tamanho": 44,
+  "cor": "#8c2f24"
+ },
+ {
+  "texto": "Como conferir",
+  "x": 1476,
+  "y": 594,
+  "fonte": "Jersey 10",
+  "tamanho": 34,
+  "cor": "#2e261c"
+ },
+ {
+  "texto": "Olhe o rodapé do",
+  "x": 1476,
+  "y": 656,
+  "fonte": "VT323",
+  "tamanho": 29,
+  "cor": "#2e261c"
+ },
+ {
+  "texto": "formulário.",
+  "x": 1476,
+  "y": 687,
+  "fonte": "VT323",
+  "tamanho": 29,
+  "cor": "#2e261c"
+ },
+ {
+  "texto": "A assinatura fica aqui.",
+  "x": 1476,
+  "y": 948,
+  "fonte": "VT323",
+  "tamanho": 26,
+  "cor": "#6a5a40"
+ },
+ {
+  "texto": "1-A",
+  "x": 1818,
+  "y": 598,
+  "fonte": "VT323",
+  "tamanho": 25,
+  "cor": "#1c150c"
+ },
+ {
+  "texto": "1-B",
+  "x": 1818,
+  "y": 685,
+  "fonte": "VT323",
+  "tamanho": 25,
+  "cor": "#1c150c"
+ },
+ {
+  "texto": "2-A",
+  "x": 1818,
+  "y": 772,
+  "fonte": "VT323",
+  "tamanho": 25,
+  "cor": "#1c150c"
+ },
+ {
+  "texto": "3-A",
+  "x": 1818,
+  "y": 859,
+  "fonte": "VT323",
+  "tamanho": 25,
+  "cor": "#1c150c"
+ },
+ {
+  "texto": "4-B",
+  "x": 1818,
+  "y": 946,
+  "fonte": "VT323",
+  "tamanho": 25,
+  "cor": "#1c150c"
+ },
+ {
+  "texto": "Dona Marlene Prado · Costureira",
+  "x": 36,
+  "y": 397,
+  "fonte": "Jersey 10",
+  "tamanho": 20,
+  "cor": "#1c150c"
+ },
+ {
+  "texto": "Finalmente!\nEstou na fila\ndesde cedo.",
+  "x": 282,
+  "y": 234,
+  "fonte": "VT323",
+  "tamanho": 27,
+  "cor": "#2e261c"
+ },
+ {
+  "texto": "Continuar ▸",
+  "x": 282,
+  "y": 334,
+  "fonte": "VT323",
+  "tamanho": 25,
+  "cor": "#8c2f24"
+ }
+]

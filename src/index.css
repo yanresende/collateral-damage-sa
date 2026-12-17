@@ -3,15 +3,118 @@
 @theme {
   --font-pixel: 'Press Start 2P', monospace;
   --font-terminal: 'VT323', monospace;
+  --font-display: 'Jersey 10', sans-serif;
+
+  --color-wall: #3b4a47;
+  --color-wall-dark: #2a3533;
+  --color-wall-light: #52655f;
+  --color-wood: #6b4226;
+  --color-wood-dark: #482a17;
+  --color-wood-light: #8a5a36;
+  --color-metal: #5c6370;
+  --color-metal-dark: #353a44;
+  --color-metal-light: #8b94a3;
+  --color-paper: #efe6cf;
+  --color-paper-dark: #cdbf9c;
+  --color-ink: #2b2622;
+  --color-screen: #0f1a14;
+  --color-phosphor: #7dff9b;
+  --color-amber: #ffc04d;
+  --color-approved: #2f7d46;
+  --color-denied: #b3322c;
+  --color-fraud: #6f3a94;
+
+  /* Main screen art (see D-023). */
+  --color-page: #e8dcb8;
+  --color-page-ink: #2e261c;
+  --color-page-label: #6a5a40;
+  --color-page-red: #8c2f24;
+  --color-outline: #1c150c;
 }
 
 @layer base {
+  /*
+   * 1rem = 1/80 of the stage width, so the 80x45rem stage always fits the window
+   * and every rem-based size scales with it (see D-011).
+   */
+  html {
+    font-size: min(1.25vw, 2.2222vh);
+  }
+
   body {
-    @apply bg-neutral-950 font-terminal text-neutral-200;
+    @apply overflow-hidden bg-black font-terminal text-neutral-200;
   }
 
   img,
   canvas {
     image-rendering: pixelated;
   }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  button:disabled {
+    @apply cursor-not-allowed;
+  }
+
+  :focus-visible {
+    outline: 0.1875rem solid var(--color-amber);
+    outline-offset: 0.125rem;
+  }
+}
+
+/* The pointing hand of the art pack, over anything that can be pressed or dragged. */
+@layer components {
+  .office-cursor :is(button:enabled, .touch-none) {
+    cursor:
+      url('./assets/office/estados/cursor_mao_2x.png') 13 2,
+      pointer;
+  }
+}
+
+/* Warning lights: on and off every 500 ms, with no fade. Steady for who asks for less motion. */
+@utility office-blink {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: office-blink 1s steps(1) infinite;
+  }
+}
+
+@keyframes office-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Chunky 90s edges: light on top-left, shadow on bottom-right. */
+@utility bevel-out {
+  box-shadow:
+    inset 0.1875rem 0.1875rem 0 rgb(255 255 255 / 0.22),
+    inset -0.1875rem -0.1875rem 0 rgb(0 0 0 / 0.4);
+}
+
+@utility bevel-in {
+  box-shadow:
+    inset 0.1875rem 0.1875rem 0 rgb(0 0 0 / 0.45),
+    inset -0.1875rem -0.1875rem 0 rgb(255 255 255 / 0.14);
+}
+
+@utility paper-shadow {
+  box-shadow: 0.375rem 0.375rem 0 rgb(0 0 0 / 0.35);
+}
+
+@utility scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgb(0 0 0 / 0.35) 0 0.125rem,
+    transparent 0.125rem 0.25rem
+  );
+}
+
+@utility wood-grain {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0 4.25rem,
+    var(--color-wood-dark) 4.25rem 4.5rem
+  );
 }
