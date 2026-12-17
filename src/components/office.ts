@@ -25,6 +25,17 @@ export const getPiece = (id: OfficePieceId): OfficePiece => PIECES[id]
 /** `file` is relative to `src/assets/office`. */
 export const getSpriteUrl = (file: string): string => FILES[`../assets/office/${file}`]
 
+export const getSuperPortraitUrl = (portraitId: string): string =>
+  getSpriteUrl(`supers/${portraitId}.png`)
+
+/** Dona Marlene came with the art pack, under another name. */
+export const getClaimantPortraitUrl = (portraitId: string): string =>
+  getSpriteUrl(
+    portraitId === 'claimant-marlene-prado'
+      ? getPiece('dona_marlene').file
+      : `cliente/${portraitId}.png`,
+  )
+
 /** Design pixels to rem: the 1920 px wide design is 80rem wide (see D-011). */
 export const px = (pixels: number): string => `${pixels / 24}rem`
 

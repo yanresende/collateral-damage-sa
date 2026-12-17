@@ -23,9 +23,6 @@
 ## Pendências conhecidas
 
 - O pacote de arte veio sem a pasta `referencia/`, citada pelo autor. O autor mandou seguir sem ela; os textos do catálogo e do mapa vêm dos dados do jogo.
-- Só a Dona Marlene tem retrato definitivo; os outros clientes usam o provisório.
-
-- Os campos `portraitId` e `imageId` dos JSONs são identificadores: a arte ainda não existe (ver D-012).
 - Ainda sem regras definidas: Moral Pública e penalidade em dinheiro por recusar o seguro.
 - Os sons foram conferidos por teste, mas o autor ainda precisa ouvir e ajustar o gosto.
 
@@ -59,3 +56,5 @@
 - **2026-12-16 (Claude Code):** balcão de documentos: o cliente deixa formulário e foto na bandeja, e o próximo só é chamado depois de tudo devolvido. 34 testes de unidade, 17 E2E e `npm run build` sem erros.
 - **2026-12-16 (Claude Code):** corrigido o retrato que saía da moldura na foto do jornal. Os testes dos 3 dias agora conferem essa foto em cada edição.
 - **2026-12-16 (Claude Code):** danos das Polaroids revistos: 22 desenhos, um por pista, posicionados em cada um dos 6 objetos. 35 testes de unidade, 17 E2E e `npm run build` sem erros.
+- **2026-12-16 (Claude Code):** retratos dos 4 supers no catálogo, com a marca de dano embaixo. 35 testes de unidade, 17 E2E e `npm run build` sem erros.
+- **2026-12-16 (Claude Code):** retratos próprios dos 16 clientes que usavam rosto montado por código. 37 testes de unidade, 17 E2E e `npm run build` sem erros.

@@ -236,3 +236,18 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - Os desenhos ficam em `src/components/tools/damageMarks.ts`, e o catálogo usa os mesmos das marcas verdadeiras.
 - Quando dois detalhes se encostam, a lupa descreve o mais próximo do centro.
 - A van passou de branca para laranja: teia e gelo sumiam nela.
+
+## D-031 — Retratos dos supers (2026-12-16)
+
+**Decisão:** cada super lembra um arquétipo conhecido dos quadrinhos, por paródia: nome, traje, cores e símbolo são próprios. Nada de copiar traje ou logotipo de personagem existente.
+
+- `scripts/draw_super_portraits.py` desenha Capitão Cometa, Zero Absoluto e Mecha-Doom e recorta o Aracno-Vigia da arte do pacote. O formato é o do pacote: 36x38, mostrado a 3x.
+- O arquivo é `src/assets/office/supers/<portraitId>.png`. Super novo precisa do seu.
+- No catálogo, o retrato fica em cima e a marca de dano embaixo. Substitui a parte de D-026 que deixava o retrato de fora.
+
+## D-032 — Retratos dos clientes (2026-12-16)
+
+**Decisão:** cada cliente tem arte própria, com traços da idade e da profissão. O montador de rostos a partir do `portraitId` (D-012) foi removido.
+
+- `scripts/draw_claimant_portraits.py` desenha todos no formato da Dona Marlene: 104x118, mostrado a 3x, com luz da esquerda e trama de pontos. Tamanho e posição iguais permitem usar um só lugar no guichê e no jornal.
+- O arquivo é `src/assets/office/cliente/<portraitId>.png`. Cliente novo precisa do seu; `office.test.ts` cobra.

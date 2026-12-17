@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { supers } from '../../data'
 import { useGameStore } from '../../store/gameStore'
 import type { Affiliation, Super } from '../../types/game'
-import { box, getPiece, px } from '../office'
+import { box, getPiece, getSuperPortraitUrl, px } from '../office'
 import { OfficeText, PieceArt } from '../OfficeSprite'
 import { PixelSprite } from '../PixelSprite'
 import { CATALOG_MARKS, DAMAGE_MARKS } from './damageMarks'
@@ -20,15 +20,22 @@ const ENTRY_HEIGHT = 188
 function CatalogEntry({ entry, y }: { entry: Super; y: number }) {
   return (
     <section aria-label={entry.name}>
+      <img
+        src={getSuperPortraitUrl(entry.portraitId)}
+        alt={`Retrato de ${entry.name}`}
+        draggable={false}
+        className="max-w-none"
+        style={box(36, y, 108, 114)}
+      />
       <div
-        className="flex flex-col items-center justify-center border-outline bg-[#5f7a72]"
-        style={{ ...box(36, y, 108, 114), borderWidth: px(3) }}
+        className="flex items-center justify-center border-outline bg-[#5f7a72]"
+        style={{ ...box(36, y + 111, 108, 60), borderWidth: px(3), gap: px(5) }}
       >
         {CATALOG_MARKS[entry.damageType].map((mark) => (
           <PixelSprite
             key={mark}
             {...DAMAGE_MARKS[mark]}
-            className="max-h-[86%] w-[82%]"
+            className="h-[86%] max-w-[45%]"
             label="Marca típica de dano"
           />
         ))}
