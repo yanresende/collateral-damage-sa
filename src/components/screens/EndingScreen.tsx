@@ -1,4 +1,6 @@
+import { moraleConfig } from '../../data'
 import { getDayConfig } from '../../engine/economy'
+import { getPublicMood } from '../../engine/morale'
 import { getFinalEdition } from '../../engine/newspaper'
 import { useGameStore } from '../../store/gameStore'
 import { formatMoney } from '../format'
@@ -17,6 +19,7 @@ export function EndingScreen() {
   const balance = useGameStore((state) => state.balance)
   const reports = useGameStore((state) => state.reports)
   const previousResults = useGameStore((state) => state.previousResults)
+  const mood = useGameStore((state) => getPublicMood(state.publicMorale))
   const startGame = useGameStore((state) => state.startGame)
 
   const correct = reports.reduce((total, { correctCount }) => total + correctCount, 0)
@@ -28,7 +31,7 @@ export function EndingScreen() {
       <PaperDrop>
         <Newspaper
           date={nextDate(getDayConfig(day).date)}
-          stories={getFinalEdition(previousResults, reports)}
+          stories={getFinalEdition(previousResults, reports, mood)}
         />
       </PaperDrop>
       <div className="flex h-[38rem] w-[28rem] flex-col justify-between">
@@ -47,6 +50,8 @@ export function EndingScreen() {
               <dd>
                 {quotasMet} de {reports.length}
               </dd>
+              <dt>Opinião pública</dt>
+              <dd>{moraleConfig.moods[mood].label}</dd>
               <dt>Saldo final</dt>
               <dd>{formatMoney(balance)}</dd>
             </dl>
@@ -55,6 +60,7 @@ export function EndingScreen() {
                 ? 'Nenhum erro. A diretoria gosta de gente que não faz perguntas.'
                 : 'A diretoria anotou cada erro. Principalmente os generosos.'}
             </p>
+            <p className="mt-3 text-xl leading-tight">{moraleConfig.moods[mood].verdictOfVance}</p>
             <p className="mt-3 text-right text-xl leading-none">Sr. Vance</p>
           </article>
         </PaperDrop>

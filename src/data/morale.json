@@ -1,0 +1,80 @@
+{
+  "starting": 50,
+  "lovedFrom": 65,
+  "hatedUpTo": 30,
+  "changes": { "approved": 3, "spared": 10, "denied": -5, "accused": -12 },
+  "moods": {
+    "loved": {
+      "label": "A favor",
+      "greetings": [
+        "É você! Minha vizinha mandou um abraço.",
+        "Esperei a fila deste guichê. Os outros não olham na cara.",
+        "Boa tarde! Trouxe o formulário e um pedaço de bolo.",
+        "Disseram que aqui alguém escuta a gente. Vim conferir."
+      ],
+      "remarks": [
+        "Falam bem de você lá no ponto de ônibus.",
+        "Se todo guichê fosse assim, eu nem reclamava do preço."
+      ],
+      "verdictOfVance": "O público manda flores para o seu guichê. A diretoria quer saber por quê."
+    },
+    "neutral": {
+      "label": "Dividida",
+      "greetings": [],
+      "remarks": [],
+      "verdictOfVance": "O público não sabe o seu nome. Continue assim."
+    },
+    "hated": {
+      "label": "Contra",
+      "greetings": [
+        "Ah, não. Logo este guichê.",
+        "Já sei que vai negar. Só quero ouvir da sua boca.",
+        "Meu nome está aí no formulário. Não que você vá ler.",
+        "Seu retrato está no mural da padaria. Com bigode desenhado."
+      ],
+      "remarks": [
+        "Lá fora tem gente apostando qual carimbo você vai usar.",
+        "Minha vizinha saiu daqui chorando ontem."
+      ],
+      "verdictOfVance": "O público atira tomates na nossa fachada. Excelente trabalho."
+    }
+  },
+  "stories": [
+    {
+      "day": 2,
+      "loved": {
+        "headline": "GUICHÊ DA METRO COLLATERAL VIRA LENDA",
+        "body": "Moradores juram que um perito da seguradora pagou sem caçar vírgula. Especialistas pedem cautela."
+      },
+      "hated": {
+        "headline": "NEGADO VIRA GÍRIA NAS ESCOLAS DA CIDADE",
+        "body": "Crianças brincam de carimbar umas às outras. A inspiração, dizem os pais, é um guichê da Metro Collateral."
+      }
+    },
+    {
+      "day": 3,
+      "loved": {
+        "headline": "FILA CRESCE NO GUICHÊ DO PERITO GENTIL",
+        "body": "Segurados trocam de lugar para cair no atendimento certo. A Metro Collateral promete investigar a gentileza."
+      },
+      "hated": {
+        "headline": "PROTESTO PARA O TRÂNSITO DIANTE DA SEGURADORA",
+        "body": "Clientes recusados levaram cartazes e um sofá queimado. A empresa ofereceu formulários para registrar a queixa."
+      }
+    }
+  ],
+  "epilogue": {
+    "loved": {
+      "headline": "BAIRRO FAZ VAQUINHA PARA AGRADECER A PERITO",
+      "body": "\"Foi a única pessoa que leu o que eu escrevi\", disse uma segurada. Sobrou para uma placa e dois bolos."
+    },
+    "neutral": {
+      "headline": "PESQUISA: CIDADE NÃO SABE O QUE PENSAR DA SEGURADORA",
+      "body": "Metade dos ouvidos elogia o guichê, metade bate a porta. A margem de erro também foi negada."
+    },
+    "hated": {
+      "headline": "PERITO DA METRO COLLATERAL É VAIADO NA PADARIA",
+      "body": "Clientes se recusaram a dividir a fila do pão. O padeiro vendeu só o amanhecido, citando letra miúda."
+    }
+  }
+}

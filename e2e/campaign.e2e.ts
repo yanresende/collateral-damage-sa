@@ -42,6 +42,8 @@ for (const random of [0.1, 0.42, 0.87]) {
 
     await expect(page.getByText('14 de 14')).toBeVisible()
     await expect(page.getByText('3 de 3')).toBeVisible()
+    // The manual alone never wins the city, nor loses it.
+    await expect(page.getByText('Dividida')).toBeVisible()
     // Denying Frankie is correct, and plants the seed of a villain.
     await expect(page.getByText('LUZES ESTRANHAS ASSUSTAM A VILA OPERÁRIA')).toBeVisible()
     expect(pageErrors).toEqual([])

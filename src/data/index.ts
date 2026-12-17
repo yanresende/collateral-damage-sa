@@ -5,6 +5,7 @@ import type {
   DayConfig,
   District,
   EconomyConfig,
+  MoraleConfig,
   Rule,
   Super,
 } from '../types/game'
@@ -15,6 +16,7 @@ import districtsJson from './districts.json'
 import economyJson from './economy.json'
 import fixedCasesJson from './fixedCases.json'
 import heroesJson from './heroes.json'
+import moraleJson from './morale.json'
 import rulesJson from './rules.json'
 
 // JSON imports widen literals to `string`, hence the assertions (see D-003).
@@ -24,5 +26,6 @@ export const fixedCases = fixedCasesJson as ClaimCase[]
 export const days = daysJson as DayConfig[]
 export const briefings = briefingsJson as Briefings
 export const districts = districtsJson as District[]
+export const moraleConfig = moraleJson as MoraleConfig
 export const economy: EconomyConfig = economyJson
 export const caseTemplates = caseTemplatesJson as CaseTemplates

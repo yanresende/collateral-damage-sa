@@ -1,5 +1,6 @@
 import { rules } from '../../data'
 import { getDayConfig } from '../../engine/economy'
+import { getPublicMood } from '../../engine/morale'
 import { getDayBriefing, getDayEdition } from '../../engine/newspaper'
 import { useGameStore } from '../../store/gameStore'
 import { PrimaryButton } from '../PrimaryButton'
@@ -10,6 +11,7 @@ export function BriefingScreen() {
   const day = useGameStore((state) => state.day)
   const clientCount = useGameStore((state) => state.cases.length)
   const previousResults = useGameStore((state) => state.previousResults)
+  const mood = useGameStore((state) => getPublicMood(state.publicMorale))
   const startShift = useGameStore((state) => state.startShift)
 
   const { date, quota } = getDayConfig(day)
@@ -18,7 +20,7 @@ export function BriefingScreen() {
   return (
     <main className="flex h-full items-center justify-center gap-8 bg-wood wood-grain">
       <PaperDrop>
-        <Newspaper date={date} stories={getDayEdition(day, previousResults)} />
+        <Newspaper date={date} stories={getDayEdition(day, previousResults, mood)} />
       </PaperDrop>
       <div className="flex h-[38rem] w-[28rem] flex-col justify-between">
         <PaperDrop delay={0.2}>

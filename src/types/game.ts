@@ -236,6 +236,43 @@ export interface Briefings {
   epilogue: { homeInsured: NewsStory; homeUninsured: NewsStory }
 }
 
+// --- Public morale (morale.json) ---
+
+/** How the city sees the inspector. */
+export type PublicMood = 'loved' | 'neutral' | 'hated'
+
+export interface MoodContent {
+  /** Player-facing, on the final review. */
+  label: string
+  /** Replace the greeting of the drawn clients. Empty keeps the usual ones. */
+  greetings: string[]
+  /** Extra lines, one client each. */
+  remarks: string[]
+  /** What the boss makes of it, on the final review. */
+  verdictOfVance: string
+}
+
+export interface MoraleConfig {
+  /** Morale goes from 0 to 100. */
+  starting: number
+  lovedFrom: number
+  hatedUpTo: number
+  /** Points for each way of treating an honest client. */
+  changes: {
+    approved: number
+    /** Approved although the manual says otherwise. */
+    spared: number
+    denied: number
+    /** Stamped as fraud. */
+    accused: number
+  }
+  moods: Record<PublicMood, MoodContent>
+  /** A neutral city makes no headlines. */
+  stories: ({ day: GameDay } & Record<Exclude<PublicMood, 'neutral'>, NewsStory>)[]
+  /** Printed in the final newspaper. */
+  epilogue: Record<PublicMood, NewsStory>
+}
+
 // --- Economy (economy.json) ---
 
 export interface Expense {

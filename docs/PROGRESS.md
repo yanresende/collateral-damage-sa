@@ -23,7 +23,7 @@
 ## Pendências conhecidas
 
 - O pacote de arte veio sem a pasta `referencia/`, citada pelo autor. O autor mandou seguir sem ela; os textos do catálogo e do mapa vêm dos dados do jogo.
-- Ainda sem regras definidas: Moral Pública e penalidade em dinheiro por recusar o seguro.
+- Ainda sem regras definidas: penalidade em dinheiro por recusar o seguro.
 - Os sons foram conferidos por teste, mas o autor ainda precisa ouvir e ajustar o gosto.
 
 ## Como usar a store (itens 4 a 7)
@@ -59,3 +59,4 @@
 - **2026-12-16 (Claude Code):** retratos dos 4 supers no catálogo, com a marca de dano embaixo. 35 testes de unidade, 17 E2E e `npm run build` sem erros.
 - **2026-12-16 (Claude Code):** retratos próprios dos 16 clientes que usavam rosto montado por código. 37 testes de unidade, 17 E2E e `npm run build` sem erros.
 - **2026-12-16 (Claude Code):** salvamento automático da partida, com CONTINUAR no menu e SAIR PARA O MENU na pausa. 41 testes de unidade, 19 E2E e `npm run build` sem erros.
+- **2026-12-17 (Claude Code):** Moral Pública: muda manchetes, falas dos clientes sorteados e final. 48 testes de unidade, 19 E2E e `npm run build` sem erros.

@@ -1,7 +1,8 @@
 import { create } from 'zustand'
-import { days, economy } from '../data'
+import { days, economy, moraleConfig } from '../data'
 import { generateDayCases } from '../engine/caseGenerator'
 import { buildDayReport, getDayConfig } from '../engine/economy'
+import { applyMorale, getMoraleChange, getPublicMood } from '../engine/morale'
 import { evaluateDecision } from '../engine/rules'
 import type { CaseResult, ClaimCase, DayReport, Decision, GameDay } from '../types/game'
 import { loadSavedGame, saveGame } from './savedGame'
@@ -30,6 +31,8 @@ export interface GameState {
   previousResults: CaseResult[]
   reports: DayReport[]
   villainOriginIds: string[]
+  /** 0 to 100. Never shown as a number: the city reacts to it (see morale.ts). */
+  publicMorale: number
 }
 
 export interface GameActions {
@@ -59,6 +62,7 @@ function createInitialState(seed: number): GameState {
     previousResults: [],
     reports: [],
     villainOriginIds: [],
+    publicMorale: moraleConfig.starting,
   }
 }
 
@@ -85,13 +89,15 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
     if (state.phase !== 'shift' || selectIsCurrentCaseDecided(state)) return
     if (!getDayConfig(state.day).stamps.includes(decision.verdict)) return
 
-    const result = evaluateDecision(state.cases[state.caseIndex], decision)
+    const claimCase = state.cases[state.caseIndex]
+    const result = evaluateDecision(claimCase, decision)
     const villainOriginId = result.outcome?.villainOriginId
     set({
       results: [...state.results, result],
       villainOriginIds: villainOriginId
         ? [...state.villainOriginIds, villainOriginId]
         : state.villainOriginIds,
+      publicMorale: applyMorale(state.publicMorale, getMoraleChange(claimCase, decision.verdict)),
     })
   },
 
@@ -121,7 +127,7 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
         ...closed,
         phase: 'briefing',
         day: nextDay,
-        cases: generateDayCases(nextDay, state.seed),
+        cases: generateDayCases(nextDay, state.seed, getPublicMood(state.publicMorale)),
         caseIndex: 0,
         results: [],
       })

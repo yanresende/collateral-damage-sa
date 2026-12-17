@@ -11,11 +11,13 @@ import type {
   PhotoHotspot,
   Polaroid,
   ProceduralKind,
+  PublicMood,
   RuleCondition,
   Super,
   Verdict,
 } from '../types/game'
 import { getDayConfig } from './economy'
+import { applyMoodToQueue } from './morale'
 import { createRng, pick, randomInt, shuffle, type Rng } from './rng'
 import { findViolatedRules, getActiveRules, getExpectedVerdict } from './rules'
 
@@ -234,7 +236,11 @@ export function generateProceduralCase(
 }
 
 /** Builds the day's queue: procedural clients in random order plus the fixed case. */
-export function generateDayCases(day: GameDay, seed: number): ClaimCase[] {
+export function generateDayCases(
+  day: GameDay,
+  seed: number,
+  mood: PublicMood = 'neutral',
+): ClaimCase[] {
   const config = getDayConfig(day)
 
   // Shuffled by run seed alone, so no claimant shows up twice in the same run.
@@ -255,6 +261,7 @@ export function generateDayCases(day: GameDay, seed: number): ClaimCase[] {
     }),
   )
 
+  const drawnIds = queue.map(({ id }) => id)
   queue.splice(config.fixedCasePosition, 0, ...fixedCases.filter((fixed) => fixed.day === day))
-  return queue
+  return applyMoodToQueue(queue, drawnIds, mood, seed + day)
 }

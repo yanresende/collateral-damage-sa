@@ -260,3 +260,13 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - A fila do dia é salva inteira, e não refeita pela semente, para que mudar o conteúdo do jogo não troque os clientes de quem está no meio do dia.
 - Quem mudar o formato de `GameState` ou dos casos deve aumentar `SAVE_VERSION`. Partida de outra versão é ignorada.
 - O menu oferece CONTINUAR e NOVO JOGO, que pede confirmação. A pausa ganhou SAIR PARA O MENU.
+
+## D-034 — Moral Pública (2026-12-17)
+
+**Decisão:** a cidade julga a justiça da decisão, não o manual. A moral muda manchetes, falas dos clientes e o final, mas nunca o dinheiro: ser bom continua custando caro. Regras em `src/engine/morale.ts`, textos e números em `src/data/morale.json`.
+
+- Vai de 0 a 100 e começa em 50. Cliente honesto aprovado: +3; aprovado contra o manual: +10; negado: -5; acusado de fraude: -12. Golpista não altera nada, seja qual for o carimbo.
+- A partir de 65 a cidade está a favor; até 30, contra. Em 300 partidas simuladas, seguir o manual à risca terminou sempre no meio; poupar um cliente honesto por dia já conquista a cidade.
+- O jogador nunca vê o número. Ele percebe pelo jornal (dias 2 e 3), pela saudação dos clientes sorteados e pela linha "Opinião pública" na avaliação final.
+- Honestos e golpistas usam as mesmas falas de humor, para não darem pista. Clientes de história mantêm o próprio roteiro.
+- `SAVE_VERSION` passou a 2: partidas salvas antes disso são descartadas.

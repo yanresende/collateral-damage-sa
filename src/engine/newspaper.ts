@@ -1,4 +1,4 @@
-import { briefings, economy, fixedCases } from '../data'
+import { briefings, economy, fixedCases, moraleConfig } from '../data'
 import type {
   CaseResult,
   Claimant,
@@ -6,6 +6,7 @@ import type {
   DayReport,
   GameDay,
   NewsStory,
+  PublicMood,
 } from '../types/game'
 
 export interface PrintedStory extends NewsStory {
@@ -28,14 +29,25 @@ function getConsequences(results: CaseResult[]): PrintedStory[] {
   )
 }
 
-export function getDayEdition(day: GameDay, previousResults: CaseResult[]): PrintedStory[] {
-  return [...getConsequences(previousResults), ...getDayBriefing(day).stories]
+export function getDayEdition(
+  day: GameDay,
+  previousResults: CaseResult[],
+  mood: PublicMood = 'neutral',
+): PrintedStory[] {
+  const aboutInspector =
+    mood === 'neutral' ? undefined : moraleConfig.stories.find((story) => story.day === day)?.[mood]
+  return [
+    ...getConsequences(previousResults),
+    ...(aboutInspector ? [aboutInspector] : []),
+    ...getDayBriefing(day).stories,
+  ]
 }
 
 /** Printed the morning after the last day. */
 export function getFinalEdition(
   previousResults: CaseResult[],
   reports: DayReport[],
+  mood: PublicMood,
 ): PrintedStory[] {
   const { homeInsured, homeUninsured } = briefings.epilogue
   const isHomeInsured = economy.expenses
@@ -43,5 +55,9 @@ export function getFinalEdition(
     .every(({ id }) =>
       reports.some(({ paidExpenses }) => paidExpenses.some((paid) => paid.id === id)),
     )
-  return [...getConsequences(previousResults), isHomeInsured ? homeInsured : homeUninsured]
+  return [
+    ...getConsequences(previousResults),
+    moraleConfig.epilogue[mood],
+    isHomeInsured ? homeInsured : homeUninsured,
+  ]
 }

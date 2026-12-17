@@ -173,7 +173,7 @@ describe('newspaper', () => {
 
   it('ends with the state of the home insurance', () => {
     const ending = (skipped: string[]) =>
-      getFinalEdition([], [buildDayReport(3, [], 100, skipped)]).at(-1)?.body
+      getFinalEdition([], [buildDayReport(3, [], 100, skipped)], 'neutral').at(-1)?.body
     expect(ending([])).toBe(briefings.epilogue.homeInsured.body)
     expect(ending(['home-insurance'])).toBe(briefings.epilogue.homeUninsured.body)
   })
