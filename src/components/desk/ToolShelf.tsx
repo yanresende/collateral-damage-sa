@@ -1,10 +1,8 @@
-import { useRef, type PointerEvent } from 'react'
 import { getDayConfig } from '../../engine/economy'
-import { selectCurrentCase, selectIsCurrentCaseDecided, useGameStore } from '../../store/gameStore'
+import { useGameStore } from '../../store/gameStore'
 import type { ToolId } from '../../types/game'
 import { box, getPiece, getSpriteUrl, pieceBox, px, type OfficePieceId } from '../office'
-import { OfficeSprite, OfficeText, PieceArt } from '../OfficeSprite'
-import { PhotoScene } from '../tools/PhotoScene'
+import { OfficeSprite, PieceArt } from '../OfficeSprite'
 
 /** Tools the player opens and closes. The other ones arrive with the client. */
 export type ToggleToolId = Extract<ToolId, 'magnifier' | 'manual' | 'catalog' | 'map'>
@@ -44,11 +42,8 @@ function ToolGlow({ isOn }: { isOn: boolean }) {
   )
 }
 
-/** Calls the next client once the current one has been stamped. */
-function IntercomButton() {
-  const isReady = useGameStore(
-    (state) => state.phase === 'shift' && selectIsCurrentCaseDecided(state),
-  )
+/** Calls the next client once the current one has their papers back. */
+function IntercomButton({ isReady }: { isReady: boolean }) {
   const isLastClient = useGameStore((state) => state.caseIndex + 1 >= state.cases.length)
   const callNextClient = useGameStore((state) => state.callNextClient)
   const readyLabel = isLastClient ? 'Encerrar' : 'Próximo'
@@ -70,122 +65,21 @@ function IntercomButton() {
   )
 }
 
-/** Window pixels the pointer moves before a press becomes a pull. */
-const PULL_DISTANCE = 4
-
-/** Where the client's papers arrive. Pull the Polaroid out, or click to open and close it. */
-function DocumentTray({ isPhotoOpen, isTrayLit, onTogglePhoto, onPullPhoto }: PhotoProps) {
-  /** Where the photo was pressed, until it is pulled or released. */
-  const press = useRef<{ x: number; y: number } | null>(null)
-  const pullGesture = {
-    onPointerDown: ({ clientX, clientY, button, pointerId, currentTarget }: PointerEvent) => {
-      if (button !== 0 || isPhotoOpen) return
-      press.current = { x: clientX, y: clientY }
-      // A quick pull leaves the small photo before the first move event.
-      currentTarget.setPointerCapture(pointerId)
-    },
-    onPointerMove: ({ clientX, clientY, pointerId, currentTarget, nativeEvent }: PointerEvent) => {
-      const start = press.current
-      if (!start || Math.hypot(clientX - start.x, clientY - start.y) < PULL_DISTANCE) return
-      press.current = null
-      // Otherwise the release would count as a click on the tray.
-      currentTarget.releasePointerCapture(pointerId)
-      onPullPhoto(nativeEvent)
-    },
-    onPointerUp: () => {
-      press.current = null
-    },
-    onPointerCancel: () => {
-      press.current = null
-    },
-  }
-  const claimCase = useGameStore(selectCurrentCase)
-  const textX = claimCase?.polaroid ? 200 : 129
-
-  return (
-    <>
-      <OfficeSprite id="balcao_documentos" />
-      {isTrayLit && <OfficeSprite id="brilho_balcao" />}
-      <div className="absolute z-[31] text-center">
-        <OfficeText
-          x={textX}
-          y={552}
-          width={150}
-          size={28}
-          font="display"
-          color="#e8dcb8"
-        >
-          DOCUMENTOS
-        </OfficeText>
-        <OfficeText x={textX} y={582} width={150} size={24} color="#c8bc98">
-          do cliente
-        </OfficeText>
-      </div>
-      {claimCase?.polaroid && (
-        <button
-          type="button"
-          aria-label="Foto do cliente"
-          aria-pressed={isPhotoOpen}
-          data-sound="none"
-          onClick={onTogglePhoto}
-          {...pullGesture}
-          className="touch-none hover:brightness-110"
-          style={pieceBox('polaroid_miniatura')}
-        >
-          {/* While the photo is on the desk, its empty place takes it back. */}
-          {!isPhotoOpen && (
-            <>
-              <PieceArt file={getPiece('polaroid_miniatura').file} />
-              {/* The sprite shows one fixed photo; this covers it with the client's own. */}
-              <PhotoSceneThumbnail />
-            </>
-          )}
-        </button>
-      )}
-    </>
-  )
-}
-
-function PhotoSceneThumbnail() {
-  const claimCase = useGameStore(selectCurrentCase)
-  if (!claimCase?.polaroid) return null
-  return (
-    <span
-      className="absolute origin-top-left rotate-[5.6deg]"
-      style={{ left: px(20), top: px(7), width: px(98), height: px(98) }}
-    >
-      <PhotoScene
-        polaroid={claimCase.polaroid}
-        claimedSuperId={claimCase.form.claimedSuperId}
-        className="size-full"
-      />
-    </span>
-  )
-}
-
-interface PhotoProps {
-  isPhotoOpen: boolean
-  /** Set while the photo is held over the tray. */
-  isTrayLit: boolean
-  onTogglePhoto: () => void
-  onPullPhoto: (event: globalThis.PointerEvent) => void
-}
-
-interface ToolShelfProps extends PhotoProps {
+interface ToolShelfProps {
   openTools: ToggleToolId[]
   onToggle: (tool: ToggleToolId) => void
+  canCallNext: boolean
 }
 
 /** Fixed items on the left of the desk. */
-export function ToolShelf({ openTools, onToggle, ...photo }: ToolShelfProps) {
+export function ToolShelf({ openTools, onToggle, canCallNext }: ToolShelfProps) {
   const day = useGameStore((state) => state.day)
   const { tools } = getDayConfig(day)
 
   return (
     <>
-      <DocumentTray {...photo} />
       <OfficeSprite id="painel_ferramentas" />
-      <IntercomButton />
+      <IntercomButton isReady={canCallNext} />
       <div style={pieceBox('ferramenta_cafe')}>
         <PieceArt file={getPiece('ferramenta_cafe').file} />
         <ToolLabel>Café</ToolLabel>

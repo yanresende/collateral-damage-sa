@@ -106,6 +106,7 @@ async function isOnMap(page: Page, form: Awaited<ReturnType<typeof readForm>>) {
 
 /** Rules on the current client using only the papers on the desk, like a player would. */
 export async function inspectClient(page: Page, day: number): Promise<Ruling> {
+  await ensureOpen(page, 'Formulário do cliente')
   const form = await readForm(page)
 
   if (day >= 2) {
@@ -154,7 +155,13 @@ export async function stampForm(page: Page, { stamp, clause }: Ruling) {
   await expect(page.getByRole('paragraph').filter({ hasText: imprint }).last()).toBeVisible()
 }
 
+/** Gives the papers back, which is what lets the next client in. */
 export async function callNext(page: Page) {
+  await expect(page.getByRole('button', { name: 'Interfone' })).toBeDisabled()
+  if (await page.getByRole('button', { name: 'Foto do cliente' }).count()) {
+    await ensureClosed(page, 'Foto do cliente')
+  }
+  await ensureClosed(page, 'Formulário do cliente')
   await page.getByRole('button', { name: /^(Próximo|Encerrar)$/ }).click()
 }
 
@@ -172,6 +179,7 @@ export async function playDay(page: Page, { day, override }: DayOptions): Promis
   const clientCount = day === 1 ? 4 : 5
   for (let client = 1; client <= clientCount; client++) {
     const claimant = await page.getByRole('region', { name: 'Diálogo' }).getByRole('heading').innerText()
+    await ensureOpen(page, 'Formulário do cliente')
     await expect(getForm(page)).toContainText(claimant)
 
     const ruling = await inspectClient(page, day)

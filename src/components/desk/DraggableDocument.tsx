@@ -11,9 +11,6 @@ import { playSound } from '../../audio/sounds'
 import { box } from '../office'
 import { useDragClickGuard } from './useDragClickGuard'
 
-/** Small photo over large photo, in the art pack. */
-const SMALL_SCALE = 1 / 3
-
 interface DraggableDocumentProps {
   /** Where the paper lands, in design pixels. */
   x: number
@@ -23,8 +20,8 @@ interface DraggableDocumentProps {
   onGrab: () => void
   /** The pointer press that pulled the paper out of the tray: it appears already in the hand. */
   grabbedBy?: PointerEvent | null
-  /** Held at the size it has in the tray. */
-  isSmall?: boolean
+  /** Less than 1 to hold it at the size it has in the tray. */
+  scale?: number
   /** Called while dragging, with the pointer in window coordinates. */
   onMove?: (pointerX: number) => void
   /** Called on release; the returned distance, in window pixels, slides the paper sideways. */
@@ -41,7 +38,7 @@ export function DraggableDocument({
   zIndex,
   onGrab,
   grabbedBy = null,
-  isSmall = false,
+  scale = 1,
   onMove,
   onRelease,
   ref,
@@ -110,7 +107,7 @@ export function DraggableDocument({
         <div
           ref={shrinkRef}
           className="transition-transform duration-100"
-          style={{ transform: isSmall ? `scale(${SMALL_SCALE})` : undefined }}
+          style={{ transform: scale === 1 ? undefined : `scale(${scale})` }}
         >
           {children}
         </div>

@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { closeDay, playDay, startGame } from './inspector.ts'
+import { closeDay, inspectClient, playDay, stampForm, startGame } from './inspector.ts'
 
 const paper = (page: Page, text: string) => page.getByRole('article').filter({ hasText: text })
 
@@ -20,6 +20,7 @@ async function drag(page: Page, from: Locator, to: { x: number; y: number }, at 
 test('a paper carries its text, and never leaves the desk', async ({ page }) => {
   await startGame(page, 0.42)
   await page.getByRole('button', { name: 'ABRIR GUICHÊ' }).click()
+  await page.getByRole('button', { name: 'Formulário do cliente' }).click()
   const form = paper(page, 'FORMULÁRIO DE SINISTRO')
   const title = form.getByRole('heading')
   await form.click({ trial: true })
@@ -34,10 +35,13 @@ test('a paper carries its text, and never leaves the desk', async ({ page }) => 
   expect(titleAfter.x - formAfter.x).toBeCloseTo(titleBefore.x - formBefore.x, 0)
   expect(titleAfter.y - formAfter.y).toBeCloseTo(titleBefore.y - formBefore.y, 0)
 
-  await drag(page, form, { x: 5, y: 5 }, 0.3)
+  // Out of the way of the manual.
+  await page.getByRole('button', { name: 'Formulário do cliente' }).click()
+  const manual = paper(page, 'Manual de Cláusulas')
+  await drag(page, manual, { x: 5, y: 5 }, 0.3)
   await page.mouse.up()
   // 408 and 447 of the 1920x1080 design.
-  const corner = await boxOf(form)
+  const corner = await boxOf(manual)
   expect(corner.x).toBeCloseTo(272, 0)
   expect(corner.y).toBeCloseTo(298, 0)
 })
@@ -51,6 +55,8 @@ test('the photo is pulled from the tray and put back', async ({ page }) => {
   const photo = paper(page, 'Polaroid')
   await expect(photo).toBeHidden()
 
+  // Waits for the papers to slide into the tray.
+  await tray.click({ trial: true })
   // One gesture: the photo follows the pointer as soon as it leaves the tray.
   await drag(page, tray, { x: 800, y: 480 })
   await expect(photo).toBeVisible()
@@ -79,6 +85,8 @@ test('a denial can be cancelled, and a stamp dropped off the form does nothing',
   const target = page.getByRole('button', { name: 'Carimbar o formulário' })
 
   await tab.click()
+  await expect(denied).toBeDisabled()
+  await page.getByRole('button', { name: 'Formulário do cliente' }).click()
   await drag(page, denied, { x: 1000, y: 650 })
   await expect(target).toBeVisible()
   await page.mouse.up()
@@ -147,4 +155,38 @@ test('the magnifier follows the pointer over the photo, and only there', async (
 
   await page.mouse.move(x + width + 200, y + 300)
   await expect(lens).toBeHidden()
+})
+
+test('the form is pulled from the tray, stamped, and given back before the next client', async ({
+  page,
+}) => {
+  await startGame(page, 0.42)
+  await page.getByRole('button', { name: 'ABRIR GUICHÊ' }).click()
+  const tray = page.getByRole('button', { name: 'Formulário do cliente' })
+  const form = paper(page, 'FORMULÁRIO DE SINISTRO')
+  const name = page.getByRole('region', { name: 'Diálogo' }).getByRole('heading')
+  const firstName = await name.innerText()
+  await expect(form).toBeHidden()
+
+  await tray.click({ trial: true })
+  await drag(page, tray, { x: 600, y: 480 })
+  await page.mouse.up()
+  await expect(form).toContainText(firstName)
+
+  // Giving it back with no stamp sends nobody away.
+  await drag(page, form, { x: 130, y: 400 }, 0.8)
+  await page.mouse.up()
+  await expect(form).toBeHidden()
+  await expect(page.getByRole('button', { name: 'Interfone' })).toBeDisabled()
+
+  await stampForm(page, await inspectClient(page, 1))
+  await expect(page.getByText('DEVOLVA')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Interfone' })).toBeDisabled()
+  await drag(page, form, { x: 130, y: 400 }, 0.8)
+  await page.mouse.up()
+  await expect(form).toBeHidden()
+
+  await page.getByRole('button', { name: 'Próximo' }).click()
+  await expect(name).not.toHaveText(firstName)
+  await expect(tray).toHaveAttribute('aria-pressed', 'false')
 })

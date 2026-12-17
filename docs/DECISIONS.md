@@ -217,3 +217,12 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - **Fila:** uma pessoa por cliente que ainda não foi chamado. Quem é chamado entra pela porta e os outros andam.
 - **Polícia:** só vem quando FRAUDE era o veredito certo, e vai embora com o próximo cliente.
 - **Herói:** passa uma vez por dia, durante o segundo cliente, e derruba a placa, que fica no chão até o fim do dia. Por isso a placa aparece em pé desde o começo, embora o pacote a marque como invisível no início.
+
+## D-029 — Entrega e devolução dos documentos (2026-12-16)
+
+**Decisão:** pedido do autor. Todos os papéis do cliente chegam em miniatura na bandeja, o jogador os leva para a mesa e, depois de carimbar, os devolve. Estende D-024, que só tratava da foto.
+
+- Arrastar e clicar funcionam nos dois sentidos, para o formulário e para a foto.
+- Com o formulário carimbado e nada do cliente na mesa, ele recolhe os papéis e só então o interfone libera o próximo. Enquanto falta algo, a bandeja pisca e mostra DEVOLVA.
+- Devolver sem carimbar não dispensa o cliente. Os carimbos só funcionam com o formulário na mesa.
+- A miniatura do formulário nunca mostra assinatura, para não dar pista falsa.

@@ -9,7 +9,7 @@ Usage: python scripts/prepare_office_sprites.py   (needs Pillow)
 import json
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 PACKAGE = ROOT / "tela" / "collateral-damage-pecas"
@@ -106,6 +106,25 @@ def write_empty_map():
     clean.save(SPRITES / "papeis" / "mapa_vazio.png")
 
 
+def write_form_thumbnail():
+    """The claim form as it looks in the tray. It shows no signature, since some forms have none."""
+    paper, edge, ink, text = "#e8dcb8", "#d1c19c", "#2e261c", "#9a8a68"
+    form = Image.new("RGBA", (48, 48))
+    draw = ImageDraw.Draw(form)
+    draw.rectangle((2, 2, 47, 47), fill=(0, 0, 0, 110))
+    draw.rectangle((0, 0, 45, 45), fill=paper)
+    draw.rectangle((44, 0, 45, 45), fill=edge)
+    draw.rectangle((0, 44, 45, 45), fill=edge)
+    draw.rectangle((4, 4, 30, 6), fill=ink)
+    draw.rectangle((4, 8, 41, 8), fill=ink)
+    for y, left, right in ((12, 18, 12), (17, 20, 10), (22, 33, 0), (27, 24, 0), (32, 36, 0), (35, 30, 0)):
+        draw.rectangle((4, y, 4 + left, y + 1), fill=text)
+        if right:
+            draw.rectangle((28, y, 28 + right, y + 1), fill=text)
+    draw.rectangle((4, 41, 22, 41), fill=ink)
+    form.save(SPRITES / "papeis" / "formulario_miniatura.png")
+
+
 def write_cursor():
     """CSS cursors are not scaled by the page, so the hand is enlarged here."""
     hand = Image.open(SPRITES / "estados" / "cursor_mao.png").convert("RGBA")
@@ -120,3 +139,4 @@ if __name__ == "__main__":
     write_empty_manual()
     write_empty_catalog()
     write_empty_map()
+    write_form_thumbnail()

@@ -11,13 +11,14 @@ import { MapDocument } from '../tools/MapDocument'
 import { PolaroidDocument } from '../tools/PolaroidDocument'
 import { ClaimFormDocument } from './ClaimFormDocument'
 import { ClausePicker } from './ClausePicker'
+import { DocumentTray, type ClientPaperId } from './DocumentTray'
 import { DraggableDocument } from './DraggableDocument'
 import { ErrorNotice } from './ErrorNotice'
 import { StampDock, type Point } from './StampDock'
 import { StampImprint } from './StampImprint'
 import { ToolShelf, type ToggleToolId } from './ToolShelf'
 
-type DocumentId = 'form' | 'polaroid' | 'manual' | 'catalog' | 'map' | 'notice'
+type DocumentId = ClientPaperId | 'manual' | 'catalog' | 'map' | 'notice'
 
 /** Where the current form was stamped. A denial waits here until a clause is cited. */
 interface StampMark {
@@ -25,6 +26,9 @@ interface StampMark {
   x: number
   y: number
 }
+
+/** Size of each paper in the tray, over its size on the desk. */
+const TRAY_SCALES: Record<ClientPaperId, number> = { form: 0.235, polaroid: 1 / 3 }
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 
@@ -38,22 +42,25 @@ export function Desk() {
   const decide = useGameStore((state) => state.decide)
 
   const boundsRef = useRef<HTMLDivElement>(null)
-  const photoBoundsRef = useRef<HTMLDivElement>(null)
+  const clientBoundsRef = useRef<HTMLDivElement>(null)
   const formRef = useRef<HTMLDivElement>(null)
   /** Back to front. Papers add themselves when they land on the desk. */
   const [stack, setStack] = useState<DocumentId[]>([])
   const [openTools, setOpenTools] = useState<ToggleToolId[]>(['manual'])
   const [armed, setArmed] = useState<Verdict | null>(null)
   const [isDrawerOpen, setIsDrawerOpen] = useState(false)
-  /** The photo starts in the tray, and goes back there with each client. */
-  const [openPhotoId, setOpenPhotoId] = useState<string | null>(null)
-  const [photoPull, setPhotoPull] = useState<PointerEvent | null>(null)
-  const [isTrayLit, setIsTrayLit] = useState(false)
+  /** Papers taken from the tray. Each client's own start there. */
+  const [taken, setTaken] = useState<{ caseId: string; papers: ClientPaperId[] } | null>(null)
+  const [pull, setPull] = useState<{ paper: ClientPaperId; event: PointerEvent } | null>(null)
+  /** The paper held over the tray. */
+  const [overTray, setOverTray] = useState<ClientPaperId | null>(null)
   /** The stamp being dragged. */
   const [held, setHeld] = useState<Verdict | null>(null)
   const [lastMark, setLastMark] = useState<StampMark | null>(null)
 
-  const isPhotoOpen = claimCase !== null && openPhotoId === claimCase.id
+  const onDesk = claimCase && taken?.caseId === claimCase.id ? taken.papers : []
+  const isFormOnDesk = onDesk.includes('form')
+  const isReturned = result !== null && onDesk.length === 0
   const mark = lastMark?.caseId === claimCase?.id ? lastMark : null
   const activeStamp = held ?? armed
   const isCitingClause = mark !== null && result === null
@@ -74,14 +81,35 @@ export function Desk() {
       current.includes(tool) ? current.filter((other) => other !== tool) : [...current, tool],
     )
 
-  const setPhoto = (isOpen: boolean, pull: PointerEvent | null = null) => {
-    setPhotoPull(pull)
-    setIsTrayLit(false)
-    setOpenPhotoId(isOpen && claimCase ? claimCase.id : null)
+  const takePaper = (paper: ClientPaperId, event: PointerEvent | null = null) => {
+    if (!claimCase) return
+    setPull(event && { paper, event })
+    setTaken({ caseId: claimCase.id, papers: [...onDesk.filter((other) => other !== paper), paper] })
+  }
+
+  const putBack = (paper: ClientPaperId) => {
+    if (!claimCase) return
+    setOverTray(null)
+    setTaken({ caseId: claimCase.id, papers: onDesk.filter((other) => other !== paper) })
+    playSound('paper')
   }
 
   /** Left edge of the desk in window pixels; the tray and the tools are before it. */
   const getDeskLeft = () => boundsRef.current?.getBoundingClientRect().left ?? 0
+
+  /** A client's paper, which can also be dropped back in the tray. */
+  const clientPaperProps = (id: ClientPaperId, piece: OfficePieceId) => ({
+    ...documentProps(id, piece),
+    boundsRef: clientBoundsRef,
+    grabbedBy: pull?.paper === id ? pull.event : null,
+    scale: overTray === id ? TRAY_SCALES[id] : 1,
+    onMove: (pointerX: number) => setOverTray(pointerX < getDeskLeft() ? id : null),
+    onRelease: (pointerX: number, paper: DOMRect) => {
+      if (pointerX >= getDeskLeft()) return Math.max(0, getDeskLeft() - paper.left)
+      putBack(id)
+      return 0
+    },
+  })
 
   /** Stamps the form if `point` (window coordinates) is over it; null means its center. */
   const stampAt = (verdict: Verdict, point: Point | null) => {
@@ -105,10 +133,16 @@ export function Desk() {
       <ToolShelf
         openTools={openTools}
         onToggle={toggleTool}
-        isPhotoOpen={isPhotoOpen}
-        isTrayLit={isTrayLit}
-        onTogglePhoto={() => setPhoto(!isPhotoOpen)}
-        onPullPhoto={(event) => setPhoto(true, event)}
+        canCallNext={isReturned}
+      />
+      <DocumentTray
+        claimCase={claimCase}
+        verdict={result?.decision.verdict ?? null}
+        onDesk={onDesk}
+        isReturned={isReturned}
+        isLit={overTray !== null}
+        onToggle={(paper) => (onDesk.includes(paper) ? putBack(paper) : takePaper(paper))}
+        onPull={takePaper}
       />
 
       {/* The papers pile up among themselves, below the stamps. */}
@@ -119,14 +153,14 @@ export function Desk() {
       >
         {/* Papers may hang off the desk edges, but never far enough to get lost. */}
         <div ref={boundsRef} style={box(408, 447, 1800, 1020)} />
-        {/* The photo may also go back to the tray. */}
-        <div ref={photoBoundsRef} style={box(-210, 447, 2418, 1020)} />
+        {/* The client's papers also reach the tray, held by any corner. */}
+        <div ref={clientBoundsRef} style={box(-600, 447, 2808, 1020)} />
 
-        {claimCase && (
+        {claimCase && isFormOnDesk && (
           <DraggableDocument
             key={claimCase.id}
             ref={formRef}
-            {...documentProps('form', 'formulario')}
+            {...clientPaperProps('form', 'formulario')}
           >
             <ClaimFormDocument claimCase={claimCase} />
             {mark && result && (
@@ -179,20 +213,10 @@ export function Desk() {
             <MapDocument />
           </DraggableDocument>
         )}
-        {claimCase?.polaroid && isPhotoOpen && (
+        {claimCase?.polaroid && onDesk.includes('polaroid') && (
           <DraggableDocument
             key={`polaroid-${claimCase.id}`}
-            {...documentProps('polaroid', 'polaroid')}
-            boundsRef={photoBoundsRef}
-            grabbedBy={photoPull}
-            isSmall={isTrayLit}
-            onMove={(pointerX) => setIsTrayLit(pointerX < getDeskLeft())}
-            onRelease={(pointerX, paper) => {
-              if (pointerX >= getDeskLeft()) return Math.max(0, getDeskLeft() - paper.left)
-              setPhoto(false)
-              playSound('paper')
-              return 0
-            }}
+            {...clientPaperProps('polaroid', 'polaroid')}
           >
             <PolaroidDocument
               polaroid={claimCase.polaroid}
@@ -236,7 +260,7 @@ export function Desk() {
       {isDrawerOpen && (
         <StampDock
           active={activeStamp}
-          isDisabled={!claimCase || mark !== null}
+          isDisabled={!isFormOnDesk || mark !== null}
           onArm={setArmed}
           onHold={setHeld}
           onDrop={stampAt}
