@@ -60,3 +60,4 @@
 - **2026-12-16 (Claude Code):** retratos próprios dos 16 clientes que usavam rosto montado por código. 37 testes de unidade, 17 E2E e `npm run build` sem erros.
 - **2026-12-16 (Claude Code):** salvamento automático da partida, com CONTINUAR no menu e SAIR PARA O MENU na pausa. 41 testes de unidade, 19 E2E e `npm run build` sem erros.
 - **2026-12-17 (Claude Code):** Moral Pública: muda manchetes, falas dos clientes sorteados e final. 48 testes de unidade, 19 E2E e `npm run build` sem erros.
+- **2026-12-17 (Claude Code):** dias 4 e 5: Origem de Vilão, 3 supers, 8 clientes desenhados, cláusula 5-A e transporte. 53 testes de unidade, 19 E2E e `npm run build` sem erros.

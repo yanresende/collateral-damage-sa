@@ -1,4 +1,4 @@
-import { caseTemplates, days, fixedCases, supers } from '../data'
+import { caseTemplates, days, fixedCases } from '../data'
 import type {
   ClaimCase,
   Claimant,
@@ -13,6 +13,7 @@ import type {
   ProceduralKind,
   PublicMood,
   RuleCondition,
+  StoryVerdicts,
   Super,
   Verdict,
 } from '../types/game'
@@ -20,6 +21,7 @@ import { getDayConfig } from './economy'
 import { applyMoodToQueue } from './morale'
 import { createRng, pick, randomInt, shuffle, type Rng } from './rng'
 import { findViolatedRules, getActiveRules, getExpectedVerdict } from './rules'
+import { getKnownSupers, isMet } from './story'
 
 const AMOUNT_STEP = 50
 const MAX_OVER_LIMIT_STEPS = 160
@@ -42,12 +44,17 @@ function isExclusionKind(kind: ProceduralKind): boolean {
   return kind === 'excluded_damage' || kind === 'excluded_type_covered'
 }
 
-/** Keeps each case about one problem: only exclusion kinds use the excluded damage type. */
-function pickClaimedSuper(rng: Rng, kind: ProceduralKind, day: GameDay): Super {
+/** Keeps each case about one problem: only the kinds made for an exclusion use what it excludes. */
+function pickClaimedSuper(rng: Rng, kind: ProceduralKind, day: GameDay, supers: Super[]): Super {
   const excludedType = findCondition(day, 'damage_exclusion')?.damageType
+  const excludedTeam = findCondition(day, 'affiliation_exclusion')?.affiliation
   return pick(
     rng,
-    supers.filter(({ damageType }) => (damageType === excludedType) === isExclusionKind(kind)),
+    supers.filter(
+      ({ damageType, affiliation }) =>
+        (damageType === excludedType) === isExclusionKind(kind) &&
+        (affiliation === excludedTeam) === (kind === 'terrorism'),
+    ),
   )
 }
 
@@ -168,14 +175,15 @@ interface ProceduralCaseInput {
   claimant: Claimant
   subject: ClaimSubject
   config: DayConfig
+  supers: Super[]
 }
 
 export function generateProceduralCase(
   rng: Rng,
-  { id, kind, claimant, subject, config }: ProceduralCaseInput,
+  { id, kind, claimant, subject, config, supers }: ProceduralCaseInput,
 ): ClaimCase {
   const { day, date, tools, stamps } = config
-  const claimedSuper = pickClaimedSuper(rng, kind, day)
+  const claimedSuper = pickClaimedSuper(rng, kind, day, supers)
 
   let actualSuper: Super | null = claimedSuper
   if (kind === 'forged_evidence') actualSuper = null
@@ -235,11 +243,35 @@ export function generateProceduralCase(
   }
 }
 
-/** Builds the day's queue: procedural clients in random order plus the fixed case. */
+export interface RunHistory {
+  mood?: PublicMood
+  verdicts?: StoryVerdicts
+}
+
+/** Lets a fixed client tip the player off about a swindler still in line. */
+function nameSwindler(claimCase: ClaimCase, behind: ClaimCase[]): ClaimCase {
+  if (!claimCase.dialogue.statements.some((line) => line.includes('{swindler}'))) return claimCase
+  const swindler = behind.find(
+    ({ requires, expectedVerdict }) => !requires && expectedVerdict === 'fraud',
+  )
+  if (!swindler) return claimCase
+  const { dialogue } = claimCase
+  return {
+    ...claimCase,
+    dialogue: {
+      ...dialogue,
+      statements: dialogue.statements.map((line) =>
+        line.replace('{swindler}', swindler.claimant.name),
+      ),
+    },
+  }
+}
+
+/** Builds the day's queue: procedural clients in random order plus the fixed cases. */
 export function generateDayCases(
   day: GameDay,
   seed: number,
-  mood: PublicMood = 'neutral',
+  { mood = 'neutral', verdicts = {} }: RunHistory = {},
 ): ClaimCase[] {
   const config = getDayConfig(day)
 
@@ -249,6 +281,7 @@ export function generateDayCases(
     .reduce((total, { proceduralSlots }) => total + proceduralSlots.length, 0)
   const claimants = shuffle(createRng(seed), caseTemplates.claimants).slice(claimantOffset)
 
+  const supers = getKnownSupers(day, verdicts)
   const rng = createRng(seed + day)
   const subjects = shuffle(rng, caseTemplates.subjects)
   const queue = shuffle(rng, config.proceduralSlots).map((kinds, index) =>
@@ -258,10 +291,15 @@ export function generateDayCases(
       claimant: claimants[index],
       subject: subjects[index],
       config,
+      supers,
     }),
   )
 
   const drawnIds = queue.map(({ id }) => id)
-  queue.splice(config.fixedCasePosition, 0, ...fixedCases.filter((fixed) => fixed.day === day))
-  return applyMoodToQueue(queue, drawnIds, mood, seed + day)
+  const visits = fixedCases.filter((fixed) => fixed.day === day && isMet(fixed.requires, verdicts))
+  visits.forEach((fixed, index) => queue.splice(config.fixedCasePositions[index], 0, fixed))
+  const named = queue.map((claimCase, index) =>
+    drawnIds.includes(claimCase.id) ? claimCase : nameSwindler(claimCase, queue.slice(index + 1)),
+  )
+  return applyMoodToQueue(named, drawnIds, mood, seed + day)
 }

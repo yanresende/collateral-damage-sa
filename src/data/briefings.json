@@ -42,6 +42,67 @@
         "A diretoria aprovou a Seção 4-B. Laser barato agora é desgaste urbano. Não discuta, aplique.",
         "O Mapa de Incidentes está na sua mesa. Se o mapa não confirma, o cliente está mentindo."
       ]
+    },
+    {
+      "day": 4,
+      "stories": [
+        {
+          "headline": "VULTO COM FAROL NO ROSTO ATACA CAIXA ELETRÔNICO",
+          "body": "Não levou dinheiro. Deixou a palavra NEGADO soldada na tela. Na mesma noite, uma batalha derrubou a Ponte do Cais.",
+          "requires": {
+            "caseId": "day3-frankie-reyes",
+            "verdicts": [
+              "denied",
+              "fraud"
+            ]
+          }
+        },
+        {
+          "headline": "PONTE DO CAIS CAI EM BATALHA",
+          "body": "Mecha-Doom e Titã de Ferro dividiram a culpa e as fotos. Sem a ponte, a passagem de ônibus disparou.",
+          "requires": {
+            "caseId": "day3-frankie-reyes",
+            "verdicts": [
+              "approved"
+            ]
+          }
+        }
+      ],
+      "memo": [
+        "Criamos a cláusula de terrorismo. Ataque do Sindicato da Fissura não é sinistro, é política.",
+        "A Ponte do Cais caiu. O transporte agora custa $20 por dia. Sai do seu bolso, não do nosso.",
+        "O Titã de Ferro entrou no Catálogo."
+      ]
+    },
+    {
+      "day": 5,
+      "stories": [
+        {
+          "headline": "\"O COBRADOR\" ASSUME ATAQUES E MIRA GUICHÊ",
+          "body": "O vilão anota seus alvos em formulários de sinistro. A polícia procura um ex-segurado. A lista é longa.",
+          "requires": {
+            "caseId": "day3-frankie-reyes",
+            "verdicts": [
+              "denied",
+              "fraud"
+            ]
+          }
+        },
+        {
+          "headline": "FOGO AZUL CONSOME DEPÓSITO NO CAIS",
+          "body": "Bombeiros culpam o Piro-Maníaco, que deixou bilhete e fósforos. O depósito tinha seguro. Por enquanto.",
+          "requires": {
+            "caseId": "day3-frankie-reyes",
+            "verdicts": [
+              "approved"
+            ]
+          }
+        }
+      ],
+      "memo": [
+        "Alguém importante passa hoje pelo seu guichê. Use o bom senso. O meu, de preferência.",
+        "O Catálogo tem vilão novo. Leia antes de abrir."
+      ]
     }
   ],
   "epilogue": {

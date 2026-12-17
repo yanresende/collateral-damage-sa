@@ -24,11 +24,12 @@ export function ClosingScreen() {
   const day = useGameStore((state) => state.day)
   const results = useGameStore((state) => state.results)
   const balance = useGameStore((state) => state.balance)
+  const verdicts = useGameStore((state) => state.storyVerdicts)
   const closeDay = useGameStore((state) => state.closeDay)
   const [skippedIds, setSkippedIds] = useState<string[]>([])
 
-  const report = buildDayReport(day, results, balance, skippedIds)
-  const dueExpenses = getDueExpenses(day)
+  const report = buildDayReport(day, results, balance, skippedIds, verdicts)
+  const dueExpenses = getDueExpenses(day, verdicts)
   const upcoming = getUpcomingExpenses(day)
   const isBroke = report.balanceAfter < 0
 

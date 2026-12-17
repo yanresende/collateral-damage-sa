@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test'
+import days from '../src/data/days.json' with { type: 'json' }
 import caseTemplates from '../src/data/caseTemplates.json' with { type: 'json' }
 import fixedCases from '../src/data/fixedCases.json' with { type: 'json' }
 import heroes from '../src/data/heroes.json' with { type: 'json' }
@@ -120,6 +121,11 @@ export async function inspectClient(page: Page, day: number): Promise<Ruling> {
   if (day >= 3 && form.superName === 'Capitão Cometa' && form.amount < 15_000) {
     return { stamp: 'NEGADO', clause: '4-B' }
   }
+  // The team comes from the content files, like the meaning of the photo details.
+  const isSyndicate = heroes.some(
+    ({ name, affiliation }) => name === form.superName && affiliation === 'syndicate',
+  )
+  if (day >= 4 && isSyndicate) return { stamp: 'NEGADO', clause: '5-A' }
   return { stamp: 'APROVADO' }
 }
 
@@ -176,7 +182,8 @@ export async function playDay(page: Page, { day, override }: DayOptions): Promis
   await page.getByRole('button', { name: 'ABRIR GUICHÊ' }).click()
 
   let errors = 0
-  const clientCount = day === 1 ? 4 : 5
+  const { fixedCasePositions, proceduralSlots } = days[day - 1]
+  const clientCount = fixedCasePositions.length + proceduralSlots.length
   for (let client = 1; client <= clientCount; client++) {
     const claimant = await page.getByRole('region', { name: 'Diálogo' }).getByRole('heading').innerText()
     await ensureOpen(page, 'Formulário do cliente')

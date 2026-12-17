@@ -270,3 +270,17 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - O jogador nunca vê o número. Ele percebe pelo jornal (dias 2 e 3), pela saudação dos clientes sorteados e pela linha "Opinião pública" na avaliação final.
 - Honestos e golpistas usam as mesmas falas de humor, para não darem pista. Clientes de história mantêm o próprio roteiro.
 - `SAVE_VERSION` passou a 2: partidas salvas antes disso são descartadas.
+
+## D-035 — Dias 4 e 5 e a Origem de Vilão (2026-12-17)
+
+**Decisão:** o carimbo dado nos casos fixos decide o que existe nos dias seguintes. A store guarda esses carimbos em `storyVerdicts`, e qualquer conteúdo de `src/data` pode exigir um deles com `requires: { caseId, verdicts }`: caso fixo, super, manchete ou conta. A checagem é `isMet`, em `src/engine/story.ts`.
+
+- **Frankie negado ou acusado:** vira O Cobrador. Dia 4: ataque no jornal e visita da irmã, Norma. Dia 5: o vilão entra no catálogo, ataca clientes e o carro do Sr. Vance, e custa $30 ao perito.
+- **Frankie aprovado:** volta no dia 4 e entrega um golpista que está na fila (`{swindler}` na fala vira o nome dele). No dia 5 quem ataca o Sr. Vance é o Piro-Maníaco.
+- Seu Zé volta no dia 4 com a banca ou com um carrinho, conforme o dia 1. No dia 5 volta o Valdir, ou o primo Valter se o Valdir foi preso. Variantes da mesma visita excluem uma à outra.
+- **Seção 5-A (terrorismo), a partir do dia 4:** dano do Sindicato da Fissura é negado, seja qual for o valor. O Mecha-Doom, único membro, só é declarado em casos `terrorism` a partir daí.
+- O Sr. Vance pede $38.000, acima do limite da 1-B. O manual manda negar. `publicOpinion` no caso troca o efeito comum na moral: pagar o chefe custa 10 pontos, barrá-lo rende 6.
+- Moral (muda D-034): negar o que o manual manda pagar tira 8; negar pelo manual passou de 5 para 4. Assim, seguir o manual à risca continua terminando no meio em 300 partidas simuladas.
+- Dinheiro: transporte de $20 por dia desde o dia 4. Conta causada pela história não é avisada na véspera. Na simulação, o manual à risca termina com cerca de $269, e aprovar todo honesto leva ao despejo em cerca de 3 de cada 4 partidas.
+- O jornal comporta 3 notícias. A da moral só entra se sobrar lugar.
+- `SAVE_VERSION` passou a 3: partidas salvas antes disso são descartadas.

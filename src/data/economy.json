@@ -8,6 +8,15 @@
   "expenses": [
     { "id": "rent", "label": "Aluguel", "amount": 40, "everyDays": 1, "isOptional": false },
     { "id": "food", "label": "Comida", "amount": 20, "everyDays": 1, "isOptional": false },
-    { "id": "home-insurance", "label": "Seu seguro residencial", "amount": 35, "everyDays": 3, "isOptional": true }
+    { "id": "home-insurance", "label": "Seu seguro residencial", "amount": 35, "everyDays": 3, "isOptional": true },
+    { "id": "transport", "label": "Transporte (a ponte caiu)", "amount": 20, "everyDays": 1, "fromDay": 4, "isOptional": false },
+    {
+      "id": "collector-visit",
+      "label": "Sua porta, soldada pelo Cobrador",
+      "amount": 30,
+      "everyDays": 5,
+      "isOptional": false,
+      "requires": { "caseId": "day3-frankie-reyes", "verdicts": ["denied", "fraud"] }
+    }
   ]
 }

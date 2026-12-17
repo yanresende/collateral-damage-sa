@@ -22,8 +22,8 @@ function playDay(choose: (claim: ClaimCase) => Decision) {
 describe('game store', () => {
   beforeEach(() => game().startGame(42))
 
-  it('finishes the 3 days when playing by the manual, creating a villain', () => {
-    for (let day = 1; day <= 3; day++) {
+  it('finishes every day when playing by the manual, creating a villain', () => {
+    for (let day = 1; day <= 5; day++) {
       expect(game()).toMatchObject({ phase: 'briefing', day })
       playDay(byTheManual)
     }
@@ -37,7 +37,8 @@ describe('game store', () => {
     playDay(byTheManual)
     playDay(byTheManual)
     playDay((claim) => (claim.isMoralDilemma ? { verdict: 'approved' } : byTheManual(claim)))
-    expect(game().phase).toBe('finished')
+    expect(game().storyVerdicts['day3-frankie-reyes']).toBe('approved')
+    expect(game().cases[0].id).toBe('day4-frankie-returns')
     expect(game().reports[2]).toMatchObject({ errorCount: 1, fines: 0, isQuotaMet: true })
     expect(game().villainOriginIds).toEqual([])
   })

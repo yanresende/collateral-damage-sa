@@ -36,6 +36,8 @@ export function isRuleViolated(rule: Rule, { form, polaroid, mapRecord }: Inspec
         claimedSuper?.damageType === condition.damageType &&
         form.claimedAmount < condition.belowAmount
       )
+    case 'affiliation_exclusion':
+      return claimedSuper?.affiliation === condition.affiliation
   }
 }
 

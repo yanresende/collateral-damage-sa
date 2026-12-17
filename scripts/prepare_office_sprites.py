@@ -14,6 +14,7 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parent.parent
 PACKAGE = ROOT / "tela" / "collateral-damage-pecas"
 SPRITES = ROOT / "src" / "assets" / "office"
+EXTRA_TAB = "aba_manual_5-A"
 
 
 def write_layout():
@@ -29,10 +30,26 @@ def write_layout():
         }
         for piece in pieces
     }
+    # A sixth clause, beyond the pack: same tab, one place further down.
+    layout[EXTRA_TAB] = {
+        **layout["aba_manual_4-B"],
+        "file": f"papeis/{EXTRA_TAB}.png",
+        "y": 2 * layout["aba_manual_4-B"]["y"] - layout["aba_manual_3-A"]["y"],
+    }
     lines = ",\n".join(f"  {json.dumps(key)}: {json.dumps(value)}" for key, value in layout.items())
     (ROOT / "src" / "data" / "officeLayout.json").write_text(
         f"{{\n{lines}\n}}\n", encoding="utf-8", newline="\n"
     )
+
+
+def write_extra_tab():
+    tab = Image.open(SPRITES / "papeis" / "aba_manual_4-B.png").convert("RGBA")
+    # From blue to purple.
+    for y in range(tab.height):
+        for x in range(tab.width):
+            _, green, blue, alpha = tab.getpixel((x, y))
+            tab.putpixel((x, y), (blue * 4 // 5, green * 3 // 4, blue, alpha))
+    tab.save(SPRITES / "papeis" / f"{EXTRA_TAB}.png")
 
 
 def write_empty_manual():
@@ -136,6 +153,7 @@ def write_cursor():
 if __name__ == "__main__":
     write_cursor()
     write_layout()
+    write_extra_tab()
     write_empty_manual()
     write_empty_catalog()
     write_empty_map()

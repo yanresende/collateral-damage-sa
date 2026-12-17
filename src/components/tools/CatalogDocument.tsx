@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { supers } from '../../data'
+import { getKnownSupers } from '../../engine/story'
 import { useGameStore } from '../../store/gameStore'
 import type { Affiliation, Super } from '../../types/game'
 import { box, getPiece, getSuperPortraitUrl, px } from '../office'
@@ -67,7 +67,8 @@ function CatalogEntry({ entry, y }: { entry: Super; y: number }) {
 
 export function CatalogDocument() {
   const day = useGameStore((state) => state.day)
-  const entries = supers.filter(({ unlockDay }) => unlockDay <= day)
+  const verdicts = useGameStore((state) => state.storyVerdicts)
+  const entries = getKnownSupers(day, verdicts)
   const [page, setPage] = useState(0)
   const { width, height } = getPiece('catalogo_supers')
 

@@ -53,5 +53,6 @@
   "veu_carimbo": {"file": "estados/veu_carimbo.png", "x": 1251, "y": 465, "width": 162, "height": 150, "z": 47},
   "brilho_carimbo": {"file": "estados/brilho_carimbo.png", "x": 1056, "y": 447, "width": 198, "height": 186, "z": 48},
   "lupa_aro": {"file": "estados/lupa_aro.png", "x": 480, "y": 750, "width": 372, "height": 372, "z": 60},
-  "cursor_mao": {"file": "estados/cursor_mao.png", "x": 900, "y": 600, "width": 54, "height": 60, "z": 70}
+  "cursor_mao": {"file": "estados/cursor_mao.png", "x": 900, "y": 600, "width": 54, "height": 60, "z": 70},
+  "aba_manual_5-A": {"file": "papeis/aba_manual_5-A.png", "x": 1815, "y": 1008, "width": 63, "height": 81, "z": 41}
 }

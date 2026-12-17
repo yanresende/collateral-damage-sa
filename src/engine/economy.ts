@@ -1,5 +1,6 @@
 import { days, economy } from '../data'
-import type { CaseResult, DayConfig, DayReport, Expense, GameDay } from '../types/game'
+import type { CaseResult, DayConfig, DayReport, Expense, GameDay, StoryVerdicts } from '../types/game'
+import { isMet } from './story'
 
 export function getDayConfig(day: GameDay): DayConfig {
   const config = days.find((candidate) => candidate.day === day)
@@ -7,11 +8,14 @@ export function getDayConfig(day: GameDay): DayConfig {
   return config
 }
 
-export function getDueExpenses(day: number): Expense[] {
-  return economy.expenses.filter(({ everyDays }) => day % everyDays === 0)
+export function getDueExpenses(day: number, verdicts: StoryVerdicts = {}): Expense[] {
+  return economy.expenses.filter(
+    ({ everyDays, fromDay = 1, requires }) =>
+      day >= fromDay && day % everyDays === 0 && isMet(requires, verdicts),
+  )
 }
 
-/** Bills due tomorrow that the player did not have today, worth a warning. */
+/** Periodic bills due tomorrow, worth a warning. Bills caused by the story come unannounced. */
 export function getUpcomingExpenses(day: GameDay): Expense[] {
   if (!days.some((config) => config.day === day + 1)) return []
   return getDueExpenses(day + 1).filter(({ everyDays }) => day % everyDays !== 0)
@@ -23,6 +27,7 @@ export function buildDayReport(
   results: CaseResult[],
   balanceBefore: number,
   skippedExpenseIds: string[] = [],
+  verdicts: StoryVerdicts = {},
 ): DayReport {
   const correct = results.filter((result) => result.isCorrect)
   const fraudsCaught = correct.filter(({ decision }) => decision.verdict === 'fraud').length
@@ -33,7 +38,7 @@ export function buildDayReport(
   const fraudBonus = fraudsCaught * economy.fraudBonus
   const quotaBonus = isQuotaMet ? economy.quotaBonus : 0
   const fines = Math.max(0, errorCount - economy.freeErrorsPerDay) * economy.errorFine
-  const paidExpenses = getDueExpenses(day).filter(
+  const paidExpenses = getDueExpenses(day, verdicts).filter(
     ({ id, isOptional }) => !(isOptional && skippedExpenseIds.includes(id)),
   )
   const expenseTotal = paidExpenses.reduce((total, { amount }) => total + amount, 0)

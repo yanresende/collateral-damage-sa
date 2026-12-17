@@ -61,5 +61,18 @@
       "belowAmount": 15000
     },
     "verdictOnViolation": "denied"
+  },
+  {
+    "id": "terrorism-exclusion",
+    "code": "5-A",
+    "title": "Exclusão de terrorismo",
+    "text": "Seção 5-A: ataques de membros do Sindicato da Fissura são atos de terrorismo e não têm cobertura, seja qual for o valor. O pedido deve ser NEGADO.",
+    "howToCheck": "Veja no Catálogo a equipe do super declarado, ao lado do nome. Vilão independente tem cobertura.",
+    "activeFromDay": 4,
+    "condition": {
+      "type": "affiliation_exclusion",
+      "affiliation": "syndicate"
+    },
+    "verdictOnViolation": "denied"
   }
 ]

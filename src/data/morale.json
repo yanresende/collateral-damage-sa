@@ -2,7 +2,7 @@
   "starting": 50,
   "lovedFrom": 65,
   "hatedUpTo": 30,
-  "changes": { "approved": 3, "spared": 10, "denied": -5, "accused": -12 },
+  "changes": { "approved": 3, "spared": 10, "denied": -4, "wronged": -8, "accused": -12 },
   "moods": {
     "loved": {
       "label": "A favor",
@@ -60,6 +60,17 @@
       "hated": {
         "headline": "PROTESTO PARA O TRÂNSITO DIANTE DA SEGURADORA",
         "body": "Clientes recusados levaram cartazes e um sofá queimado. A empresa ofereceu formulários para registrar a queixa."
+      }
+    },
+    {
+      "day": 4,
+      "loved": {
+        "headline": "PADARIA CRIA O PÃO DO PERITO",
+        "body": "Vem com recheio em dobro, sem letra miúda. A Metro Collateral estuda processar por uso indevido de simpatia."
+      },
+      "hated": {
+        "headline": "CARIMBO GIGANTE É QUEIMADO EM PRAÇA PÚBLICA",
+        "body": "O boneco de papelão usava gravata e dizia não. A polícia acompanhou de longe e tirou fotos."
       }
     }
   ],

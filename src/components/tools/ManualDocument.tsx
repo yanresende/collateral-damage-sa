@@ -7,6 +7,8 @@ import { OfficeText, PieceArt } from '../OfficeSprite'
 const INK = '#2e261c'
 const LABEL = '#6a5a40'
 const TAB_WIDTH = 63
+/** Tabs overlap a little when there are too many for the side of the book. */
+const getTabStep = (count: number) => Math.min(87, Math.floor(435 / count / 3) * 3)
 
 /** Splits "... . Last sentence with the VERDICT." so the verdict can be printed large. */
 function splitRuleText(text: string) {
@@ -83,7 +85,7 @@ export function ManualDocument() {
       )}
 
       <nav aria-label="Cláusulas">
-        {rules.map(({ id, code }) => {
+        {rules.map(({ id, code }, index) => {
           const tab = getPiece(`aba_manual_${code}` as OfficePieceId)
           const isSelected = id === selected.id
           return (
@@ -97,7 +99,7 @@ export function ManualDocument() {
               style={box(
                 // The open clause sticks out of the book.
                 tab.x - book.x + (isSelected ? 72 - tab.width : 0),
-                tab.y - book.y,
+                getPiece('aba_manual_1-A').y - book.y + index * getTabStep(rules.length),
                 isSelected ? tab.width : TAB_WIDTH,
                 tab.height,
               )}

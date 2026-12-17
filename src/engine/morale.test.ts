@@ -21,6 +21,17 @@ describe('public morale', () => {
     expect(accused).toBeLessThan(denied)
   })
 
+  it('is angrier when not even the manual backs the denial', () => {
+    expect(getMoraleChange(ze, 'denied')).toBeLessThan(getMoraleChange(frankie, 'denied'))
+  })
+
+  it('cheers when the boss is turned down', () => {
+    for (const vance of fixedCases.filter(({ claimant }) => claimant.name === 'Sr. Vance')) {
+      expect(getMoraleChange(vance, 'denied')).toBeGreaterThan(0)
+      expect(getMoraleChange(vance, 'approved')).toBeLessThan(0)
+    }
+  })
+
   it('does not care about swindlers', () => {
     expect(VERDICTS.map((verdict) => getMoraleChange(fakeWeb, verdict))).toEqual([0, 0, 0])
   })
@@ -38,7 +49,7 @@ describe('reactions of the city', () => {
   it('changes only what the drawn clients say, never the cases', () => {
     const neutral = generateDayCases(2, 42)
     for (const mood of ['loved', 'hated'] as const) {
-      const queue = generateDayCases(2, 42, mood)
+      const queue = generateDayCases(2, 42, { mood })
       const strip = (cases: typeof queue) => cases.map((claim) => ({ ...claim, dialogue: null }))
       expect(strip(queue)).toEqual(strip(neutral))
 

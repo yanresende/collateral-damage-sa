@@ -86,5 +86,75 @@
     "catalogNote": "Serras e pisoteio. O corte é sempre áspero, nunca fundido.",
     "portraitId": "super-mecha-doom",
     "unlockDay": 2
+  },
+  {
+    "id": "iron-titan",
+    "name": "Titã de Ferro",
+    "alignment": "hero",
+    "affiliation": "vanguard",
+    "tagline": "Trinta anos de carreira. Nenhum de delicadeza.",
+    "damageType": "impact",
+    "visualSignatures": [
+      {
+        "id": "titan-fist-dent",
+        "description": "Cratera funda com marca de quatro dedos."
+      },
+      {
+        "id": "titan-cracked-ground",
+        "description": "Chão rachado em estrela, a partir de um ponto."
+      }
+    ],
+    "catalogNote": "Só usa as mãos. Marca redonda de ferramenta ou corte não é dele.",
+    "portraitId": "super-iron-titan",
+    "unlockDay": 4
+  },
+  {
+    "id": "pyro-maniac",
+    "name": "Piro-Maníaco",
+    "alignment": "villain",
+    "affiliation": "independent",
+    "tagline": "Só queria ver a cor. Já viu. Quer ver de novo.",
+    "damageType": "fire",
+    "visualSignatures": [
+      {
+        "id": "pyro-blue-flame",
+        "description": "Chama química azul, que não apaga."
+      },
+      {
+        "id": "pyro-blue-soot",
+        "description": "Fuligem azulada, com cristais que brilham."
+      }
+    ],
+    "catalogNote": "Independente: não é do Sindicato. Cinza preta é fogo comum.",
+    "portraitId": "super-pyro-maniac",
+    "unlockDay": 5
+  },
+  {
+    "id": "collector",
+    "name": "O Cobrador",
+    "alignment": "villain",
+    "affiliation": "independent",
+    "tagline": "Ex-segurado. Veio receber.",
+    "damageType": "branding",
+    "visualSignatures": [
+      {
+        "id": "collector-welded-denial",
+        "description": "A palavra NEGADO, gravada a solda."
+      },
+      {
+        "id": "collector-tire-marks",
+        "description": "Duas marcas largas de pneu queimado."
+      }
+    ],
+    "catalogNote": "Usa peças de um sedan cortado ao meio. Não usa tinta.",
+    "portraitId": "super-collector",
+    "unlockDay": 5,
+    "requires": {
+      "caseId": "day3-frankie-reyes",
+      "verdicts": [
+        "denied",
+        "fraud"
+      ]
+    }
   }
 ]

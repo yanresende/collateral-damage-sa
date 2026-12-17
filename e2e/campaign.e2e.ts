@@ -28,43 +28,57 @@ async function expectPhotoInFrame(page: Page) {
 }
 
 for (const random of [0.1, 0.42, 0.87]) {
-  test(`plays the 3 days by the manual without errors (random ${random})`, async ({ page }) => {
+  test(`plays the 5 days by the manual without errors (random ${random})`, async ({ page }) => {
+    test.setTimeout(120_000)
     const pageErrors: Error[] = []
     page.on('pageerror', (error) => pageErrors.push(error))
 
     await startGame(page, random)
-    for (const day of [1, 2, 3]) {
+    for (const day of [1, 2, 3, 4, 5]) {
       expect(await playDay(page, { day })).toBe(0)
       if (day === 2) await expect(page.getByText('Vence amanhã')).toBeVisible()
+      if (day === 5) await expect(page.getByText('soldada pelo Cobrador')).toBeVisible()
       await closeDay(page)
       await expectPhotoInFrame(page)
+      // Denying Frankie is correct, and makes a villain.
+      if (day === 3) {
+        await expect(page.getByText('LUZES ESTRANHAS ASSUSTAM A VILA OPERÁRIA')).toBeVisible()
+        await expect(page.getByText('VULTO COM FAROL NO ROSTO')).toBeVisible()
+      }
     }
 
-    await expect(page.getByText('14 de 14')).toBeVisible()
-    await expect(page.getByText('3 de 3')).toBeVisible()
+    await expect(page.getByText('26 de 26')).toBeVisible()
+    await expect(page.getByText('5 de 5')).toBeVisible()
     // The manual alone never wins the city, nor loses it.
     await expect(page.getByText('Dividida')).toBeVisible()
-    // Denying Frankie is correct, and plants the seed of a villain.
-    await expect(page.getByText('LUZES ESTRANHAS ASSUSTAM A VILA OPERÁRIA')).toBeVisible()
+    await expect(page.getByText('SEGURADORA NEGA PEDIDO DO PRÓPRIO DIRETOR')).toBeVisible()
     expect(pageErrors).toEqual([])
   })
 }
 
-test('sparing Frankie costs one error and changes the final newspaper', async ({ page }) => {
+test('sparing Frankie costs one error, and he comes back with a tip', async ({ page }) => {
+  test.setTimeout(120_000)
   await startGame(page, 0.42)
-  const spareFrankie = (claimant: string, ruling: Ruling): Ruling =>
-    claimant === 'Frankie Reyes' ? { stamp: 'APROVADO' } : ruling
+  // And pay the boss, who is far above the limit.
+  const spare = (claimant: string, ruling: Ruling): Ruling =>
+    ['Frankie Reyes', 'Sr. Vance'].includes(claimant) ? { stamp: 'APROVADO' } : ruling
 
   const errors: number[] = []
-  for (const day of [1, 2, 3]) {
-    errors.push(await playDay(page, { day, override: spareFrankie }))
+  for (const day of [1, 2, 3, 4, 5]) {
+    errors.push(await playDay(page, { day, override: spare }))
     if (day === 3) await page.getByRole('checkbox', { name: 'Seu seguro residencial' }).uncheck()
     await closeDay(page)
+    if (day === 3) {
+      await expect(page.getByText('MOTORISTA DA VILA OPERÁRIA VOLTA ÀS RUAS')).toBeVisible()
+    }
+    if (day === 4) {
+      await expect(page.getByText('MOTORISTA FAZ CORRIDAS DE GRAÇA')).toBeVisible()
+    }
   }
 
-  expect(errors).toEqual([0, 0, 1])
-  await expect(page.getByText('13 de 14')).toBeVisible()
-  await expect(page.getByText('MOTORISTA DA VILA OPERÁRIA VOLTA ÀS RUAS')).toBeVisible()
+  expect(errors).toEqual([0, 0, 1, 0, 1])
+  await expect(page.getByText('24 de 26')).toBeVisible()
+  await expect(page.getByText('DIRETOR RECEBE $38.000')).toBeVisible()
   await expect(page.getByText('dormiu de casaco')).toBeVisible()
 })
 

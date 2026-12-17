@@ -7,14 +7,20 @@ import { createRng, shuffle } from './rng'
  * claim that the manual denies counts the most. Nobody cares what happens to swindlers.
  */
 export function getMoraleChange(
-  { truth, expectedVerdict }: Pick<ClaimCase, 'truth' | 'expectedVerdict'>,
+  {
+    truth,
+    expectedVerdict,
+    publicOpinion,
+  }: Pick<ClaimCase, 'truth' | 'expectedVerdict' | 'publicOpinion'>,
   verdict: Verdict,
 ): number {
-  const { approved, spared, denied, accused } = moraleConfig.changes
+  const { approved, spared, denied, wronged, accused } = moraleConfig.changes
+  if (publicOpinion) return publicOpinion[verdict]
   if (!truth.isLegitimate) return 0
   if (verdict === 'fraud') return accused
-  if (verdict === 'denied') return denied
-  return expectedVerdict === 'approved' ? approved : spared
+  const isOwed = expectedVerdict === 'approved'
+  if (verdict === 'denied') return isOwed ? wronged : denied
+  return isOwed ? approved : spared
 }
 
 export const applyMorale = (morale: number, change: number): number =>

@@ -27,5 +27,5 @@ export const days = daysJson as DayConfig[]
 export const briefings = briefingsJson as Briefings
 export const districts = districtsJson as District[]
 export const moraleConfig = moraleJson as MoraleConfig
-export const economy: EconomyConfig = economyJson
+export const economy = economyJson as EconomyConfig
 export const caseTemplates = caseTemplatesJson as CaseTemplates

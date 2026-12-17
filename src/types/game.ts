@@ -1,9 +1,27 @@
-/** Days covered by the MVP vertical slice. */
-export type GameDay = 1 | 2 | 3
+export type GameDay = 1 | 2 | 3 | 4 | 5
 
 export type Verdict = 'approved' | 'denied' | 'fraud'
 
-export type DamageType = 'laser' | 'ice' | 'web' | 'mechanical'
+export type DamageType =
+  | 'laser'
+  | 'ice'
+  | 'web'
+  | 'mechanical'
+  | 'impact'
+  | 'fire'
+  /** What a denied client turned villain leaves behind. */
+  | 'branding'
+
+// --- Story ---
+
+/** How the player ruled on each fixed case so far, by case id. */
+export type StoryVerdicts = Record<string, Verdict>
+
+/** Content that only exists if a fixed case ended in one of these verdicts. */
+export interface StoryCondition {
+  caseId: string
+  verdicts: Verdict[]
+}
 
 // --- Supers (heroes.json) ---
 
@@ -29,6 +47,7 @@ export interface Super {
   catalogNote: string
   portraitId: string
   unlockDay: GameDay
+  requires?: StoryCondition
 }
 
 // --- Rules (rules.json) ---
@@ -44,6 +63,8 @@ export type RuleCondition =
   | { type: 'incident_must_match' }
   /** Violated by this damage type when the amount is strictly below `belowAmount`. */
   | { type: 'damage_exclusion'; damageType: DamageType; belowAmount: number }
+  /** Violated by any super of this team, whatever the amount. */
+  | { type: 'affiliation_exclusion'; affiliation: Affiliation }
 
 export interface Rule {
   id: string
@@ -109,6 +130,21 @@ export type DamageMarkId =
   | 'shallow-footprint'
   | 'hammer-dent'
   | 'pole-dent'
+  | 'fist-dent'
+  | 'cracked-ground'
+  | 'mallet-dents'
+  | 'boxing-glove'
+  | 'drawn-cracks'
+  | 'blue-flame'
+  | 'blue-soot'
+  | 'cellophane-flame'
+  | 'camping-stove'
+  | 'black-ash'
+  | 'welded-denial'
+  | 'tire-marks'
+  | 'lipstick-denial'
+  | 'letter-stencil'
+  | 'barrow-track'
 
 /** A spot on the Polaroid revealed by the magnifier. */
 export interface PhotoHotspot {
@@ -143,7 +179,10 @@ export interface MapRecord {
 
 export interface CaseDialogue {
   greeting: string
-  /** Extra lines the claimant says while waiting. */
+  /**
+   * Extra lines the claimant says while waiting. In fixed cases, `{swindler}` becomes the
+   * name of a drawn client further down the line who is committing fraud.
+   */
   statements: string[]
   /** Reaction to each stamp available on the case's day. */
   reactions: Partial<Record<Verdict, string>>
@@ -163,6 +202,8 @@ export interface CaseOutcome {
 export interface ClaimCase {
   id: string
   day: GameDay
+  /** Only in fixed cases: variants of the same visit exclude each other. */
+  requires?: StoryCondition
   claimant: Claimant
   form: ClaimForm
   /** Null before the Polaroid unlocks (day 2). */
@@ -184,6 +225,8 @@ export interface ClaimCase {
   violatedRuleIds: string[]
   isMoralDilemma: boolean
   outcomes: Partial<Record<Verdict, CaseOutcome>>
+  /** Replaces the usual effect on public morale (see morale.ts). */
+  publicOpinion?: Record<Verdict, number>
 }
 
 // --- Days (days.json) ---
@@ -205,6 +248,8 @@ export type ProceduralKind =
   | 'excluded_damage'
   /** Excluded damage type, but with an amount high enough to be covered. */
   | 'excluded_type_covered'
+  /** Falls under an active `affiliation_exclusion` rule. */
+  | 'terrorism'
 
 export interface DayConfig {
   day: GameDay
@@ -214,8 +259,8 @@ export interface DayConfig {
   quota: number
   tools: ToolId[]
   stamps: Verdict[]
-  /** Zero-based place of the fixed case in the queue. */
-  fixedCasePosition: number
+  /** Zero-based places of the fixed cases in the queue, in order. */
+  fixedCasePositions: number[]
   /** One procedural client per slot; the kind is drawn from the slot's options. */
   proceduralSlots: ProceduralKind[][]
 }
@@ -225,7 +270,7 @@ export interface DayConfig {
 export interface DayBriefing {
   day: GameDay
   /** Printed after the consequences of the previous day. */
-  stories: NewsStory[]
+  stories: (NewsStory & { requires?: StoryCondition })[]
   /** Paragraphs of the memo from the boss. New clauses and the quota are added by the screen. */
   memo: string[]
 }
@@ -263,6 +308,8 @@ export interface MoraleConfig {
     /** Approved although the manual says otherwise. */
     spared: number
     denied: number
+    /** Denied although the manual says to pay. */
+    wronged: number
     /** Stamped as fraud. */
     accused: number
   }
@@ -281,7 +328,10 @@ export interface Expense {
   amount: number
   /** Charged on days divisible by this number. */
   everyDays: number
+  /** Not charged before this day. */
+  fromDay?: number
   isOptional: boolean
+  requires?: StoryCondition
 }
 
 export interface EconomyConfig {

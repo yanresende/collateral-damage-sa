@@ -1,13 +1,23 @@
 import { describe, expect, it } from 'vitest'
 import { briefings, caseTemplates, days, districts, fixedCases, rules, supers } from '../data'
-import type { CaseResult, Verdict } from '../types/game'
+import type { CaseResult, GameDay, StoryVerdicts, Verdict } from '../types/game'
 import { generateDayCases } from './caseGenerator'
 import { buildDayReport, getDueExpenses } from './economy'
 import { getIncidentLog } from './incidents'
 import { getDayEdition, getFinalEdition } from './newspaper'
+import { getKnownSupers, isMet } from './story'
 import { evaluateDecision, findViolatedRules, getExpectedVerdict } from './rules'
 
 const [ze, fakeWeb, frankie] = fixedCases
+/** The two ways the story can branch after each of the first cases. */
+const ALL_APPROVED: StoryVerdicts = Object.fromEntries(
+  [ze, fakeWeb, frankie].map(({ id }) => [id, 'approved']),
+)
+const BY_THE_MANUAL: StoryVerdicts = {
+  ...Object.fromEntries([ze, fakeWeb, frankie].map(({ id, expectedVerdict }) => [id, expectedVerdict])),
+}
+const ZE_DENIED: StoryVerdicts = { ...BY_THE_MANUAL, [ze.id]: 'denied' }
+const STORIES = [ALL_APPROVED, BY_THE_MANUAL, ZE_DENIED]
 const SEEDS = Array.from({ length: 300 }, (_, i) => i * 7919)
 
 const result = (isCorrect: boolean, verdict: Exclude<Verdict, 'denied'> = 'approved'): CaseResult => ({
@@ -62,21 +72,30 @@ describe('case generator', () => {
     expect(generateDayCases(2, 42)).not.toEqual(generateDayCases(2, 43))
   })
 
-  it('serves 4, 5 and 5 clients, never repeating a claimant', () => {
+  it('serves the right number of clients, never drawing the same one twice', () => {
     for (const seed of SEEDS) {
-      const queues = days.map(({ day }) => generateDayCases(day, seed))
-      expect(queues.map((queue) => queue.length)).toEqual([4, 5, 5])
-      expect(new Set(queues.flat().map(({ claimant }) => claimant.name)).size).toBe(14)
-      days.forEach(({ fixedCasePosition }, i) =>
-        expect(queues[i][fixedCasePosition]).toBe(fixedCases[i]),
-      )
+      for (const verdicts of STORIES) {
+        const queues = days.map(({ day }) => generateDayCases(day, seed, { verdicts }))
+        expect(queues.map((queue) => queue.length)).toEqual([4, 5, 5, 6, 6])
+        const drawn = queues.flat().filter(({ id }) => !fixedCases.some((fixed) => fixed.id === id))
+        expect(new Set(drawn.map(({ claimant }) => claimant.name)).size).toBe(19)
+        days.forEach(({ day, fixedCasePositions }, i) => {
+          const visits = fixedCases.filter((f) => f.day === day && isMet(f.requires, verdicts))
+          expect(fixedCasePositions.map((place) => queues[i][place].id)).toEqual(
+            visits.map(({ id }) => id),
+          )
+        })
+      }
     }
   })
 
   it('makes every case solvable with the day tools, with a single possible verdict', () => {
     for (const seed of SEEDS) {
       for (const { day, stamps, tools } of days) {
-        for (const claim of generateDayCases(day, seed)) {
+        const known = getKnownSupers(day, STORIES[seed % 3]).map(({ id }) => id)
+        for (const claim of generateDayCases(day, seed, { verdicts: STORIES[seed % 3] })) {
+          expect(known).toContain(claim.form.claimedSuperId)
+          expect(JSON.stringify(claim)).not.toContain('{swindler}')
           expect(stamps).toContain(claim.expectedVerdict)
           const verdicts = rules
             .filter(({ id }) => claim.violatedRuleIds.includes(id))
@@ -92,14 +111,16 @@ describe('case generator', () => {
     }
   })
 
-  it('reaches every verdict on days 2 and 3, and each day exercises its new rule', () => {
+  it('reaches every verdict from day 2 on, and each day exercises its new rule', () => {
     for (const seed of SEEDS) {
-      const violated = (day: 1 | 2 | 3) =>
-        generateDayCases(day, seed).flatMap(({ violatedRuleIds }) => violatedRuleIds)
+      const violated = (day: GameDay) =>
+        generateDayCases(day, seed, { verdicts: BY_THE_MANUAL }).flatMap(({ violatedRuleIds }) => violatedRuleIds)
       expect(violated(1).sort()).toEqual(['coverage-limit', 'signature-required'])
       expect(violated(2)).toContain('evidence-match')
       expect(violated(3).filter((id) => id === 'laser-exclusion')).toHaveLength(2)
       expect(violated(3)).toContain('incident-on-record')
+      // Seu Zé and one drawn client.
+      expect(violated(4).filter((id) => id === 'terrorism-exclusion')).toHaveLength(2)
     }
   })
 
@@ -111,6 +132,22 @@ describe('case generator', () => {
       expect(mapOnly[0].mapRecord?.incident.district).not.toBe(mapOnly[0].form.incident.district)
       expect(queue.some(({ expectedVerdict }) => expectedVerdict === 'approved')).toBe(true)
     }
+  })
+
+  it('brings Frankie back with a true tip, or O Cobrador in his place', () => {
+    for (const seed of SEEDS) {
+      const [frankieBack, ...behind] = generateDayCases(4, seed, { verdicts: ALL_APPROVED })
+      expect(frankieBack.claimant).toEqual(frankie.claimant)
+      const swindler = behind.find(({ claimant }) =>
+        frankieBack.dialogue.statements[0].includes(claimant.name),
+      )
+      expect(swindler?.expectedVerdict).toBe('fraud')
+    }
+    const has = (verdicts: StoryVerdicts, day: GameDay) =>
+      getKnownSupers(day, verdicts).some(({ id }) => id === 'collector')
+    expect([has(ALL_APPROVED, 5), has(BY_THE_MANUAL, 4), has(BY_THE_MANUAL, 5)]).toEqual([false, false, true])
+    const last = generateDayCases(5, 42, { verdicts: BY_THE_MANUAL }).at(-1)
+    expect(last?.form.claimedSuperId).toBe('collector')
   })
 
   it('logs the recorded incidents in order', () => {
@@ -152,7 +189,9 @@ describe('content data', () => {
       expect(['denied', 'fraud']).toContain(verdictOnViolation)
     for (const { form, outcomes, day } of fixedCases) {
       expect(supers.map(({ id }) => id)).toContain(form.claimedSuperId)
-      expect(Object.keys(outcomes).sort()).toEqual([...days[day - 1].stamps].sort())
+      // Only the cases that make the news have outcomes, and then for every stamp.
+      if (Object.keys(outcomes).length > 0)
+        expect(Object.keys(outcomes).sort()).toEqual([...days[day - 1].stamps].sort())
     }
   })
 })
@@ -171,6 +210,23 @@ describe('newspaper', () => {
     expect(getDayEdition(1, [])[0].headline).toBe(briefings.days[0].stories[0].headline)
   })
 
+  it('tells one version of the story, in what fits on the front page', () => {
+    for (const verdicts of STORIES) {
+      for (const { day } of days) {
+        const results = fixedCases
+          .filter((fixed) => fixed.day === day - 1 && isMet(fixed.requires, verdicts))
+          .map((fixed) => evaluateDecision(fixed, { verdict: 'approved' }))
+        const edition = getDayEdition(day, results, 'loved', verdicts)
+        expect(edition.length).toBeLessThanOrEqual(3)
+        const headlines = edition.map(({ headline }) => headline)
+        const stories = briefings.days[day - 1].stories
+        expect(stories.filter(({ headline }) => headlines.includes(headline)).length).toBe(
+          day >= 4 ? 1 : stories.length,
+        )
+      }
+    }
+  })
+
   it('ends with the state of the home insurance', () => {
     const ending = (skipped: string[]) =>
       getFinalEdition([], [buildDayReport(3, [], 100, skipped)], 'neutral').at(-1)?.body
@@ -184,6 +240,13 @@ describe('economy', () => {
     const ids = (day: number) => getDueExpenses(day).map(({ id }) => id)
     expect(ids(1)).toEqual(['rent', 'food'])
     expect(ids(3)).toEqual(['rent', 'food', 'home-insurance'])
+  })
+
+  it('charges the bus after the bridge falls, and the door only if O Cobrador exists', () => {
+    const ids = (verdicts: StoryVerdicts) => getDueExpenses(5, verdicts).map(({ id }) => id)
+    expect(getDueExpenses(4, BY_THE_MANUAL).map(({ id }) => id)).toEqual(['rent', 'food', 'transport'])
+    expect(ids(ALL_APPROVED)).toEqual(['rent', 'food', 'transport'])
+    expect(ids(BY_THE_MANUAL)).toEqual(['rent', 'food', 'transport', 'collector-visit'])
   })
 
   it('pays a perfect day 1', () => {

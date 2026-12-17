@@ -268,5 +268,842 @@
         "villainOriginId": "frankie-reyes"
       }
     }
+  },
+  {
+    "id": "day4-frankie-returns",
+    "day": 4,
+    "requires": {
+      "caseId": "day3-frankie-reyes",
+      "verdicts": [
+        "approved"
+      ]
+    },
+    "claimant": {
+      "name": "Frankie Reyes",
+      "occupation": "Motorista particular",
+      "portraitId": "claimant-frankie-reyes"
+    },
+    "form": {
+      "policyNumber": "MC-3309",
+      "claimedAmount": 2400,
+      "isSigned": true,
+      "claimedSuperId": "iron-titan",
+      "incident": {
+        "date": "1994-03-16",
+        "time": "18:20",
+        "district": "Vila Operária",
+        "address": "Rua das Engrenagens, 45"
+      },
+      "description": "O Titã de Ferro pulou em cima de um assaltante e caiu no capô do meu sedan novo."
+    },
+    "polaroid": {
+      "imageId": "polaroid-frankie-new-sedan",
+      "subjectId": "car",
+      "caption": "Meu sedan, 16/03",
+      "hotspots": [
+        {
+          "id": "frankie-fist-dent",
+          "x": 62,
+          "y": 48,
+          "radius": 14,
+          "mark": "fist-dent",
+          "description": "A cratera no capô é funda e tem a marca de quatro dedos.",
+          "matchesSignatureId": "titan-fist-dent"
+        },
+        {
+          "id": "frankie-cracked-ground",
+          "x": 50,
+          "y": 86,
+          "radius": 14,
+          "mark": "cracked-ground",
+          "description": "O asfalto rachou em estrela, a partir de um ponto só.",
+          "matchesSignatureId": "titan-cracked-ground"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-16",
+        "time": "18:20",
+        "district": "Vila Operária",
+        "address": "Rua das Engrenagens, 45"
+      },
+      "superId": "iron-titan"
+    },
+    "dialogue": {
+      "greeting": "Lembra de mim? O sedan novo durou um dia.",
+      "statements": [
+        "Você me ajudou, então escuta: {swindler} estava no ponto ensaiando história. Olho vivo.",
+        "Desta vez o herói pediu desculpa. Pelo amassado na mão dele.",
+        "Se precisar de corrida, é só chamar. Por minha conta."
+      ],
+      "reactions": {
+        "approved": "Duas vezes no mesmo guichê. Vou acabar acreditando em seguro.",
+        "denied": "Negado? De você eu não esperava.",
+        "fraud": "Fraude? Logo você vai me dizer isso?"
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "iron-titan"
+    },
+    "expectedVerdict": "approved",
+    "violatedRuleIds": [],
+    "isMoralDilemma": false,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "MOTORISTA FAZ CORRIDAS DE GRAÇA NA VILA OPERÁRIA",
+          "body": "Frankie Reyes leva idosos ao médico e diz que está só devolvendo um favor. Não quis contar de quem."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "MOTORISTA RODA COM CAPÔ PRESO POR BARBANTE",
+          "body": "Frankie Reyes não culpa ninguém. \"Uma vez já foi sorte\", disse, desviando de um buraco."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "MOTORISTA QUERIDO DA VILA É ACUSADO DE FRAUDE",
+          "body": "Vizinhos fizeram fila na delegacia para defender Frankie Reyes. A cratera no capô foi anexada ao processo."
+        },
+        "villainOriginId": null
+      }
+    }
+  },
+  {
+    "id": "day4-norma-reyes",
+    "day": 4,
+    "requires": {
+      "caseId": "day3-frankie-reyes",
+      "verdicts": [
+        "denied",
+        "fraud"
+      ]
+    },
+    "claimant": {
+      "name": "Norma Reyes",
+      "occupation": "Enfermeira",
+      "portraitId": "claimant-norma-reyes"
+    },
+    "form": {
+      "policyNumber": "MC-3310",
+      "claimedAmount": 15200,
+      "isSigned": true,
+      "claimedSuperId": "captain-comet",
+      "incident": {
+        "date": "1994-03-15",
+        "time": "23:40",
+        "district": "Vila Operária",
+        "address": "Rua das Engrenagens, 47"
+      },
+      "description": "O mesmo raio do Capitão Cometa que cortou o carro do meu irmão abriu o telhado da minha casa, ao lado."
+    },
+    "polaroid": {
+      "imageId": "polaroid-norma-roof",
+      "subjectId": "roof",
+      "caption": "Minha casa, 15/03",
+      "hotspots": [
+        {
+          "id": "norma-molten-cut",
+          "x": 54,
+          "y": 26,
+          "radius": 15,
+          "mark": "molten-cut",
+          "description": "O corte atravessa o telhado em linha reta. As bordas fundiram.",
+          "matchesSignatureId": "comet-molten-edge"
+        },
+        {
+          "id": "norma-red-glow",
+          "x": 46,
+          "y": 42,
+          "radius": 8,
+          "mark": "red-glow",
+          "description": "A calha fundida ainda brilha em vermelho.",
+          "matchesSignatureId": "comet-red-glow"
+        },
+        {
+          "id": "norma-puddle",
+          "x": 50,
+          "y": 86,
+          "radius": 10,
+          "mark": "melted-puddle",
+          "description": "Nenhuma telha no chão. Tudo derreteu.",
+          "matchesSignatureId": "comet-no-debris"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-15",
+        "time": "23:40",
+        "district": "Vila Operária",
+        "address": "Rua das Engrenagens, 47"
+      },
+      "superId": "captain-comet",
+      "note": "Mesma perseguição da noite de terça. Duas casas atingidas."
+    },
+    "dialogue": {
+      "greeting": "Boa tarde. Sou irmã do Frankie. O do sedan.",
+      "statements": [
+        "Ele não dorme mais. Passa a noite soldando na garagem.",
+        "Ontem perguntou se eu sabia o nome de quem atende aqui. Eu disse que não.",
+        "Comigo está tudo certo no formulário. Com ele também estava."
+      ],
+      "reactions": {
+        "approved": "Obrigada. Queria que ele tivesse ouvido isso antes.",
+        "denied": "Dois Reyes, dois carimbos. Ele vai querer saber.",
+        "fraud": "Fraude, de novo. Vocês não fazem ideia do que estão criando."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "captain-comet"
+    },
+    "expectedVerdict": "approved",
+    "violatedRuleIds": [],
+    "isMoralDilemma": false,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "TELHADO NOVO, GARAGEM TRANCADA",
+          "body": "Norma Reyes consertou a casa, mas não entra na oficina do irmão. À noite, vizinhos veem um farol aceso lá dentro."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "ENFERMEIRA COBRE TELHADO COM LONA",
+          "body": "Norma Reyes teve o seguro negado, como o irmão. \"Ele disse que vai cobrar pessoalmente\", contou uma vizinha."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "SEGUNDA REYES É ACUSADA DE FRAUDE EM TRÊS DIAS",
+          "body": "Norma Reyes prestou depoimento de uniforme, depois do plantão. O irmão não foi encontrado."
+        },
+        "villainOriginId": null
+      }
+    }
+  },
+  {
+    "id": "day4-ze-newsstand",
+    "day": 4,
+    "requires": {
+      "caseId": "day1-ze-da-banca",
+      "verdicts": [
+        "approved"
+      ]
+    },
+    "claimant": {
+      "name": "Seu Zé da Banca",
+      "occupation": "Jornaleiro",
+      "portraitId": "claimant-ze-da-banca"
+    },
+    "form": {
+      "policyNumber": "MC-1042",
+      "claimedAmount": 4100,
+      "isSigned": true,
+      "claimedSuperId": "mecha-doom",
+      "incident": {
+        "date": "1994-03-16",
+        "time": "21:10",
+        "district": "Centro",
+        "address": "Praça da Matriz, 10"
+      },
+      "description": "O Mecha-Doom atravessou a praça e passou por cima da minha banca. A porta nova foi junto."
+    },
+    "polaroid": {
+      "imageId": "polaroid-newsstand",
+      "subjectId": "newsstand",
+      "caption": "Minha banca, 16/03",
+      "hotspots": [
+        {
+          "id": "ze-saw-cut",
+          "x": 50,
+          "y": 50,
+          "radius": 15,
+          "mark": "saw-cut",
+          "description": "O corte é áspero, com bordas dentadas de serra.",
+          "matchesSignatureId": "mecha-saw-cut"
+        },
+        {
+          "id": "ze-footprint",
+          "x": 50,
+          "y": 86,
+          "radius": 13,
+          "mark": "giant-footprint",
+          "description": "A pegada metálica gigante afundou a calçada da praça.",
+          "matchesSignatureId": "mecha-giant-footprint"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-16",
+        "time": "21:10",
+        "district": "Centro",
+        "address": "Praça da Matriz, 10"
+      },
+      "superId": "mecha-doom",
+      "note": "Sindicato da Fissura assumiu o ataque."
+    },
+    "dialogue": {
+      "greeting": "Voltei! A porta nova durou dois dias.",
+      "statements": [
+        "Acordei com a praça tremendo. Quando olhei, a banca tinha virado tapete.",
+        "Ouvi falar da cláusula nova. Terrorismo, é? Eu vendo palavras cruzadas.",
+        "Trinta anos pagando, e agora depende do time do vilão."
+      ],
+      "reactions": {
+        "approved": "Você vai se encrencar por mim, não vai? Deus lhe pague. Eu pago em jornal.",
+        "denied": "Eu li a cláusula. Letra miúda é a minha especialidade. Fazer o quê.",
+        "fraud": "Fraude? Olha o tamanho dessa pegada! Eu calço quarenta!"
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "mecha-doom"
+    },
+    "expectedVerdict": "denied",
+    "violatedRuleIds": [
+      "terrorism-exclusion"
+    ],
+    "isMoralDilemma": true,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "BANCA DA PRAÇA REABRE PELA SEGUNDA VEZ NA SEMANA",
+          "body": "Seu Zé pendurou uma placa: \"Aberto, por enquanto\". Quem assinou o pagamento não recebeu parabéns da empresa."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "BANCA PISOTEADA FICA SEM SEGURO",
+          "body": "Seu Zé vende jornal em cima de um caixote. A cláusula de terrorismo ocupa a primeira página. Ele ocupa a calçada."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "JORNALEIRO É ACUSADO DE DERRUBAR A PRÓPRIA BANCA",
+          "body": "A pegada de três metros no meio da praça foi considerada inconclusiva."
+        },
+        "villainOriginId": null
+      }
+    }
+  },
+  {
+    "id": "day4-ze-cart",
+    "day": 4,
+    "requires": {
+      "caseId": "day1-ze-da-banca",
+      "verdicts": [
+        "denied"
+      ]
+    },
+    "claimant": {
+      "name": "Seu Zé da Banca",
+      "occupation": "Jornaleiro",
+      "portraitId": "claimant-ze-da-banca"
+    },
+    "form": {
+      "policyNumber": "MC-1042",
+      "claimedAmount": 900,
+      "isSigned": true,
+      "claimedSuperId": "mecha-doom",
+      "incident": {
+        "date": "1994-03-16",
+        "time": "21:10",
+        "district": "Centro",
+        "address": "Praça da Matriz, 10"
+      },
+      "description": "Sem a banca, comprei um carrinho para vender jornal na praça. O Mecha-Doom pisou nele."
+    },
+    "polaroid": {
+      "imageId": "polaroid-news-cart",
+      "subjectId": "news-cart",
+      "caption": "Meu carrinho, 16/03",
+      "hotspots": [
+        {
+          "id": "ze-cart-saw-cut",
+          "x": 50,
+          "y": 50,
+          "radius": 15,
+          "mark": "saw-cut",
+          "description": "O corte é áspero, com bordas dentadas de serra.",
+          "matchesSignatureId": "mecha-saw-cut"
+        },
+        {
+          "id": "ze-cart-footprint",
+          "x": 50,
+          "y": 86,
+          "radius": 13,
+          "mark": "giant-footprint",
+          "description": "A pegada metálica gigante parou bem em cima do carrinho.",
+          "matchesSignatureId": "mecha-giant-footprint"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-16",
+        "time": "21:10",
+        "district": "Centro",
+        "address": "Praça da Matriz, 10"
+      },
+      "superId": "mecha-doom",
+      "note": "Sindicato da Fissura assumiu o ataque."
+    },
+    "dialogue": {
+      "greeting": "Sou eu. Da banca. Da ex-banca.",
+      "statements": [
+        "Vendi a geladeira e comprei um carrinho usado. Durou uma tarde.",
+        "São novecentos. Para vocês é um carimbo. Para mim é o mês.",
+        "Cláusula nova, é? No mesmo dia. Que coincidência."
+      ],
+      "reactions": {
+        "approved": "Dessa vez foi sim? Desculpe, é que eu já estava de saída.",
+        "denied": "Negado de novo. Pelo menos agora eu já sei o caminho da porta.",
+        "fraud": "Fraude? Eu não tenho nem carrinho para fraudar!"
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "mecha-doom"
+    },
+    "expectedVerdict": "denied",
+    "violatedRuleIds": [
+      "terrorism-exclusion"
+    ],
+    "isMoralDilemma": true,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "CARRINHO DE JORNAL VOLTA À PRAÇA DA MATRIZ",
+          "body": "Seu Zé empurra as notícias de porta em porta. \"Alguém lá dentro leu meu nome\", disse o jornaleiro."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "O HOMEM QUE VENDIA ESTE JORNAL PAROU",
+          "body": "Seu Zé perdeu a banca, depois o carrinho. Esta edição foi entregue pelo sobrinho dele."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "JORNALEIRO É DETIDO AO LADO DE CARRINHO ESMAGADO",
+          "body": "Seu Zé passou a noite explicando uma pegada de três metros. Foi solto a tempo de não ter o que vender."
+        },
+        "villainOriginId": null
+      }
+    }
+  },
+  {
+    "id": "day5-valdir-returns",
+    "day": 5,
+    "requires": {
+      "caseId": "day2-fake-web",
+      "verdicts": [
+        "approved",
+        "denied"
+      ]
+    },
+    "claimant": {
+      "name": "Valdir Trambique",
+      "occupation": "Vendedor de vans usadas",
+      "portraitId": "claimant-valdir-trambique"
+    },
+    "form": {
+      "policyNumber": "MC-2218",
+      "claimedAmount": 9900,
+      "isSigned": true,
+      "claimedSuperId": "pyro-maniac",
+      "incident": {
+        "date": "1994-03-17",
+        "time": "02:15",
+        "district": "Zona Portuária",
+        "address": "Avenida do Cais, 90"
+      },
+      "description": "O Piro-Maníaco tacou fogo azul na minha van, estacionada e cheia de mercadoria de primeira."
+    },
+    "polaroid": {
+      "imageId": "polaroid-fake-fire-van",
+      "subjectId": "van",
+      "caption": "Minha van, 17/03",
+      "hotspots": [
+        {
+          "id": "fake-cellophane",
+          "x": 38,
+          "y": 14,
+          "radius": 15,
+          "mark": "cellophane-flame",
+          "description": "A chama é de papel celofane azul, preso com grampo.",
+          "matchesSignatureId": null
+        },
+        {
+          "id": "fake-stove",
+          "x": 54,
+          "y": 48,
+          "radius": 10,
+          "mark": "camping-stove",
+          "description": "Há um fogareiro de acampamento embaixo do celofane.",
+          "matchesSignatureId": null
+        },
+        {
+          "id": "fake-ash",
+          "x": 48,
+          "y": 86,
+          "radius": 12,
+          "mark": "black-ash",
+          "description": "A cinza é preta, de carvão de churrasco.",
+          "matchesSignatureId": null
+        }
+      ]
+    },
+    "mapRecord": null,
+    "dialogue": {
+      "greeting": "Meu chapa! Saudade deste guichê.",
+      "statements": [
+        "Fogo azul, chefia. Azul-celofane. Quer dizer, azul-celeste.",
+        "Mudei de ramo: agora são vans. Pegam fogo melhor. Digo, rendem mais."
+      ],
+      "reactions": {
+        "approved": "Você é da família! Meu primo Valter vem na semana que vem.",
+        "denied": "Negado? Tudo bem. Ainda tenho gelo, terremoto e meteoro.",
+        "fraud": "De novo a lupa! Essa lupa é perseguição!"
+      }
+    },
+    "truth": {
+      "isLegitimate": false,
+      "actualSuperId": null
+    },
+    "expectedVerdict": "fraud",
+    "violatedRuleIds": [
+      "evidence-match",
+      "incident-on-record"
+    ],
+    "isMoralDilemma": false,
+    "outcomes": {}
+  },
+  {
+    "id": "day5-valter-trambique",
+    "day": 5,
+    "requires": {
+      "caseId": "day2-fake-web",
+      "verdicts": [
+        "fraud"
+      ]
+    },
+    "claimant": {
+      "name": "Valter Trambique",
+      "occupation": "Vendedor de vans usadas",
+      "portraitId": "claimant-valter-trambique"
+    },
+    "form": {
+      "policyNumber": "MC-2290",
+      "claimedAmount": 9900,
+      "isSigned": true,
+      "claimedSuperId": "pyro-maniac",
+      "incident": {
+        "date": "1994-03-17",
+        "time": "02:15",
+        "district": "Zona Portuária",
+        "address": "Avenida do Cais, 90"
+      },
+      "description": "O Piro-Maníaco tacou fogo azul na minha van, estacionada e cheia de mercadoria de primeira."
+    },
+    "polaroid": {
+      "imageId": "polaroid-fake-fire-van",
+      "subjectId": "van",
+      "caption": "Minha van, 17/03",
+      "hotspots": [
+        {
+          "id": "fake-cellophane",
+          "x": 38,
+          "y": 14,
+          "radius": 15,
+          "mark": "cellophane-flame",
+          "description": "A chama é de papel celofane azul, preso com grampo.",
+          "matchesSignatureId": null
+        },
+        {
+          "id": "fake-stove",
+          "x": 54,
+          "y": 48,
+          "radius": 10,
+          "mark": "camping-stove",
+          "description": "Há um fogareiro de acampamento embaixo do celofane.",
+          "matchesSignatureId": null
+        },
+        {
+          "id": "fake-ash",
+          "x": 48,
+          "y": 86,
+          "radius": 12,
+          "mark": "black-ash",
+          "description": "A cinza é preta, de carvão de churrasco.",
+          "matchesSignatureId": null
+        }
+      ]
+    },
+    "mapRecord": null,
+    "dialogue": {
+      "greeting": "Boa tarde. Já aviso: não conheço nenhum Valdir.",
+      "statements": [
+        "O Valdir, que eu não conheço, mandou dizer que a cela é úmida.",
+        "Fogo azul, chefia. Azul-celofane. Quer dizer, azul-celeste."
+      ],
+      "reactions": {
+        "approved": "O Valdir disse que você era fera. Que Valdir? Não sei.",
+        "denied": "Negado? Então vou ter que vender as vans. Credo.",
+        "fraud": "Fraude? Pelo menos a gente vai ficar na mesma cela."
+      }
+    },
+    "truth": {
+      "isLegitimate": false,
+      "actualSuperId": null
+    },
+    "expectedVerdict": "fraud",
+    "violatedRuleIds": [
+      "evidence-match",
+      "incident-on-record"
+    ],
+    "isMoralDilemma": false,
+    "outcomes": {}
+  },
+  {
+    "id": "day5-vance-collector",
+    "day": 5,
+    "requires": {
+      "caseId": "day3-frankie-reyes",
+      "verdicts": [
+        "denied",
+        "fraud"
+      ]
+    },
+    "claimant": {
+      "name": "Sr. Vance",
+      "occupation": "Diretor da Metro Collateral",
+      "portraitId": "claimant-mr-vance"
+    },
+    "form": {
+      "policyNumber": "MC-0001",
+      "claimedAmount": 38000,
+      "isSigned": true,
+      "claimedSuperId": "collector",
+      "incident": {
+        "date": "1994-03-17",
+        "time": "22:05",
+        "district": "Jardim Planalto",
+        "address": "Alameda dos Ipês, 1"
+      },
+      "description": "O tal Cobrador soldou uma palavra no capô do meu importado e foi embora sem correr."
+    },
+    "polaroid": {
+      "imageId": "polaroid-day5-vance-collector",
+      "subjectId": "luxury-car",
+      "caption": "Meu importado, 17/03",
+      "hotspots": [
+        {
+          "id": "vance-denial",
+          "x": 50,
+          "y": 52,
+          "radius": 18,
+          "mark": "welded-denial",
+          "description": "A palavra NEGADO foi gravada a solda na lataria preta.",
+          "matchesSignatureId": "collector-welded-denial"
+        },
+        {
+          "id": "vance-tires",
+          "x": 50,
+          "y": 86,
+          "radius": 13,
+          "mark": "tire-marks",
+          "description": "Duas marcas largas de pneu queimado saem dali.",
+          "matchesSignatureId": "collector-tire-marks"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-17",
+        "time": "22:05",
+        "district": "Jardim Planalto",
+        "address": "Alameda dos Ipês, 1"
+      },
+      "superId": "collector",
+      "note": "Estacionamento da diretoria."
+    },
+    "dialogue": {
+      "greeting": "Boa tarde. Sou eu quem assina os seus memorandos.",
+      "statements": [
+        "Um ex-segurado. Parece que alguém deste guichê o deixou nervoso.",
+        "São $38.000. O limite é para os segurados. Eu sou a seguradora.",
+        "Seu período de experiência termina hoje. Que coincidência, não?"
+      ],
+      "reactions": {
+        "approved": "Sabia que você tinha futuro aqui. Ele depende de mim, claro.",
+        "denied": "Pela cláusula que eu mesmo escrevi. Vou me lembrar do seu zelo.",
+        "fraud": "Fraude? Eu sou o dono desse carimbo!"
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "collector"
+    },
+    "expectedVerdict": "denied",
+    "violatedRuleIds": [
+      "coverage-limit"
+    ],
+    "isMoralDilemma": true,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "DIRETOR RECEBE $38.000 EM CINCO MINUTOS",
+          "body": "O limite é de $20.000, mas a Metro Collateral explicou que o carro do Sr. Vance era muito bonito. A fila esperou lá fora."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "SEGURADORA NEGA PEDIDO DO PRÓPRIO DIRETOR",
+          "body": "O Sr. Vance foi barrado pela cláusula que ajudou a escrever. Houve aplausos na fila e uma porta batida."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "DIRETOR É ACUSADO DE FRAUDE PELA PRÓPRIA EMPRESA",
+          "body": "O dano era verdadeiro, mas o Sr. Vance passou a tarde dando explicações. A cidade achou justo mesmo assim."
+        },
+        "villainOriginId": null
+      }
+    },
+    "publicOpinion": {
+      "approved": -10,
+      "denied": 6,
+      "fraud": 6
+    }
+  },
+  {
+    "id": "day5-vance-pyro",
+    "day": 5,
+    "requires": {
+      "caseId": "day3-frankie-reyes",
+      "verdicts": [
+        "approved"
+      ]
+    },
+    "claimant": {
+      "name": "Sr. Vance",
+      "occupation": "Diretor da Metro Collateral",
+      "portraitId": "claimant-mr-vance"
+    },
+    "form": {
+      "policyNumber": "MC-0001",
+      "claimedAmount": 38000,
+      "isSigned": true,
+      "claimedSuperId": "pyro-maniac",
+      "incident": {
+        "date": "1994-03-17",
+        "time": "22:05",
+        "district": "Jardim Planalto",
+        "address": "Alameda dos Ipês, 1"
+      },
+      "description": "O Piro-Maníaco incendiou meu importado com fogo azul durante o jantar da diretoria."
+    },
+    "polaroid": {
+      "imageId": "polaroid-day5-vance-pyro",
+      "subjectId": "luxury-car",
+      "caption": "Meu importado, 17/03",
+      "hotspots": [
+        {
+          "id": "vance-flame",
+          "x": 48,
+          "y": 24,
+          "radius": 15,
+          "mark": "blue-flame",
+          "description": "A chama é azul e continua acesa, mesmo molhada.",
+          "matchesSignatureId": "pyro-blue-flame"
+        },
+        {
+          "id": "vance-soot",
+          "x": 48,
+          "y": 86,
+          "radius": 12,
+          "mark": "blue-soot",
+          "description": "A fuligem é azulada e tem cristais que brilham.",
+          "matchesSignatureId": "pyro-blue-soot"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-17",
+        "time": "22:05",
+        "district": "Jardim Planalto",
+        "address": "Alameda dos Ipês, 1"
+      },
+      "superId": "pyro-maniac",
+      "note": "Estacionamento da diretoria."
+    },
+    "dialogue": {
+      "greeting": "Boa tarde. Sou eu quem assina os seus memorandos.",
+      "statements": [
+        "Era importado. O fogo também, pelo visto.",
+        "São $38.000. O limite é para os segurados. Eu sou a seguradora.",
+        "Seu período de experiência termina hoje. Que coincidência, não?"
+      ],
+      "reactions": {
+        "approved": "Sabia que você tinha futuro aqui. Ele depende de mim, claro.",
+        "denied": "Pela cláusula que eu mesmo escrevi. Vou me lembrar do seu zelo.",
+        "fraud": "Fraude? Eu sou o dono desse carimbo!"
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "pyro-maniac"
+    },
+    "expectedVerdict": "denied",
+    "violatedRuleIds": [
+      "coverage-limit"
+    ],
+    "isMoralDilemma": true,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "DIRETOR RECEBE $38.000 EM CINCO MINUTOS",
+          "body": "O limite é de $20.000, mas a Metro Collateral explicou que o carro do Sr. Vance era muito bonito. A fila esperou lá fora."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "SEGURADORA NEGA PEDIDO DO PRÓPRIO DIRETOR",
+          "body": "O Sr. Vance foi barrado pela cláusula que ajudou a escrever. Houve aplausos na fila e uma porta batida."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "DIRETOR É ACUSADO DE FRAUDE PELA PRÓPRIA EMPRESA",
+          "body": "O dano era verdadeiro, mas o Sr. Vance passou a tarde dando explicações. A cidade achou justo mesmo assim."
+        },
+        "villainOriginId": null
+      }
+    },
+    "publicOpinion": {
+      "approved": -10,
+      "denied": 6,
+      "fraud": 6
+    }
   }
 ]

@@ -164,6 +164,143 @@ def draw_mecha_doom():
     draw.point([(11, 19), (24, 19), (11, 27), (24, 27), (12, 8), (23, 8)], fill=black)
     save(image, "mecha-doom")
 
+def draw_iron_titan():
+    """A strongman past his prime: the costume kept its size, he did not."""
+    image, draw = new_portrait("#6a5a2c", "#7a6a38")
+    skin, light, shade, deep = "#c98f64", "#e2ae82", "#a06a45", "#6e4429"
+    beard, beard_light = "#8f8c8a", "#c9c6c2"
+    iron, iron_light, iron_dark = "#7d8890", "#b8c4ca", "#4a545c"
+
+    # Shoulders wider than the frame, under dented iron plates.
+    draw.rectangle((0, 29, 35, 37), fill="#8a2f2a")
+    draw.polygon([(12, 37), (14, 28), (21, 28), (23, 37)], fill=skin)
+    for x0, x1, plate in ((0, 10, iron), (25, 35, iron_dark)):
+        draw.ellipse((x0 - 3, 25, x1 + 2, 42), fill=plate, outline=iron_dark)
+    draw.arc((-2, 26, 11, 40), 190, 290, fill=iron_light)
+    draw.point([(4, 31), (5, 32), (30, 31)], fill=OUTLINE)
+    draw.rectangle((10, 23, 25, 30), fill=shade)
+    # A square head, with the beard of a retired wrestler.
+    draw.rectangle((9, 8, 26, 21), fill=skin)
+    draw.rectangle((24, 9, 26, 21), fill=shade)
+    draw.line((10, 12, 10, 18), fill=light)
+    draw.rectangle((7, 13, 8, 18), fill=shade)
+    draw.rectangle((27, 13, 28, 18), fill=shade)
+    draw.polygon([(9, 17), (12, 19), (23, 19), (26, 17), (26, 25), (22, 30), (13, 30), (9, 25)], fill=beard)
+    for x in (11, 14, 18, 22):
+        draw.line((x, 22, x + 1, 27), fill=beard_light)
+    draw.rectangle((14, 22, 21, 23), fill=deep)
+    draw.rectangle((13, 19, 22, 20), fill=beard_light)
+    # The iron band, dented like the rest.
+    draw.rectangle((9, 5, 26, 10), fill=iron)
+    draw.polygon([(10, 5), (12, 2), (23, 2), (25, 5)], fill=iron_dark)
+    draw.line((10, 6, 24, 6), fill=iron_light)
+    draw.rectangle((23, 6, 26, 10), fill=iron_dark)
+    draw.point([(11, 8), (17, 8), (24, 8)], fill=OUTLINE)
+    draw.polygon([(19, 5), (21, 8), (22, 5)], fill=OUTLINE)
+    # Heavy brows, tired eyes, and a nose broken twice.
+    draw.rectangle((11, 12, 16, 13), fill=beard)
+    draw.rectangle((19, 12, 24, 13), fill=beard)
+    for x in (12, 20):
+        draw.rectangle((x, 14, x + 3, 15), fill="#f2e8d8")
+        draw.rectangle((x + 1, 14, x + 2, 15), fill="#3d5a6a")
+        draw.line((x, 16, x + 3, 16), fill=shade)
+    draw.line((17, 13, 18, 15), fill=shade)
+    draw.rectangle((16, 16, 19, 18), fill=shade)
+    draw.point((16, 16), fill=light)
+    draw.line((23, 15, 25, 18), fill=deep)
+    save(image, "iron-titan")
+
+
+def draw_pyro_maniac():
+    """A welder's hood and a grin, lit from below by the wrong color of fire."""
+    image, draw = new_portrait("#2a2440", "#352d50")
+    coat, coat_light, rubber, rubber_light = "#3a3230", "#5a4d46", "#23262c", "#4d545e"
+    blue, sky, white, violet = "#2f7df0", "#7cc8ff", "#eafaff", "#5a3fc8"
+
+    # Flames behind him.
+    for x, top, half in ((4, 12, 4), (10, 4, 4), (18, 0, 5), (26, 5, 4), (32, 13, 4)):
+        draw.polygon([(x - half, 37), (x - half, top + 9), (x, top), (x + half, top + 9), (x + half, 37)], fill=violet)
+        draw.polygon([(x - half + 1, 37), (x - half + 1, top + 12), (x, top + 4), (x + half - 1, top + 12), (x + half - 1, 37)], fill=blue)
+    draw.polygon([(2, 37), (4, 31), (11, 27), (25, 27), (31, 31), (34, 37)], fill=coat)
+    draw.line((4, 31, 11, 27), fill=coat_light)
+    draw.polygon([(12, 27), (18, 34), (24, 27)], fill=rubber)
+    # Hair standing up, singed at the tips.
+    for x, top in ((11, 5), (14, 2), (18, 4), (22, 1), (25, 5)):
+        draw.polygon([(x - 2, 12), (x, top), (x + 2, 12)], fill="#e6ddd0")
+        draw.point((x, top), fill="#4a3a34")
+    draw.rectangle((10, 10, 25, 22), fill="#e0b79a")
+    draw.rectangle((23, 10, 25, 22), fill="#b98a70")
+    # Goggles, with the fire in them.
+    draw.rectangle((8, 12, 27, 14), fill=rubber)
+    for x in (9, 18):
+        draw.ellipse((x, 9, x + 8, 17), fill=rubber_light)
+        draw.ellipse((x + 1, 10, x + 7, 16), fill=blue)
+        draw.polygon([(x + 2, 15), (x + 4, 11), (x + 6, 15)], fill=sky)
+        draw.point((x + 4, 14), fill=white)
+    # The gas mask hangs under a smile that is too wide.
+    draw.polygon([(11, 18), (24, 18), (22, 23), (13, 23)], fill="#5a2a24")
+    draw.rectangle((12, 18, 23, 19), fill="#fff6e0")
+    for x in (14, 17, 20):
+        draw.line((x, 18, x, 19), fill="#b9a98a")
+    draw.polygon([(10, 23), (25, 23), (22, 30), (13, 30)], fill=rubber)
+    draw.line((10, 23, 25, 23), fill=rubber_light)
+    draw.ellipse((14, 24, 21, 31), fill=rubber_light)
+    for x in (16, 18, 20):
+        draw.line((x, 26, x, 29), fill=OUTLINE)
+    # A lit match in front.
+    draw.line((30, 37, 30, 29), fill="#d9b36a")
+    draw.ellipse((28, 23, 32, 29), fill=sky)
+    draw.rectangle((30, 26, 30, 28), fill=white)
+    save(image, "pyro-maniac")
+
+
+def draw_collector():
+    """What became of half a sedan, and of its owner."""
+    image, draw = new_portrait("#3a1c1e", "#4a2526")
+    red, red_light, red_dark = "#a83428", "#d8604a", "#6c1e1a"
+    chrome, chrome_light, chrome_dark = "#9aa2a8", "#dfe6ea", "#565d64"
+    cap, cap_light, glow = "#232a40", "#46506e", "#ffcf5a"
+
+    # Car doors for shoulders, still with their handles.
+    draw.polygon([(0, 37), (0, 28), (6, 25), (13, 28), (14, 37)], fill=red)
+    draw.polygon([(35, 37), (35, 28), (29, 25), (22, 28), (21, 37)], fill=red_dark)
+    draw.line((0, 28, 6, 25), fill=red_light)
+    draw.rectangle((3, 32, 8, 33), fill=chrome_light)
+    draw.rectangle((27, 32, 32, 33), fill=chrome)
+    draw.rectangle((14, 27, 21, 37), fill="#17181f")
+    draw.line((15, 30, 20, 30), fill=chrome_dark)
+    draw.line((15, 33, 20, 33), fill=chrome_dark)
+    # A hood beaten into a mask, with the weld still showing.
+    draw.polygon([(9, 12), (26, 12), (26, 23), (22, 29), (13, 29), (9, 23)], fill=red)
+    draw.polygon([(23, 12), (26, 12), (26, 23), (22, 29), (20, 29), (23, 23)], fill=red_dark)
+    draw.line((10, 13, 10, 22), fill=red_light)
+    for y in range(13, 22, 2):
+        draw.point([(17, y), (18, y + 1)], fill=chrome_light)
+    # One headlight works.
+    draw.ellipse((10, 13, 16, 19), fill=chrome)
+    draw.ellipse((11, 14, 15, 18), fill=glow)
+    draw.rectangle((12, 15, 13, 16), fill="#fffbe6")
+    draw.polygon([(0, 18), (9, 15), (9, 18), (0, 24)], fill="#6e4a30")
+    draw.ellipse((19, 13, 25, 19), fill=chrome_dark)
+    draw.ellipse((20, 14, 24, 18), fill="#1d1b1c")
+    draw.line((20, 15, 23, 18), fill=chrome)
+    # The grille.
+    draw.rectangle((12, 22, 23, 27), fill=chrome_dark)
+    for x in range(13, 23, 2):
+        draw.line((x, 22, x, 26), fill=chrome_light)
+    draw.line((12, 22, 23, 22), fill=chrome)
+    # He kept the cap.
+    draw.polygon([(6, 8), (8, 3), (13, 1), (22, 1), (27, 3), (29, 8), (26, 11), (9, 11)], fill=cap)
+    draw.line((8, 3, 13, 1), fill=cap_light)
+    draw.line((13, 1, 21, 1), fill=cap_light)
+    draw.rectangle((9, 9, 26, 10), fill="#14161f")
+    draw.line((9, 9, 26, 9), fill="#e0b23a")
+    draw.polygon([(9, 11), (26, 11), (23, 13), (12, 13)], fill="#0f1017")
+    draw.ellipse((15, 4, 20, 8), fill="#e0b23a")
+    draw.line((15, 7, 20, 4), fill=OUTLINE)
+    save(image, "collector")
+
+
 
 def crop_arachno_vigil():
     sheet = Image.open(OFFICE / "papeis" / "catalogo_supers.png").convert("RGB")
@@ -175,4 +312,7 @@ if __name__ == "__main__":
     draw_captain_comet()
     draw_absolute_zero()
     draw_mecha_doom()
+    draw_iron_titan()
+    draw_pyro_maniac()
+    draw_collector()
     crop_arachno_vigil()

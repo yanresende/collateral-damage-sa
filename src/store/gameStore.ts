@@ -1,10 +1,10 @@
 import { create } from 'zustand'
-import { days, economy, moraleConfig } from '../data'
+import { days, economy, fixedCases, moraleConfig } from '../data'
 import { generateDayCases } from '../engine/caseGenerator'
 import { buildDayReport, getDayConfig } from '../engine/economy'
 import { applyMorale, getMoraleChange, getPublicMood } from '../engine/morale'
 import { evaluateDecision } from '../engine/rules'
-import type { CaseResult, ClaimCase, DayReport, Decision, GameDay } from '../types/game'
+import type { CaseResult, ClaimCase, DayReport, Decision, GameDay, StoryVerdicts } from '../types/game'
 import { loadSavedGame, saveGame } from './savedGame'
 
 export type GamePhase =
@@ -31,6 +31,8 @@ export interface GameState {
   previousResults: CaseResult[]
   reports: DayReport[]
   villainOriginIds: string[]
+  /** Rulings on the fixed cases, which shape the following days. */
+  storyVerdicts: StoryVerdicts
   /** 0 to 100. Never shown as a number: the city reacts to it (see morale.ts). */
   publicMorale: number
 }
@@ -62,6 +64,7 @@ function createInitialState(seed: number): GameState {
     previousResults: [],
     reports: [],
     villainOriginIds: [],
+    storyVerdicts: {},
     publicMorale: moraleConfig.starting,
   }
 }
@@ -97,6 +100,9 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
       villainOriginIds: villainOriginId
         ? [...state.villainOriginIds, villainOriginId]
         : state.villainOriginIds,
+      storyVerdicts: fixedCases.some(({ id }) => id === claimCase.id)
+        ? { ...state.storyVerdicts, [claimCase.id]: decision.verdict }
+        : state.storyVerdicts,
       publicMorale: applyMorale(state.publicMorale, getMoraleChange(claimCase, decision.verdict)),
     })
   },
@@ -112,7 +118,13 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
     const state = get()
     if (state.phase !== 'closing') return
 
-    const report = buildDayReport(state.day, state.results, state.balance, skippedExpenseIds)
+    const report = buildDayReport(
+      state.day,
+      state.results,
+      state.balance,
+      skippedExpenseIds,
+      state.storyVerdicts,
+    )
     const closed = {
       balance: report.balanceAfter,
       reports: [...state.reports, report],
@@ -127,7 +139,10 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
         ...closed,
         phase: 'briefing',
         day: nextDay,
-        cases: generateDayCases(nextDay, state.seed, getPublicMood(state.publicMorale)),
+        cases: generateDayCases(nextDay, state.seed, {
+          mood: getPublicMood(state.publicMorale),
+          verdicts: state.storyVerdicts,
+        }),
         caseIndex: 0,
         results: [],
       })

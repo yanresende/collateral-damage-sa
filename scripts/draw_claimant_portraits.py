@@ -238,14 +238,14 @@ def ze_da_banca():
     p.save("ze-da-banca")
 
 
-def valdir_trambique():
+def draw_trambique(name, jacket, check, shirt, hair, is_cousin=False):
+    """Two cousins, one tailor."""
     p = Portrait(OLIVE)
-    jacket, check, hair = "#c08a2c", "#8c5a1c", "#241a18"
     p.body(jacket, 1)
     p.pattern(jacket, check, lambda x, y: x % 9 == 0 or y % 8 == 0)
     p.neck()
     p.neckline(p.skin, 104, 12)
-    p.both([(42, 73), (34, 78), (43, 94), (53, 106), (49, 90)], "#7a3f7c")
+    p.both([(42, 73), (34, 78), (43, 94), (53, 106), (49, 90)], shirt)
     p.dots([(51, 92), (54, 94), (57, 92), (53, 96)], p.line)
     p.path([(44, 80), (47, 88), (54, 92), (61, 88), (64, 80)], GOLD, 2)
     p.rect(52, 92, 56, 96, "#ffd95e")
@@ -263,7 +263,24 @@ def valdir_trambique():
     # Hair that took a whole jar of gel.
     p.poly([(31, 46), (31, 30), (36, 21), (48, 17), (64, 18), (74, 24), (77, 34), (77, 46), (74, 40), (72, 32), (58, 30), (42, 31), (35, 34), (34, 42)], hair)
     p.paths([[(36, 27), (48, 20), (62, 20)], [(38, 29), (50, 23), (68, 24)], [(50, 27), (72, 28)]], "#6d625e")
-    p.save("valdir-trambique")
+    if is_cousin:
+        # Dark glasses and a goatee: a whole new person.
+        for x in (37, 56):
+            p.draw.rounded_rectangle((x, 43, x + 15, 53), radius=4, fill="#17151a")
+            p.path([(x + 3, 50), (x + 8, 45)], "#6a6f80")
+        p.path([(50, 45), (58, 45)], "#17151a", 2)
+        p.path([(31, 46), (37, 46)], "#17151a")
+        p.path([(71, 46), (77, 46)], "#17151a")
+        p.poly([(49, 69), (59, 69), (57, 76), (51, 76)], hair)
+    p.save(name)
+
+
+def valdir_trambique():
+    draw_trambique("valdir-trambique", "#c08a2c", "#8c5a1c", "#7a3f7c", "#241a18")
+
+
+def valter_trambique():
+    draw_trambique("valter-trambique", "#4f8a6a", "#2f5f48", "#c8642e", "#7a4a26", is_cousin=True)
 
 
 def frankie_reyes():
@@ -681,12 +698,212 @@ def mauro_teles():
     p.rect(76, 32, 80, 37, cloth_dark)
     p.save("mauro-teles")
 
+def norma_reyes():
+    p = Portrait(BROWN)
+    hair, hair_light = "#1e1614", "#4d3a34"
+    p.oval(41, 8, 67, 26, hair)
+    p.poly([(29, 52), (28, 36), (36, 22), (54, 17), (72, 22), (80, 36), (79, 52)], hair)
+    p.body("#dfe7ea")
+    p.neck()
+    p.neckline(p.skin, 92, 11)
+    p.path([(43, 76), (54, 93), (65, 76)], "#8fb0bd", 2)
+    # A nurse's badge and watch.
+    p.rect(27, 92, 37, 99, "#f7fbfc")
+    p.rect(31, 93, 33, 98, "#c8322b")
+    p.rect(29, 95, 35, 96, "#c8322b")
+    p.ears(22)
+    p.head(22, 28, 72, 11)
+    p.eyes("#3a2012", lid=1, bags=True)
+    p.brows(hair, 2, 1, 40)
+    p.nose(0)
+    p.mouth("sad", "#8f443c")
+    p.poly([(31, 44), (31, 33), (40, 22), (54, 19), (68, 22), (77, 33), (77, 44), (73, 35), (62, 28), (54, 26), (46, 28), (35, 35)], hair)
+    p.paths([[(34, 32), (44, 24), (54, 21)], [(58, 22), (68, 26), (75, 35)], [(46, 14), (54, 11), (62, 14)]], hair_light)
+    p.paths([[(33, 44), (32, 56)], [(76, 44), (77, 54)]], hair)
+    p.save("norma-reyes")
+
+
+def mr_vance():
+    p = Portrait(PALE)
+    hair, hair_light = "#77787f", "#b4b6bd"
+    p.body("#3a3d49", 1)
+    p.neck()
+    p.neckline(WHITE, 104, 12)
+    p.lapels("#2b2d38", 106)
+    p.collar("#ffffff", 85)
+    p.poly([(51, 80), (57, 80), (56, 84), (59, 101), (54, 107), (49, 101), (52, 84)], "#a3242c")
+    p.path([(52, 88), (56, 92)], "#d9626a")
+    p.path([(51, 95), (57, 100)], "#d9626a")
+    # The company pin and a folded handkerchief.
+    p.oval(28, 86, 32, 90, GOLD)
+    p.poly([(24, 99), (28, 94), (31, 97), (34, 94), (36, 99)], "#f7f2e6")
+    p.ears(22)
+    p.head(22, 27, 74, 12)
+    p.eyes("#6f93a8", lid=1)
+    p.brows("#5c5d64", -2, 2, 41)
+    p.nose(-1, 1)
+    p.path([(45, 65), (58, 65), (63, 62)], p.line)
+    p.rect(48, 66, 58, 66, p.shadow)
+    p.path([(41, 57), (43, 63)], p.shadow)
+    p.path([(67, 57), (66, 61)], p.shadow)
+    p.path([(53, 38), (53, 42)], p.shadow)
+    # Not one hair out of place, not one to spare.
+    p.poly([(31, 48), (31, 32), (37, 21), (50, 16), (64, 17), (75, 25), (77, 36), (77, 48), (74, 40), (71, 32), (60, 27), (44, 29), (36, 34), (34, 42)], hair)
+    p.paths([[(34, 32), (44, 22), (60, 19)], [(37, 32), (50, 24), (68, 23)], [(46, 27), (62, 25), (74, 33)], [(32, 38), (32, 46)]], hair_light)
+    p.save("mr-vance")
+
+
+def dirceu_amaral():
+    p = Portrait(BROWN)
+    cap, cap_dark, hair = "#2f5f9a", "#214672", "#2a1d18"
+    p.body("#e8c64a")
+    p.neck()
+    p.collar("#2f5f9a", 88)
+    p.path([(54, 84), (54, BOTTOM)], "#b8952a")
+    # The strap of the mail bag, and an envelope.
+    p.poly([(68, 77), (76, 80), (44, BOTTOM), (34, BOTTOM)], "#7a4a2a")
+    p.rect(24, 92, 36, 100, "#f7f2e2")
+    p.path([(24, 92), (30, 97), (36, 92)], "#a89a78")
+    p.ears()
+    p.head(23, 28, 73, 13)
+    p.both([(31, 36), (34, 36), (34, 48), (32, 48)], hair)
+    p.eyes("#3a2012")
+    p.brows(hair, 0, 2, 41)
+    p.nose(1)
+    p.mouth("grin")
+    p.poly([(30, 33), (33, 20), (44, 14), (64, 14), (75, 20), (78, 33)], cap)
+    p.path([(36, 22), (46, 17), (60, 17)], "#6f9ad0")
+    p.poly([(28, 34), (40, 31), (68, 31), (80, 34), (70, 39), (54, 37), (38, 39)], cap_dark)
+    p.poly([(48, 21), (60, 21), (60, 28), (48, 28)], "#e8c64a")
+    p.path([(48, 21), (54, 25), (60, 21)], cap_dark)
+    p.save("dirceu-amaral")
+
+
+def zulmira_pontes():
+    p = Portrait(PALE)
+    white, shade = "#e9e6ee", "#b9b4c4"
+    for x, y in ((31, 40), (30, 50), (34, 30), (77, 40), (78, 50), (74, 30)):
+        p.oval(x - 8, y - 8, x + 8, y + 8, white)
+    p.body("#8a6aa0")
+    p.neck()
+    # A crochet shawl, pinned at the neck.
+    p.poly([(38, 75), (70, 75), (86, 88), (94, 100), (54, 104), (14, 100), (22, 88)], "#d9b9a0")
+    p.pattern("#d9b9a0", "#b08d74", lambda x, y: (x + y) % 6 == 0 or (x - y) % 6 == 0)
+    p.oval(50, 78, 58, 86, "#c8506a")
+    p.head(22, 28, 71, 11)
+    p.wrinkles()
+    p.eyes("#5a7a94", lid=1)
+    p.brows(shade, 1, 1, 39)
+    p.nose(0)
+    p.mouth("smile", "#c0605c")
+    for x, y, r in ((36, 27, 7), (45, 21, 8), (56, 19, 8), (66, 22, 8), (73, 28, 6)):
+        p.oval(x - r, y - r, x + r, y + r, white)
+    for x, y in ((34, 27), (44, 20), (56, 17), (67, 21), (29, 42), (29, 52), (79, 42), (79, 52), (50, 26), (62, 27)):
+        p.draw.arc((x - 4, y - 3, x + 4, y + 5), 180, 350, fill=shade)
+    p.glasses("#c05a78", "round")
+    p.save("zulmira-pontes")
+
+
+def kenji_morita():
+    p = Portrait(TAN)
+    hair, hair_light = "#26212b", "#56506a"
+    p.body("#6b7250")
+    p.neck()
+    p.neckline("#2d2d33", 92, 11)
+    for side in (1, -1):
+        p.rect(CENTER + side * 28 - 7, 92, CENTER + side * 28 + 7, 102, "#555b3e")
+        p.rect(CENTER + side * 28 - 7, 94, CENTER + side * 28 + 7, 94, "#8a9168")
+    # The camera around the neck.
+    p.path([(42, 77), (46, 94)], "#1c1c20", 2)
+    p.path([(66, 77), (62, 94)], "#1c1c20", 2)
+    p.draw.rounded_rectangle((40, 93, 68, 108), radius=2, fill="#1c1c20")
+    p.rect(40, 96, 68, 97, "#8b8f98")
+    p.rect(49, 90, 59, 94, "#33343a")
+    p.oval(47, 95, 61, 108, "#8b8f98")
+    p.oval(49, 97, 59, 106, "#22405a")
+    p.oval(51, 98, 54, 101, "#bfe0f0")
+    p.ears(22)
+    p.head(22, 29, 72, 11)
+    p.eyes("#2a1a16")
+    p.brows(hair, 0, 2, 41)
+    p.nose(0)
+    p.mouth("smile")
+    p.pattern(p.skin, p.shadow, lambda x, y: 66 < y < 74 and x % 3 == 0 and y % 2 == 0)
+    p.poly([(30, 46), (26, 36), (31, 30), (29, 22), (38, 22), (41, 13), (50, 18), (58, 11), (63, 18), (73, 15), (73, 23), (81, 27), (77, 34), (80, 42), (77, 47), (74, 38), (68, 33), (62, 38), (57, 31), (50, 38), (46, 32), (40, 37), (35, 35)], hair)
+    p.paths([[(36, 28), (43, 20)], [(48, 27), (55, 18)], [(60, 27), (67, 20)], [(70, 30), (75, 27)]], hair_light)
+    p.save("kenji-morita")
+
+
+def bruna_leal():
+    p = Portrait(TAN)
+    hair, scarf, denim, denim_dark = "#6a3a22", "#d8503a", "#4a6a94", "#34507a"
+    p.poly([(29, 62), (26, 44), (30, 28), (54, 16), (78, 28), (82, 44), (79, 62)], hair)
+    p.body("#ece6da")
+    p.neck()
+    p.neckline(p.skin, 86, 10)
+    p.poly([(36, 90), (72, 90), (80, BOTTOM), (28, BOTTOM)], denim)
+    p.path([(36, 91), (32, 78)], denim, 5)
+    p.path([(72, 91), (76, 78)], denim, 5)
+    p.rect(35, 89, 39, 93, GOLD)
+    p.rect(69, 89, 73, 93, GOLD)
+    p.rect(45, 97, 63, 108, denim_dark)
+    # A wrench in the bib.
+    p.rect(52, 93, 55, 101, "#c2c7cc")
+    p.oval(49, 87, 58, 95, "#c2c7cc")
+    p.rect(52, 86, 55, 91, denim)
+    p.ears(22)
+    p.head(22, 28, 72, 11)
+    p.eyes("#4f6b3a", lashes=True)
+    p.brows(hair, -1, 2, 40)
+    p.nose(0)
+    p.mouth("smile", "#b04c48")
+    # Grease.
+    p.path([(36, 57), (42, 59)], "#3a2a26", 2)
+    p.path([(62, 37), (66, 38)], "#3a2a26", 2)
+    p.poly([(29, 37), (33, 23), (44, 16), (64, 16), (75, 23), (79, 37), (66, 31), (42, 31)], scarf)
+    p.path([(31, 34), (42, 28), (66, 28), (77, 34)], "#a5362a")
+    p.poly([(50, 19), (44, 8), (53, 11), (54, 17)], scarf)
+    p.poly([(58, 19), (65, 8), (56, 11), (54, 17)], "#a5362a")
+    p.rect(51, 15, 57, 21, "#a5362a")
+    p.save("bruna-leal")
+
+
+def padre_anselmo():
+    p = Portrait(PALE)
+    hair = "#b98a4e"
+    p.body("#2b2a30", 3)
+    p.neck(2)
+    p.rect(42, 74, 66, 82, "#1d1c21")
+    p.rect(49, 74, 59, 82, "#fbf8f0")
+    p.path([(54, 84), (54, BOTTOM)], "#15141a")
+    for y in (88, 95, 102):
+        p.rect(55, y, 56, y + 1, "#6a6874")
+    p.path([(40, 78), (46, 98), (36, 102)], "#8a6a34")
+    p.rect(33, 98, 35, 107, GOLD)
+    p.rect(30, 100, 38, 102, GOLD)
+    p.ears(24)
+    p.head(24, 27, 74, 17)
+    p.path([(46, 72), (54, 74), (62, 72)], p.shadow)
+    p.both([(29, 48), (28, 36), (34, 30), (36, 36), (33, 48)], hair)
+    p.poly([(44, 30), (52, 26), (62, 28), (58, 31)], hair)
+    p.eyes("#5f7f5a")
+    p.brows("#8f6a3a", 1, 2, 39)
+    p.nose(2)
+    p.mouth("smile", "#b45a52")
+    p.both([(33, 57), (40, 55), (40, 61)], "#e8a088")
+    p.glasses("#55504a", "round")
+    p.save("padre-anselmo")
+
+
 
 if __name__ == "__main__":
     for draw_client in (
         ze_da_banca,
         valdir_trambique,
+        valter_trambique,
         frankie_reyes,
+        norma_reyes,
+        mr_vance,
         osvaldo_pinheiro,
         celia_nakamura,
         tobias_ferraz,
@@ -700,5 +917,10 @@ if __name__ == "__main__":
         heitor_salles,
         lucia_andrade,
         mauro_teles,
+        dirceu_amaral,
+        zulmira_pontes,
+        kenji_morita,
+        bruna_leal,
+        padre_anselmo,
     ):
         draw_client()

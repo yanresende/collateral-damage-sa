@@ -12,6 +12,7 @@ export function BriefingScreen() {
   const clientCount = useGameStore((state) => state.cases.length)
   const previousResults = useGameStore((state) => state.previousResults)
   const mood = useGameStore((state) => getPublicMood(state.publicMorale))
+  const verdicts = useGameStore((state) => state.storyVerdicts)
   const startShift = useGameStore((state) => state.startShift)
 
   const { date, quota } = getDayConfig(day)
@@ -20,7 +21,7 @@ export function BriefingScreen() {
   return (
     <main className="flex h-full items-center justify-center gap-8 bg-wood wood-grain">
       <PaperDrop>
-        <Newspaper date={date} stories={getDayEdition(day, previousResults, mood)} />
+        <Newspaper date={date} stories={getDayEdition(day, previousResults, mood, verdicts)} />
       </PaperDrop>
       <div className="flex h-[38rem] w-[28rem] flex-col justify-between">
         <PaperDrop delay={0.2}>
@@ -34,7 +35,9 @@ export function BriefingScreen() {
                 {paragraph}
               </p>
             ))}
-            <h3 className="mt-4 text-xl leading-none text-denied">Cláusulas novas</h3>
+            {newRules.length > 0 && (
+              <h3 className="mt-4 text-xl leading-none text-denied">Cláusulas novas</h3>
+            )}
             <ul className="mt-1.5">
               {newRules.map(({ id, code, title }) => (
                 <li key={id} className="text-xl leading-tight">

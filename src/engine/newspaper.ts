@@ -7,7 +7,12 @@ import type {
   GameDay,
   NewsStory,
   PublicMood,
+  StoryVerdicts,
 } from '../types/game'
+import { isMet } from './story'
+
+/** What fits on the front page. */
+const MAX_STORIES = 3
 
 export interface PrintedStory extends NewsStory {
   /** Pictured when the story is about one of yesterday's clients. */
@@ -33,14 +38,14 @@ export function getDayEdition(
   day: GameDay,
   previousResults: CaseResult[],
   mood: PublicMood = 'neutral',
+  verdicts: StoryVerdicts = {},
 ): PrintedStory[] {
   const aboutInspector =
     mood === 'neutral' ? undefined : moraleConfig.stories.find((story) => story.day === day)?.[mood]
-  return [
-    ...getConsequences(previousResults),
-    ...(aboutInspector ? [aboutInspector] : []),
-    ...getDayBriefing(day).stories,
-  ]
+  const consequences = getConsequences(previousResults)
+  const stories = getDayBriefing(day).stories.filter(({ requires }) => isMet(requires, verdicts))
+  const hasRoom = consequences.length + stories.length < MAX_STORIES
+  return [...consequences, ...(aboutInspector && hasRoom ? [aboutInspector] : []), ...stories]
 }
 
 /** Printed the morning after the last day. */
@@ -56,7 +61,7 @@ export function getFinalEdition(
       reports.some(({ paidExpenses }) => paidExpenses.some((paid) => paid.id === id)),
     )
   return [
-    ...getConsequences(previousResults),
+    ...getConsequences(previousResults).slice(-1),
     moraleConfig.epilogue[mood],
     isHomeInsured ? homeInsured : homeUninsured,
   ]
