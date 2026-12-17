@@ -1,8 +1,15 @@
 import { expect, test, type Page } from '@playwright/test'
-import { inspectClient, stampForm, startGame } from './inspector.ts'
+import { inspectClient, playDay, stampForm, startGame } from './inspector.ts'
 
 /** Length in seconds of each sound file, to tell them apart when they play. */
-const LENGTHS = { theme: 21.82, ambience: 12, stamp: 0.36, intercom: 0.62, click: 0.05 }
+const LENGTHS = {
+  theme: 42.71,
+  'closing-theme': 168.84,
+  ambience: 18.5,
+  stamp: 0.29,
+  intercom: 0.31,
+  click: 0.21,
+}
 
 declare global {
   interface Window {
@@ -43,6 +50,13 @@ test('plays the theme, the office ambience and the stamp', async ({ page }) => {
 
   await stampForm(page, await inspectClient(page, 1))
   await expectPlayed(page, 'stamp')
+})
+
+test('changes the song when the day closes', async ({ page }) => {
+  await recordSounds(page)
+  await startGame(page, 0.42)
+  await playDay(page, { day: 1 })
+  await expectPlayed(page, 'closing-theme')
 })
 
 test('remembers the sound settings', async ({ page }) => {

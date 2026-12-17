@@ -1,12 +1,15 @@
 import { Howl, Howler } from 'howler'
+import songLoops from '../assets/sounds/songLoops.json'
 import { useSettingsStore } from '../store/settingsStore'
 
-export type LoopName = 'theme' | 'ambience'
+type SongName = keyof typeof songLoops
+export type LoopName = SongName | 'ambience'
 export type SoundName =
   | 'click'
   | 'toggle'
   | 'page'
   | 'paper'
+  | 'paper-drag'
   | 'stamp-grab'
   | 'stamp'
   | 'intercom'
@@ -17,8 +20,8 @@ export type SoundName =
   | 'eviction'
   | 'voice'
 
-/** The files come from scripts/generate_sounds.py. */
-const FILES = import.meta.glob<string>('../assets/sounds/*.wav', {
+/** The files come from scripts/import_sounds.py and scripts/generate_sounds.py. */
+const FILES = import.meta.glob<string>('../assets/sounds/*.{wav,mp3}', {
   eager: true,
   query: '?url',
   import: 'default',
@@ -32,10 +35,20 @@ const howls = new Map<string, Howl>()
 const lastPlayedAt = new Map<SoundName, number>()
 let currentLoop: LoopName | null = null
 
-function getHowl(name: SoundName | LoopName, loop = false): Howl {
+const isSong = (name: string): name is SongName => name in songLoops
+
+function getHowl(name: SoundName | LoopName): Howl {
   let howl = howls.get(name)
   if (!howl) {
-    howl = new Howl({ src: FILES[`../assets/sounds/${name}.wav`], format: 'wav', loop })
+    if (isSong(name)) {
+      // Songs repeat only the middle of the file: see SONG_PAD in import_sounds.py.
+      const { start, duration } = songLoops[name]
+      const src = FILES[`../assets/sounds/${name}.mp3`]
+      howl = new Howl({ src, format: 'mp3', sprite: { loop: [start, duration, true] } })
+    } else {
+      const src = FILES[`../assets/sounds/${name}.wav`]
+      howl = new Howl({ src, format: 'wav', loop: name === 'ambience' })
+    }
     howls.set(name, howl)
   }
   return howl
@@ -69,10 +82,10 @@ export function playLoop(name: LoopName | null) {
   }
   currentLoop = name
   if (name) {
-    const howl = getHowl(name, true)
+    const howl = getHowl(name)
     // Also cancels a play still waiting for the file or for the first click.
     howl.stop()
-    howl.play()
+    howl.play(isSong(name) ? 'loop' : undefined)
     howl.fade(0, musicVolume, FADE_MS)
   }
 }
@@ -85,7 +98,6 @@ export function applyVolume() {
 
 export function preloadSounds() {
   for (const path of Object.keys(FILES)) {
-    const name = path.slice(path.lastIndexOf('/') + 1, -'.wav'.length) as SoundName | LoopName
-    getHowl(name, name === 'theme' || name === 'ambience')
+    getHowl(path.slice(path.lastIndexOf('/') + 1, -'.wav'.length) as SoundName | LoopName)
   }
 }

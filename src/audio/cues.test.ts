@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { useGameStore } from '../store/gameStore'
 import type { Verdict } from '../types/game'
-import { getCues, type Cue } from './cues'
+import { getCues, getLoop, type Cue } from './cues'
 
 /** Runs an action on the store and returns the sounds it makes. */
 function cuesOf(action: () => void): string[] {
@@ -68,20 +68,31 @@ describe('getCues', () => {
     expect(cuesOf(() => decide('fraud'))).toEqual(['stamp', 'alarm'])
   })
 
+  it('keeps one song for the paperwork of the night', () => {
+    expect(getLoop('title')).toBe('theme')
+    expect(getLoop('shift')).toBe('ambience')
+    expect(getLoop('closing')).toBe('closing-theme')
+    expect(getLoop('shop')).toBe('closing-theme')
+    expect(getLoop('briefing')).toBe('theme')
+    expect(getLoop('game_over')).toBeNull()
+  })
+
   it('has a file for every sound', () => {
-    const files = Object.keys(import.meta.glob('../assets/sounds/*.wav'))
+    const files = Object.keys(import.meta.glob('../assets/sounds/*.{wav,mp3}'))
     const names = files.map((path) => path.slice(path.lastIndexOf('/') + 1, -'.wav'.length))
     expect(names.sort()).toEqual([
       'alarm',
       'ambience',
       'cash',
       'click',
+      'closing-theme',
       'error',
       'eviction',
       'intercom',
       'newspaper',
       'page',
       'paper',
+      'paper-drag',
       'stamp',
       'stamp-grab',
       'theme',

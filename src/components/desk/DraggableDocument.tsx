@@ -52,7 +52,7 @@ export function DraggableDocument({
 
   const land = useEffectEvent(() => {
     onGrab()
-    playSound('paper')
+    playSound('paper-drag')
     if (grabbedBy) controls.start(grabbedBy, { snapToCursor: true })
   })
   useEffect(() => {
@@ -79,7 +79,7 @@ export function DraggableDocument({
       {...clickGuard}
       onDragStart={() => {
         clickGuard.onDragStart()
-        playSound('paper', 1.25)
+        playSound('paper-drag', 1.25)
       }}
       onDrag={(_event, { point }) => {
         // Shrinks towards the hand, not towards the middle of the paper.
@@ -90,6 +90,7 @@ export function DraggableDocument({
         onMove?.(point.x)
       }}
       onDragEnd={(_event, { point }) => {
+        playSound('paper')
         if (!onRelease || !contentRef.current) return
         const slide = onRelease(point.x, contentRef.current.getBoundingClientRect())
         if (slide) animate(offsetX, offsetX.get() + slide, { duration: 0.15 })
@@ -103,6 +104,9 @@ export function DraggableDocument({
         initial={grabbedBy ? false : { y: '-110%' }}
         animate={{ y: 0 }}
         transition={{ duration: 0.35, ease: 'easeOut' }}
+        onAnimationComplete={() => {
+          if (!grabbedBy) playSound('paper')
+        }}
       >
         <div
           ref={shrinkRef}

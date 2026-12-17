@@ -24,7 +24,8 @@
 
 - O pacote de arte veio sem a pasta `referencia/`, citada pelo autor. O autor mandou seguir sem ela; os textos do catálogo e do mapa vêm dos dados do jogo.
 - Ainda sem regras definidas: penalidade em dinheiro por recusar o seguro.
-- Os sons foram conferidos por teste, mas o autor ainda precisa ouvir e ajustar o gosto.
+- O autor ainda precisa ouvir no jogo os efeitos e as músicas dele.
+- Antes de vender o jogo, conferir se os planos usados no ElevenLabs e no Suno permitem uso comercial.
 
 ## Como usar a store (itens 4 a 7)
 
@@ -62,3 +63,5 @@
 - **2026-12-17 (Claude Code):** Moral Pública: muda manchetes, falas dos clientes sorteados e final. 48 testes de unidade, 19 E2E e `npm run build` sem erros.
 - **2026-12-17 (Claude Code):** dias 4 e 5: Origem de Vilão, 3 supers, 8 clientes desenhados, cláusula 5-A e transporte. 53 testes de unidade, 19 E2E e `npm run build` sem erros.
 - **2026-12-17 (Claude Code):** loja do escritório entre os dias: quadro organizado, café, vidro blindado e terminal de busca. 65 testes de unidade, 21 E2E e `npm run build` sem erros.
+- **2026-12-17 (Claude Code):** 13 sons feitos pelo autor no ElevenLabs entraram no jogo. 65 testes de unidade, 21 E2E e `npm run build` sem erros.
+- **2026-12-17 (Claude Code):** duas músicas do autor: uma no menu, no jornal e no final, outra no fechamento do dia e na loja. 66 testes de unidade, 22 E2E e `npm run build` sem erros.

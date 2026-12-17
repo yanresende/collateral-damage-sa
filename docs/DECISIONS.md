@@ -297,3 +297,20 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - Em 400 partidas simuladas por estilo, quem acerta tudo compra 2 itens e termina com cerca de $134. Com 80% de acerto, gastar tudo leva ao despejo em metade das partidas, e guardar $30 de reserva, em uma de cada cinco.
 - `SAVE_VERSION` continua 3: partida salva antes da loja abre sem itens.
 - Desenhos em `scripts/draw_shop_items.py`.
+
+## D-037 — Sons gravados (2026-12-17)
+
+**Decisão:** os áudios que o autor gerou no ElevenLabs ficam em `sons/`, como vieram, e `scripts/import_sounds.py` os corta, nivela e grava em `src/assets/sounds/`. Muda D-022, em que todos os sons saíam de código: `generate_sounds.py` agora só faz a voz dos clientes e o deslizar do papel.
+
+- O corte tira o silêncio do começo, que chegava a 0,8 s e atrasaria o som em relação ao clique. Do carimbo fica só a primeira batida.
+- O volume é igualado pelo trecho mais alto, com a ponderação A, próxima da audição. Para deixar um som mais alto ou baixo, mude o último número dele em `CLIPS`.
+- O ambiente emenda o fim no começo com uma fusão de 1,5 s.
+- Papel agora tem dois sons: `paper-drag` ao deslizar e `paper` ao pousar.
+- Gravação nova: ponha em `sons/`, acrescente a linha em `CLIPS` e tire o som de `generate_sounds.py`.
+
+## D-038 — Músicas do autor (2026-12-17)
+
+**Decisão:** `theme` (arquivo "Principal") toca no menu, no jornal e no final; `closing-theme` (arquivo "Second") toca no fechamento do dia e na loja. O turno continua só com o ambiente, e o despejo, sobre silêncio. A escolha por tela fica em `getLoop`, em `src/audio/cues.ts`.
+
+- A Principal veio cortada no final. Ela volta ao início depois de 16 compassos inteiros (42,2 s, a 91 batidas por minuto), no tempo da música. A Second tem final próprio e toca inteira.
+- As músicas são MP3, porque em WAV somariam mais de 35 MB. Todo MP3 ganha um pouco de silêncio nas pontas, o que abriria um buraco na repetição. Por isso o arquivo tem uma sobra antes e depois, e o jogo repete só o miolo, medido em `songLoops.json`, que o script gera.
