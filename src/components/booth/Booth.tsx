@@ -1,7 +1,7 @@
 import { selectCurrentCase, selectWaitingClients, useGameStore } from '../../store/gameStore'
 import { box } from '../office'
 import { OfficeSprite, OfficeText } from '../OfficeSprite'
-import { ClaimantPortrait } from './ClaimantPortrait'
+import { BoothPortrait } from './ClaimantPortrait'
 import { DialogueBox } from './DialogueBox'
 
 export function Booth() {
@@ -12,7 +12,7 @@ export function Booth() {
   return (
     <>
       <OfficeSprite id="guiche_moldura" />
-      {claimCase && <ClaimantPortrait claimant={claimCase.claimant} />}
+      {claimCase && <BoothPortrait claimant={claimCase.claimant} />}
       <OfficeSprite id="guiche_vidro_e_bancada" />
       {/* Above the window, since the speech bubble reaches over it. */}
       <div style={{ ...box(0, 0), zIndex: 25 }}>

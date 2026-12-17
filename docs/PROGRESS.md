@@ -57,3 +57,4 @@
 - **2026-12-16 (Claude Code):** visual novo, etapa 5: lupa com o aro do pacote, interfone piscando e brilho nas ferramentas. 32 testes de unidade, 14 E2E e `npm run build` sem erros.
 - **2026-12-16 (Claude Code):** visual novo, etapa 6: fila andando, prisão de golpistas e visita do herói. 34 testes de unidade, 16 E2E e `npm run build` sem erros.
 - **2026-12-16 (Claude Code):** balcão de documentos: o cliente deixa formulário e foto na bandeja, e o próximo só é chamado depois de tudo devolvido. 34 testes de unidade, 17 E2E e `npm run build` sem erros.
+- **2026-12-16 (Claude Code):** corrigido o retrato que saía da moldura na foto do jornal. Os testes dos 3 dias agora conferem essa foto em cada edição.

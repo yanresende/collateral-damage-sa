@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import {
   callNext,
   closeDay,
@@ -10,6 +10,23 @@ import {
   type Ruling,
 } from './inspector.ts'
 
+/** The face on the front page stays inside its photo. */
+async function expectPhotoInFrame(page: Page) {
+  const frame = page.locator('figure > div')
+  await expect(frame).toBeVisible()
+  const { photo, face } = await frame.evaluate((element) => {
+    const toSides = ({ left, top, right, bottom }: DOMRect) => ({ left, top, right, bottom })
+    return {
+      photo: toSides(element.getBoundingClientRect()),
+      face: toSides(element.firstElementChild!.getBoundingClientRect()),
+    }
+  })
+  expect(face.left).toBeGreaterThanOrEqual(photo.left - 1)
+  expect(face.top).toBeGreaterThanOrEqual(photo.top - 1)
+  expect(face.right).toBeLessThanOrEqual(photo.right + 1)
+  expect(face.bottom).toBeLessThanOrEqual(photo.bottom + 1)
+}
+
 for (const random of [0.1, 0.42, 0.87]) {
   test(`plays the 3 days by the manual without errors (random ${random})`, async ({ page }) => {
     const pageErrors: Error[] = []
@@ -20,6 +37,7 @@ for (const random of [0.1, 0.42, 0.87]) {
       expect(await playDay(page, { day })).toBe(0)
       if (day === 2) await expect(page.getByText('Vence amanhã')).toBeVisible()
       await closeDay(page)
+      await expectPhotoInFrame(page)
     }
 
     await expect(page.getByText('14 de 14')).toBeVisible()

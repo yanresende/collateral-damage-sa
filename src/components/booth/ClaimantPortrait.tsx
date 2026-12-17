@@ -42,16 +42,17 @@ function hashText(text: string): number {
   return [...text].reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) >>> 0, 7)
 }
 
+/** Fills the height of its parent, which decides where it goes: the booth, or a newspaper photo. */
 export function ClaimantPortrait({ claimant }: { claimant: Claimant }) {
+  const label = `Retrato de ${claimant.name}`
   const piece = PORTRAITS[claimant.portraitId]
   if (piece) {
     return (
       <img
         src={getSpriteUrl(getPiece(piece).file)}
-        alt={`Retrato de ${claimant.name}`}
+        alt={label}
         draggable={false}
-        className="pointer-events-none max-w-none"
-        style={pieceBox(piece)}
+        className="pointer-events-none h-full max-w-none"
       />
     )
   }
@@ -61,8 +62,7 @@ export function ClaimantPortrait({ claimant }: { claimant: Claimant }) {
     options[Math.floor(hash / divisor) % options.length]
 
   return (
-    <div style={{ ...box(24, 132, 304, 266), zIndex: getPiece('dona_marlene').z }}>
-      <PixelSprite
+    <PixelSprite
       rows={[...choose(HAIRSTYLES, 1), ...FACE]}
       palette={{
         ...choose(SKIN_TONES, 7),
@@ -72,9 +72,22 @@ export function ClaimantPortrait({ claimant }: { claimant: Claimant }) {
         E: '#1c1714',
         M: '#7a3030',
       }}
-      label={`Retrato de ${claimant.name}`}
+      label={label}
       className="h-full"
-      />
+    />
+  )
+}
+
+/** The client behind the glass of the booth. */
+export function BoothPortrait({ claimant }: { claimant: Claimant }) {
+  const piece = PORTRAITS[claimant.portraitId]
+  const place = piece
+    ? pieceBox(piece)
+    : // Placeholder faces stand on the counter.
+      { ...box(24, 132, 304, 266), zIndex: getPiece('dona_marlene').z }
+  return (
+    <div style={place}>
+      <ClaimantPortrait claimant={claimant} />
     </div>
   )
 }
