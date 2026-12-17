@@ -220,7 +220,6 @@ export function Desk() {
           >
             <PolaroidDocument
               polaroid={claimCase.polaroid}
-              claimedSuperId={claimCase.form.claimedSuperId}
               isMagnifierOn={openTools.includes('magnifier')}
             />
           </DraggableDocument>

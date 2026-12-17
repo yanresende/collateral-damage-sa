@@ -85,6 +85,31 @@ export interface ClaimForm {
   description: string
 }
 
+/** How a clue is drawn (see `DAMAGE_MARKS`). */
+export type DamageMarkId =
+  | 'molten-cut'
+  | 'red-glow'
+  | 'melted-puddle'
+  | 'torch-cut'
+  | 'nail-polish'
+  | 'box-cutter'
+  | 'crystal-ice'
+  | 'cracked-ice'
+  | 'bubble-wrap'
+  | 'ice-cubes'
+  | 'water-puddle'
+  | 'chemical-web'
+  | 'cotton-web'
+  | 'fused-web'
+  | 'taped-web'
+  | 'price-tag'
+  | 'saw-cut'
+  | 'giant-footprint'
+  | 'chalk-footprint'
+  | 'shallow-footprint'
+  | 'hammer-dent'
+  | 'pole-dent'
+
 /** A spot on the Polaroid revealed by the magnifier. */
 export interface PhotoHotspot {
   id: string
@@ -93,6 +118,7 @@ export interface PhotoHotspot {
   y: number
   radius: number
   description: string
+  mark: DamageMarkId
   /**
    * Catalog signature this detail shows, or null when it is a sign of forgery.
    * A signature of a super other than the claimed one also contradicts the claim.
@@ -248,6 +274,14 @@ export interface DayReport {
 
 // --- Procedural templates (caseTemplates.json) ---
 
+/** Part of the damage: the large mark, something beside it, or something under it. */
+export type DamageSpot = 'main' | 'side' | 'below'
+
+/** A photo detail, before it is placed on a subject. */
+export interface PhotoClue extends Pick<PhotoHotspot, 'description' | 'mark' | 'radius'> {
+  spot: DamageSpot
+}
+
 export interface ClaimSubject {
   id: string
   /** Replaces `{subject}` in descriptions. */
@@ -255,14 +289,16 @@ export interface ClaimSubject {
   caption: string
   minAmount: number
   maxAmount: number
-  hotspotSpots: Pick<PhotoHotspot, 'x' | 'y' | 'radius'>[]
+  /** Where each kind of damage sits on this subject. */
+  damageSpots: Record<DamageType, Partial<Record<DamageSpot, Pick<PhotoHotspot, 'x' | 'y'>>>>
 }
 
 export interface SuperTemplate {
   descriptions: string[]
-  /** Photo text by signature id. */
-  signatureEvidence: Record<string, string>
-  forgedEvidence: string[]
+  /** By signature id. */
+  signatureEvidence: Record<string, PhotoClue>
+  /** Exactly one of them is the `main` mark. */
+  forgedEvidence: PhotoClue[]
 }
 
 export interface CaseTemplates {

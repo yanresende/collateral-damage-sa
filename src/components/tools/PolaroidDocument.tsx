@@ -27,13 +27,11 @@ interface Lens {
 
 interface PolaroidDocumentProps {
   polaroid: Polaroid
-  claimedSuperId: string
   isMagnifierOn: boolean
 }
 
 export function PolaroidDocument({
   polaroid,
-  claimedSuperId,
   isMagnifierOn,
 }: PolaroidDocumentProps) {
   const { file, width, height } = getPiece('polaroid')
@@ -43,11 +41,16 @@ export function PolaroidDocument({
   const lensLayer = isMagnifierOn && lens ? document.getElementById(LENS_LAYER_ID) : null
 
   const activeLens = isMagnifierOn ? lens : null
-  const detail = activeLens
-    ? polaroid.hotspots.find(
-        ({ x, y, radius }) => Math.hypot(x - activeLens.x, y - activeLens.y) <= radius,
-      )
-    : undefined
+  // Neighbouring details may overlap: the closest one wins.
+  const detail =
+    activeLens &&
+    polaroid.hotspots
+      .map((hotspot) => ({
+        ...hotspot,
+        distance: Math.hypot(hotspot.x - activeLens.x, hotspot.y - activeLens.y),
+      }))
+      .filter(({ distance, radius }) => distance <= radius)
+      .sort((a, b) => a.distance - b.distance)[0]
 
   const moveLens = (clientX: number, clientY: number) => {
     const photo = photoRef.current?.getBoundingClientRect()
@@ -78,7 +81,7 @@ export function PolaroidDocument({
         onPointerMove={({ clientX, clientY }: PointerEvent) => moveLens(clientX, clientY)}
         onPointerLeave={() => setLens(null)}
       >
-        <PhotoScene polaroid={polaroid} claimedSuperId={claimedSuperId} className="size-full" />
+        <PhotoScene polaroid={polaroid} className="size-full" />
 
         {/* Keyboard access: tabbing through the details moves the lens to each one. */}
         {isMagnifierOn &&
@@ -124,7 +127,6 @@ export function PolaroidDocument({
               >
                 <PhotoScene
                   polaroid={polaroid}
-                  claimedSuperId={claimedSuperId}
                   className="size-full"
                 />
               </div>

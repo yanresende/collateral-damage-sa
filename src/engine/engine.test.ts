@@ -126,8 +126,18 @@ describe('content data', () => {
     for (const { id, visualSignatures } of supers) {
       const template = caseTemplates.superTemplates[id]
       expect(Object.keys(template.signatureEvidence)).toEqual(visualSignatures.map((s) => s.id))
-      for (const subject of caseTemplates.subjects)
-        expect(subject.hotspotSpots.length).toBeGreaterThanOrEqual(visualSignatures.length)
+    }
+  })
+
+  it('has a place on every subject for each clue, and one large mark per forgery', () => {
+    for (const { id, damageType } of supers) {
+      const { signatureEvidence, forgedEvidence } = caseTemplates.superTemplates[id]
+      const genuine = Object.values(signatureEvidence)
+      for (const clues of [genuine, forgedEvidence])
+        expect(clues.filter(({ spot }) => spot === 'main')).toHaveLength(1)
+      for (const { id: subjectId, damageSpots } of caseTemplates.subjects)
+        for (const { spot } of [...genuine, ...forgedEvidence])
+          expect(damageSpots[damageType], `${subjectId} ${damageType}`).toHaveProperty(spot)
     }
   })
 

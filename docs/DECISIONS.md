@@ -226,3 +226,13 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - Com o formulário carimbado e nada do cliente na mesa, ele recolhe os papéis e só então o interfone libera o próximo. Enquanto falta algo, a bandeja pisca e mostra DEVOLVA.
 - Devolver sem carimbar não dispensa o cliente. Os carimbos só funcionam com o formulário na mesa.
 - A miniatura do formulário nunca mostra assinatura, para não dar pista falsa.
+
+## D-030 — Danos nas Polaroids (2026-12-16)
+
+**Decisão:** cada pista da foto tem desenho próprio (`mark`) e um lugar que faz sentido para o objeto e o tipo de dano. Antes, os mesmos três pontos serviam para tudo, com o mesmo desenho.
+
+- Em `caseTemplates.json`, `damageSpots` diz onde fica cada parte do dano em cada objeto: `main` (a marca grande), `side` (algo junto dela) e `below` (no chão ou pendurado). Cada pista declara a sua parte.
+- A foto forjada tem sempre a marca grande falsa e mais um deslize. De longe ela lembra o dano verdadeiro; o texto da lupa continua sendo a prova.
+- Os desenhos ficam em `src/components/tools/damageMarks.ts`, e o catálogo usa os mesmos das marcas verdadeiras.
+- Quando dois detalhes se encostam, a lupa descreve o mais próximo do centro.
+- A van passou de branca para laranja: teia e gelo sumiam nela.

@@ -103,11 +103,7 @@ function PhotoThumbnail({ claimCase }: { claimCase: ClaimCase }) {
         className="absolute origin-top-left rotate-[5.6deg]"
         style={{ left: px(20), top: px(7), width: px(98), height: px(98) }}
       >
-        <PhotoScene
-          polaroid={claimCase.polaroid}
-          claimedSuperId={claimCase.form.claimedSuperId}
-          className="size-full"
-        />
+        <PhotoScene polaroid={claimCase.polaroid} className="size-full" />
       </span>
     </>
   )

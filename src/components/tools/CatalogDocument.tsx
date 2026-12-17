@@ -5,7 +5,7 @@ import type { Affiliation, Super } from '../../types/game'
 import { box, getPiece, px } from '../office'
 import { OfficeText, PieceArt } from '../OfficeSprite'
 import { PixelSprite } from '../PixelSprite'
-import { DAMAGE_MARKS } from './damageMarks'
+import { CATALOG_MARKS, DAMAGE_MARKS } from './damageMarks'
 
 const AFFILIATION_LABELS: Record<Affiliation, string> = {
   vanguard: 'A Vanguarda',
@@ -21,14 +21,17 @@ function CatalogEntry({ entry, y }: { entry: Super; y: number }) {
   return (
     <section aria-label={entry.name}>
       <div
-        className="flex items-center justify-center border-outline bg-[#5f7a72]"
+        className="flex flex-col items-center justify-center border-outline bg-[#5f7a72]"
         style={{ ...box(36, y, 108, 114), borderWidth: px(3) }}
       >
-        <PixelSprite
-          {...DAMAGE_MARKS[entry.damageType]}
-          className="w-[82%]"
-          label="Marca típica de dano"
-        />
+        {CATALOG_MARKS[entry.damageType].map((mark) => (
+          <PixelSprite
+            key={mark}
+            {...DAMAGE_MARKS[mark]}
+            className="max-h-[86%] w-[82%]"
+            label="Marca típica de dano"
+          />
+        ))}
       </div>
       <div style={{ ...box(156, y - 4, 456), fontSize: px(22), lineHeight: px(22) }}>
         <div className="flex items-baseline justify-between whitespace-nowrap">

@@ -85,25 +85,28 @@
       "hotspots": [
         {
           "id": "fake-web-tape",
-          "x": 34,
-          "y": 42,
+          "x": 76,
+          "y": 46,
           "radius": 9,
+          "mark": "taped-web",
           "description": "A teia está colada no capô com fita adesiva.",
           "matchesSignatureId": null
         },
         {
           "id": "fake-web-yarn",
-          "x": 62,
-          "y": 30,
-          "radius": 8,
+          "x": 48,
+          "y": 38,
+          "radius": 15,
+          "mark": "cotton-web",
           "description": "Os fios são de lã branca, sem nenhum resíduo químico.",
           "matchesSignatureId": null
         },
         {
           "id": "fake-web-pole",
-          "x": 78,
-          "y": 68,
-          "radius": 8,
+          "x": 86,
+          "y": 58,
+          "radius": 9,
+          "mark": "pole-dent",
           "description": "Há tinta de poste no para-choque amassado. Parece uma batida comum.",
           "matchesSignatureId": null
         }
@@ -183,25 +186,28 @@
       "hotspots": [
         {
           "id": "frankie-molten-cut",
-          "x": 48,
-          "y": 55,
-          "radius": 10,
+          "x": 50,
+          "y": 44,
+          "radius": 15,
+          "mark": "molten-cut",
           "description": "O sedan foi cortado em linha reta. As bordas da lataria estão fundidas.",
           "matchesSignatureId": "comet-molten-edge"
         },
         {
           "id": "frankie-red-glow",
-          "x": 56,
-          "y": 38,
-          "radius": 7,
+          "x": 42,
+          "y": 60,
+          "radius": 8,
+          "mark": "red-glow",
           "description": "O metal ainda tem um brilho avermelhado.",
           "matchesSignatureId": "comet-red-glow"
         },
         {
           "id": "frankie-clean-ground",
-          "x": 40,
-          "y": 84,
-          "radius": 9,
+          "x": 46,
+          "y": 86,
+          "radius": 10,
+          "mark": "melted-puddle",
           "description": "Nenhum estilhaço no asfalto. O que faltava do carro derreteu.",
           "matchesSignatureId": "comet-no-debris"
         }

@@ -32,11 +32,27 @@
       "caption": "Meu carro",
       "minAmount": 4000,
       "maxAmount": 18000,
-      "hotspotSpots": [
-        { "x": 45, "y": 48, "radius": 10 },
-        { "x": 68, "y": 34, "radius": 8 },
-        { "x": 30, "y": 80, "radius": 9 }
-      ]
+      "damageSpots": {
+        "laser": {
+          "main": { "x": 50, "y": 44 },
+          "side": { "x": 42, "y": 60 },
+          "below": { "x": 46, "y": 86 }
+        },
+        "ice": {
+          "main": { "x": 48, "y": 20 },
+          "side": { "x": 52, "y": 52 },
+          "below": { "x": 48, "y": 86 }
+        },
+        "web": {
+          "main": { "x": 46, "y": 38 },
+          "side": { "x": 68, "y": 30 },
+          "below": { "x": 46, "y": 60 }
+        },
+        "mechanical": {
+          "main": { "x": 50, "y": 50 },
+          "below": { "x": 50, "y": 86 }
+        }
+      }
     },
     {
       "id": "shop-window",
@@ -44,11 +60,27 @@
       "caption": "Minha loja",
       "minAmount": 2500,
       "maxAmount": 16000,
-      "hotspotSpots": [
-        { "x": 38, "y": 40, "radius": 10 },
-        { "x": 74, "y": 52, "radius": 8 },
-        { "x": 52, "y": 84, "radius": 9 }
-      ]
+      "damageSpots": {
+        "laser": {
+          "main": { "x": 36, "y": 48 },
+          "side": { "x": 28, "y": 64 },
+          "below": { "x": 32, "y": 86 }
+        },
+        "ice": {
+          "main": { "x": 36, "y": 18 },
+          "side": { "x": 78, "y": 58 },
+          "below": { "x": 48, "y": 86 }
+        },
+        "web": {
+          "main": { "x": 42, "y": 44 },
+          "side": { "x": 64, "y": 34 },
+          "below": { "x": 42, "y": 66 }
+        },
+        "mechanical": {
+          "main": { "x": 38, "y": 48 },
+          "below": { "x": 50, "y": 86 }
+        }
+      }
     },
     {
       "id": "roof",
@@ -56,11 +88,27 @@
       "caption": "Minha casa",
       "minAmount": 5000,
       "maxAmount": 19000,
-      "hotspotSpots": [
-        { "x": 50, "y": 22, "radius": 10 },
-        { "x": 25, "y": 38, "radius": 8 },
-        { "x": 70, "y": 78, "radius": 9 }
-      ]
+      "damageSpots": {
+        "laser": {
+          "main": { "x": 54, "y": 26 },
+          "side": { "x": 46, "y": 42 },
+          "below": { "x": 50, "y": 86 }
+        },
+        "ice": {
+          "main": { "x": 50, "y": 12 },
+          "side": { "x": 28, "y": 32 },
+          "below": { "x": 48, "y": 86 }
+        },
+        "web": {
+          "main": { "x": 46, "y": 24 },
+          "side": { "x": 68, "y": 34 },
+          "below": { "x": 46, "y": 46 }
+        },
+        "mechanical": {
+          "main": { "x": 50, "y": 26 },
+          "below": { "x": 50, "y": 86 }
+        }
+      }
     },
     {
       "id": "van",
@@ -68,11 +116,27 @@
       "caption": "Minha van",
       "minAmount": 6000,
       "maxAmount": 19500,
-      "hotspotSpots": [
-        { "x": 56, "y": 44, "radius": 10 },
-        { "x": 28, "y": 56, "radius": 8 },
-        { "x": 72, "y": 82, "radius": 9 }
-      ]
+      "damageSpots": {
+        "laser": {
+          "main": { "x": 42, "y": 42 },
+          "side": { "x": 34, "y": 58 },
+          "below": { "x": 38, "y": 86 }
+        },
+        "ice": {
+          "main": { "x": 38, "y": 14 },
+          "side": { "x": 54, "y": 48 },
+          "below": { "x": 48, "y": 86 }
+        },
+        "web": {
+          "main": { "x": 40, "y": 40 },
+          "side": { "x": 62, "y": 30 },
+          "below": { "x": 40, "y": 62 }
+        },
+        "mechanical": {
+          "main": { "x": 42, "y": 48 },
+          "below": { "x": 50, "y": 86 }
+        }
+      }
     },
     {
       "id": "garage-door",
@@ -80,11 +144,27 @@
       "caption": "Minha garagem",
       "minAmount": 1800,
       "maxAmount": 15500,
-      "hotspotSpots": [
-        { "x": 48, "y": 36, "radius": 10 },
-        { "x": 78, "y": 28, "radius": 8 },
-        { "x": 36, "y": 86, "radius": 9 }
-      ]
+      "damageSpots": {
+        "laser": {
+          "main": { "x": 52, "y": 48 },
+          "side": { "x": 44, "y": 64 },
+          "below": { "x": 48, "y": 86 }
+        },
+        "ice": {
+          "main": { "x": 50, "y": 20 },
+          "side": { "x": 64, "y": 54 },
+          "below": { "x": 48, "y": 86 }
+        },
+        "web": {
+          "main": { "x": 64, "y": 44 },
+          "side": { "x": 86, "y": 34 },
+          "below": { "x": 64, "y": 66 }
+        },
+        "mechanical": {
+          "main": { "x": 48, "y": 50 },
+          "below": { "x": 50, "y": 86 }
+        }
+      }
     },
     {
       "id": "snack-stand",
@@ -92,11 +172,27 @@
       "caption": "Meu quiosque",
       "minAmount": 3000,
       "maxAmount": 17000,
-      "hotspotSpots": [
-        { "x": 42, "y": 52, "radius": 10 },
-        { "x": 64, "y": 24, "radius": 8 },
-        { "x": 58, "y": 82, "radius": 9 }
-      ]
+      "damageSpots": {
+        "laser": {
+          "main": { "x": 48, "y": 52 },
+          "side": { "x": 40, "y": 66 },
+          "below": { "x": 44, "y": 86 }
+        },
+        "ice": {
+          "main": { "x": 50, "y": 14 },
+          "side": { "x": 66, "y": 62 },
+          "below": { "x": 48, "y": 86 }
+        },
+        "web": {
+          "main": { "x": 58, "y": 42 },
+          "side": { "x": 80, "y": 32 },
+          "below": { "x": 58, "y": 64 }
+        },
+        "mechanical": {
+          "main": { "x": 48, "y": 60 },
+          "below": { "x": 50, "y": 86 }
+        }
+      }
     }
   ],
   "superTemplates": {
@@ -106,14 +202,44 @@
         "O Capitão Cometa posava para fotos, disparou o laser sem querer e atingiu {subject}."
       ],
       "signatureEvidence": {
-        "comet-molten-edge": "O corte é reto e limpo. As bordas fundiram.",
-        "comet-red-glow": "O metal fundido brilha em vermelho.",
-        "comet-no-debris": "Não há nenhum estilhaço por perto. Tudo derreteu."
+        "comet-molten-edge": {
+          "description": "O corte é reto e limpo. As bordas fundiram.",
+          "mark": "molten-cut",
+          "spot": "main",
+          "radius": 15
+        },
+        "comet-red-glow": {
+          "description": "A parte fundida ainda brilha em vermelho.",
+          "mark": "red-glow",
+          "spot": "side",
+          "radius": 8
+        },
+        "comet-no-debris": {
+          "description": "Não há nenhum estilhaço por perto. Tudo derreteu.",
+          "mark": "melted-puddle",
+          "spot": "below",
+          "radius": 10
+        }
       },
       "forgedEvidence": [
-        "O brilho vermelho escorre. É esmalte de unha.",
-        "O corte é torto e tem marcas de maçarico.",
-        "Há um estilete caído ao lado do corte."
+        {
+          "description": "O brilho vermelho escorre. É esmalte de unha.",
+          "mark": "nail-polish",
+          "spot": "side",
+          "radius": 9
+        },
+        {
+          "description": "O corte é torto e tem marcas de maçarico.",
+          "mark": "torch-cut",
+          "spot": "main",
+          "radius": 15
+        },
+        {
+          "description": "Há um estilete caído ao lado do corte.",
+          "mark": "box-cutter",
+          "spot": "below",
+          "radius": 10
+        }
       ]
     },
     "absolute-zero": {
@@ -122,13 +248,38 @@
         "O Zero Absoluto estourou o encanamento da rua, e o gelo tomou {subject}."
       ],
       "signatureEvidence": {
-        "zero-crystal-ice": "O gelo é cristalino e termina em pontas afiadas.",
-        "zero-brittle-metal": "O metal rachou como vidro, sem nenhum amassado."
+        "zero-crystal-ice": {
+          "description": "O gelo é cristalino e termina em pontas afiadas.",
+          "mark": "crystal-ice",
+          "spot": "main",
+          "radius": 15
+        },
+        "zero-brittle-metal": {
+          "description": "A superfície congelada rachou como vidro, sem nenhum amassado.",
+          "mark": "cracked-ice",
+          "spot": "side",
+          "radius": 10
+        }
       },
       "forgedEvidence": [
-        "O gelo tem formato de cubinhos de bandeja.",
-        "O \"gelo\" é plástico-bolha. Dá para ver as bolhas.",
-        "O gelo comum já derrete em uma poça no chão."
+        {
+          "description": "O gelo tem formato de cubinhos de bandeja.",
+          "mark": "ice-cubes",
+          "spot": "side",
+          "radius": 10
+        },
+        {
+          "description": "O \"gelo\" é plástico-bolha. Dá para ver as bolhas.",
+          "mark": "bubble-wrap",
+          "spot": "main",
+          "radius": 15
+        },
+        {
+          "description": "O gelo comum já derrete em uma poça no chão.",
+          "mark": "water-puddle",
+          "spot": "below",
+          "radius": 11
+        }
       ]
     },
     "arachno-vigil": {
@@ -137,13 +288,38 @@
         "O Aracno-Vigia prendeu um ladrão com teia, e {subject} foi junto."
       ],
       "signatureEvidence": {
-        "arachno-chemical-residue": "A teia sintética solta um resíduo químico brilhante.",
-        "arachno-fused-anchor": "As pontas da teia fundiram na superfície, sem emenda."
+        "arachno-chemical-residue": {
+          "description": "A teia sintética solta um resíduo químico brilhante.",
+          "mark": "chemical-web",
+          "spot": "main",
+          "radius": 15
+        },
+        "arachno-fused-anchor": {
+          "description": "As pontas da teia fundiram na superfície, sem emenda.",
+          "mark": "fused-web",
+          "spot": "side",
+          "radius": 9
+        }
       },
       "forgedEvidence": [
-        "A teia está presa com fita adesiva.",
-        "Os fios são de algodão, sem resíduo químico.",
-        "A teia ainda está com a etiqueta da loja de festas."
+        {
+          "description": "A teia está presa com fita adesiva.",
+          "mark": "taped-web",
+          "spot": "side",
+          "radius": 9
+        },
+        {
+          "description": "Os fios são de algodão, sem resíduo químico.",
+          "mark": "cotton-web",
+          "spot": "main",
+          "radius": 15
+        },
+        {
+          "description": "A teia ainda está com a etiqueta da loja de festas.",
+          "mark": "price-tag",
+          "spot": "below",
+          "radius": 8
+        }
       ]
     },
     "mecha-doom": {
@@ -152,13 +328,38 @@
         "O Mecha-Doom lutava na rua, girou a serra e acertou {subject}."
       ],
       "signatureEvidence": {
-        "mecha-saw-cut": "O corte é áspero, com bordas dentadas de serra.",
-        "mecha-giant-footprint": "Há uma pegada metálica gigante afundada no chão."
+        "mecha-saw-cut": {
+          "description": "O corte é áspero, com bordas dentadas de serra.",
+          "mark": "saw-cut",
+          "spot": "main",
+          "radius": 15
+        },
+        "mecha-giant-footprint": {
+          "description": "Há uma pegada metálica gigante afundada no chão.",
+          "mark": "giant-footprint",
+          "spot": "below",
+          "radius": 13
+        }
       },
       "forgedEvidence": [
-        "A pegada gigante foi desenhada com giz.",
-        "O amassado tem o formato exato de um martelo.",
-        "A pegada é rasa e tem marca de pá nas bordas."
+        {
+          "description": "A pegada gigante foi desenhada com giz.",
+          "mark": "chalk-footprint",
+          "spot": "below",
+          "radius": 13
+        },
+        {
+          "description": "O amassado tem o formato exato de um martelo.",
+          "mark": "hammer-dent",
+          "spot": "main",
+          "radius": 12
+        },
+        {
+          "description": "A pegada é rasa e tem marca de pá nas bordas.",
+          "mark": "shallow-footprint",
+          "spot": "below",
+          "radius": 13
+        }
       ]
     }
   },

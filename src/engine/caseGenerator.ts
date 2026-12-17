@@ -7,6 +7,7 @@ import type {
   GameDay,
   Incident,
   MapRecord,
+  PhotoClue,
   PhotoHotspot,
   Polaroid,
   ProceduralKind,
@@ -94,6 +95,18 @@ function generateIncident(rng: Rng, today: string): Incident {
   }
 }
 
+/** The large fake mark, plus one slip next to it. */
+function pickForgedClues(rng: Rng, claimedSuper: Super): PhotoClue[] {
+  const { forgedEvidence } = caseTemplates.superTemplates[claimedSuper.id]
+  return [
+    ...forgedEvidence.filter(({ spot }) => spot === 'main'),
+    pick(
+      rng,
+      forgedEvidence.filter(({ spot }) => spot !== 'main'),
+    ),
+  ]
+}
+
 /** `actualSuper` is null when the damage was staged. */
 function generatePolaroid(
   rng: Rng,
@@ -101,14 +114,13 @@ function generatePolaroid(
   actualSuper: Super | null,
   subject: ClaimSubject,
 ): Polaroid {
-  const clues: Pick<PhotoHotspot, 'description' | 'matchesSignatureId'>[] = actualSuper
+  const clues = actualSuper
     ? actualSuper.visualSignatures.map(({ id }) => ({
-        description: caseTemplates.superTemplates[actualSuper.id].signatureEvidence[id],
+        ...caseTemplates.superTemplates[actualSuper.id].signatureEvidence[id],
         matchesSignatureId: id,
       }))
-    : shuffle(rng, caseTemplates.superTemplates[claimedSuper.id].forgedEvidence)
-        .slice(0, 2)
-        .map((description) => ({ description, matchesSignatureId: null }))
+    : pickForgedClues(rng, claimedSuper).map((clue) => ({ ...clue, matchesSignatureId: null }))
+  const spots = subject.damageSpots[(actualSuper ?? claimedSuper).damageType]
 
   return {
     imageId: actualSuper
@@ -116,11 +128,11 @@ function generatePolaroid(
       : `polaroid-${subject.id}-${claimedSuper.id}-forged`,
     subjectId: subject.id,
     caption: subject.caption,
-    hotspots: clues.map((clue, index) => ({
-      id: `hotspot-${index + 1}`,
-      ...subject.hotspotSpots[index],
-      ...clue,
-    })),
+    hotspots: clues.map(({ spot, ...clue }, index): PhotoHotspot => {
+      const position = spots[spot]
+      if (!position) throw new Error(`No "${spot}" spot for this damage on "${subject.id}"`)
+      return { id: `hotspot-${index + 1}`, ...position, ...clue }
+    }),
   }
 }
 

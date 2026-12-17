@@ -27,10 +27,10 @@ function getGenuineDetails(superName: string): string[] {
   const claimed = heroes.find(({ name }) => name === superName)
   if (!claimed) throw new Error(`Unknown super: ${superName}`)
   const signatureIds = claimed.visualSignatures.map(({ id }) => id)
-  const templates: Record<string, SuperTemplate> = caseTemplates.superTemplates
+  const templates = caseTemplates.superTemplates as Record<string, SuperTemplate>
 
   return [
-    ...Object.values(templates[claimed.id].signatureEvidence),
+    ...Object.values(templates[claimed.id].signatureEvidence).map(({ description }) => description),
     ...(fixedCases as ClaimCase[])
       .flatMap(({ polaroid }) => polaroid?.hotspots ?? [])
       .filter(({ matchesSignatureId }) => signatureIds.includes(matchesSignatureId ?? ''))

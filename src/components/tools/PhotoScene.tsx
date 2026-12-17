@@ -1,4 +1,3 @@
-import { supers } from '../../data'
 import type { Polaroid } from '../../types/game'
 import { SpritePixels } from '../PixelSprite'
 import { DAMAGE_MARKS } from './damageMarks'
@@ -54,11 +53,11 @@ const SUBJECTS: Record<string, Block[]> = {
     [27, 24, 8, 13, '#6b4226'],
   ],
   van: [
-    [4, 10, 31, 22, '#eef0ea'],
-    [4, 19, 31, 4, '#3f7fb0'],
-    [35, 16, 11, 16, '#eef0ea'],
+    [4, 10, 31, 22, '#dd9a3f'],
+    [4, 19, 31, 4, '#f3ead2'],
+    [35, 16, 11, 16, '#dd9a3f'],
     [38, 18, 7, 6, '#7cb3c9'],
-    [4, 30, 42, 3, '#a7aaa3'],
+    [4, 30, 42, 3, '#a4672a'],
     [9, 29, 8, 8, '#24211f'],
     [11, 31, 4, 4, '#9c9890'],
     [34, 29, 8, 8, '#24211f'],
@@ -89,21 +88,10 @@ const SUBJECTS: Record<string, Block[]> = {
 
 interface PhotoSceneProps {
   polaroid: Polaroid
-  /** Staged marks imitate the damage of this super. */
-  claimedSuperId: string
   className?: string
 }
 
-export function PhotoScene({ polaroid, claimedSuperId, className }: PhotoSceneProps) {
-  const findMark = (signatureId: string | null) => {
-    const author = supers.find(({ id, visualSignatures }) =>
-      signatureId
-        ? visualSignatures.some((signature) => signature.id === signatureId)
-        : id === claimedSuperId,
-    )
-    return author && DAMAGE_MARKS[author.damageType]
-  }
-
+export function PhotoScene({ polaroid, className }: PhotoSceneProps) {
   return (
     <svg viewBox="0 0 50 50" shapeRendering="crispEdges" className={className} aria-hidden>
       {[...BACKDROP, ...(SUBJECTS[polaroid.subjectId] ?? [])].map(
@@ -111,12 +99,15 @@ export function PhotoScene({ polaroid, claimedSuperId, className }: PhotoScenePr
           <rect key={index} x={x} y={y} width={width} height={height} fill={fill} />
         ),
       )}
-      {polaroid.hotspots.map(({ id, x, y, matchesSignatureId }) => {
-        const mark = findMark(matchesSignatureId)
+      {polaroid.hotspots.map(({ id, x, y, mark }) => {
+        const sprite = DAMAGE_MARKS[mark]
         return (
-          mark && (
-            <SpritePixels key={id} {...mark} x={Math.round(x / 2) - 5} y={Math.round(y / 2) - 4} />
-          )
+          <SpritePixels
+            key={id}
+            {...sprite}
+            x={Math.round((x - sprite.rows[0].length) / 2)}
+            y={Math.round((y - sprite.rows.length) / 2)}
+          />
         )
       })}
     </svg>
