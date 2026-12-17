@@ -251,3 +251,12 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 
 - `scripts/draw_claimant_portraits.py` desenha todos no formato da Dona Marlene: 104x118, mostrado a 3x, com luz da esquerda e trama de pontos. Tamanho e posição iguais permitem usar um só lugar no guichê e no jornal.
 - O arquivo é `src/assets/office/cliente/<portraitId>.png`. Cliente novo precisa do seu; `office.test.ts` cobra.
+
+## D-033 — Salvamento da partida (2026-12-16)
+
+**Decisão:** há uma partida salva por navegador, gravada sozinha em `localStorage` a cada mudança da store (`src/store/savedGame.ts`). Despejo e fim da campanha apagam o registro.
+
+- A partida volta no mesmo cliente, com as decisões já carimbadas: recarregar a página não desfaz um erro. A posição dos papéis na mesa não é salva; os do cliente voltam para a bandeja.
+- A fila do dia é salva inteira, e não refeita pela semente, para que mudar o conteúdo do jogo não troque os clientes de quem está no meio do dia.
+- Quem mudar o formato de `GameState` ou dos casos deve aumentar `SAVE_VERSION`. Partida de outra versão é ignorada.
+- O menu oferece CONTINUAR e NOVO JOGO, que pede confirmação. A pausa ganhou SAIR PARA O MENU.

@@ -30,7 +30,7 @@
 
 `useGameStore` em `src/store/gameStore.ts`. Fases: `title` → `briefing` → `shift` → `closing` → próximo `briefing`, `game_over` ou `finished`.
 
-- `startGame()`, `startShift()`
+- `startGame()`, `continueGame()`, `quitToTitle()`, `startShift()`
 - `decide(decision)` carimba; o cliente continua no guichê para reagir (`dialogue.reactions`)
 - `callNextClient()` chama o próximo ou encerra o turno
 - `closeDay(skippedExpenseIds)` paga as contas; para a prévia na tela, use `buildDayReport`
@@ -58,3 +58,4 @@
 - **2026-12-16 (Claude Code):** danos das Polaroids revistos: 22 desenhos, um por pista, posicionados em cada um dos 6 objetos. 35 testes de unidade, 17 E2E e `npm run build` sem erros.
 - **2026-12-16 (Claude Code):** retratos dos 4 supers no catálogo, com a marca de dano embaixo. 35 testes de unidade, 17 E2E e `npm run build` sem erros.
 - **2026-12-16 (Claude Code):** retratos próprios dos 16 clientes que usavam rosto montado por código. 37 testes de unidade, 17 E2E e `npm run build` sem erros.
+- **2026-12-16 (Claude Code):** salvamento automático da partida, com CONTINUAR no menu e SAIR PARA O MENU na pausa. 41 testes de unidade, 19 E2E e `npm run build` sem erros.

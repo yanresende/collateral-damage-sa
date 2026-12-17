@@ -4,6 +4,7 @@ import { generateDayCases } from '../engine/caseGenerator'
 import { buildDayReport, getDayConfig } from '../engine/economy'
 import { evaluateDecision } from '../engine/rules'
 import type { CaseResult, ClaimCase, DayReport, Decision, GameDay } from '../types/game'
+import { loadSavedGame, saveGame } from './savedGame'
 
 export type GamePhase =
   | 'title'
@@ -33,6 +34,10 @@ export interface GameState {
 
 export interface GameActions {
   startGame: (seed?: number) => void
+  /** Resumes the game kept in the browser. */
+  continueGame: () => void
+  /** Back to the title screen; the saved game stays. */
+  quitToTitle: () => void
   startShift: () => void
   /** Stamps the current case. The client stays at the booth to react. */
   decide: (decision: Decision) => void
@@ -63,6 +68,13 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
 
   startGame: (seed = Math.floor(Math.random() * 2 ** 32)) =>
     set({ ...createInitialState(seed), phase: 'briefing', cases: generateDayCases(1, seed) }),
+
+  continueGame: () => {
+    const saved = loadSavedGame()
+    if (saved) set(saved)
+  },
+
+  quitToTitle: () => set({ phase: 'title' }),
 
   startShift: () => {
     if (get().phase === 'briefing') set({ phase: 'shift' })
@@ -116,6 +128,8 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
     }
   },
 }))
+
+useGameStore.subscribe(saveGame)
 
 export const selectCurrentCase = (state: GameState): ClaimCase | null =>
   state.phase === 'shift' ? state.cases[state.caseIndex] : null
