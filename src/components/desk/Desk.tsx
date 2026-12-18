@@ -14,6 +14,7 @@ import {
 import type { Verdict } from '../../types/game'
 import { box, getPiece, pieceBox, px, type OfficePieceId } from '../office'
 import { PieceArt } from '../OfficeSprite'
+import { ArchiveDocument } from '../tools/ArchiveDocument'
 import { CatalogDocument } from '../tools/CatalogDocument'
 import { ManualDocument } from '../tools/ManualDocument'
 import { MapDocument } from '../tools/MapDocument'
@@ -44,6 +45,7 @@ type DocumentId =
   | 'map'
   | 'phone'
   | 'price_table'
+  | 'archive'
   | 'terminal'
   | 'notice'
   | 'bulletin'
@@ -94,6 +96,8 @@ export function Desk() {
   const [isReporterOpen, setIsReporterOpen] = useState(true)
   const decide = useGameStore((state) => state.decide)
   const isUnderAudit = useGameStore((state) => isAudited(state.day, state.storyVerdicts))
+  const isShutterDown = useGameStore((state) => state.isShutterDown)
+  const triggerPanicShutter = useGameStore((state) => state.triggerPanicShutter)
 
   const boundsRef = useRef<HTMLDivElement>(null)
   const clientBoundsRef = useRef<HTMLDivElement>(null)
@@ -301,6 +305,11 @@ export function Desk() {
             <PriceTableDocument />
           </DraggableDocument>
         )}
+        {openTools.includes('archive') && (
+          <DraggableDocument {...documentProps('archive', 'polaroid')} x={860} y={510}>
+            <ArchiveDocument />
+          </DraggableDocument>
+        )}
         {openTools.includes('terminal') && (
           <DraggableDocument {...documentProps('terminal', 'catalogo_supers')} x={1110} y={560}>
             <TerminalDocument />
@@ -379,6 +388,29 @@ export function Desk() {
         )}
       </div>
 
+      {claimCase?.isHostileAttack && (
+        <button
+          type="button"
+          onClick={() => {
+            if (!isShutterDown) {
+              playSound('alarm')
+              triggerPanicShutter()
+            }
+          }}
+          className={`flex items-center justify-center border-outline font-display text-[#fff5e6] ${
+            isShutterDown ? 'bg-[#3c4a3e]' : 'office-blink bg-[#b8201a] hover:brightness-110'
+          }`}
+          style={{
+            ...box(18, 376, 408, 48),
+            zIndex: 49,
+            borderWidth: px(4),
+            fontSize: px(28),
+            lineHeight: 1,
+          }}
+        >
+          {isShutterDown ? 'PERSIANA DE AÇO BAIXADA' : 'BOTÃO DE PÂNICO — BAIXAR PERSIANA'}
+        </button>
+      )}
       {/* Open, the drawer itself is what closes it. */}
       <button
         type="button"

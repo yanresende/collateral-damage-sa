@@ -162,5 +162,18 @@
       "maxLimit": 20000
     },
     "verdictOnViolation": "fraud"
+  },
+  {
+    "id": "duplicate-claim",
+    "code": "12-A",
+    "title": "Sinistro duplicado",
+    "text": "Seção 12-A: cada sinistro só pode ser pago uma vez. Se a apólice já constar como paga no Arquivo de Sinistros, o pedido deve ser carimbado como FRAUDE.",
+    "howToCheck": "Abra o Arquivo e confira se o número da apólice do formulário já está listado como pago.",
+    "summary": "Já pago no Arquivo",
+    "activeFromDay": 19,
+    "condition": {
+      "type": "no_duplicate_claim"
+    },
+    "verdictOnViolation": "fraud"
   }
 ]

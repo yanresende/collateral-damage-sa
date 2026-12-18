@@ -78,6 +78,8 @@ export function isRuleViolated(rule: Rule, { claimant, form, polaroid, mapRecord
       )
       return Boolean(subject && form.claimedAmount > subject.maxAmount)
     }
+    case 'no_duplicate_claim':
+      return Boolean(form.alreadyPaid)
   }
 }
 

@@ -1,4 +1,24 @@
-export type GameDay = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18
+export type GameDay =
+  | 1
+  | 2
+  | 3
+  | 4
+  | 5
+  | 6
+  | 7
+  | 8
+  | 9
+  | 10
+  | 11
+  | 12
+  | 13
+  | 14
+  | 15
+  | 16
+  | 17
+  | 18
+  | 19
+  | 20
 
 export type Verdict = 'approved' | 'denied' | 'fraud' | 'settlement'
 
@@ -83,6 +103,8 @@ export type RuleCondition =
   | { type: 'identity_must_match' }
   /** Violated when the claimed amount exceeds the market ceiling for the photographed subject (up to `maxLimit`). */
   | { type: 'price_table_limit'; maxLimit: number }
+  /** Violated when the policy already appears as paid in the paid-claims archive (12-A). */
+  | { type: 'no_duplicate_claim' }
 
 export interface Rule {
   id: string
@@ -146,6 +168,12 @@ export interface IdCard {
   portraitId: string
 }
 
+/** A previous payout recorded in the archive for this policy (Seção 12-A). */
+export interface ArchiveRecord {
+  paidDate: string
+  amount: number
+}
+
 export interface ClaimForm {
   policyNumber: string
   claimedAmount: number
@@ -159,6 +187,8 @@ export interface ClaimForm {
   policeReport?: PoliceReport
   /** Claimant's ID card, from day 15 on. */
   idCard?: IdCard
+  /** Set when this exact claim was already paid before (shown in the Archive tool). */
+  alreadyPaid?: ArchiveRecord
 }
 
 /** How a clue is drawn (see `DAMAGE_MARKS`). */
@@ -292,6 +322,8 @@ export interface ClaimCase {
   outcomes: Partial<Record<Verdict, CaseOutcome>>
   /** Replaces the usual effect on public morale (see morale.ts). */
   publicOpinion?: Partial<Record<Verdict, number>>
+  /** When true, the panic button appears to lower the steel shutter during this visit. */
+  isHostileAttack?: boolean
 }
 
 // --- Days (days.json) ---
@@ -307,6 +339,7 @@ export type ToolId =
   | 'phone'
   | 'id_card'
   | 'price_table'
+  | 'archive'
 
 /** What a generated case is meant to test. */
 export type ProceduralKind =
@@ -341,6 +374,8 @@ export type ProceduralKind =
   | 'fake_id'
   /** Claimed amount exceeds the subject's market ceiling in the price table (11-A). */
   | 'inflated_price'
+  /** Policy was already paid before, listed in the Archive (12-A). */
+  | 'duplicate_claim'
 
 export interface DayConfig {
   day: GameDay

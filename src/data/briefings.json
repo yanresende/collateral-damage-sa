@@ -317,6 +317,32 @@
         "Lembrete: tratamos o CPF do formulário, não o segredo de ninguém. Se um civil sofrer ataque do Sindicato, a Seção 5-A continua valendo.",
         "Não peça autógrafo no expediente."
       ]
+    },
+    {
+      "day": 19,
+      "stories": [
+        {
+          "headline": "CLIENTE TENTA RECEBER TRÊS VEZES PELA MESMA VAN AMASSADA",
+          "body": "Na terceira tentativa, a foto já estava amarelada. A Metro Collateral liberou o Arquivo de Sinistros Pagos nos guichês."
+        }
+      ],
+      "memo": [
+        "Entrou o Arquivo de Sinistros na sua mesa (botão ARQUIVO).",
+        "Confira a Seção 12-A: se o número da apólice do formulário já constar no Arquivo como pago, carimbe FRAUDE."
+      ]
+    },
+    {
+      "day": 20,
+      "stories": [
+        {
+          "headline": "VANGUARDA E SINDICATO TROCAM AMEAÇAS NO CENTRO; REDAÇÃO PUBLICA PRÉVIA DO DOSSIÊ",
+          "body": "Por Vera Lins. A tensão chegou à porta da Metro Collateral. A empresa instalou persianas de aço e um botão de pânico nos guichês."
+        }
+      ],
+      "memo": [
+        "Fim da segunda quinzena. O clima na rua está tenso e recebemos ameaças diretas do Sindicato.",
+        "Se um vilão tentar invadir o guichê hoje, aperte o BOTÃO DE PÂNICO para baixar a persiana de aço e continue o atendimento pela fresta. A cota não para por ameaça."
+      ]
     }
   ],
   "epilogue": {

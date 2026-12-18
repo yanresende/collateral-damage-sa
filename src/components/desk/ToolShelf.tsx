@@ -9,7 +9,7 @@ import { ToolGlow, ToolLabel } from './ToolParts'
 
 /** Tools the player opens and closes. The other ones arrive with the client. */
 type ShelfToolId = Extract<ToolId, 'magnifier' | 'manual' | 'catalog' | 'map'>
-export type ToggleToolId = ShelfToolId | 'terminal' | 'uv' | 'phone' | 'price_table'
+export type ToggleToolId = ShelfToolId | 'terminal' | 'uv' | 'phone' | 'price_table' | 'archive'
 
 const TOGGLE_TOOLS: { id: ShelfToolId; label: string; piece: OfficePieceId }[] = [
   { id: 'magnifier', label: 'Lupa', piece: 'ferramenta_lupa' },
@@ -20,12 +20,11 @@ const TOGGLE_TOOLS: { id: ShelfToolId; label: string; piece: OfficePieceId }[] =
 
 /** On the right end of the desk, over the papers like the stamp drawer. */
 const TERMINAL_BOX = { ...box(1674, 436, 210, 105), zIndex: 44 }
-/** UV scanner toggle on the top edge of the desk, left of the stamp drawer tab. */
-const UV_BOX = { ...box(960, 435, 210, 48), zIndex: 44 }
-/** Internal phone toggle on the top edge of the desk, left of UV. */
-const PHONE_BOX = { ...box(730, 435, 210, 48), zIndex: 44 }
-/** Price table toggle on the top edge of the desk, left of the phone. */
-const PRICE_TABLE_BOX = { ...box(500, 435, 210, 48), zIndex: 44 }
+/** Top-edge desk tools, arranged cleanly left of the stamp drawer tab (x=1197). */
+const ARCHIVE_BOX = { ...box(426, 435, 174, 48), zIndex: 44 }
+const PRICE_TABLE_BOX = { ...box(612, 435, 174, 48), zIndex: 44 }
+const PHONE_BOX = { ...box(798, 435, 174, 48), zIndex: 44 }
+const UV_BOX = { ...box(984, 435, 196, 48), zIndex: 44 }
 
 /** Calls the first client, and each next one once the current has their papers back. */
 function IntercomButton({ isReady }: { isReady: boolean }) {
@@ -85,6 +84,27 @@ export function ToolShelf({ openTools, onToggle, canCallNext }: ToolShelfProps) 
           </button>
         )
       })}
+      {tools.includes('archive') && (
+        <button
+          type="button"
+          aria-pressed={openTools.includes('archive')}
+          data-sound="toggle"
+          onClick={() => onToggle('archive')}
+          className={`flex items-center justify-center border-outline font-display transition-colors ${
+            openTools.includes('archive')
+              ? 'bg-[#6b4d2b] text-[#f3ead6]'
+              : 'bg-[#3c3830] text-[#e6dec8] hover:bg-[#524c41]'
+          }`}
+          style={{
+            ...ARCHIVE_BOX,
+            borderWidth: '0.125rem',
+            fontSize: '1rem',
+            lineHeight: 1,
+          }}
+        >
+          ARQUIVO
+        </button>
+      )}
       {tools.includes('price_table') && (
         <button
           type="button"

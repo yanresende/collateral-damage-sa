@@ -190,6 +190,7 @@ describe('case generator', () => {
       expect(violated(13)).toContain('police-report')
       expect(violated(15)).toContain('identity-match')
       expect(violated(17)).toContain('price-table')
+      expect(violated(19)).toContain('duplicate-claim')
     }
   })
 

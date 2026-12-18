@@ -28,7 +28,7 @@ async function expectPhotoInFrame(page: Page) {
   expect(face.bottom).toBeLessThanOrEqual(photo.bottom + 1)
 }
 
-const DAYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+const DAYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
 
 /** "Decisões corretas" on the final evaluation: how many were right, of how many. */
 async function readCorrect(page: Page): Promise<[number, number]> {
@@ -38,8 +38,8 @@ async function readCorrect(page: Page): Promise<[number, number]> {
 }
 
 for (const random of [0.1, 0.42, 0.87]) {
-  test(`plays the 18 days by the manual without errors (random ${random})`, async ({ page }) => {
-    test.setTimeout(420_000)
+  test(`plays the 20 days by the manual without errors (random ${random})`, async ({ page }) => {
+    test.setTimeout(540_000)
     const pageErrors: Error[] = []
     page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -64,6 +64,8 @@ for (const random of [0.1, 0.42, 0.87]) {
       if (day === 15) await expect(page.getByText('O MÍMICO É FLAGRADO NO GUICHÊ PELA NOVA CLÁUSULA DE RG')).toBeVisible()
       if (day === 16) await expect(page.getByText('FLORICULTURA DA RUA DAS ACÁCIAS RESISTE AO MÍMICO')).toBeVisible()
       if (day === 17) await expect(page.getByText('TABELA DE PREÇOS FLAGRA "ANÕES BELGAS" DE $11.500')).toBeVisible()
+      if (day === 18) await expect(page.getByText('HERÓI SALVA ÔNIBUS ESCOLAR, MAS TESTEMUNHA FICA SEM MOTO')).toBeVisible()
+      if (day === 19) await expect(page.getByText('ARQUIVO FLAGRA MOTORISTA TENTANDO RECEBER PELA MESMA FOTO')).toBeVisible()
       await expectPhotoInFrame(page)
       // Denying Frankie is correct, and makes a villain.
       if (day === 3) {
@@ -77,15 +79,15 @@ for (const random of [0.1, 0.42, 0.87]) {
     await expect(page.getByText(`${DAYS.length} de ${DAYS.length}`)).toBeVisible()
     // The manual alone never wins the city, nor loses it.
     await expect(page.getByText('Dividida')).toBeVisible()
-    // On day 18, Pedro Soares (secret-identity Aracno-Vigia) is denied under 5-A.
-    await expect(page.getByText('HERÓI SALVA ÔNIBUS ESCOLAR, MAS TESTEMUNHA FICA SEM MOTO')).toBeVisible()
-    await expect(page.getByText('Ato 2 em andamento')).toBeVisible()
+    // On day 20, Mecha-Doom attacks the booth and is denied under 6-A; Act 2 ends.
+    await expect(page.getByText('PERITO BARRA MECHA-DOOM PELA 6-A DURANTE ATAQUE AO GUICHÊ')).toBeVisible()
+    await expect(page.getByText('Fim do Ato 2')).toBeVisible()
     expect(pageErrors).toEqual([])
   })
 }
 
 test('sparing Frankie costs one error, and he comes back with a tip', async ({ page }) => {
-  test.setTimeout(420_000)
+  test.setTimeout(540_000)
   await startGame(page, 0.42)
   // And pay the boss, who is far above the limit.
   const spare = (claimant: string, ruling: Ruling): Ruling =>
@@ -105,7 +107,7 @@ test('sparing Frankie costs one error, and he comes back with a tip', async ({ p
     if (day === 5) await expect(page.getByText('DIRETOR RECEBE $38.000')).toBeVisible()
   }
 
-  expect(errors).toEqual([0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+  expect(errors).toEqual([0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
   const [right, total] = await readCorrect(page)
   expect(total - right).toBe(2)
   await expect(page.getByText('dormiu de casaco')).toBeVisible()

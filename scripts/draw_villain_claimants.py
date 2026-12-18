@@ -84,7 +84,7 @@ def pyro_maniac():
 
 
 def story_people():
-    """Story clients from days 8 to 18."""
+    """Story clients from days 8 to 19."""
     for person in (
         Person("celeste-amaral", PALE, "bun", "grey", "apron", "#4f8a4a", "#f3ead6", "old", mouth="calm", extras=["round-glasses", "earrings"]),
         Person("osvaldo-brito", TAN, "combover", "grey", "shirt", "#e0b23a", "#2a2522", "old", mouth="calm", extras=["mustache", "worried"]),
@@ -97,6 +97,7 @@ def story_people():
         Person("marquinhos", OLIVE, "curly", "brown", "shirt", "#d96b27", "#f3ead6", "young", mouth="grin", extras=["cap"]),
         Person("gilson-pecanha", TAN, "combover", "brown", "vest", "#6e4b3a", "#e8dfc8", "mid", mouth="grin", extras=["mustache"]),
         Person("pedro-soares", PALE, "parted", "brown", "hoodie", "#b0261e", "#2b4d8c", "young", mouth="calm", extras=["round-glasses", "worried"]),
+        Person("waldemar-paiva", OLIVE, "bald", "grey", "shirt", "#5a6b7c", "#f3ead6", "old", mouth="grin", extras=["glasses", "mustache"]),
     ):
         draw_person(person)
 

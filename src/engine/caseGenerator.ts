@@ -39,6 +39,7 @@ const FRAUD_KINDS: ProceduralKind[] = [
   'fake_police_report',
   'fake_id',
   'inflated_price',
+  'duplicate_claim',
 ]
 const FAKE_BO_NOTES = [
   'Esse número de B.O. não existe no livro da delegacia. Só temos até a página 12.',
@@ -254,7 +255,8 @@ export function generateProceduralCase(
     kind !== 'map_mismatch' &&
     kind !== 'fake_police_report' &&
     kind !== 'fake_id' &&
-    kind !== 'inflated_price'
+    kind !== 'inflated_price' &&
+    kind !== 'duplicate_claim'
 
   const { superTemplates, dialogue } = caseTemplates
   const incident = generateIncident(rng, date)
@@ -294,6 +296,14 @@ export function generateProceduralCase(
       name: holder.name,
       occupation: holder.occupation,
       portraitId: holder.portraitId,
+    }
+  }
+  if (kind === 'duplicate_claim') {
+    const paidDate = new Date(`${date}T00:00:00Z`)
+    paidDate.setUTCDate(paidDate.getUTCDate() - randomInt(rng, 4, 12))
+    form.alreadyPaid = {
+      paidDate: paidDate.toISOString().slice(0, 10),
+      amount: form.claimedAmount,
     }
   }
   const polaroid = tools.includes('polaroid')

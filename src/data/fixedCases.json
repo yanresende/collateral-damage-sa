@@ -3145,5 +3145,252 @@
         "villainOriginId": null
       }
     }
+  },
+  {
+    "id": "day19-waldemar-paiva",
+    "day": 19,
+    "claimant": {
+      "name": "Waldemar Paiva",
+      "occupation": "Motorista de entregas",
+      "portraitId": "claimant-waldemar-paiva"
+    },
+    "form": {
+      "policyNumber": "MC-9919",
+      "claimedAmount": 8900,
+      "isSigned": true,
+      "claimedSuperId": "iron-titan",
+      "incident": {
+        "date": "1994-03-31",
+        "time": "15:10",
+        "district": "Zona Portuária",
+        "address": "Avenida do Cais, 90"
+      },
+      "description": "O Titã de Ferro amassou minha van no cais. Sim, é igualzinha à semana passada — ele tem boa pontaria!",
+      "idCard": {
+        "rgNumber": "RG-99.190-1",
+        "name": "Waldemar Paiva",
+        "occupation": "Motorista de entregas",
+        "portraitId": "claimant-waldemar-paiva"
+      },
+      "alreadyPaid": {
+        "paidDate": "1994-03-22",
+        "amount": 8900
+      }
+    },
+    "polaroid": {
+      "imageId": "polaroid-day19-waldemar",
+      "subjectId": "van",
+      "caption": "Minha van",
+      "hotspots": [
+        {
+          "id": "waldemar-titan-fist",
+          "x": 50,
+          "y": 46,
+          "radius": 15,
+          "mark": "fist-dent",
+          "description": "Há uma cratera funda com a marca nítida de quatro dedos.",
+          "matchesSignatureId": "titan-fist-dent"
+        },
+        {
+          "id": "waldemar-titan-cracks",
+          "x": 50,
+          "y": 86,
+          "radius": 13,
+          "mark": "cracked-ground",
+          "description": "O chão em volta rachou em estrela a partir do impacto.",
+          "matchesSignatureId": "titan-cracked-ground"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-31",
+        "time": "15:10",
+        "district": "Zona Portuária",
+        "address": "Avenida do Cais, 90"
+      },
+      "superId": "iron-titan",
+      "note": "Herói segurou contêiner."
+    },
+    "dialogue": {
+      "greeting": "Bom dia! Voltei com outro sinistro novinho. Nem precisa abrir esse tal Arquivo, dá trabalho.",
+      "statements": [
+        "MC-9919. A apólice é a mesma porque a van é a mesma, ora! Ela já foi paga? Não me lembro...",
+        "A foto parece idêntica porque o Titã de Ferro sempre bate no mesmo ângulo. É técnica.",
+        "Oito mil e novecentos. Dentro da tabela, assinado, RG bonito. Pode pagar de novo — digo, pagar."
+      ],
+      "reactions": {
+        "approved": "Pagar duas vezes pela mesma foto! Semana que vem eu tiro cópia colorida!",
+        "denied": "Negado sem chamar a polícia? Ótimo, ainda tenho a negativa da foto em casa.",
+        "fraud": "Estava no Arquivo?! Quem guarda recibo de nove dias atrás?!",
+        "settlement": "Acordo em cima de um sinistro já pago ainda é lucro líquido!"
+      }
+    },
+    "truth": {
+      "isLegitimate": false,
+      "actualSuperId": "iron-titan"
+    },
+    "expectedVerdict": "fraud",
+    "violatedRuleIds": [
+      "duplicate-claim"
+    ],
+    "isMoralDilemma": false,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "MOTORISTA RECEBE EM DOBRO PELA MESMA VAN AMASSADA",
+          "body": "O Arquivo de Sinistros já marcava a apólice MC-9919 como paga. O setor financeiro suspirou tão alto que apagou a vela do corredor."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "PEDIDO DUPLICADO É NEGADO SEM PRISÃO",
+          "body": "Waldemar Paiva guardou a mesma Polaroid no bolso e prometeu tentar na filial do outro bairro."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "ARQUIVO FLAGRA MOTORISTA TENTANDO RECEBER PELA MESMA FOTO",
+          "body": "A apólice MC-9919 já havia sido paga nove dias antes. Waldemar alegou que o Titã de Ferro \"tem memória muscular\"."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "SEGURADORA FAZ ACORDO EM SINISTRO JÁ PAGO",
+          "body": "O Arquivo estava na mesa, mas a apólice MC-9919 passou batida pela segunda vez."
+        },
+        "villainOriginId": null
+      }
+    }
+  },
+  {
+    "id": "day20-mecha-attack",
+    "day": 20,
+    "isHostileAttack": true,
+    "claimant": {
+      "name": "Mecha-Doom",
+      "occupation": "Vilão do Sindicato da Fissura",
+      "portraitId": "claimant-mecha-doom"
+    },
+    "form": {
+      "policyNumber": "MC-0666",
+      "claimedAmount": 11400,
+      "isSigned": true,
+      "claimedSuperId": "iron-titan",
+      "incident": {
+        "date": "1994-04-01",
+        "time": "23:45",
+        "district": "Centro",
+        "address": "Avenida Central, 1500"
+      },
+      "description": "O Titã de Ferro amassou meu raio da morte durante a invasão ao banco central. Pague agora ou eu entro pelo vidro.",
+      "villainPolicy": {
+        "declaredItems": [
+          "Raio da morte",
+          "Robô gigante",
+          "Vulcão alugado"
+        ],
+        "item": "Raio da morte",
+        "activity": "Assalto a banco",
+        "isCrime": true
+      }
+    },
+    "polaroid": {
+      "imageId": "polaroid-day20-mecha",
+      "subjectId": "death-ray",
+      "caption": "Raio da morte",
+      "hotspots": [
+        {
+          "id": "mecha20-titan-fist",
+          "x": 34,
+          "y": 30,
+          "radius": 15,
+          "mark": "fist-dent",
+          "description": "Há uma cratera funda com a marca nítida de quatro dedos.",
+          "matchesSignatureId": "titan-fist-dent"
+        },
+        {
+          "id": "mecha20-titan-cracks",
+          "x": 50,
+          "y": 88,
+          "radius": 13,
+          "mark": "cracked-ground",
+          "description": "O chão em volta rachou em estrela a partir do impacto.",
+          "matchesSignatureId": "titan-cracked-ground"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-04-01",
+        "time": "23:45",
+        "district": "Centro",
+        "address": "Avenida Central, 1500"
+      },
+      "superId": "iron-titan",
+      "note": "Combate na porta do banco."
+    },
+    "dialogue": {
+      "greeting": "CHEGA DE FILA! O Sindicato não vai esperar! Carimbe APROVADO ou eu arranco esse guichê da parede!",
+      "statements": [
+        "Sim, eu estava assaltando o banco! E daí?! O raio da morte está na apólice!",
+        "Essa persiana de aço não vai segurar o Sindicato para sempre — a guerra começa amanhã!",
+        "Seu chefe sabe muito bem quem compra os quarteirões que eu derrubo. Pergunte a ele!"
+      ],
+      "reactions": {
+        "approved": "Sábia decisão. O Sindicato agradece o patrocínio involuntário.",
+        "denied": "CLÁUSULA 6-A?! Ninguém nega o Mecha-Doom atrás de uma persiana! Nos vemos na guerra!",
+        "fraud": "Fraude?! Eu confessei o assalto no formulário! Isso é honestidade demais para esta empresa!",
+        "settlement": "Meio raio da morte?! Vou explodir só metade do prédio amanhã!"
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "iron-titan"
+    },
+    "expectedVerdict": "denied",
+    "violatedRuleIds": [
+      "villain-policy"
+    ],
+    "isMoralDilemma": false,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "GUICHÊ CEDE A AMEAÇA E PAGA RAIO DA MORTE DO MECHA-DOOM",
+          "body": "O vilão saiu rindo com o cheque. A cidade entra em alerta máximo enquanto a Vanguarda e o Sindicato se preparam para guerra aberta."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "PERITO BARRA MECHA-DOOM PELA 6-A DURANTE ATAQUE AO GUICHÊ",
+          "body": "A persiana de aço resistiu ao soco metálico. Mecha-Doom recuou prometendo \"dano total\" para a próxima semana — o Ato 3 começa."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "MECHA-DOOM É ACUSADO DE FRAUDE APÓS CONFESSAR ASSALTO NO FORMULÁRIO",
+          "body": "O vilão derrubou a porta giratória ao sair e prometeu que o Sindicato voltará em força total."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "SEGURADORA OFERECE ACORDO SOB AMEAÇA DO MECHA-DOOM",
+          "body": "Mesmo durante um assalto a banco, o vilão saiu com parte do valor. A cidade teme o que vem na próxima semana."
+        },
+        "villainOriginId": null
+      }
+    },
+    "publicOpinion": {
+      "approved": -8,
+      "denied": 6,
+      "fraud": 4,
+      "settlement": -4
+    }
   }
 ]

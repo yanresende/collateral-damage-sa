@@ -492,6 +492,17 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - Retratos de Gilson Peçanha e Pedro Soares em `scripts/draw_villain_claimants.py`.
 - `SAVE_VERSION` passou a 14.
 
+## D-053 — Dias 19 e 20: Arquivo de Sinistros (Seção 12-A), Botão de Pânico e fim do Ato 2 (2026-12-18)
+
+**Decisão:** fecha o Ato 2 (*As Rachaduras*, dias 11 a 20) com detecção de sinistro duplicado no dia 19 e o ataque hostil ao guichê no dia 20.
+
+- **Dia 19 (Arquivo de Sinistros e Seção 12-A):** nova ferramenta `archive` (`ToolId`) com botão `ARQUIVO` no topo da mesa (`ToolShelf.tsx` reorganizado para acomodar `ARQUIVO`, `TABELA`, `TELEFONE` e `LUZ UV` sem sobreposição) abrindo `ArchiveDocument.tsx`. Formulários duplicados trazem `alreadyPaid` (`ArchiveRecord`) e aparecem listados no Arquivo. A condição `no_duplicate_claim` (`12-A`) exige `FRAUDE`. Novo slot procedural `duplicate_claim` em `caseGenerator.ts`.
+- **Visita fixa do dia 19:** `day19-waldemar-paiva`, tentando receber uma segunda vez pela apólice `MC-9919` (`FRAUDE 12-A`, retrato em `scripts/draw_villain_claimants.py`).
+- **Dia 20 (Ataque ao guichê e Botão de Pânico):** `day20-mecha-attack` (`isHostileAttack: true`) traz o Mecha-Doom exigindo pagamento por um raio da morte danificado durante um assalto a banco (`NEGADO 6-A`). Enquanto o atacante está no guichê, o `BOTÃO DE PÂNICO` pisca no quadro do guichê (`Desk.tsx`), aciona o alarme e baixa a persiana de aço (`isShutterDown` em `gameStore.ts`).
+- **Fim do Ato 2:** `EndingScreen.tsx` agora marca `"Fim do Ato 2. Continua no dia 21."`, preparando o **Ato 3: Dano Total (dias 21 a 30)** e os 4 finais do GDD.
+- `SAVE_VERSION` passou a 15.
+
+
 
 
 

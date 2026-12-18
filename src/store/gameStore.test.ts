@@ -167,6 +167,8 @@ describe('game store', () => {
         'day16-celeste-paid',
         'day17-gilson-inflated',
         'day18-pedro-soares',
+        'day19-waldemar-paiva',
+        'day20-mecha-attack',
       ])
     }
   })

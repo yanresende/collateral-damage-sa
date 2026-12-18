@@ -1,6 +1,6 @@
 # Progresso — MVP (3 dias)
 
-**Dias 1 a 18 jogáveis (Ato 1 completo + Dias 11 a 18 do Ato 2), com arte, sons, músicas, turno por tempo, calendário, plantão da TV, acordo parcial, auditoria surpresa, Scanner UV, Telefone Interno, bilhete da Repórter, Carteira de Identidade (RG), O Mímico e Tabela de Preços.** O autor testa e aprova cada etapa antes da próxima. O caminho daqui em diante está em `docs/PLANO.md`.
+**Dias 1 a 20 jogáveis (Atos 1 e 2 completos), com arte, sons, músicas, turno por tempo, calendário, plantão da TV, acordo parcial, auditoria surpresa, Scanner UV, Telefone Interno, bilhete da Repórter, Carteira de Identidade (RG), O Mímico, Tabela de Preços, Arquivo de Sinistros e Botão de Pânico.** O autor testa e aprova cada etapa antes da próxima. O caminho daqui em diante está em `docs/PLANO.md`.
 
 - [x] **1. Setup Vite/deps**
 - [x] **2. Schemas e JSONs em `src/data/`**
@@ -34,6 +34,7 @@
 - [x] **9. Ato 2 — Telefone interno, B.O. (9-A), bilhete da Repórter e fragmentadora (dias 13 e 14)** (aguarda teste do autor)
 - [x] **10. Ato 2 — Carteira de Identidade (10-A), O Mímico e retorno da clientela fixa (dias 15 e 16)** (aguarda teste do autor)
 - [x] **11. Ato 2 — Tabela de Preços (11-A) e super com identidade secreta (dias 17 e 18)** (aguarda teste do autor)
+- [x] **12. Ato 2 — Arquivo de Sinistros (12-A), ataque ao guichê com Botão de Pânico e fim do Ato 2 (dias 19 e 20)** (aguarda teste do autor)
 
 ## Pendências conhecidas
 
@@ -100,3 +101,4 @@
 - **2026-12-18 (Gemini):** dias 13 e 14 (Ato 2): Telefone Interno (`TELEFONE`, `PhoneDocument.tsx`) com fila de espera na delegacia, Seção 9-A para confirmar número de B.O. (`policeReport` no formulário), Ademir Furtado ("B.O. da cantina"), bilhete dobrado da Repórter Vera Lins (`ReporterNote.tsx`) com escolha entre guardar prova ou fragmentar, visita da Vera Lins com B.O. legítimo e pedido do uniforme de futebol da Bia. 96 testes de unidade, 26 E2E (campanha completa de 14 dias) e `npm run build` sem erros.
 - **2026-12-18 (Gemini):** dias 15 e 16 (Ato 2): Carteira de Identidade (`IdCardSlip` em `ClaimFormDocument.tsx`) presa ao formulário com foto e nome, Seção 10-A (`identity_must_match`), novo vilão independente O Mímico (`mimic`) no catálogo com marcas prismáticas, caso fixo do Mímico disfarçado no dia 15 e retorno de Marquinhos (dilema familiar na 1-B) e Celeste Amaral (com variantes conforme o dia 8) no dia 16. 96 testes de unidade, 26 E2E (campanha completa de 16 dias) e `npm run build` sem erros.
 - **2026-12-18 (Gemini):** dias 17 e 18 (Ato 2): Tabela de Preços (`TABELA`, `PriceTableDocument.tsx`) lida diretamente de `caseTemplates.json`, Seção 11-A (`price_table_limit`) para superfaturamento até $20.000, slot procedural `inflated_price`, caso fixo de Gilson Peçanha ("anões belgas" de $11.500) no dia 17 e Pedro Soares (Aracno-Vigia sem máscara pedindo seguro como civil, dilema na 5-A) no dia 18. 96 testes de unidade, 26 E2E (campanha completa de 18 dias) e `npm run build` sem erros.
+- **2026-12-18 (Gemini):** dias 19 e 20 (fim do Ato 2): Arquivo de Sinistros (`ARQUIVO`, `ArchiveDocument.tsx`), Seção 12-A (`no_duplicate_claim`) e slot procedural `duplicate_claim`, barra superior de ferramentas reorganizada (4 abas sem sobreposição), Waldemar Paiva no dia 19, ataque ao guichê pelo Mecha-Doom no dia 20 com `BOTÃO DE PÂNICO` e persiana de aço, e encerramento `"Fim do Ato 2"`. 96 testes de unidade, 26 E2E (campanha completa de 20 dias) e `npm run build` sem erros.

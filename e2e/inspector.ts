@@ -98,6 +98,7 @@ async function readForm(page: Page) {
 
   return {
     claimant: await read('Segurado'),
+    policyNumber: (await read('Apólice')).trim(),
     amount: Number((await read('Valor pedido')).replace(/\D/g, '')),
     when: await read('Data e hora'),
     place: await read('Local'),
@@ -181,6 +182,14 @@ async function isPoliceReportValid(page: Page): Promise<boolean> {
   return isConfirmed
 }
 
+async function isInArchive(page: Page, policyNumber: string): Promise<boolean> {
+  await ensureOpen(page, 'ARQUIVO')
+  const archive = page.getByRole('article', { name: 'Arquivo de Sinistros' })
+  const isDuplicate = (await archive.getByRole('listitem').filter({ hasText: policyNumber }).count()) > 0
+  await ensureClosed(page, 'ARQUIVO')
+  return isDuplicate
+}
+
 /** What the TV bulletin of the day changed, read from the boss's note. */
 export interface BulletinChange {
   suspendedSuper?: string
@@ -226,6 +235,7 @@ export async function inspectClient(
     const maxPrice = getPriceLimit(caption)
     if (maxPrice !== null && form.amount > maxPrice) return { stamp: 'FRAUDE' }
   }
+  if (day >= 19 && (await isInArchive(page, form.policyNumber))) return { stamp: 'FRAUDE' }
   if (form.signature === '') return { stamp: 'NEGADO', clause: '1-A' }
   if (form.amount > (bulletin?.limit ?? 20_000)) return { stamp: 'NEGADO', clause: '1-B' }
   const isLaserExcluded = day >= 3 && !bulletin?.isLaserCovered
@@ -335,6 +345,11 @@ export async function playDay(page: Page, { day, override, keepsEnvelope = false
   for (let client = 1; client <= CLIENTS_PER_DAY; client++) {
     bulletin = aired
     const claimant = await page.getByRole('region', { name: 'Diálogo' }).getByRole('heading').innerText()
+    const panicButton = page.getByRole('button', { name: 'BOTÃO DE PÂNICO — BAIXAR PERSIANA' })
+    if (await panicButton.isVisible()) {
+      await panicButton.click()
+      await expect(page.getByRole('button', { name: 'PERSIANA DE AÇO BAIXADA' })).toBeVisible()
+    }
     await ensureOpen(page, 'Formulário do cliente')
     await expect(getForm(page)).toContainText(claimant)
 

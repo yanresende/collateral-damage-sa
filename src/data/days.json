@@ -834,5 +834,109 @@
         "villain_crime"
       ]
     ]
+  },
+  {
+    "day": 19,
+    "date": "1994-04-01",
+    "quota": 6,
+    "tools": [
+      "form",
+      "manual",
+      "polaroid",
+      "magnifier",
+      "catalog",
+      "map",
+      "uv",
+      "phone",
+      "id_card",
+      "price_table",
+      "archive"
+    ],
+    "stamps": [
+      "approved",
+      "denied",
+      "fraud",
+      "settlement"
+    ],
+    "visitTimes": [
+      "11:00"
+    ],
+    "proceduralSlots": [
+      [
+        "duplicate_claim"
+      ],
+      [
+        "valid"
+      ],
+      [
+        "settlement"
+      ],
+      [
+        "inflated_price",
+        "fake_id",
+        "fake_police_report"
+      ],
+      [
+        "unregistered_entity",
+        "terrorism"
+      ],
+      [
+        "villain_covered",
+        "villain_undeclared",
+        "villain_crime"
+      ]
+    ]
+  },
+  {
+    "day": 20,
+    "date": "1994-04-02",
+    "quota": 6,
+    "tools": [
+      "form",
+      "manual",
+      "polaroid",
+      "magnifier",
+      "catalog",
+      "map",
+      "uv",
+      "phone",
+      "id_card",
+      "price_table",
+      "archive"
+    ],
+    "stamps": [
+      "approved",
+      "denied",
+      "fraud",
+      "settlement"
+    ],
+    "visitTimes": [
+      "13:00"
+    ],
+    "proceduralSlots": [
+      [
+        "valid"
+      ],
+      [
+        "duplicate_claim"
+      ],
+      [
+        "settlement"
+      ],
+      [
+        "inflated_price",
+        "fake_id",
+        "map_mismatch"
+      ],
+      [
+        "unregistered_entity",
+        "excluded_damage"
+      ],
+      [
+        "villain_covered",
+        "villain_undeclared",
+        "villain_crime"
+      ]
+    ]
   }
 ]

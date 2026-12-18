@@ -75,7 +75,12 @@ export function EndingScreen() {
         </PaperDrop>
         <div className="flex flex-col items-end gap-4">
           <p className="self-start text-2xl leading-tight text-paper">
-            {day === 10 ? 'Fim do Ato 1.' : 'Ato 2 em andamento.'} Continua no dia {day + 1}.
+            {day === 10
+              ? 'Fim do Ato 1.'
+              : day === 20
+                ? 'Fim do Ato 2.'
+                : 'Ato 2 em andamento.'}{' '}
+            Continua no dia {day + 1}.
           </p>
           <div className="flex gap-4">
             <SecondaryButton onClick={() => setIsCalendarOpen(true)}>CALENDÁRIO</SecondaryButton>

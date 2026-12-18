@@ -85,6 +85,8 @@ export interface GameState {
   coffeeSeconds: number | null
   /** What was paid or refused at home, by request. */
   familyChoices: FamilyChoices
+  /** Steel shutter slammed down via the panic button during a hostile attack. */
+  isShutterDown: boolean
 }
 
 export interface GameActions {
@@ -114,6 +116,8 @@ export interface GameActions {
   answerBribe: (isKept: boolean) => void
   /** Keeps or shreds the investigative reporter's note on day 14. */
   answerReporter: (isKept: boolean) => void
+  /** Slams down the steel shutter during a hostile booth attack (day 20). */
+  triggerPanicShutter: () => void
 }
 
 function createInitialState(seed: number): GameState {
@@ -141,6 +145,7 @@ function createInitialState(seed: number): GameState {
     ownedItems: [],
     coffeeSeconds: null,
     familyChoices: {},
+    isShutterDown: false,
   }
 }
 
@@ -174,6 +179,7 @@ function openDay(state: GameState): GameState {
     visits: getVisits(state.day, state.storyVerdicts),
     results: [],
     coffeeSeconds: null,
+    isShutterDown: false,
   }
 }
 
@@ -335,6 +341,13 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
     set({
       storyVerdicts: { ...state.storyVerdicts, [reporter.caseId]: isKept ? 'approved' : 'denied' },
     })
+  },
+
+  triggerPanicShutter: () => {
+    const state = get()
+    const current = selectCurrentCase(state)
+    if (!current?.isHostileAttack || state.isShutterDown) return
+    set({ isShutterDown: true })
   },
 }))
 
