@@ -1,0 +1,107 @@
+{
+  "noteTitle": "BILHETE DE CASA",
+  "closingTitle": "Pedidos de casa",
+  "closingHint": "Desmarque o que não vai pagar. Ninguém vai cobrar. Vão lembrar.",
+  "drawingAlt": {
+    "cape": "Desenho da Bia: você de capa, de mãos dadas com ela, debaixo de um sol enorme.",
+    "desk": "Desenho da Bia: você atrás de uma mesa, numa pilha de papel mais alta que o prédio.",
+    "rain": "Desenho da Bia: a casa debaixo de chuva e ela sozinha com um boneco de meia."
+  },
+  "mornings": {
+    "1": [
+      {
+        "from": "Bia",
+        "text": "Pai, boa sorte no emprego novo. Desenhei você. Pus capa porque sem capa ficou sem graça."
+      },
+      {
+        "from": "Mãe",
+        "text": "Levei sua marmita até o ponto, mas o ônibus já tinha ido. Comi. Estava boa."
+      }
+    ],
+    "2": [
+      {
+        "from": "Mãe",
+        "text": "A Bia perguntou se você já prendeu algum vilão. Eu disse que você prende papel. Ela achou pior."
+      }
+    ]
+  },
+  "requests": [
+    {
+      "id": "tooth-fairy",
+      "day": 2,
+      "label": "Fada do dente (Bia)",
+      "amount": 5,
+      "from": "Bia",
+      "ask": "PAI. O DENTE CAIU. A fada agora cobra taxa de serviço. A vó disse que são $5 e que no tempo dela era uma bala.",
+      "replies": {
+        "paid": "A fada veio. Deixou recibo. A Bia guardou o recibo e jogou o dente fora.",
+        "refused": "A fada não veio. A Bia escreveu uma reclamação formal para ela e pediu que você revise a ortografia."
+      }
+    },
+    {
+      "id": "blood-pressure",
+      "day": 3,
+      "label": "Remédio da pressão (sua mãe)",
+      "amount": 25,
+      "from": "Mãe",
+      "ask": "Filho, o remédio da pressão acabou. Não é urgente. Só a pressão que é.",
+      "replies": {
+        "paid": "Tomei o remédio e a pressão baixou. Agora só falta você ligar.",
+        "refused": "Fiquei sem o remédio. Tudo bem. Fiz chá de boldo e reclamei com a vizinha, que também ajuda."
+      }
+    },
+    {
+      "id": "school-trip",
+      "day": 4,
+      "label": "Passeio da escola (Bia)",
+      "amount": 15,
+      "from": "Bia",
+      "ask": "A escola vai ao Museu dos Heróis ver a capa do Capitão Cometa. Precisa de $15 e da sua assinatura. Assinatura obrigatória, pai.",
+      "replies": {
+        "paid": "A Bia voltou do museu. Disse que a capa é menor do que parece na TV e que agora quer ser perita.",
+        "refused": "A Bia passou o passeio na biblioteca com mais dois alunos. Leu o regulamento da escola inteiro e achou três brechas."
+      }
+    },
+    {
+      "id": "brother-loan",
+      "day": 4,
+      "label": "Empréstimo ao Marquinhos (seu irmão)",
+      "amount": 30,
+      "from": "Marquinhos",
+      "ask": "Mano, negócio garantido: guarda-chuva à prova de raio laser. Só preciso de $30 para o primeiro lote. Te pago na sexta. Qual sexta, a gente vê.",
+      "replies": {
+        "paid": "O Marquinhos vendeu os guarda-chuvas. O Capitão Cometa testou um ao vivo. Não era à prova. Agora ele diz que trabalha com capas.",
+        "refused": "O Marquinhos disse que entende. Arrumou um emprego novo, à noite, e não conta de quê. Chegou em casa de máscara e de bom humor."
+      }
+    },
+    {
+      "id": "comet-doll",
+      "day": 5,
+      "label": "Boneco do Capitão Cometa (Bia)",
+      "amount": 20,
+      "from": "Bia",
+      "ask": "Pai, saiu o boneco do Capitão Cometa com capa de pano e sorriso que acende. Custa $20. Ele acende mesmo, eu vi na TV.",
+      "replies": {
+        "paid": "A Bia dormiu abraçada com o boneco. O sorriso acende a noite toda. Ninguém mais dormiu.",
+        "refused": "A Bia fez um boneco de meia. Disse que é o Capitão Cometa antes da fama."
+      }
+    },
+    {
+      "id": "mother-in-law-gift",
+      "day": 5,
+      "label": "Presente da dona Lurdes (sua sogra)",
+      "amount": 15,
+      "from": "Dona Lurdes",
+      "ask": "Faço aniversário amanhã. Não precisa me dar nada. Vou reparar se não der. P.S.: tenho apólice desde 1961 e li todas as cláusulas. Todas.",
+      "replies": {
+        "paid": "A dona Lurdes ganhou o lenço. Disse que é lindo, para outra pessoa. Usa todo dia.",
+        "refused": "A dona Lurdes não ganhou nada e contou para a família inteira. Também contou para o Sr. Vance, que ela acha um partidão."
+      }
+    }
+  ],
+  "endings": {
+    "warm": "A Bia pendurou seu crachá na geladeira. Diz para as amigas que o pai protege a cidade da letra miúda.",
+    "mixed": "Guardam seu prato no forno. Às vezes você chega antes de esfriar.",
+    "cold": "A Bia parou de desenhar você. Agora desenha o Capitão Cometa."
+  }
+}

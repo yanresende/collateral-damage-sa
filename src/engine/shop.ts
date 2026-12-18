@@ -12,9 +12,9 @@ export function getShopItem(id: ShopItemId): ShopItem {
   return item
 }
 
-/** Tomorrow's bills, as far as the player can know: new ones and the ones the story brings stay out. */
+/** Tomorrow's bills, as far as the player can know: new ones, requests from home and the ones the story brings stay out. */
 export function getExpectedBills(day: GameDay): number {
   return getDueExpenses(day + 1)
-    .filter(({ fromDay = 1 }) => fromDay <= day)
+    .filter(({ fromDay = 1, onDay }) => fromDay <= day && onDay === undefined)
     .reduce((total, { amount }) => total + amount, 0)
 }

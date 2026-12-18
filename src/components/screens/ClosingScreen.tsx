@@ -1,14 +1,17 @@
 import { useState } from 'react'
-import { economy } from '../../data'
+import { economy, familyData } from '../../data'
 import {
   buildDayReport,
   getDayConfig,
   getDueExpenses,
   getUpcomingExpenses,
 } from '../../engine/economy'
+import { getFamilyRequests, isFamilyRequest } from '../../engine/family'
+import type { Expense } from '../../types/game'
 import { useGameStore } from '../../store/gameStore'
 import { formatDate, formatMoney } from '../format'
 import { PrimaryButton } from '../PrimaryButton'
+import { HomeNote } from './HomeNote'
 import { PaperDrop } from './PaperDrop'
 
 function Line({ label, amount }: { label: string; amount: number }) {
@@ -16,6 +19,31 @@ function Line({ label, amount }: { label: string; amount: number }) {
     <li className="flex items-baseline justify-between text-2xl leading-tight">
       <span>{label}</span>
       <span className={amount < 0 ? 'text-denied' : ''}>{formatMoney(amount)}</span>
+    </li>
+  )
+}
+
+function OptionalLine({
+  expense: { id, label, amount },
+  isSkipped,
+  onToggle,
+}: {
+  expense: Expense
+  isSkipped: boolean
+  onToggle: (id: string) => void
+}) {
+  return (
+    <li>
+      <label className="flex cursor-pointer items-center gap-3 bg-paper-dark/60 px-2 py-1.5 text-2xl leading-tight">
+        <input
+          type="checkbox"
+          checked={!isSkipped}
+          onChange={() => onToggle(id)}
+          className="size-5 accent-denied"
+        />
+        <span className="flex-1">{label}</span>
+        <span className={isSkipped ? 'line-through' : 'text-denied'}>{formatMoney(-amount)}</span>
+      </label>
     </li>
   )
 }
@@ -33,6 +61,9 @@ export function ClosingScreen() {
   const dueExpenses = getDueExpenses(day, verdicts).filter(
     ({ id }) => !report.preventedExpenses.some((prevented) => prevented.id === id),
   )
+  const bills = dueExpenses.filter(({ id }) => !isFamilyRequest(id))
+  const homeBills = dueExpenses.filter(({ id }) => isFamilyRequest(id))
+  const requests = getFamilyRequests(day)
   const upcoming = getUpcomingExpenses(day)
   const isBroke = report.balanceAfter < 0
 
@@ -71,24 +102,16 @@ export function ClosingScreen() {
             Contas
           </h2>
           <ul className="mt-2 flex flex-col gap-1">
-            {dueExpenses.map(({ id, label, amount, isOptional }) =>
-              isOptional ? (
-                <li key={id}>
-                  <label className="flex cursor-pointer items-center gap-3 bg-paper-dark/60 px-2 py-1.5 text-2xl leading-tight">
-                    <input
-                      type="checkbox"
-                      checked={!skippedIds.includes(id)}
-                      onChange={() => toggleExpense(id)}
-                      className="size-5 accent-denied"
-                    />
-                    <span className="flex-1">{label}</span>
-                    <span className={skippedIds.includes(id) ? 'line-through' : 'text-denied'}>
-                      {formatMoney(-amount)}
-                    </span>
-                  </label>
-                </li>
+            {bills.map((expense) =>
+              expense.isOptional ? (
+                <OptionalLine
+                  key={expense.id}
+                  expense={expense}
+                  isSkipped={skippedIds.includes(expense.id)}
+                  onToggle={toggleExpense}
+                />
               ) : (
-                <Line key={id} label={label} amount={-amount} />
+                <Line key={expense.id} label={expense.label} amount={-expense.amount} />
               ),
             )}
             {report.preventedExpenses.map(({ id, label }) => (
@@ -98,6 +121,16 @@ export function ClosingScreen() {
               </li>
             ))}
           </ul>
+          {homeBills.length > 0 && (
+            <ul className="mt-1">
+              <Line
+                label={familyData.closingTitle}
+                amount={-homeBills
+                  .filter(({ id }) => !skippedIds.includes(id))
+                  .reduce((total, { amount }) => total + amount, 0)}
+              />
+            </ul>
+          )}
           <p className="mt-5 flex items-center justify-between border-t-[0.1875rem] border-ink pt-4 font-pixel text-base leading-none">
             <span>SALDO</span>
             <span className={isBroke ? 'text-denied' : ''}>{formatMoney(report.balanceAfter)}</span>
@@ -112,7 +145,32 @@ export function ClosingScreen() {
             </p>
           </PaperDrop>
         )}
-        {dueExpenses.some(({ isOptional }) => isOptional) && (
+        {requests.length > 0 && (
+          <PaperDrop delay={0.3}>
+            <HomeNote
+              title={familyData.closingTitle.toUpperCase()}
+              footer={familyData.closingHint}
+              notes={requests.map(({ id, from, ask, amount }) => ({
+                from,
+                text: ask,
+                action: (
+                  <label className="mt-1 flex w-fit cursor-pointer items-center gap-2 text-xl leading-none">
+                    <input
+                      type="checkbox"
+                      checked={!skippedIds.includes(id)}
+                      onChange={() => toggleExpense(id)}
+                      className="size-5 accent-[#3a72d0]"
+                    />
+                    <span className={skippedIds.includes(id) ? 'line-through' : ''}>
+                      Pagar {formatMoney(amount)}
+                    </span>
+                  </label>
+                ),
+              }))}
+            />
+          </PaperDrop>
+        )}
+        {bills.some(({ isOptional }) => isOptional) && (
           <PaperDrop delay={0.2}>
             <p className="bg-[#f3e27a] p-5 text-2xl leading-tight text-ink paper-shadow">
               Seu próprio seguro vence hoje. Cancelar economiza, mas deixa o apartamento

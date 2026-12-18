@@ -1,9 +1,10 @@
-import { shiftConfig } from '../../data'
+import { familyData, shiftConfig } from '../../data'
+import { getDrawing } from '../../engine/family'
 import { getDayConfig } from '../../engine/economy'
 import { getActiveRules } from '../../engine/rules'
 import { selectCaseBulletin, useGameStore } from '../../store/gameStore'
 import { formatDate } from '../format'
-import { box, getSpriteUrl, pieceBox, px } from '../office'
+import { box, getDrawingUrl, getSpriteUrl, pieceBox, px } from '../office'
 import { OfficeSprite, OfficeText } from '../OfficeSprite'
 import { VERDICT_STYLES } from '../verdicts'
 
@@ -46,6 +47,26 @@ function ClauseNotes() {
   )
 }
 
+/** Bia's drawing, pinned over the corner note: it changes with what home got. */
+function BiaDrawing() {
+  const drawing = useGameStore((state) => getDrawing(state.familyChoices))
+  return (
+    <div className="absolute z-20 -rotate-3" style={box(1328, 296, 125, 94)}>
+      <img
+        src={getDrawingUrl(drawing)}
+        alt={familyData.drawingAlt[drawing]}
+        draggable={false}
+        className="size-full max-w-none"
+        style={{ imageRendering: 'pixelated', filter: `drop-shadow(${px(3)} ${px(3)} 0 #00000059)` }}
+      />
+      <span
+        className="absolute rounded-full bg-[#c8322b]"
+        style={{ ...box(56, -4, 12, 12), boxShadow: `inset ${px(-2)} ${px(-2)} 0 #7a1a16` }}
+      />
+    </div>
+  )
+}
+
 export function CorkBoard() {
   const day = useGameStore((state) => state.day)
   const isTidy = useGameStore((state) => state.ownedItems.includes('cork-notes'))
@@ -77,14 +98,6 @@ export function CorkBoard() {
       </div>
       {isTidy ? (
         <div className="absolute z-20">
-          <OfficeText x={1335} y={314} width={130} size={26} leading={28} color="#3a3010">
-            Até {shiftConfig.closesAt}.
-            <br />
-            Cota: {quota}.
-          </OfficeText>
-          <OfficeText x={1335} y={372} size={22} color="#3a3010">
-            Sr. Vance
-          </OfficeText>
           <ClauseNotes />
         </div>
       ) : (
@@ -99,6 +112,7 @@ export function CorkBoard() {
           </OfficeText>
         </div>
       )}
+      <BiaDrawing />
     </>
   )
 }

@@ -8,6 +8,7 @@ import type {
   ShopItemId,
   StoryVerdicts,
 } from '../types/game'
+import { getFamilyRequests, toExpense } from './family'
 import { isMet } from './story'
 
 export function getDayConfig(day: GameDay): DayConfig {
@@ -16,17 +17,23 @@ export function getDayConfig(day: GameDay): DayConfig {
   return config
 }
 
+/** The bills of the day, with the requests from home last. */
 export function getDueExpenses(day: number, verdicts: StoryVerdicts = {}): Expense[] {
-  return economy.expenses.filter(
-    ({ everyDays, fromDay = 1, requires }) =>
-      day >= fromDay && day % everyDays === 0 && isMet(requires, verdicts),
-  )
+  return [
+    ...economy.expenses.filter(
+      ({ everyDays, fromDay = 1, requires }) =>
+        day >= fromDay && day % everyDays === 0 && isMet(requires, verdicts),
+    ),
+    ...getFamilyRequests(day).map(toExpense),
+  ]
 }
 
 /** Periodic bills due tomorrow, worth a warning. Bills caused by the story come unannounced. */
 export function getUpcomingExpenses(day: GameDay): Expense[] {
   if (!days.some((config) => config.day === day + 1)) return []
-  return getDueExpenses(day + 1).filter(({ everyDays }) => day % everyDays !== 0)
+  return getDueExpenses(day + 1).filter(
+    ({ everyDays, onDay }) => onDay === undefined && day % everyDays !== 0,
+  )
 }
 
 /** Skipping only works for optional expenses; mandatory ones are always charged. */

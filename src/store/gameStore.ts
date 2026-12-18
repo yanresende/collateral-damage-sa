@@ -13,6 +13,7 @@ import { evaluateDecision, reviewCase } from '../engine/rules'
 import { getAiredBulletin, getTickerLine, scheduleBulletin } from '../engine/bulletins'
 import { advanceClock, COFFEE_SECONDS, getDueVisit, isClosingTime } from '../engine/shift'
 import { canBuy, getShopItem } from '../engine/shop'
+import { recordChoices, type FamilyChoices } from '../engine/family'
 import type {
   Bulletin,
   CaseResult,
@@ -81,6 +82,8 @@ export interface GameState {
   ownedItems: ShopItemId[]
   /** Real seconds left of today's coffee, or null while the mug is full. */
   coffeeSeconds: number | null
+  /** What was paid or refused at home, by request. */
+  familyChoices: FamilyChoices
 }
 
 export interface GameActions {
@@ -132,6 +135,7 @@ function createInitialState(seed: number): GameState {
     publicMorale: moraleConfig.starting,
     ownedItems: [],
     coffeeSeconds: null,
+    familyChoices: {},
   }
 }
 
@@ -277,6 +281,7 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
       state.ownedItems,
     )
     const closed = {
+      familyChoices: recordChoices(state.familyChoices, state.day, skippedExpenseIds),
       balance: report.balanceAfter,
       reports: [...state.reports, report],
       previousResults: state.results,

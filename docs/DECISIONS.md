@@ -394,3 +394,17 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - Cliente novo: acrescente a receita em `PEOPLE`, rode o script e ponha nome e profissão em `caseTemplates.json`. `office.test.ts` cobra o desenho.
 - Substitui a parte de D-039 que falava em "19 retratos".
 
+## D-045 — Família do perito (2026-12-17)
+
+**Decisão:** a família entra nos dias 1 a 5 como pedidos de dinheiro opcionais, bilhetes de casa e desenhos da filha. Textos em `src/data/family.json`; regras em `src/engine/family.ts`; desenhos em `scripts/draw_family_drawings.py`.
+
+- **Quem:** a filha Bia, de 8 anos; a mãe do perito, que assina os bilhetes; o irmão Marquinhos; a sogra, dona Lurdes. O perito continua sem nome nem rosto.
+- **Pedidos:** um ou dois por dia, do dia 2 ao 5: fada do dente ($5), remédio da pressão ($25), passeio da escola ($15), empréstimo ao irmão ($30), boneco do Capitão Cometa ($20) e presente da sogra ($15). São contas opcionais do dia (`onDay` em `Expense`), marcadas para pagar. A caixa de cada uma fica no bilhete de casa, no fechamento; a folha de contas mostra só a soma, para caber na tela no dia 5.
+- **Sem aviso na véspera:** como as contas da história, os pedidos não entram em "Vence amanhã" nem no aviso da loja.
+- **Resposta:** na manhã seguinte, um bilhete de casa espera na mesa do escritório, por baixo dos papéis, até ser guardado. Ele não fica na tela do jornal, onde empurrava o botão ABRIR GUICHÊ para fora da tela no dia 1.
+- **Clima de casa:** nenhuma recusa deixa a casa calorosa; mais recusas que pagamentos, fria; o resto, no meio. O clima escolhe o desenho da Bia no mural (de capa, atrás da mesa ou na chuva) e a última frase da avaliação final.
+- No quadro organizado, o desenho cobre o bilhete da cota, que o HUD já mostra.
+- Recusar não muda dinheiro nem história. O Marquinhos recusado arruma um emprego noturno de máscara, gancho para o capanga do plano.
+- Pagar tudo custa $110 nos 5 dias. Não foi simulado; quem joga em ritmo médio e compra 3 itens fica perto de zero. Conferir com pessoas jogando.
+- `SAVE_VERSION` passou a 7.
+

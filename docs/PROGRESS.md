@@ -26,7 +26,8 @@
 - [x] **1b. Calendário: voltar a um dia anterior** (aguarda teste do autor)
 - [x] **2. Plantão da TV** (aguarda teste do autor)
 - [x] **3. Variedade e humor**: textos, objetos e 20 rostos novos (aguarda teste do autor)
-- [ ] **4. Família** (próximo)
+- [x] **4. Família**: pedidos de casa, bilhetes, desenhos da Bia e frase no final (aguarda teste do autor)
+- [ ] **5. Vilões com seguro (dias 6 e 7)** (próximo)
 
 ## Pendências conhecidas
 
@@ -85,3 +86,4 @@
 - **2026-12-17 (Claude Code):** variedade, parte 1: 25 saudações, 30 falas iguais para honestos e golpistas, 60 reações, 8 relatos por super, 20 endereços, letreiro da TV e notas e classificados no jornal, sem repetir na partida. 82 testes de unidade, 26 E2E e `npm run build` sem erros.
 - **2026-12-17 (Claude Code):** variedade, parte 2: 8 objetos novos nas fotos, com lugar para cada dano e 2 relatos próprios cada. 83 testes de unidade, 26 E2E e `npm run build` sem erros.
 - **2026-12-17 (Claude Code):** variedade, parte 3: 20 clientes novos montados por partes (cabelo, roupa, idade e acessórios), de 19 para 39 rostos. 83 testes de unidade, 26 E2E e `npm run build` sem erros.
+- **2026-12-17 (Claude Code):** família: 6 pedidos de casa nos dias 2 a 5, bilhete de casa na mesa a cada manhã, 3 desenhos da Bia no mural e uma frase sobre a casa no final. 87 testes de unidade, 26 E2E e `npm run build` sem erros.

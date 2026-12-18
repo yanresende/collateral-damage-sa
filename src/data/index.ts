@@ -13,6 +13,7 @@ import type {
   ShiftConfig,
   ShopItem,
   Super,
+  FamilyData,
 } from '../types/game'
 import calendarJson from './calendar.json'
 import bulletinsJson from './bulletins.json'
@@ -22,6 +23,7 @@ import caseTemplatesJson from './caseTemplates.json'
 import daysJson from './days.json'
 import districtsJson from './districts.json'
 import economyJson from './economy.json'
+import familyJson from './family.json'
 import fixedCasesJson from './fixedCases.json'
 import heroesJson from './heroes.json'
 import moraleJson from './morale.json'
@@ -41,6 +43,7 @@ export const briefings = briefingsJson as Briefings
 export const districts = districtsJson as District[]
 export const moraleConfig = moraleJson as MoraleConfig
 export const economy = economyJson as EconomyConfig
+export const familyData = familyJson as FamilyData
 export const shiftConfig = shiftJson as ShiftConfig
 export const shopItems = shopJson as ShopItem[]
 export const caseTemplates = caseTemplatesJson as CaseTemplates

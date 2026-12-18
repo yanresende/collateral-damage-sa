@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { moraleConfig } from '../../data'
+import { familyData, moraleConfig } from '../../data'
+import { getFamilyMood } from '../../engine/family'
 import { getDayConfig } from '../../engine/economy'
 import { getPublicMood } from '../../engine/morale'
 import { getFinalEdition } from '../../engine/newspaper'
@@ -23,6 +24,7 @@ export function EndingScreen() {
   const reports = useGameStore((state) => state.reports)
   const previousResults = useGameStore((state) => state.previousResults)
   const mood = useGameStore((state) => getPublicMood(state.publicMorale))
+  const home = useGameStore((state) => familyData.endings[getFamilyMood(state.familyChoices)])
   const startGame = useGameStore((state) => state.startGame)
   const [isCalendarOpen, setIsCalendarOpen] = useState(false)
 
@@ -38,7 +40,7 @@ export function EndingScreen() {
           stories={getFinalEdition(previousResults, reports, mood)}
         />
       </PaperDrop>
-      <div className="flex h-[38rem] w-[28rem] flex-col justify-between">
+      <div className="flex w-[28rem] flex-col gap-5">
         <PaperDrop delay={0.2}>
           <article className="bg-paper p-6 text-ink paper-shadow">
             <p className="text-lg leading-none">Metro Collateral Insurance</p>
@@ -66,6 +68,9 @@ export function EndingScreen() {
             </p>
             <p className="mt-3 text-xl leading-tight">{moraleConfig.moods[mood].verdictOfVance}</p>
             <p className="mt-3 text-right text-xl leading-none">Sr. Vance</p>
+            <p className="mt-4 border-t-[0.125rem] border-paper-dark pt-3 text-xl leading-tight text-[#3a72d0]">
+              {home}
+            </p>
           </article>
         </PaperDrop>
         <div className="flex flex-col items-end gap-4">

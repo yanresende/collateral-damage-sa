@@ -429,6 +429,8 @@ export interface Expense {
   everyDays: number
   /** Not charged before this day. */
   fromDay?: number
+  /** Charged on this day only. */
+  onDay?: number
   isOptional: boolean
   requires?: StoryCondition
   /** Not charged to whoever owns this item. */
@@ -553,4 +555,42 @@ export interface CaseResult {
   isCorrect: boolean
   /** Story consequence, only for fixed cases. */
   outcome: CaseOutcome | null
+}
+
+// --- The adjuster's family (family.json) ---
+
+export type FamilyChoice = 'paid' | 'refused'
+export type FamilyMood = 'warm' | 'mixed' | 'cold'
+/** Bia's drawings, one for each mood of the family. */
+export type FamilyDrawing = 'cape' | 'desk' | 'rain'
+
+export interface HomeNote {
+  from: string
+  text: string
+}
+
+/** A bill from home: optional, on one day only. */
+export interface FamilyRequest {
+  id: string
+  day: GameDay
+  /** The line on the bills of the day. */
+  label: string
+  amount: number
+  from: string
+  /** The note that comes with the bill. */
+  ask: string
+  /** The note on the next morning. */
+  replies: Record<FamilyChoice, string>
+}
+
+export interface FamilyData {
+  noteTitle: string
+  closingTitle: string
+  closingHint: string
+  drawingAlt: Record<FamilyDrawing, string>
+  /** Notes of a morning that has no reply to give. */
+  mornings: Record<string, HomeNote[]>
+  requests: FamilyRequest[]
+  /** The last line of the run, about home. */
+  endings: Record<FamilyMood, string>
 }

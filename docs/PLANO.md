@@ -15,7 +15,7 @@ Ideias em discussão com o autor. **O que já foi programado está marcado como 
 | Turno por tempo, como em Papers, Please | Autor | **Feito** (D-039), aguarda teste do autor |
 | Calendário: voltar a um dia anterior | Autor | **Feito** (D-040), aguarda teste do autor |
 | Plantão da TV: regras que mudam no meio do dia | GDD e autor | Feito (D-041), aguarda teste |
-| Família do perito | Autor | Direção definida, detalhes propostos |
+| Família do perito | Autor | **Feito** (D-045), aguarda teste do autor |
 | Scanner UV, finais e outras do GDD | GDD | Para depois |
 
 ## Direção: o humor
@@ -222,8 +222,8 @@ Proposta:
 1. ~~Turno por tempo~~ (feito), porque define quantos clientes, falas e retratos o jogo precisa. O calendário vem logo em seguida.
 2. ~~Plantão da TV~~ (feito). Faltam: super que muda de lado, alarme falso e dois plantões nos dias difíceis.
 3. ~~Etapa 1: variedade e humor~~ (feito).
-4. Família (próximo).
-5. Etapa 2: vilões com seguro (dias 6 e 7).
+4. ~~Família~~ (feito).
+5. Etapa 2: vilões com seguro (dias 6 e 7) (próximo).
 6. Etapa 3: herói corrupto (dias 8 e 9).
 
 ## Para depois

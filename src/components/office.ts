@@ -1,4 +1,5 @@
 import officeLayout from '../data/officeLayout.json'
+import type { FamilyDrawing } from '../types/game'
 
 /** One piece of the main screen, in pixels of the 1920x1080 design. */
 export interface OfficePiece {
@@ -24,6 +25,9 @@ export const getPiece = (id: OfficePieceId): OfficePiece => PIECES[id]
 
 /** `file` is relative to `src/assets/office`. */
 export const getSpriteUrl = (file: string): string => FILES[`../assets/office/${file}`]
+
+export const getDrawingUrl = (drawing: FamilyDrawing): string =>
+  getSpriteUrl(`familia/desenho_${drawing}.png`)
 
 export const getSuperPortraitUrl = (portraitId: string): string =>
   getSpriteUrl(`supers/${portraitId}.png`)

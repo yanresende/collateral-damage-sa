@@ -282,16 +282,20 @@ describe('newspaper', () => {
   })
 })
 
+/** The bills of the house, without the requests from home. */
+const getBills = (day: number, verdicts: StoryVerdicts = {}) =>
+  getDueExpenses(day, verdicts).filter(({ onDay }) => onDay === undefined)
+
 describe('economy', () => {
   it('charges home insurance only every third day', () => {
-    const ids = (day: number) => getDueExpenses(day).map(({ id }) => id)
+    const ids = (day: number) => getBills(day).map(({ id }) => id)
     expect(ids(1)).toEqual(['rent', 'food'])
     expect(ids(3)).toEqual(['rent', 'food', 'home-insurance'])
   })
 
   it('charges the bus after the bridge falls, and the door only if O Cobrador exists', () => {
-    const ids = (verdicts: StoryVerdicts) => getDueExpenses(5, verdicts).map(({ id }) => id)
-    expect(getDueExpenses(4, BY_THE_MANUAL).map(({ id }) => id)).toEqual(['rent', 'food', 'transport'])
+    const ids = (verdicts: StoryVerdicts) => getBills(5, verdicts).map(({ id }) => id)
+    expect(getBills(4, BY_THE_MANUAL).map(({ id }) => id)).toEqual(['rent', 'food', 'transport'])
     expect(ids(ALL_APPROVED)).toEqual(['rent', 'food', 'transport'])
     expect(ids(BY_THE_MANUAL)).toEqual(['rent', 'food', 'transport', 'collector-visit'])
   })
@@ -312,7 +316,7 @@ describe('economy', () => {
   })
 
   it('lets the player skip insurance but not rent', () => {
-    const report = buildDayReport(3, [], 100, ['home-insurance', 'rent'])
+    const report = buildDayReport(3, [], 100, ['home-insurance', 'rent', 'blood-pressure'])
     expect(report.paidExpenses.map(({ id }) => id)).toEqual(['rent', 'food'])
     expect(report.balanceAfter).toBe(40)
   })

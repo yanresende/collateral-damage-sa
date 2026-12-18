@@ -20,13 +20,23 @@ import { ClaimFormDocument } from './ClaimFormDocument'
 import { ClausePicker } from './ClausePicker'
 import { DocumentTray, type ClientPaperId } from './DocumentTray'
 import { DraggableDocument } from './DraggableDocument'
+import { getHomeNotes } from '../../engine/family'
+import { HomeNote } from '../screens/HomeNote'
 import { BulletinNote } from './BulletinNote'
 import { ErrorNotice } from './ErrorNotice'
 import { StampDock, type Point } from './StampDock'
 import { StampImprint } from './StampImprint'
 import { ToolShelf, type ToggleToolId } from './ToolShelf'
 
-type DocumentId = ClientPaperId | 'manual' | 'catalog' | 'map' | 'terminal' | 'notice' | 'bulletin'
+type DocumentId =
+  | ClientPaperId
+  | 'manual'
+  | 'catalog'
+  | 'map'
+  | 'terminal'
+  | 'notice'
+  | 'bulletin'
+  | 'home'
 
 /** Where the current form was stamped. A denial waits here until a clause is cited. */
 interface StampMark {
@@ -54,6 +64,10 @@ export function Desk() {
   const putAway = useBulletinSlip((state) => state.putAway)
   // The note lands on the desk when the bulletin airs, and stays until put away.
   const isNoteOpen = airedBulletin !== null && putAwayFrom !== scheduled
+  // The note from home waits on the desk, under the papers, until put away.
+  const familyChoices = useGameStore((state) => state.familyChoices)
+  const homeNotes = getHomeNotes(day, familyChoices)
+  const [isHomeNoteOpen, setIsHomeNoteOpen] = useState(true)
   const decide = useGameStore((state) => state.decide)
 
   const boundsRef = useRef<HTMLDivElement>(null)
@@ -245,6 +259,13 @@ export function Desk() {
           </DraggableDocument>
         )}
 
+        {isHomeNoteOpen && homeNotes.length > 0 && (
+          <DraggableDocument {...documentProps('home', 'polaroid')} x={520} y={500}>
+            <div style={{ width: px(560) }}>
+              <HomeNote notes={homeNotes} onClose={() => setIsHomeNoteOpen(false)} />
+            </div>
+          </DraggableDocument>
+        )}
         {airedBulletin && isNoteOpen && (
           <DraggableDocument
             key={`bulletin-${airedBulletin.id}`}
