@@ -1,3 +1,4 @@
+import { getAiredBulletin } from '../engine/bulletins'
 import type { GameState } from '../store/gameStore'
 import type { LoopName, SoundName } from './sounds'
 
@@ -16,8 +17,6 @@ export function getCues(previous: GameState, next: GameState): Cue[] {
       case 'briefing':
       case 'finished':
         return now('newspaper')
-      case 'shift':
-        return now('intercom')
       case 'shop':
         return now('paper')
       case 'closing':
@@ -31,6 +30,10 @@ export function getCues(previous: GameState, next: GameState): Cue[] {
   if (next.ownedItems.length > previous.ownedItems.length) return now('cash')
   if (next.phase !== 'shift') return []
   if (next.caseIndex !== previous.caseIndex) return now('intercom')
+  // The TV bulletin airs.
+  if (getAiredBulletin(next.bulletin, next.clock) && !getAiredBulletin(previous.bulletin, previous.clock)) {
+    return now('alarm')
+  }
 
   if (next.results.length > previous.results.length) {
     const { isCorrect, decision } = next.results[next.results.length - 1]

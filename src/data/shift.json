@@ -1,0 +1,8 @@
+{
+  "opensAt": "09:00",
+  "closesAt": "17:00",
+  "realMinutes": 8,
+  "lastCallFrom": "16:30",
+  "bulletin": { "fromDay": 3, "from": "11:00", "to": "14:00" },
+  "coffee": { "realSeconds": 120, "clockSpeed": 0.5 }
+}

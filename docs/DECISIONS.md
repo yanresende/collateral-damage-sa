@@ -49,6 +49,8 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 
 ## D-007 — Economia do MVP (2026-12-16)
 
+> Cota e pagamento por caso: **mudados por D-039**.
+
 **Aprovado pelo autor:**
 - A cota do bônus de $25 é de 3 acertos no Dia 1 e 4 nos Dias 2 e 3 (`days.json`).
 - O transporte ($10/dia) fica fora do MVP.
@@ -68,6 +70,8 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 **Consequência:** a interface do carimbo NEGADO (item 5) precisa deixar o jogador escolher a cláusula.
 
 ## D-009 — Geração procedural com semente (2026-12-16)
+
+> Fila do dia: **mudada por D-039**.
 
 **Decisão:** `generateDayCases(day, seed)` é determinística. `days.json` define os tipos de caso de cada dia e `caseTemplates.json` fornece os textos.
 
@@ -94,6 +98,8 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 **Decisão:** `PixelSprite` desenha sprites a partir de linhas de texto. Os retratos são provisórios, montados a partir do `portraitId`, e não correspondem à descrição do personagem.
 
 ## D-013 — HUD do MVP (2026-12-16)
+
+> Relógio: **substituído por D-039**.
 
 - **Eficiência:** porcentagem de decisões corretas no dia.
 - **Relógio:** decorativo, das 09:00 às 17:00 conforme os clientes são atendidos. Não há limite de tempo.
@@ -287,6 +293,8 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 
 ## D-036 — Loja do escritório (2026-12-17)
 
+> Café: **substituído por D-039**.
+
 **Decisão:** depois das contas, e antes do jornal seguinte, o jogador pode gastar o que sobrou em quatro itens. Valem desde o dia seguinte até o fim da partida. Itens e preços em `src/data/shop.json`; a tela é a fase `shop` da store.
 
 - **Quadro organizado ($60):** um lembrete por cláusula no mural, com o `summary` de `rules.json` e as cores das abas do manual.
@@ -314,3 +322,75 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 
 - A Principal veio cortada no final. Ela volta ao início depois de 16 compassos inteiros (42,2 s, a 91 batidas por minuto), no tempo da música. A Second tem final próprio e toca inteira.
 - As músicas são MP3, porque em WAV somariam mais de 35 MB. Todo MP3 ganha um pouco de silêncio nas pontas, o que abriria um buraco na repetição. Por isso o arquivo tem uma sobra antes e depois, e o jogo repete só o miolo, medido em `songLoops.json`, que o script gera.
+
+## D-039 — Turno por tempo (2026-12-17)
+
+**Decisão:** o dia dura 8 minutos reais, das 09:00 às 17:00, e o jogador atende quantos conseguir. Substitui o relógio decorativo (D-013), a fila fixa (D-009) e o café que dava dica (D-036). Duração e café ficam em `src/data/shift.json`; as regras do relógio, em `src/engine/shift.ts`.
+
+- **Relógio:** só anda depois do primeiro cliente chamado. Para na pausa, que agora cobre a mesa, e quando o jogador troca de aba, o que pausa sozinho. Fica vermelho a partir de 16:30. Quem está no guichê às 17:00 é atendido até o fim.
+- **Fila sem fim:** há sempre 4 pessoas na rua, já sorteadas, e cada chamada sorteia mais uma. Elas precisam existir antes para o mapa ter os registros delas. Ele mostra o cliente atual, a fila e a próxima visita da história, no máximo 6, que é o que cabe em um bairro.
+- **Tipos de caso:** `proceduralSlots` é um baralho. Todos os tipos do dia saem antes de algum se repetir.
+- **História:** cada caso fixo tem hora em `visitTimes`. Passada a hora, é o próximo a ser chamado; se o turno acabar antes, vem depois das 17:00. Nunca se perde.
+- **Clientes que voltam:** quem ainda não veio tem prioridade. Depois que os 19 retratos passam, os clientes voltam, alguns com uma piada sobre isso, e quem foi preso volta falando da prisão. As falas valem para honestos e golpistas, para não serem pista.
+- **Café:** uma vez por dia, o relógio anda na metade da velocidade por 2 minutos reais. O relógio fica azul, e a fila anda mais devagar.
+- **Dinheiro:** o pagamento por caso caiu de $15 (valor do GDD) para $10, e a cota passou a 5, 5, 5, 6 e 6. Com $15, quem joga em ritmo médio terminava com mais de $490 sem esforço. Em 200 partidas simuladas por estilo, supondo cerca de 1 minuto por cliente, 90% de acerto termina com cerca de $290 sem compras, ou $110 com 3 itens. Quem é lento e erra 15% é despejado em cerca de 1 a cada 6 partidas. O ritmo é suposição: rever quando pessoas jogarem.
+- `SAVE_VERSION` passou a 4: partidas salvas antes disso são descartadas.
+- **Testes E2E:** o robô segura o relógio e o adianta com `passSeconds`. Só `e2e/shift.e2e.ts` usa o tempo real. São 4 navegadores por vez: com 8, todos às vezes congelavam juntos por mais de 30 segundos.
+
+## D-040 — Calendário (2026-12-17)
+
+**Decisão:** o jogo guarda a manhã de cada dia alcançado, e o jogador pode recomeçar de qualquer uma delas pelo calendário, que abre no menu, no despejo e no final. Fica em `localStorage`, separado da partida salva, para sobreviver ao despejo e ao fim. Gravação em `src/store/calendar.ts`; etiquetas dos ramos em `src/engine/calendar.ts`; textos em `src/data/calendar.json`.
+
+- **Manhã:** a partida no começo do dia, antes do jornal, sem a fila. Ao recomeçar, a semente é sorteada de novo e a fila é refeita: os personagens da história são os mesmos, os clientes sorteados não.
+- **Ramos:** recomeçar de um dia que o ramo já passou cria um ramo novo, que divide com o antigo as manhãs até ali. Recomeçar do último dia do ramo, como depois de um despejo, continua o mesmo ramo. NOVO JOGO abre um ramo próprio.
+- **Etiqueta:** o carimbo no primeiro caso da história em que o ramo difere dos outros ("Frankie negado", "Frankie aprovado"). Só contam os casos listados em `branchLabels`. Ramo que não difere em nada vira "Partida N".
+- Cabem 6 ramos. Passando disso, sai o mais antigo, nunca o atual.
+- **Finais vistos:** despejo e os três da opinião pública. Ficam marcados mesmo depois que o ramo some.
+- O registro tem a versão de `SAVE_VERSION`. Ao mudar o formato da partida, o calendário antigo é descartado junto.
+
+## D-041 — Plantão da TV (2026-12-17)
+
+**Decisão:** a partir do dia 3, um plantão por dia interrompe a TV entre 11:00 e 14:00 e muda as regras até o fim do expediente. Textos e efeitos em `src/data/bulletins.json`, janela de horário em `src/data/shift.json`; sorteio e páginas do manual em `src/engine/bulletins.ts`.
+
+- **Tipos:** cláusula nova (herói com licença suspensa vira a P-1, condição `super_exclusion`), cláusula suspensa (4-B), cláusula mudada (limite da 1-B cai para $12.000) e ataque novo, que entra no mapa com a hora do plantão.
+- **Vale a regra da hora em que o cliente foi chamado.** Quem está no guichê quando o plantão começa segue o manual de antes. A store guarda a hora de cada chamada (`calledAt`) e julga o caso de novo com `reviewCase`.
+- **Ninguém perde a notícia:** toca o alarme, a TV pisca PLANTÃO com a manchete, e um bilhete do Sr. Vance cai na mesa com o que muda. Guardado, ele volta com um clique na TV. Ele vale por turno: recomeçar o dia pelo calendário traz o bilhete de novo. O manual marca a cláusula nova ou mudada e carimba SUSPENSA HOJE na suspensa; o mural e o terminal de busca seguem o mesmo manual.
+- Logo depois do plantão, a fila traz na frente um cliente afetado por ele.
+- **A história nunca muda:** cada plantão lista os dias em que pode sair, escolhidos para não mudar o veredito de nenhum caso fixo. Um teste cobra isso.
+- Ficaram para depois: super que muda de lado, alarme falso, dois plantões nos dias difíceis e o selo no catálogo.
+- O robô dos testes E2E lê o bilhete, como um jogador, e aplica a mudança a partir do cliente seguinte.
+- `SAVE_VERSION` passou a 5: partidas salvas e calendários anteriores são descartados.
+
+## D-042 — Variedade de textos (2026-12-17)
+
+**Decisão:** primeira parte da etapa 1 do plano, só com texto. Objetos novos e variações dos retratos vêm depois, por precisarem de desenho.
+
+- **Quantidade:** 25 saudações, 30 falas durante a espera, 10 reações por carimbo para honestos e outras 10 para golpistas, 8 relatos por super e 20 endereços, 5 por bairro.
+- **Falas da espera iguais para todos:** honestos e golpistas tiram da mesma lista (`dialogue.statements`). Antes, algumas falas de golpista denunciavam o golpe na hora. As reações ao carimbo continuam separadas, porque vêm depois da decisão.
+- **Sem repetir:** cada lista é um baralho que atravessa a partida inteira. A store conta os clientes sorteados nos dias anteriores (`drawnBefore`), e a fala só volta quando as outras acabarem. Recomeçar pelo calendário sorteia outro baralho.
+- **Piada não é pista:** os relatos não citam hora, lugar nem detalhe da foto, para não contradizer a prova.
+- **TV:** o letreiro troca de manchete a cada cliente (30 em `bulletins.json`, `ticker`) e corre da direita para a esquerda. Fica parado para quem pede menos animação. No plantão, mostra o aviso para reler o bilhete.
+- **Jornal:** uma nota e um classificado por dia, em `src/data/press.json`, sem repetir na partida. Só entram quando a página tem menos de 3 notícias, porque com 3 não cabem.
+- Piadas que voltam, como pede o plano: o cunhado e o gato laranja, que se chama Imposto.
+- `SAVE_VERSION` passou a 6.
+
+## D-043 — Objetos novos nas fotos (2026-12-17)
+
+**Decisão:** segunda parte da etapa 1 do plano. As fotos passam de 6 para 14 objetos: moto, ônibus escolar, piscina, caixa-d'água, estátua do avô, barco de pesca, carrocinha de sorvete e anões de jardim.
+
+- Os desenhos seguem o estilo dos antigos, em blocos numa grade de 50x50, e saíram de `PhotoScene.tsx` para `src/components/tools/photoScenes.ts`. Objeto novo precisa de cena; `office.test.ts` cobra.
+- Os danos usam as mesmas regras de D-030: cada objeto tem em `damageSpots` o lugar de cada parte de cada tipo de dano. Todos foram conferidos, verdadeiros e forjados, um ao lado do outro.
+- Cada objeto tem sua faixa de valor. Os anões vão de $500 a $4.000, e o ônibus chega a $19.500.
+- **Relatos próprios:** cada objeto novo tem 2 relatos em `accounts`, que entram no mesmo baralho dos relatos do super. Eles citam o super (`{super}`) mas nunca descrevem o dano, para não contradizer a foto.
+- Relatos que ficariam errados com objeto no plural ("foi os anões") foram reescritos.
+
+## D-044 — Rostos montados por partes (2026-12-17)
+
+**Decisão:** última parte da etapa 1 do plano. Em vez de mudar o rosto de quem já existe, o jogo ganhou 20 clientes novos, montados por `scripts/draw_varied_claimants.py` a partir de peças: 9 cortes de cabelo, 6 cores de cabelo, 10 roupas, 3 idades e acessórios (óculos, bigode, barba, brinco, sardas, boné, chapéu de cozinheiro, capacete, lenço, fone).
+
+- O desenho usa a mesma classe `Portrait` de `draw_claimant_portraits.py`: tamanho, luz e trama são os mesmos dos 19 rostos feitos à mão (D-032).
+- Cada cliente é uma receita com nome e profissão que combinam com a roupa: o mágico de festa infantil de gravata-borboleta roxa, a atendente de telemarketing com fone, a bombeira de capacete.
+- Com 39 clientes, os rostos só começam a se repetir depois de 39 atendimentos sorteados, mais de quatro dias de jogo no ritmo previsto. Antes eram 19.
+- Cliente novo: acrescente a receita em `PEOPLE`, rode o script e ponha nome e profissão em `caseTemplates.json`. `office.test.ts` cobra o desenho.
+- Substitui a parte de D-039 que falava em "19 retratos".
+

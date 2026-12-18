@@ -94,6 +94,106 @@
       "name": "Padre Anselmo",
       "occupation": "Pároco",
       "portraitId": "claimant-padre-anselmo"
+    },
+    {
+      "name": "Wanderley Couto",
+      "occupation": "Despachante",
+      "portraitId": "claimant-wanderley-couto"
+    },
+    {
+      "name": "Kátia Siqueira",
+      "occupation": "Personal trainer",
+      "portraitId": "claimant-katia-siqueira"
+    },
+    {
+      "name": "Josué Paiva",
+      "occupation": "Segurança de banco",
+      "portraitId": "claimant-josue-paiva"
+    },
+    {
+      "name": "Marli Teixeira",
+      "occupation": "Síndica",
+      "portraitId": "claimant-marli-teixeira"
+    },
+    {
+      "name": "Thiago Bastos",
+      "occupation": "Entregador de pizza",
+      "portraitId": "claimant-thiago-bastos"
+    },
+    {
+      "name": "Rosângela Dias",
+      "occupation": "Cabeleireira",
+      "portraitId": "claimant-rosangela-dias"
+    },
+    {
+      "name": "Antero Pires",
+      "occupation": "Vendedor de enciclopédia",
+      "portraitId": "claimant-antero-pires"
+    },
+    {
+      "name": "Daiane Lopes",
+      "occupation": "Atendente de telemarketing",
+      "portraitId": "claimant-daiane-lopes"
+    },
+    {
+      "name": "Severino Mota",
+      "occupation": "Porteiro",
+      "portraitId": "claimant-severino-mota"
+    },
+    {
+      "name": "Helena Brandão",
+      "occupation": "Advogada",
+      "portraitId": "claimant-helena-brandao"
+    },
+    {
+      "name": "Otávio Reis",
+      "occupation": "Chef de cozinha",
+      "portraitId": "claimant-otavio-reis"
+    },
+    {
+      "name": "Neide Almeida",
+      "occupation": "Feirante",
+      "portraitId": "claimant-neide-almeida"
+    },
+    {
+      "name": "Rogério Fontes",
+      "occupation": "Motoboy",
+      "portraitId": "claimant-rogerio-fontes"
+    },
+    {
+      "name": "Leonor Vaz",
+      "occupation": "Jogadora de bingo",
+      "portraitId": "claimant-leonor-vaz"
+    },
+    {
+      "name": "Igor Nunes",
+      "occupation": "Programador",
+      "portraitId": "claimant-igor-nunes"
+    },
+    {
+      "name": "Paula Rangel",
+      "occupation": "Bombeira",
+      "portraitId": "claimant-paula-rangel"
+    },
+    {
+      "name": "Benedito Cruz",
+      "occupation": "Sapateiro",
+      "portraitId": "claimant-benedito-cruz"
+    },
+    {
+      "name": "Fernanda Kato",
+      "occupation": "Corretora de imóveis",
+      "portraitId": "claimant-fernanda-kato"
+    },
+    {
+      "name": "Gilberto Saraiva",
+      "occupation": "Mágico de festa infantil",
+      "portraitId": "claimant-gilberto-saraiva"
+    },
+    {
+      "name": "Jussara Prado",
+      "occupation": "Instrutora de autoescola",
+      "portraitId": "claimant-jussara-prado"
     }
   ],
   "locations": [
@@ -106,12 +206,36 @@
       "address": "Avenida Central, 1500"
     },
     {
+      "district": "Centro",
+      "address": "Praça da Sé Nova, 1"
+    },
+    {
+      "district": "Centro",
+      "address": "Rua dos Bancos, 300"
+    },
+    {
+      "district": "Centro",
+      "address": "Galeria do Relógio, 12"
+    },
+    {
       "district": "Zona Portuária",
       "address": "Travessa das Âncoras, 31"
     },
     {
       "district": "Zona Portuária",
       "address": "Rua do Farol, 9"
+    },
+    {
+      "district": "Zona Portuária",
+      "address": "Cais do Peixe, 4"
+    },
+    {
+      "district": "Zona Portuária",
+      "address": "Rua dos Estivadores, 58"
+    },
+    {
+      "district": "Zona Portuária",
+      "address": "Beco da Gaivota, 3"
     },
     {
       "district": "Vila Operária",
@@ -122,12 +246,36 @@
       "address": "Rua do Apito, 140"
     },
     {
+      "district": "Vila Operária",
+      "address": "Rua da Fornalha, 22"
+    },
+    {
+      "district": "Vila Operária",
+      "address": "Vila dos Ferroviários, 9"
+    },
+    {
+      "district": "Vila Operária",
+      "address": "Rua da Greve, 610"
+    },
+    {
       "district": "Jardim Planalto",
       "address": "Alameda dos Ipês, 63"
     },
     {
       "district": "Jardim Planalto",
       "address": "Rua das Acácias, 418"
+    },
+    {
+      "district": "Jardim Planalto",
+      "address": "Rua dos Condomínios, 1200"
+    },
+    {
+      "district": "Jardim Planalto",
+      "address": "Praça do Coreto, 5"
+    },
+    {
+      "district": "Jardim Planalto",
+      "address": "Alameda das Orquídeas, 88"
     }
   ],
   "subjects": [
@@ -748,13 +896,875 @@
           }
         }
       }
+    },
+    {
+      "id": "motorcycle",
+      "phrase": "minha moto",
+      "caption": "Minha moto",
+      "minAmount": 1500,
+      "maxAmount": 9000,
+      "accounts": [
+        "O {super} pediu minha moto emprestada para perseguir um bandido. Devolveu assim.",
+        "Deixei minha moto na única vaga da rua. O {super} chegou depois e achou outra utilidade para ela."
+      ],
+      "damageSpots": {
+        "laser": {
+          "main": {
+            "x": 46,
+            "y": 46
+          },
+          "side": {
+            "x": 60,
+            "y": 54
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        },
+        "ice": {
+          "main": {
+            "x": 44,
+            "y": 38
+          },
+          "side": {
+            "x": 60,
+            "y": 54
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        },
+        "web": {
+          "main": {
+            "x": 46,
+            "y": 46
+          },
+          "side": {
+            "x": 72,
+            "y": 40
+          },
+          "below": {
+            "x": 48,
+            "y": 56
+          }
+        },
+        "mechanical": {
+          "main": {
+            "x": 48,
+            "y": 56
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        },
+        "impact": {
+          "main": {
+            "x": 48,
+            "y": 56
+          },
+          "side": {
+            "x": 72,
+            "y": 40
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        },
+        "fire": {
+          "main": {
+            "x": 44,
+            "y": 38
+          },
+          "side": {
+            "x": 60,
+            "y": 54
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        },
+        "branding": {
+          "main": {
+            "x": 48,
+            "y": 56
+          },
+          "side": {
+            "x": 72,
+            "y": 40
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        }
+      }
+    },
+    {
+      "id": "bus",
+      "phrase": "meu ônibus escolar",
+      "caption": "Meu ônibus",
+      "minAmount": 6000,
+      "maxAmount": 19500,
+      "accounts": [
+        "O {super} lutou em cima do meu ônibus escolar. As crianças aplaudiram. A diretora, não.",
+        "Meu ônibus escolar estava no ponto quando o {super} passou. Atrasou a linha inteira."
+      ],
+      "damageSpots": {
+        "laser": {
+          "main": {
+            "x": 50,
+            "y": 40
+          },
+          "side": {
+            "x": 36,
+            "y": 52
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        },
+        "ice": {
+          "main": {
+            "x": 50,
+            "y": 24
+          },
+          "side": {
+            "x": 36,
+            "y": 52
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        },
+        "web": {
+          "main": {
+            "x": 50,
+            "y": 40
+          },
+          "side": {
+            "x": 76,
+            "y": 28
+          },
+          "below": {
+            "x": 52,
+            "y": 50
+          }
+        },
+        "mechanical": {
+          "main": {
+            "x": 52,
+            "y": 50
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        },
+        "impact": {
+          "main": {
+            "x": 52,
+            "y": 50
+          },
+          "side": {
+            "x": 76,
+            "y": 28
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        },
+        "fire": {
+          "main": {
+            "x": 50,
+            "y": 24
+          },
+          "side": {
+            "x": 36,
+            "y": 52
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        },
+        "branding": {
+          "main": {
+            "x": 52,
+            "y": 50
+          },
+          "side": {
+            "x": 76,
+            "y": 28
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        }
+      }
+    },
+    {
+      "id": "pool",
+      "phrase": "minha piscina",
+      "caption": "Minha piscina",
+      "minAmount": 3000,
+      "maxAmount": 16000,
+      "accounts": [
+        "O {super} usou minha piscina para descansar depois da luta. Ele saiu, o estrago ficou.",
+        "Eu tinha acabado de limpar minha piscina. Aí chegou o {super}."
+      ],
+      "damageSpots": {
+        "laser": {
+          "main": {
+            "x": 50,
+            "y": 80
+          },
+          "side": {
+            "x": 34,
+            "y": 84
+          },
+          "below": {
+            "x": 50,
+            "y": 92
+          }
+        },
+        "ice": {
+          "main": {
+            "x": 50,
+            "y": 40
+          },
+          "side": {
+            "x": 34,
+            "y": 84
+          },
+          "below": {
+            "x": 50,
+            "y": 92
+          }
+        },
+        "web": {
+          "main": {
+            "x": 50,
+            "y": 80
+          },
+          "side": {
+            "x": 78,
+            "y": 50
+          },
+          "below": {
+            "x": 52,
+            "y": 82
+          }
+        },
+        "mechanical": {
+          "main": {
+            "x": 52,
+            "y": 82
+          },
+          "below": {
+            "x": 50,
+            "y": 92
+          }
+        },
+        "impact": {
+          "main": {
+            "x": 52,
+            "y": 82
+          },
+          "side": {
+            "x": 78,
+            "y": 50
+          },
+          "below": {
+            "x": 50,
+            "y": 92
+          }
+        },
+        "fire": {
+          "main": {
+            "x": 50,
+            "y": 40
+          },
+          "side": {
+            "x": 34,
+            "y": 84
+          },
+          "below": {
+            "x": 50,
+            "y": 92
+          }
+        },
+        "branding": {
+          "main": {
+            "x": 52,
+            "y": 82
+          },
+          "side": {
+            "x": 78,
+            "y": 50
+          },
+          "below": {
+            "x": 50,
+            "y": 92
+          }
+        }
+      }
+    },
+    {
+      "id": "water-tank",
+      "phrase": "a caixa-d'água do meu prédio",
+      "caption": "A caixa-d'água",
+      "minAmount": 2500,
+      "maxAmount": 14000,
+      "accounts": [
+        "O {super} lutou em cima da caixa-d'água do meu prédio. O síndico mandou eu resolver, porque moro no último andar.",
+        "O prédio ficou sem água por causa do {super}. Os vizinhos acham que a culpa é minha."
+      ],
+      "damageSpots": {
+        "laser": {
+          "main": {
+            "x": 50,
+            "y": 26
+          },
+          "side": {
+            "x": 60,
+            "y": 34
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        },
+        "ice": {
+          "main": {
+            "x": 50,
+            "y": 16
+          },
+          "side": {
+            "x": 60,
+            "y": 34
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        },
+        "web": {
+          "main": {
+            "x": 50,
+            "y": 26
+          },
+          "side": {
+            "x": 74,
+            "y": 18
+          },
+          "below": {
+            "x": 50,
+            "y": 34
+          }
+        },
+        "mechanical": {
+          "main": {
+            "x": 50,
+            "y": 34
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        },
+        "impact": {
+          "main": {
+            "x": 50,
+            "y": 34
+          },
+          "side": {
+            "x": 74,
+            "y": 18
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        },
+        "fire": {
+          "main": {
+            "x": 50,
+            "y": 16
+          },
+          "side": {
+            "x": 60,
+            "y": 34
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        },
+        "branding": {
+          "main": {
+            "x": 50,
+            "y": 34
+          },
+          "side": {
+            "x": 74,
+            "y": 18
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        }
+      }
+    },
+    {
+      "id": "statue",
+      "phrase": "a estátua do meu avô na praça",
+      "caption": "Estátua do vovô",
+      "minAmount": 2000,
+      "maxAmount": 18000,
+      "accounts": [
+        "O {super} atingiu a estátua do meu avô na praça. Ele foi o primeiro a pagar seguro nesta cidade. O vovô, não o herói.",
+        "A estátua do meu avô sobreviveu a duas guerras e a uma reforma da prefeitura. Não sobreviveu ao {super}."
+      ],
+      "damageSpots": {
+        "laser": {
+          "main": {
+            "x": 50,
+            "y": 30
+          },
+          "side": {
+            "x": 40,
+            "y": 42
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        },
+        "ice": {
+          "main": {
+            "x": 50,
+            "y": 18
+          },
+          "side": {
+            "x": 40,
+            "y": 42
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        },
+        "web": {
+          "main": {
+            "x": 50,
+            "y": 30
+          },
+          "side": {
+            "x": 66,
+            "y": 18
+          },
+          "below": {
+            "x": 50,
+            "y": 62
+          }
+        },
+        "mechanical": {
+          "main": {
+            "x": 50,
+            "y": 62
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        },
+        "impact": {
+          "main": {
+            "x": 50,
+            "y": 62
+          },
+          "side": {
+            "x": 66,
+            "y": 18
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        },
+        "fire": {
+          "main": {
+            "x": 50,
+            "y": 18
+          },
+          "side": {
+            "x": 40,
+            "y": 42
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        },
+        "branding": {
+          "main": {
+            "x": 50,
+            "y": 62
+          },
+          "side": {
+            "x": 66,
+            "y": 18
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        }
+      }
+    },
+    {
+      "id": "boat",
+      "phrase": "meu barco de pesca",
+      "caption": "Meu barco",
+      "minAmount": 4000,
+      "maxAmount": 19000,
+      "accounts": [
+        "Eu estava pescando quando o {super} passou. Não pesquei nada, e o barco pagou o pato.",
+        "O {super} usou meu barco de pesca como ponto de apoio. Os peixes fugiram primeiro."
+      ],
+      "damageSpots": {
+        "laser": {
+          "main": {
+            "x": 50,
+            "y": 58
+          },
+          "side": {
+            "x": 36,
+            "y": 62
+          },
+          "below": {
+            "x": 50,
+            "y": 90
+          }
+        },
+        "ice": {
+          "main": {
+            "x": 46,
+            "y": 38
+          },
+          "side": {
+            "x": 36,
+            "y": 62
+          },
+          "below": {
+            "x": 50,
+            "y": 90
+          }
+        },
+        "web": {
+          "main": {
+            "x": 50,
+            "y": 58
+          },
+          "side": {
+            "x": 70,
+            "y": 30
+          },
+          "below": {
+            "x": 50,
+            "y": 60
+          }
+        },
+        "mechanical": {
+          "main": {
+            "x": 50,
+            "y": 60
+          },
+          "below": {
+            "x": 50,
+            "y": 90
+          }
+        },
+        "impact": {
+          "main": {
+            "x": 50,
+            "y": 60
+          },
+          "side": {
+            "x": 70,
+            "y": 30
+          },
+          "below": {
+            "x": 50,
+            "y": 90
+          }
+        },
+        "fire": {
+          "main": {
+            "x": 46,
+            "y": 38
+          },
+          "side": {
+            "x": 36,
+            "y": 62
+          },
+          "below": {
+            "x": 50,
+            "y": 90
+          }
+        },
+        "branding": {
+          "main": {
+            "x": 50,
+            "y": 60
+          },
+          "side": {
+            "x": 70,
+            "y": 30
+          },
+          "below": {
+            "x": 50,
+            "y": 90
+          }
+        }
+      }
+    },
+    {
+      "id": "ice-cream-cart",
+      "phrase": "minha carrocinha de sorvete",
+      "caption": "Minha carrocinha",
+      "minAmount": 800,
+      "maxAmount": 6000,
+      "accounts": [
+        "O {super} parou para comprar um picolé. Pagou com o estrago.",
+        "Minha carrocinha de sorvete estava na praça na hora errada. O {super} também."
+      ],
+      "damageSpots": {
+        "laser": {
+          "main": {
+            "x": 46,
+            "y": 46
+          },
+          "side": {
+            "x": 34,
+            "y": 52
+          },
+          "below": {
+            "x": 48,
+            "y": 88
+          }
+        },
+        "ice": {
+          "main": {
+            "x": 46,
+            "y": 10
+          },
+          "side": {
+            "x": 34,
+            "y": 52
+          },
+          "below": {
+            "x": 48,
+            "y": 88
+          }
+        },
+        "web": {
+          "main": {
+            "x": 46,
+            "y": 46
+          },
+          "side": {
+            "x": 66,
+            "y": 40
+          },
+          "below": {
+            "x": 46,
+            "y": 52
+          }
+        },
+        "mechanical": {
+          "main": {
+            "x": 46,
+            "y": 52
+          },
+          "below": {
+            "x": 48,
+            "y": 88
+          }
+        },
+        "impact": {
+          "main": {
+            "x": 46,
+            "y": 52
+          },
+          "side": {
+            "x": 66,
+            "y": 40
+          },
+          "below": {
+            "x": 48,
+            "y": 88
+          }
+        },
+        "fire": {
+          "main": {
+            "x": 46,
+            "y": 10
+          },
+          "side": {
+            "x": 34,
+            "y": 52
+          },
+          "below": {
+            "x": 48,
+            "y": 88
+          }
+        },
+        "branding": {
+          "main": {
+            "x": 46,
+            "y": 52
+          },
+          "side": {
+            "x": 66,
+            "y": 40
+          },
+          "below": {
+            "x": 48,
+            "y": 88
+          }
+        }
+      }
+    },
+    {
+      "id": "gnome-garden",
+      "phrase": "os anões do meu jardim",
+      "caption": "Meus anões",
+      "minAmount": 500,
+      "maxAmount": 4000,
+      "accounts": [
+        "Os anões do meu jardim têm nome. O {super} não quis saber de nenhum.",
+        "Coleciono anões de jardim há vinte anos. O {super} acabou com a coleção em cinco minutos."
+      ],
+      "damageSpots": {
+        "laser": {
+          "main": {
+            "x": 50,
+            "y": 54
+          },
+          "side": {
+            "x": 22,
+            "y": 60
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        },
+        "ice": {
+          "main": {
+            "x": 50,
+            "y": 46
+          },
+          "side": {
+            "x": 22,
+            "y": 60
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        },
+        "web": {
+          "main": {
+            "x": 50,
+            "y": 54
+          },
+          "side": {
+            "x": 78,
+            "y": 58
+          },
+          "below": {
+            "x": 50,
+            "y": 60
+          }
+        },
+        "mechanical": {
+          "main": {
+            "x": 50,
+            "y": 60
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        },
+        "impact": {
+          "main": {
+            "x": 50,
+            "y": 60
+          },
+          "side": {
+            "x": 78,
+            "y": 58
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        },
+        "fire": {
+          "main": {
+            "x": 50,
+            "y": 46
+          },
+          "side": {
+            "x": 22,
+            "y": 60
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        },
+        "branding": {
+          "main": {
+            "x": 50,
+            "y": 60
+          },
+          "side": {
+            "x": 78,
+            "y": 58
+          },
+          "below": {
+            "x": 50,
+            "y": 88
+          }
+        }
+      }
     }
   ],
   "superTemplates": {
     "captain-comet": {
       "descriptions": [
         "O Capitão Cometa perseguia um assaltante, errou o tiro e acertou {subject}.",
-        "O Capitão Cometa posava para fotos, disparou o laser sem querer e atingiu {subject}."
+        "O Capitão Cometa posava para fotos, disparou o laser sem querer e atingiu {subject}.",
+        "O Capitão Cometa gravava um comercial de pasta de dente, sorriu com o laser ligado e acertou {subject}.",
+        "O Capitão Cometa mirou num assaltante, pediu desculpas ao assaltante e acertou {subject}.",
+        "O Capitão Cometa tentou acender a vela do bolo de um fã com o laser e acertou {subject}.",
+        "O Capitão Cometa espirrou em pleno voo. O espirro saiu em laser e pegou {subject}.",
+        "O Capitão Cometa acenou para as câmeras com o olho ligado e cortou {subject}.",
+        "O Capitão Cometa perseguiu um assaltante pelo bairro e acertou primeiro {subject}, depois o assaltante."
       ],
       "signatureEvidence": {
         "comet-molten-edge": {
@@ -800,7 +1810,13 @@
     "absolute-zero": {
       "descriptions": [
         "O Zero Absoluto congelou um vilão e congelou {subject} junto.",
-        "O Zero Absoluto estourou o encanamento da rua, e o gelo tomou {subject}."
+        "O Zero Absoluto estourou o encanamento da rua, e o gelo tomou {subject}.",
+        "O Zero Absoluto apagou um incêndio na rua de trás, exagerou e congelou {subject}.",
+        "O Zero Absoluto soprou um vilão para longe, e o vento gelado pegou {subject}.",
+        "O Zero Absoluto congelou a rua inteira para as crianças patinarem. Gelou {subject} também.",
+        "O Zero Absoluto espirrou. Ele não pede desculpas, só manda um cartão. Gelou {subject}.",
+        "O Zero Absoluto parou um carro-forte congelando tudo em volta, inclusive {subject}.",
+        "O Zero Absoluto ficou meia hora parado na minha calçada, pensando na vida. O gelo tomou {subject}."
       ],
       "signatureEvidence": {
         "zero-crystal-ice": {
@@ -840,7 +1856,13 @@
     "arachno-vigil": {
       "descriptions": [
         "O Aracno-Vigia se balançava pelo bairro e usou {subject} como apoio.",
-        "O Aracno-Vigia prendeu um ladrão com teia, e {subject} foi junto."
+        "O Aracno-Vigia prendeu um ladrão com teia e levou {subject} junto.",
+        "O Aracno-Vigia armou uma rede para pegar um ladrão. Pegou o ladrão, dois pombos e {subject}.",
+        "O Aracno-Vigia tirou uma selfie de cabeça para baixo e grudou teia em tudo, inclusive {subject}.",
+        "O Aracno-Vigia dava aula de balanço para as crianças, errou o alvo e a teia pegou {subject}.",
+        "O Aracno-Vigia montou uma rede de descanso entre dois postes e usou {subject} para prender a ponta.",
+        "O Aracno-Vigia perseguiu um ladrão de bolsa e enrolou {subject} junto com a bolsa.",
+        "O Aracno-Vigia espirrou teia. Ele diz que é alergia. Acertou {subject}."
       ],
       "signatureEvidence": {
         "arachno-chemical-residue": {
@@ -880,7 +1902,13 @@
     "mecha-doom": {
       "descriptions": [
         "O Mecha-Doom marchou pelo quarteirão e esmagou {subject}.",
-        "O Mecha-Doom lutava na rua, girou a serra e acertou {subject}."
+        "O Mecha-Doom lutava na rua, girou a serra e acertou {subject}.",
+        "O Mecha-Doom parou para recarregar e escolheu {subject} como vaga.",
+        "O Mecha-Doom passou procurando o Capitão Cometa. Não achou e serrou {subject} de raiva.",
+        "O Mecha-Doom deu ré sem olhar e amassou {subject}. Nem buzinou.",
+        "O Mecha-Doom fez um discurso sobre a nova ordem mundial e, para dar ênfase, serrou {subject}.",
+        "O Mecha-Doom tropeçou no meio-fio, caiu sentado e esmagou {subject}.",
+        "O Mecha-Doom testava a serra nova no bairro e escolheu {subject} para começar."
       ],
       "signatureEvidence": {
         "mecha-saw-cut": {
@@ -920,7 +1948,13 @@
     "iron-titan": {
       "descriptions": [
         "O Titã de Ferro deu um soco em um ladrão, errou por pouco e acertou {subject}.",
-        "O Titã de Ferro saltou de um prédio e caiu em cima do que é meu: {subject}."
+        "O Titã de Ferro saltou de um prédio e caiu em cima do que é meu: {subject}.",
+        "O Titã de Ferro pediu licença para passar, passou e amassou {subject}.",
+        "O Titã de Ferro deu um tapinha de parabéns num policial. O policial voou e amassou {subject}.",
+        "O Titã de Ferro tentou estacionar a moto de ré e amassou {subject}.",
+        "O Titã de Ferro espantou um mosquito. O mosquito escapou, e o tapa acertou {subject}.",
+        "O Titã de Ferro fez pose para a foto oficial e se apoiou no que estava mais perto: {subject}.",
+        "O Titã de Ferro jogou um assaltante para o alto e esqueceu de pegar. O assaltante caiu e amassou {subject}."
       ],
       "signatureEvidence": {
         "titan-fist-dent": {
@@ -960,7 +1994,13 @@
     "pyro-maniac": {
       "descriptions": [
         "O Piro-Maníaco testava uma chama nova e escolheu {subject}.",
-        "O Piro-Maníaco fugia dos bombeiros e deixou {subject} em chamas."
+        "O Piro-Maníaco fugia dos bombeiros e deixou {subject} em chamas.",
+        "O Piro-Maníaco quis acender um charuto, caprichou demais na chama e pegou {subject}.",
+        "O Piro-Maníaco gritou que tudo ia queimar e, para provar, queimou {subject}.",
+        "O Piro-Maníaco fez churrasco na calçada sem pedir licença e assou {subject} junto.",
+        "O Piro-Maníaco errou a saída do túnel, ficou nervoso e incendiou {subject}.",
+        "O Piro-Maníaco escreveu o próprio nome com fogo na rua. O acento caiu longe e queimou {subject}.",
+        "O Piro-Maníaco ensaiava um número de circo, soprou a chama e acertou {subject}."
       ],
       "signatureEvidence": {
         "pyro-blue-flame": {
@@ -1000,7 +2040,13 @@
     "collector": {
       "descriptions": [
         "O Cobrador parou na minha frente, leu meu nome em uma lista e atacou {subject}.",
-        "O Cobrador procurava outra pessoa, não achou e descontou em mim: {subject}."
+        "O Cobrador procurava outra pessoa, não achou e descontou em mim: {subject}.",
+        "O Cobrador conferiu uma prancheta, achou o meu nome e marcou {subject} com ferro quente.",
+        "O Cobrador disse que era só um aviso. Para avisar, marcou {subject}.",
+        "O Cobrador perguntou se eu conhecia o perito do guichê. Eu disse que não. Mesmo assim, marcou {subject}.",
+        "O Cobrador marcou {subject} com ferro em brasa e disse uma palavra só: negado.",
+        "O Cobrador passou devagar, sem pressa nenhuma, e marcou {subject}.",
+        "O Cobrador quis saber quem aprovou o meu último pedido. Não gostou da resposta e marcou {subject}."
       ],
       "signatureEvidence": {
         "collector-welded-denial": {
@@ -1040,50 +2086,153 @@
   },
   "dialogue": {
     "greetings": [
-      "Boa tarde. É aqui que resolve sinistro?",
-      "Finalmente! Estou na fila desde cedo.",
-      "Com licença. Trouxe o formulário.",
-      "Oi. Me disseram que era no guichê do fundo."
+      "Boa tarde. Peguei a senha 47. Isso foi em fevereiro.",
+      "Trouxe o formulário em três vias. A terceira o cachorro assinou.",
+      "Com licença. A moça da porta disse que aqui é o guichê dos azarados.",
+      "Oi. Estou na fila desde cedo. Não lembro de qual dia.",
+      "Bom dia. Ou boa tarde. Aqui dentro não dá para saber.",
+      "Me mandaram para o guichê 3, depois para o 7, depois para cá. Aqui é o 3?",
+      "Desculpe a demora. Eu estava atrás de um senhor que contou a vida inteira.",
+      "Vim de ônibus. O ônibus também tem sinistro, mas isso é outra fila.",
+      "Licença. Tirei o sapato na entrada. Não precisava, né?",
+      "Boa tarde. Ensaiei o que dizer a manhã inteira e esqueci tudo na porta.",
+      "Meu cunhado mandou lembranças. Ele diz que conhece todo mundo aqui.",
+      "Oi. A placa lá fora caiu de novo. Achei bom avisar.",
+      "Boa tarde. É aqui que devolvem a fé na humanidade? Não? Então é o seguro mesmo.",
+      "Vim pessoalmente. Liguei quarenta vezes e só tocava a musiquinha.",
+      "Com licença. Minha mãe mandou eu ser educado. Pronto, fui.",
+      "Bom dia. Tem banheiro? Pergunto antes, por precaução.",
+      "Trouxe tudo numa pasta. A pasta também foi atingida, por isso está torta.",
+      "Oi. Sou eu, do sinistro. Bom, aqui todo mundo é do sinistro.",
+      "Boa tarde. Desculpe o cheiro. Não é meu, é da fila.",
+      "Licença. Achei que ia ser um robô atendendo. Que bom que é você. Acho.",
+      "Bom dia. Trouxe um bolo para a equipe. Comi no caminho, de nervoso.",
+      "Oi. Sou cliente desde 1971. Não eu, meu avô. Herdei a apólice e a fila.",
+      "Boa tarde. Vim de terno porque disseram que ajuda. Ajuda?",
+      "Com licença. É a primeira vez que falo com um perito. Você é mais baixo que na TV.",
+      "Boa tarde. O segurança lá fora pediu meu autógrafo. Acho que me confundiu com alguém."
     ],
-    "honestStatements": [
-      "Aconteceu tudo muito rápido. Só ouvi o estrondo.",
-      "Meu vizinho viu tudo, se precisar.",
-      "Pago esse seguro há anos. É a primeira vez que uso.",
-      "Só quero consertar e voltar à minha vida."
+    "returningGreetings": [
+      "Eu de novo. O azar também.",
+      "Voltei. Já sei até onde fica o bebedouro.",
+      "Lembra de mim? O formulário lembra.",
+      "De novo eu. Vocês têm cartão fidelidade?",
+      "A moça da senha já me chama pelo nome.",
+      "Da outra vez eu disse que era a última. Era a penúltima."
     ],
-    "dishonestStatements": [
-      "Pode confiar, não precisa olhar com tanta atenção.",
-      "Meu cunhado disse que aqui aprovam rápido.",
-      "Foi exatamente assim. Eu ensaiei... quer dizer, eu lembro bem.",
-      "Essa foto? Tirei na hora. Ou no dia seguinte. Tanto faz."
+    "releasedGreetings": [
+      "Saí hoje cedo. Bom comportamento. Quase um dia inteiro.",
+      "A delegacia mandou um abraço. E um recibo.",
+      "Foi um mal-entendido. O delegado também achou, depois de um tempo.",
+      "Dessa vez trouxe advogado. Ele está procurando vaga."
     ],
     "honestReactions": {
       "approved": [
         "Que alívio. Nem sei como agradecer.",
-        "Já posso ligar para o conserto. Valeu mesmo!"
+        "Já posso ligar para o conserto. O conserto já tinha me ligado.",
+        "Aprovado! Vou emoldurar o carimbo.",
+        "Obrigado. Vou contar para todo mundo que aqui funciona. Ninguém vai acreditar.",
+        "Que bom. Minha mãe vai dizer que foi a reza dela.",
+        "Aprovado? Assim, de primeira? Cadê a pegadinha?",
+        "Valeu. Se o herói passar aqui, diz que eu não guardo mágoa. Guardo um pouco.",
+        "Obrigado. O gato também agradece, do jeito dele.",
+        "Até que enfim uma boa notícia que não é de outra pessoa.",
+        "Muito obrigado. Pode deixar que eu não volto. Espero."
       ],
       "denied": [
         "Negado? E agora, o que eu faço?",
-        "Tantos anos pagando, para isso."
+        "Tantos anos pagando, para isso.",
+        "Negado? Vou contar para a minha mãe. Ela também tem apólice.",
+        "Tudo bem. Eu conserto com fita. A fita tem garantia?",
+        "Então o estrago fica sendo meu. Que presente.",
+        "Negado... Posso pelo menos levar a caneta?",
+        "Vou recorrer. Não sei a quem, mas vou.",
+        "Eu entendo. Não concordo, mas entendo. Não, não entendo.",
+        "Meu cunhado avisou. Odeio quando ele acerta.",
+        "Certo. Vou continuar pagando em dia, só para ter assunto."
       ],
       "fraud": [
         "Fraude? Eu nunca menti na minha vida!",
-        "Me solta! Eu falei a verdade!"
+        "Me solta! Eu falei a verdade!",
+        "Polícia? Por quê? Eu só queria consertar!",
+        "Vou ligar para o meu advogado. Quer dizer, vou arrumar um advogado.",
+        "É engano! Pergunta para o meu vizinho, ele viu tudo!",
+        "Fraude, eu? Eu devolvo troco errado no mercado!",
+        "Minha mãe vai ver isso no jornal. Obrigado.",
+        "Está bem, eu vou. Mas vou sem algema, que eu sou honesto.",
+        "Algema? Nem o herói me tratou assim.",
+        "Eu vou provar! Só não sei como!"
       ]
     },
     "dishonestReactions": {
       "approved": [
         "Sério? Digo, claro. Como esperado.",
-        "Maravilha! Até semana que vem."
+        "Maravilha! Até semana que vem.",
+        "Aprovado. Eu sabia. Quer dizer, eu esperava. Eu torcia.",
+        "Obrigado. Meu cunhado vai querer o seu nome.",
+        "Ótimo. Pode me dar mais um formulário? É para um amigo.",
+        "Excelente atendimento. Cinco estrelas. Volto logo.",
+        "Que rapidez! Nem precisei chorar.",
+        "Perfeito. Já sei até onde gastar.",
+        "Viu? Era só confiar em mim.",
+        "Obrigado. Pode esquecer o meu rosto, se quiser."
       ],
       "denied": [
         "Tudo bem. Tem outra seguradora na esquina.",
-        "Negado? Vou tentar de novo amanhã."
+        "Negado? Vou tentar de novo amanhã.",
+        "Sem problema. Eu volto com outro... digo, com o mesmo pedido.",
+        "Que pena. Eu tinha caprichado tanto na foto.",
+        "Tá. Meu cunhado vai ficar decepcionado. Com você.",
+        "Tudo bem, eu tenho outros sinistros.",
+        "Negado. Anotei o seu nome. Para o cartão de Natal.",
+        "Que burocracia. No outro guichê aprovaram.",
+        "Certo. Vou procurar um herói mais cooperativo.",
+        "Ah, a cláusula. Sempre a cláusula."
       ],
       "fraud": [
         "Segurança? Não precisa, eu sei a saída!",
-        "Foi ideia do meu cunhado!"
+        "Foi ideia do meu cunhado!",
+        "Fraude é uma palavra muito forte. Prefiro criatividade.",
+        "Eu posso explicar! Não agora, mas posso.",
+        "Calma, calma! Era uma foto de família!",
+        "Tudo bem, mas eu levo o formulário de lembrança.",
+        "Eu pedi pouco! Isso devia contar!",
+        "O delegado é meu conhecido. Bom, vai ser.",
+        "Pelo menos o café daqui é bom. Ah, não tem café.",
+        "Tá bom, tá bom. Mas a ideia foi boa, admite."
       ]
-    }
+    },
+    "statements": [
+      "Aconteceu tudo muito rápido. Só ouvi o estrondo e o jingle do patrocinador.",
+      "O herói nem parou. Acenou para a câmera e foi embora.",
+      "Meu vizinho viu tudo. Ele vê tudo. Também quer saber por que você demora.",
+      "Pago esse seguro há anos. Achei que era tipo dízimo.",
+      "Só quero consertar e voltar a reclamar de outras coisas.",
+      "Meu cunhado disse que aqui aprovam rápido. Meu cunhado diz muita coisa.",
+      "Tenho foto, tenho formulário, tenho paciência. A paciência está acabando.",
+      "O gato estava junto. Passa bem. Não quer falar sobre isso.",
+      "Pode olhar com calma. Depois do que aconteceu, não tenho mais nada para fazer.",
+      "Liguei para a polícia. Disseram que herói é assunto do seguro. Liguei para o seguro. Disseram para vir aqui.",
+      "Eu nem estava lá. Vi pela TV. Apareci de costas, no fundo, segurando uma sacola.",
+      "A gente se acostuma. Da primeira vez eu chorei. Agora só preencho.",
+      "Minha mãe quer saber se o herói vai pagar. Eu disse que você ia saber.",
+      "Comprei um boneco do herói semana passada. Agora estou com raiva do boneco.",
+      "Eu sempre torci pelo herói. Agora torço com moderação.",
+      "O bairro inteiro saiu para filmar. Ninguém ajudou, mas a imagem ficou ótima.",
+      "Disseram que a fila andava rápido. Disseram também que ia chover dinheiro.",
+      "Se precisar, eu conto de novo. Já contei para três atendentes e um pombo.",
+      "Não tenho pressa. Tenho dívidas, que é diferente.",
+      "A foto ficou meio torta. Eu estava tremendo. De raiva, não de medo.",
+      "Meu cunhado se ofereceu para testemunhar. Eu recusei. Você não conhece meu cunhado.",
+      "A vizinha disse que o herói tem seguro próprio. Mas ele não atende telefone.",
+      "Eu queria só uma carta de desculpas. Mas aceito dinheiro.",
+      "Tem gente que passa a vida sem ver um super de perto. Eu vi de muito perto.",
+      "O pior não foi o estrago. Foi o herói dando autógrafo em cima dele.",
+      "Fiz tudo como manda o folheto. O folheto é bonito, aliás.",
+      "Não sou de reclamar. Por isso vim pessoalmente: para reclamar uma vez só.",
+      "O vizinho do lado não sofreu nada. E ele nem paga seguro.",
+      "Minha avó diz que, no tempo dela, os heróis pediam licença. E desciam pela escada.",
+      "O gato viu tudo, mas gato não assina formulário. Eu perguntei."
+    ]
   }
 }

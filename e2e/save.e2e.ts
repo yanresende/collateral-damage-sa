@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test'
-import { callNext, inspectClient, playDay, closeDay, stampForm, startGame } from './inspector.ts'
+import { callNext, inspectClient, playDay, closeDay, stampForm, startGame, openBooth } from './inspector.ts'
 
 test('resumes the shift after the page is reloaded', async ({ page }) => {
   await startGame(page, 0.42)
   await playDay(page, { day: 1 })
   await closeDay(page)
-  await page.getByRole('button', { name: 'ABRIR GUICHÊ' }).click()
+  await openBooth(page)
   await stampForm(page, await inspectClient(page, 2))
   await callNext(page)
   const claimant = page.getByRole('region', { name: 'Diálogo' }).getByRole('heading')
@@ -23,7 +23,7 @@ test('resumes the shift after the page is reloaded', async ({ page }) => {
 
 test('quits to the title and asks before erasing the game', async ({ page }) => {
   await startGame(page, 0.42)
-  await page.getByRole('button', { name: 'ABRIR GUICHÊ' }).click()
+  await openBooth(page)
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: 'SAIR PARA O MENU' }).click()
 

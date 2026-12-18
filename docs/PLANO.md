@@ -1,6 +1,6 @@
 # Plano: próximas etapas
 
-Ideias em discussão com o autor. **Nada daqui foi programado, e cada etapa espera a aprovação dele antes de começar.** O que já foi feito está em `PROGRESS.md`; as decisões, em `DECISIONS.md`; a visão completa do jogo, em `GDD.md`.
+Ideias em discussão com o autor. **O que já foi programado está marcado como feito; o resto espera a aprovação dele antes de começar.** O que já foi feito está em `PROGRESS.md`; as decisões, em `DECISIONS.md`; a visão completa do jogo, em `GDD.md`.
 
 Última atualização: 2026-12-17.
 
@@ -9,11 +9,12 @@ Ideias em discussão com o autor. **Nada daqui foi programado, e cada etapa espe
 | Ideia | Origem | Estado |
 |---|---|---|
 | Humor como ponto forte do jogo | Autor, depois de testar com uma pessoa | Direção definida pelo autor |
-| Etapa 1: variedade | Autor | Proposta, aguarda aprovação |
+| Etapa 1: variedade | Autor | **Feito** (D-042 a D-044), aguarda teste do autor |
 | Etapa 2: vilões com seguro | Autor | Proposta, aguarda aprovação |
 | Etapa 3: herói corrupto | Autor | Proposta, aguarda aprovação |
-| Turno por tempo, como em Papers, Please | Autor | Direção definida, detalhes propostos |
-| Plantão da TV: regras que mudam no meio do dia | GDD e autor | Direção definida, detalhes propostos |
+| Turno por tempo, como em Papers, Please | Autor | **Feito** (D-039), aguarda teste do autor |
+| Calendário: voltar a um dia anterior | Autor | **Feito** (D-040), aguarda teste do autor |
+| Plantão da TV: regras que mudam no meio do dia | GDD e autor | Feito (D-041), aguarda teste |
 | Família do perito | Autor | Direção definida, detalhes propostos |
 | Scanner UV, finais e outras do GDD | GDD | Para depois |
 
@@ -64,7 +65,7 @@ Meta para o nosso: nunca mais de 2 dias seguidos sem novidade de mecânica.
 
 | Dia | Novidade | Tipo | Estado |
 |---|---|---|---|
-| 1 | Formulário, manual, carimbos, cláusulas 1-A e 1-B; loja à noite | Base | Pronto (falta o turno por tempo) |
+| 1 | Formulário, manual, carimbos, cláusulas 1-A e 1-B; loja à noite | Base | Pronto |
 | 2 | Foto, lupa, catálogo, carimbo FRAUDE | Ferramenta | Pronto |
 | 3 | Mapa e exclusão de laser; primeiro plantão da TV | Ferramenta e evento | Mapa pronto |
 | 4 | Cláusula de terrorismo, conta de transporte, primeiro pedido da família | Regra e vida pessoal | Cláusula e transporte prontos |
@@ -98,6 +99,8 @@ Meta para o nosso: nunca mais de 2 dias seguidos sem novidade de mecânica.
 Regras de um dia só, para usar como tempero: "hoje não se atende ninguém de capa"; "hoje todo formulário precisa ser em tinta azul"; "dia do cliente: um pedido recusado ganha brinde".
 
 ### Calendário: voltar a um dia anterior (decidido)
+
+**Feito em 2026-12-17; como ficou está em D-040.** Ainda não há família, que entra na foto da manhã quando existir.
 
 O jogador pode recomeçar de **qualquer dia pelo qual já passou**, continuar dali e mudar o rumo da história para testar outros caminhos.
 
@@ -156,7 +159,9 @@ O jogo é repetitivo por natureza. A mesma ocasião precisa de muitas falas, e o
 
 ## Turno por tempo (pedido do autor)
 
-Hoje cada dia tem uma fila fixa (4 a 6 clientes) e o relógio é decorativo. O autor quer que o jogador atenda **quantos conseguir em um tempo determinado**, como em Papers, Please, com uma técnica que garanta a presença dos personagens da história. Substitui a decisão de não ter limite de tempo (D-036).
+**Feito em 2026-12-17; como ficou está em D-039.** O texto abaixo é a proposta original.
+
+Antes, cada dia tinha uma fila fixa (4 a 6 clientes) e o relógio era decorativo. O autor quer que o jogador atenda **quantos conseguir em um tempo determinado**, como em Papers, Please, com uma técnica que garanta a presença dos personagens da história. Substitui a decisão de não ter limite de tempo (D-036).
 
 Proposta:
 
@@ -214,10 +219,10 @@ Proposta:
 
 ## Ordem sugerida
 
-1. Turno por tempo, porque define quantos clientes, falas e retratos o jogo precisa. O calendário entra junto, porque os dois mudam o salvamento.
-2. Plantão da TV, que se apoia no relógio novo.
-3. Etapa 1: variedade e humor.
-4. Família.
+1. ~~Turno por tempo~~ (feito), porque define quantos clientes, falas e retratos o jogo precisa. O calendário vem logo em seguida.
+2. ~~Plantão da TV~~ (feito). Faltam: super que muda de lado, alarme falso e dois plantões nos dias difíceis.
+3. ~~Etapa 1: variedade e humor~~ (feito).
+4. Família (próximo).
 5. Etapa 2: vilões com seguro (dias 6 e 7).
 6. Etapa 3: herói corrupto (dias 8 e 9).
 

@@ -65,6 +65,8 @@ export type RuleCondition =
   | { type: 'damage_exclusion'; damageType: DamageType; belowAmount: number }
   /** Violated by any super of this team, whatever the amount. */
   | { type: 'affiliation_exclusion'; affiliation: Affiliation }
+  /** Violated by this one super, whatever the amount. */
+  | { type: 'super_exclusion'; superId: string }
 
 export interface Rule {
   id: string
@@ -261,11 +263,37 @@ export interface DayConfig {
   quota: number
   tools: ToolId[]
   stamps: Verdict[]
-  /** Zero-based places of the fixed cases in the queue, in order. */
-  fixedCasePositions: number[]
-  /** One procedural client per slot; the kind is drawn from the slot's options. */
+  /** When each fixed case is called, HH:mm, in order. They go ahead of whoever is in line. */
+  visitTimes: string[]
+  /**
+   * What the drawn clients bring. Each client takes a slot, whose kind is drawn from its
+   * options; after the last slot, they are shuffled and start over.
+   */
   proceduralSlots: ProceduralKind[][]
 }
+
+/** How the shift runs against the clock on the wall (shift.json). */
+export interface ShiftConfig {
+  /** 24h time, HH:mm. */
+  opensAt: string
+  closesAt: string
+  /** How long the player has, from the first client to closing time. */
+  realMinutes: number
+  /** The clock turns red from here on. */
+  lastCallFrom: string
+  /** One TV bulletin a day from `fromDay`, at a time drawn between `from` and `to`. */
+  bulletin: { fromDay: GameDay; from: string; to: string }
+  coffee: { realSeconds: number; clockSpeed: number }
+}
+
+/** A fixed case with its time, in minutes after opening. */
+export interface Visit {
+  at: number
+  claimCase: ClaimCase
+}
+
+/** How each client of the previous days left, by `portraitId`. */
+export type ClientHistory = Record<string, 'served' | 'arrested'>
 
 // --- Briefings (briefings.json) ---
 
@@ -287,6 +315,75 @@ export interface Briefings {
 
 /** How the city sees the inspector. */
 export type PublicMood = 'loved' | 'neutral' | 'hated'
+
+// --- Small print of the newspaper (press.json) ---
+
+export interface PressData {
+  notesTitle: string
+  classifiedsTitle: string
+  /** One a day, at the foot of the front page. */
+  notes: string[]
+  classifieds: string[]
+}
+
+// --- TV bulletins (bulletins.json) ---
+
+/** What a bulletin changes, until the end of the day. */
+export type BulletinEffect =
+  | { type: 'add_rule'; rule: Rule }
+  | { type: 'suspend_rule'; ruleId: string }
+  /** The rule of the same id, with new text and condition. */
+  | { type: 'replace_rule'; rule: Rule }
+  /** An attack that just happened, at the time of the bulletin. */
+  | { type: 'add_incident'; superId: string; district: string; address: string }
+
+export interface Bulletin {
+  id: string
+  /** Days whose story it never changes. */
+  days: GameDay[]
+  headline: string
+  body: string
+  /** What changes, in plain words, for the note on the desk. */
+  change: string
+  effect: BulletinEffect
+  /** The client the line brings right after the bulletin. */
+  affected: { kind: ProceduralKind; superId: string; minAmount?: number }
+}
+
+export interface BulletinsData {
+  /** Note on the map next to an incident that came from a bulletin. */
+  mapNote: string
+  noteTitle: string
+  noteFooter: string
+  tvIdle: string
+  tvHint: string
+  /** Headlines on the crawl of the TV, one for each client. */
+  ticker: string[]
+  /** Across a clause the bulletin suspended. */
+  suspendedStamp: string
+  /** Above a clause the bulletin made or changed. */
+  updatedLabel: string
+  bulletins: Bulletin[]
+}
+
+/** Today's bulletin and when it airs, in minutes after opening. */
+export interface ScheduledBulletin {
+  id: string
+  at: number
+}
+
+// --- Calendar (calendar.json) ---
+
+/** How a game can end: evicted, or at the last day with the city's opinion. */
+export type EndingId = 'evicted' | PublicMood
+
+export interface CalendarText {
+  /** What tells one branch of the story from another, by fixed case and stamp. */
+  branchLabels: Record<string, Partial<Record<Verdict, string>>>
+  /** Name of a branch that differs from the others in nothing above, before its number. */
+  untitled: string
+  endings: Record<EndingId, string>
+}
 
 export interface MoodContent {
   /** Player-facing, on the final review. */
@@ -393,6 +490,11 @@ export interface ClaimSubject {
   caption: string
   minAmount: number
   maxAmount: number
+  /**
+   * Accounts that only fit this subject, mixed with the super's own. `{super}` is the claimed
+   * super. They never describe the damage, so they never contradict the photo.
+   */
+  accounts?: string[]
   /** Where each kind of damage sits on this subject. */
   damageSpots: Record<DamageType, Partial<Record<DamageSpot, Pick<PhotoHotspot, 'x' | 'y'>>>>
 }
@@ -413,8 +515,11 @@ export interface CaseTemplates {
   superTemplates: Record<string, SuperTemplate>
   dialogue: {
     greetings: string[]
-    honestStatements: string[]
-    dishonestStatements: string[]
+    /** Said by who already came on another day. Never a clue, like all the greetings. */
+    returningGreetings: string[]
+    releasedGreetings: string[]
+    /** Said while the player checks the papers. Shared by honest clients and swindlers. */
+    statements: string[]
     honestReactions: Record<Verdict, string[]>
     dishonestReactions: Record<Verdict, string[]>
   }

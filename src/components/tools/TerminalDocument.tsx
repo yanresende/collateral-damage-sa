@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { MIN_QUERY_LENGTH, search, type SearchResult } from '../../engine/search'
-import { useGameStore } from '../../store/gameStore'
+import { selectCaseBulletin, useGameStore } from '../../store/gameStore'
 import { box, px } from '../office'
 
 const WIDTH = 660
@@ -37,10 +37,11 @@ function Result({ result }: { result: SearchResult }) {
 export function TerminalDocument() {
   const day = useGameStore((state) => state.day)
   const verdicts = useGameStore((state) => state.storyVerdicts)
+  const bulletin = useGameStore(selectCaseBulletin)
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(0)
 
-  const results = search(query, day, verdicts)
+  const results = search(query, day, verdicts, bulletin)
   const pageCount = Math.ceil(results.length / RESULTS_PER_PAGE)
   const firstResult = page * RESULTS_PER_PAGE
   const isReady = query.trim().length >= MIN_QUERY_LENGTH

@@ -1,4 +1,5 @@
 import { getDayConfig } from '../../engine/economy'
+import { isClosingTime } from '../../engine/shift'
 import { useGameStore } from '../../store/gameStore'
 import type { ToolId } from '../../types/game'
 import { box, getPiece, getSpriteUrl, pieceBox, type OfficePieceId } from '../office'
@@ -20,11 +21,11 @@ const TOGGLE_TOOLS: { id: ShelfToolId; label: string; piece: OfficePieceId }[] =
 /** On the right end of the desk, over the papers like the stamp drawer. */
 const TERMINAL_BOX = { ...box(1674, 436, 210, 105), zIndex: 44 }
 
-/** Calls the next client once the current one has their papers back. */
+/** Calls the first client, and each next one once the current has their papers back. */
 function IntercomButton({ isReady }: { isReady: boolean }) {
-  const isLastClient = useGameStore((state) => state.caseIndex + 1 >= state.cases.length)
+  const isOver = useGameStore((state) => isClosingTime(state.clock) && state.visits.length === 0)
   const callNextClient = useGameStore((state) => state.callNextClient)
-  const readyLabel = isLastClient ? 'Encerrar' : 'Próximo'
+  const readyLabel = isOver ? 'Encerrar' : 'Próximo'
 
   return (
     <>

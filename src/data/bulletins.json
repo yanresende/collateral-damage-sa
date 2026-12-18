@@ -1,0 +1,194 @@
+{
+  "mapNote": "Plantão da TV",
+  "noteTitle": "PLANTÃO NA TV",
+  "noteFooter": "Vale a partir do próximo cliente. Quem já está no guichê segue o manual de antes. Não comente com os clientes. Nem com a TV.",
+  "tvIdle": "Cidade calma. Por enquanto.",
+  "tvHint": "Clique na TV para reler",
+  "suspendedStamp": "SUSPENSA HOJE",
+  "updatedLabel": "Mudou no plantão",
+  "bulletins": [
+    {
+      "id": "zero-suspended",
+      "days": [
+        3,
+        4
+      ],
+      "headline": "ZERO ABSOLUTO CONGELA CHAFARIZ COM O PREFEITO DENTRO",
+      "body": "A Vanguarda suspendeu a licença do herói até amanhã. O prefeito passa bem. O chafariz foi tombado como patrimônio.",
+      "change": "Até o fim do dia, pedido contra o Zero Absoluto é NEGADO pela cláusula P-1.",
+      "effect": {
+        "type": "add_rule",
+        "rule": {
+          "id": "license-suspended",
+          "code": "P-1",
+          "title": "Licença suspensa",
+          "text": "Plantão de hoje: a licença do Zero Absoluto está suspensa. Sem licença, a Metro Collateral não reconhece o herói, nem o estrago. O pedido deve ser NEGADO.",
+          "howToCheck": "Veja se o formulário declara o Zero Absoluto. Vale para qualquer data do dano.",
+          "summary": "Zero Absoluto suspenso",
+          "activeFromDay": 1,
+          "condition": {
+            "type": "super_exclusion",
+            "superId": "absolute-zero"
+          },
+          "verdictOnViolation": "denied"
+        }
+      },
+      "affected": {
+        "kind": "valid",
+        "superId": "absolute-zero"
+      }
+    },
+    {
+      "id": "arachno-suspended",
+      "days": [
+        3,
+        4,
+        5
+      ],
+      "headline": "ARACNO-VIGIA ESTACIONA TEIA NO TELHADO DO HOSPITAL",
+      "body": "A teia ocupou duas vagas de ambulância. A prefeitura suspendeu a licença dele até amanhã. O guincho foi chamado e voltou sozinho.",
+      "change": "Até o fim do dia, pedido contra o Aracno-Vigia é NEGADO pela cláusula P-1.",
+      "effect": {
+        "type": "add_rule",
+        "rule": {
+          "id": "license-suspended",
+          "code": "P-1",
+          "title": "Licença suspensa",
+          "text": "Plantão de hoje: a licença do Aracno-Vigia está suspensa. Sem licença, a Metro Collateral não reconhece o herói, nem o estrago. O pedido deve ser NEGADO.",
+          "howToCheck": "Veja se o formulário declara o Aracno-Vigia. Vale para qualquer data do dano.",
+          "summary": "Aracno-Vigia suspenso",
+          "activeFromDay": 1,
+          "condition": {
+            "type": "super_exclusion",
+            "superId": "arachno-vigil"
+          },
+          "verdictOnViolation": "denied"
+        }
+      },
+      "affected": {
+        "kind": "valid",
+        "superId": "arachno-vigil"
+      }
+    },
+    {
+      "id": "laser-suspended",
+      "days": [
+        4,
+        5
+      ],
+      "headline": "JUIZ DERRUBA A SEÇÃO 4-B POR UMA TARDE",
+      "body": "A decisão vale até o fim do expediente. A seguradora recorreu antes de o juiz terminar a frase.",
+      "change": "Até o fim do dia, a 4-B não vale: laser abaixo de $15.000 tem cobertura.",
+      "effect": {
+        "type": "suspend_rule",
+        "ruleId": "laser-exclusion"
+      },
+      "affected": {
+        "kind": "excluded_damage",
+        "superId": "captain-comet"
+      }
+    },
+    {
+      "id": "limit-lowered",
+      "days": [
+        5
+      ],
+      "headline": "SR. VANCE TROCA DE CARRO",
+      "body": "O modelo novo tem frigobar e banco que faz massagem. Na mesma hora, o limite de cobertura caiu. A diretoria nega relação entre os fatos.",
+      "change": "Até o fim do dia, a 1-B cobre só até $12.000.",
+      "effect": {
+        "type": "replace_rule",
+        "rule": {
+          "id": "coverage-limit",
+          "code": "1-B",
+          "title": "Limite de cobertura",
+          "text": "Até o fim do dia, a cobertura máxima é de $12.000 por sinistro. Pedidos acima desse valor devem ser NEGADOS.",
+          "howToCheck": "Leia o Valor pedido no formulário. $12.000 exatos ainda têm cobertura.",
+          "summary": "Acima de $12.000",
+          "activeFromDay": 1,
+          "condition": {
+            "type": "max_amount",
+            "limit": 12000
+          },
+          "verdictOnViolation": "denied"
+        }
+      },
+      "affected": {
+        "kind": "valid",
+        "superId": "absolute-zero",
+        "minAmount": 12050
+      }
+    },
+    {
+      "id": "zero-attack",
+      "days": [
+        3
+      ],
+      "headline": "ZERO ABSOLUTO CONGELA ASSALTO A CARRO-FORTE NO CAIS",
+      "body": "Foi agora há pouco, na Zona Portuária. Os ladrões foram presos. O dinheiro, por enquanto, só sai em cubos.",
+      "change": "O ataque entrou no Mapa de Incidentes, na Zona Portuária, com a hora do plantão.",
+      "effect": {
+        "type": "add_incident",
+        "superId": "absolute-zero",
+        "district": "Zona Portuária",
+        "address": "Rua do Farol, 9"
+      },
+      "affected": {
+        "kind": "valid",
+        "superId": "absolute-zero"
+      }
+    },
+    {
+      "id": "titan-attack",
+      "days": [
+        4,
+        5
+      ],
+      "headline": "TITÃ DE FERRO ENFRENTA ASSALTANTES NO CENTRO",
+      "body": "Foi agora há pouco. O herói pediu desculpas a uma banca de revista, que desabou logo depois, por educação.",
+      "change": "O ataque entrou no Mapa de Incidentes, no Centro, com a hora do plantão.",
+      "effect": {
+        "type": "add_incident",
+        "superId": "iron-titan",
+        "district": "Centro",
+        "address": "Avenida Central, 1500"
+      },
+      "affected": {
+        "kind": "valid",
+        "superId": "iron-titan"
+      }
+    }
+  ],
+  "ticker": [
+    "HERÓI SALVA GATO E DERRUBA PRÉDIO. Gato passa bem.",
+    "PREFEITO INAUGURA PONTE PELA QUARTA VEZ NO ANO. Cerimônia foi rápida, por precaução.",
+    "METEORO CAI NO ESTÁDIO DURANTE A FINAL. Jogo continua no segundo tempo.",
+    "CAPITÃO COMETA LANÇA PERFUME. Cheira a ozônio e a processo.",
+    "VILÃO FOGE DA PRISÃO PELA PORTA DA FRENTE. Diretor elogia a pontualidade.",
+    "PRÉDIO DA PREFEITURA É CONGELADO. Expediente segue normal: ninguém notou diferença.",
+    "MECHA-DOOM PISA NO METRÔ. Passageiros reclamam mais do atraso do que do robô.",
+    "CIDADE BATE RECORDE DE ATAQUES EM UM MÊS. Comércio de vidraças comemora.",
+    "ARACNO-VIGIA PRENDE LADRÃO NO ALTO DO RELÓGIO. Relógio atrasa desde então.",
+    "TITÃ DE FERRO ABRE POTE DE PEPINO PARA SENHORA. Pote e bancada não resistiram.",
+    "PREVISÃO DO TEMPO: SOL, COM CHANCE DE ZERO ABSOLUTO À TARDE. Leve casaco.",
+    "PIRO-MANÍACO É VISTO EM LOJA DE FÓSFOROS. Gerente pede que ele pague antes.",
+    "PRAÇA CENTRAL GANHA ESTÁTUA DO CAPITÃO COMETA. É a terceira; as outras derreteram.",
+    "TRÂNSITO PARADO NO CENTRO. Causa: herói fazendo autógrafo no meio da avenida.",
+    "PREFEITURA ESTUDA COBRAR IPTU DE COVIL. Vilões pedem desconto por área subterrânea.",
+    "PESQUISA: 8 EM CADA 10 MORADORES JÁ FORAM SALVOS SEM PEDIR. Os outros 2 recusaram.",
+    "BANCO É ASSALTADO PELA SEXTA VEZ. Fila do caixa continua a mesma.",
+    "HOSPITAL ABRE ALA PARA VÍTIMAS DE RESGATE. Lista de espera: três heroísmos.",
+    "VANGUARDA LANÇA ÁLBUM DE FIGURINHAS. Capitão Cometa é a figurinha mais fácil.",
+    "ÔNIBUS 112 É ARREMESSADO NO RIO. Linha segue o itinerário, agora de barco.",
+    "GATO DO PREFEITO SOME OUTRA VEZ. Três heróis e um vilão se oferecem para procurar.",
+    "CHUVA DE SAPOS NA ZONA PORTUÁRIA. Especialistas descartam vilão; foi só chuva.",
+    "ZERO ABSOLUTO ABRE SORVETERIA. Único sabor disponível: gelo.",
+    "LEILÃO VENDE CAPA USADA DO CAPITÃO COMETA. Comprador pede o reembolso: não voa.",
+    "COLETA DE LIXO ATRASA POR CAUSA DE BATALHA. Caminhão foi usado como escudo.",
+    "PROFESSOR É ATINGIDO POR RAIO E GANHA PODERES. Escola pede que ele continue corrigindo as provas.",
+    "PONTE ESTAIADA RESISTE A TERREMOTO. Desaba no dia seguinte, por conta própria.",
+    "NOVO HERÓI SE APRESENTA À CIDADE. Pede para não ser filmado do lado esquerdo.",
+    "METRO COLLATERAL BATE META DO TRIMESTRE. Diretoria agradece aos que não receberam.",
+    "SINDICATO DA FISSURA ANUNCIA GREVE. Ataques serão feitos só por voluntários."
+  ]
+}

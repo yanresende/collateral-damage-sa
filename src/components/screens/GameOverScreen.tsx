@@ -1,12 +1,16 @@
+import { useState } from 'react'
 import { useGameStore } from '../../store/gameStore'
 import { formatMoney } from '../format'
 import { PrimaryButton } from '../PrimaryButton'
+import { SecondaryButton } from '../SecondaryButton'
+import { CalendarPanel } from './CalendarPanel'
 import { PaperDrop } from './PaperDrop'
 
 export function GameOverScreen() {
   const day = useGameStore((state) => state.day)
   const balance = useGameStore((state) => state.balance)
   const startGame = useGameStore((state) => state.startGame)
+  const [isCalendarOpen, setIsCalendarOpen] = useState(false)
 
   return (
     <main className="flex h-full flex-col items-center justify-center gap-12 bg-wall-dark">
@@ -22,7 +26,11 @@ export function GameOverScreen() {
           </p>
         </article>
       </PaperDrop>
-      <PrimaryButton onClick={() => startGame()}>RECOMEÇAR</PrimaryButton>
+      <div className="flex gap-5">
+        <SecondaryButton onClick={() => setIsCalendarOpen(true)}>CALENDÁRIO</SecondaryButton>
+        <PrimaryButton onClick={() => startGame()}>RECOMEÇAR</PrimaryButton>
+      </div>
+      {isCalendarOpen && <CalendarPanel onClose={() => setIsCalendarOpen(false)} />}
     </main>
   )
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { caseTemplates, fixedCases, supers } from '../data'
 import { getClaimantPortraitUrl, getSuperPortraitUrl } from './office'
+import { hasScene } from './tools/photoScenes'
 
 describe('portraits', () => {
   it('has art for every client', () => {
@@ -12,5 +13,14 @@ describe('portraits', () => {
 
   it('has art for every super', () => {
     for (const { portraitId } of supers) expect(getSuperPortraitUrl(portraitId), portraitId).toBeTruthy()
+  })
+})
+
+describe('photos', () => {
+  it('has a scene for every photographed object, and accounts that name the super', () => {
+    for (const { id, accounts = [] } of caseTemplates.subjects) {
+      expect(hasScene(id), id).toBe(true)
+      for (const account of accounts) expect(account, id).toContain('{super}')
+    }
   })
 })

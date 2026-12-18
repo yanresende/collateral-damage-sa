@@ -11,10 +11,9 @@ const ruled = (decision: Decision, isCorrect: boolean) => ({
 
 describe('street', () => {
   it('keeps outside only the clients not called yet', () => {
-    expect(getQueue(0, 5)).toEqual([1, 2, 3, 4])
-    expect(getQueue(3, 5)).toEqual([4])
-    expect(getQueue(4, 5)).toEqual([])
-    expect(getQueue(0, 0)).toEqual([])
+    expect(getQueue(-1, 4)).toEqual([0, 1, 2, 3])
+    expect(getQueue(3, 4)).toEqual([4, 5, 6, 7])
+    expect(getQueue(3, 0)).toEqual([])
   })
 
   it('arrests swindlers, not honest clients stamped as fraud', () => {

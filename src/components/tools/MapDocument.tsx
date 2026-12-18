@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { districts, supers } from '../../data'
 import { getIncidentLog } from '../../engine/incidents'
-import { useGameStore } from '../../store/gameStore'
+import { getCasesOnMap } from '../../engine/shift'
+import { selectCurrentCase, useGameStore } from '../../store/gameStore'
 import type { District } from '../../types/game'
 import { formatDate } from '../format'
 import { box, getPiece, getSpriteUrl, px } from '../office'
@@ -28,11 +29,13 @@ function getOutline(area: District['area']) {
 }
 
 export function MapDocument() {
-  const cases = useGameStore((state) => state.cases)
+  const current = useGameStore(selectCurrentCase)
+  const line = useGameStore((state) => state.line)
+  const visits = useGameStore((state) => state.visits)
   const [selectedName, setSelectedName] = useState(districts[0].name)
   const { width, height } = getPiece('mapa_ocorrencias')
 
-  const log = getIncidentLog(cases)
+  const log = getIncidentLog(getCasesOnMap(current, line, visits))
   const inDistrict = (name: string) => log.filter(({ incident }) => incident.district === name)
   const selectedRecords = inDistrict(selectedName)
   const lineCount = selectedRecords.reduce((total, { note }) => total + (note ? 6 : 3), 0)

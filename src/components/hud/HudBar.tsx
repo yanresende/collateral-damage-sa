@@ -1,5 +1,5 @@
 import { getDayConfig } from '../../engine/economy'
-import { getEfficiency, getShiftTime } from '../../engine/shift'
+import { formatClock, getEfficiency, isLastCall } from '../../engine/shift'
 import { useGameStore } from '../../store/gameStore'
 import { formatMoney } from '../format'
 import { box, getPiece, pieceBox, px } from '../office'
@@ -8,13 +8,20 @@ import { PieceArt } from '../OfficeSprite'
 /** Left edge of each slot of the bar, between the dividers of the sprite. */
 const SLOTS = [24, 261, 507, 747, 987]
 
-function HudStat({ x, label, value }: { x: number; label: string; value: string }) {
+interface HudStatProps {
+  x: number
+  label: string
+  value: string
+  color?: string
+}
+
+function HudStat({ x, label, value, color = '#ffb13a' }: HudStatProps) {
   return (
     <div className="flex items-center" style={{ ...box(x, 0, undefined, 57), gap: px(12) }}>
       <dt className="text-[#b9b2a2]" style={{ fontSize: px(28), lineHeight: 1 }}>
         {label}
       </dt>
-      <dd className="font-display text-[#ffb13a]" style={{ fontSize: px(34), lineHeight: 1 }}>
+      <dd className="font-display" style={{ color, fontSize: px(34), lineHeight: 1 }}>
         {value}
       </dd>
     </div>
@@ -25,14 +32,19 @@ export function HudBar({ onPause }: { onPause: () => void }) {
   const day = useGameStore((state) => state.day)
   const balance = useGameStore((state) => state.balance)
   const results = useGameStore((state) => state.results)
-  const totalClients = useGameStore((state) => state.cases.length)
+  const clock = useGameStore((state) => state.clock)
+  const isSlow = useGameStore((state) => Boolean(state.coffeeSeconds))
 
   const correctCount = results.filter(({ isCorrect }) => isCorrect).length
   const efficiency = getEfficiency(results)
 
   const stats = [
     { label: 'DIA', value: String(day) },
-    { label: 'RELÓGIO', value: getShiftTime(results.length, totalClients) },
+    {
+      label: 'RELÓGIO',
+      value: formatClock(clock),
+      color: isLastCall(clock) ? '#ff6a55' : isSlow ? '#8fc7ff' : undefined,
+    },
     { label: 'COTA', value: `${correctCount}/${getDayConfig(day).quota}` },
     { label: 'EFICIÊNCIA', value: efficiency === null ? '--' : `${efficiency}%` },
     { label: 'SALDO', value: formatMoney(balance) },

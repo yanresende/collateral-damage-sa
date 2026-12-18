@@ -1,6 +1,6 @@
 {
   "startingBalance": 40,
-  "payPerCorrectCase": 15,
+  "payPerCorrectCase": 10,
   "fraudBonus": 15,
   "quotaBonus": 25,
   "errorFine": 10,

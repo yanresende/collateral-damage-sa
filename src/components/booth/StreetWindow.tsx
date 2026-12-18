@@ -1,7 +1,8 @@
 import { AnimatePresence, motion, MotionConfig, type Variants } from 'framer-motion'
 import { useEffect, useState, type CSSProperties } from 'react'
+import { isClosingTime } from '../../engine/shift'
 import { getQueue, HERO_VISIT_CLIENT, isArrest } from '../../engine/street'
-import { useGameStore } from '../../store/gameStore'
+import { selectWaitingClients, useGameStore } from '../../store/gameStore'
 import { box, getPiece, getSpriteUrl, px, type OfficePieceId } from '../office'
 import { OfficeSprite } from '../OfficeSprite'
 
@@ -40,17 +41,20 @@ function StreetSprite({ id, variants, className = '', style }: StreetSpriteProps
   )
 }
 
-/** One person per client outside. When the first is called, the others step forward. */
+/** The people in line. When the first is called, the others step forward. Coffee slows them. */
 function Queue() {
   const caseIndex = useGameStore((state) => state.caseIndex)
-  const totalClients = useGameStore((state) => state.cases.length)
+  const waiting = useGameStore(selectWaitingClients)
+  const isClosed = useGameStore((state) => isClosingTime(state.clock))
+  const isSlow = useGameStore((state) => Boolean(state.coffeeSeconds))
+  const walk = { ...WALK, duration: WALK.duration * (isSlow ? 2 : 1) }
 
   return (
-    <AnimatePresence initial={false}>
-      {getQueue(caseIndex, totalClients)
+    <AnimatePresence initial={false} custom={isClosed}>
+      {getQueue(caseIndex, waiting)
         .slice(0, PEOPLE.length)
         .map((client, place) => {
-          const { file, y, width, height, z } = getPiece(PEOPLE[(client - 1) % PEOPLE.length])
+          const { file, y, width, height, z } = getPiece(PEOPLE[client % PEOPLE.length])
           return (
             <motion.img
               key={client}
@@ -60,8 +64,18 @@ function Queue() {
               draggable={false}
               className="max-w-none"
               initial={{ x: px(STREET.width) }}
-              animate={{ x: px(getPiece(PEOPLE[place]).x - STREET.x), y: STEPS, transition: WALK }}
-              exit={{ x: px(DOOR_X), y: STEPS, opacity: [1, 1, 0], transition: WALK }}
+              animate={{ x: px(getPiece(PEOPLE[place]).x - STREET.x), y: STEPS, transition: walk }}
+              custom={isClosed}
+              variants={{
+                // Called, they come in; at closing time, they go home.
+                out: (goesHome: boolean) => ({
+                  x: px(goesHome ? STREET.width : DOOR_X),
+                  y: STEPS,
+                  opacity: [1, 1, 0],
+                  transition: walk,
+                }),
+              }}
+              exit="out"
               style={{ ...box(0, y - STREET.y, width, height), zIndex: z }}
             />
           )

@@ -1,6 +1,11 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import type { ClaimCase, Decision } from '../types/game'
-import { selectCurrentCase, useGameStore } from './gameStore'
+import {
+  selectAiredBulletin,
+  selectCaseBulletin,
+  selectCurrentCase,
+  useGameStore,
+} from './gameStore'
 
 const game = () => useGameStore.getState()
 
@@ -9,9 +14,16 @@ const byTheManual = ({ expectedVerdict, violatedRuleIds }: ClaimCase): Decision 
     ? { verdict: 'denied', citedRuleId: violatedRuleIds[0] }
     : { verdict: expectedVerdict }
 
+function wait(seconds: number) {
+  for (let i = 0; i < seconds; i++) game().tick()
+}
+
+/** One client per real minute, until the booth closes. */
 function playDay(choose: (claim: ClaimCase) => Decision) {
   game().startShift()
+  game().callNextClient()
   for (let claim = selectCurrentCase(game()); claim; claim = selectCurrentCase(game())) {
+    wait(60)
     game().decide(choose(claim))
     game().callNextClient()
   }
@@ -43,7 +55,7 @@ describe('game store', () => {
     playDayAndSkipShop(byTheManual)
     playDayAndSkipShop((claim) => (claim.isMoralDilemma ? { verdict: 'approved' } : byTheManual(claim)))
     expect(game().storyVerdicts['day3-frankie-reyes']).toBe('approved')
-    expect(game().cases[0].id).toBe('day4-frankie-returns')
+    expect(game().visits[0].claimCase.id).toBe('day4-frankie-returns')
     expect(game().reports[2]).toMatchObject({ errorCount: 1, fines: 0, isQuotaMet: true })
     expect(game().villainOriginIds).toEqual([])
   })
@@ -59,6 +71,9 @@ describe('game store', () => {
     expect(game().results).toHaveLength(0)
 
     game().startShift()
+    game().decide({ verdict: 'approved' })
+    expect(game().results).toHaveLength(0)
+    game().callNextClient()
     game().decide({ verdict: 'fraud' })
     game().callNextClient()
     expect(game()).toMatchObject({ results: [], caseIndex: 0 })
@@ -87,22 +102,112 @@ describe('game store', () => {
     expect(game().ownedItems).toEqual(['cork-notes'])
   })
 
-  it('serves one coffee a day, if bought', () => {
+  it('starts the clock with the first client, and stops it at closing time', () => {
+    wait(5)
     game().startShift()
-    game().drinkCoffee()
-    expect(game().coffeeCaseId).toBeNull()
+    wait(5)
+    expect(game()).toMatchObject({ clock: 0, caseIndex: -1 })
+    game().callNextClient()
+    wait(5)
+    expect(game().clock).toBe(5)
+    wait(1000)
+    expect(game()).toMatchObject({ clock: 480, phase: 'shift' })
 
-    useGameStore.setState({ ownedItems: ['coffee'] })
-    const [first, second] = game().cases
-    game().drinkCoffee()
-    expect(game().coffeeCaseId).toBe(first.id)
-    game().decide(byTheManual(first))
+    // Whoever is at the booth is served to the end; then nobody else comes in.
+    game().decide({ verdict: 'approved' })
+    expect(game().results).toHaveLength(1)
+    game().callNextClient()
+    expect(game()).toMatchObject({ phase: 'closing', caseIndex: 0 })
+  })
+
+  it('never loses a character of the story, however slow the player is', () => {
+    for (const pace of [10, 60, 200, 2000]) {
+      game().startGame(pace)
+      const met: string[] = []
+      while (game().phase === 'briefing') {
+        // Out of money, the slow ones would stop at the first bills.
+        useGameStore.setState({ balance: 1000 })
+        game().startShift()
+        game().callNextClient()
+        for (let claim = selectCurrentCase(game()); claim; claim = selectCurrentCase(game())) {
+          met.push(claim.id)
+          wait(pace)
+          game().decide(byTheManual(claim))
+          game().callNextClient()
+        }
+        game().closeDay()
+        game().leaveShop()
+      }
+      const fixed = met.filter((id) => !id.includes('drawn'))
+      expect(fixed).toEqual([
+        'day1-ze-da-banca',
+        'day2-fake-web',
+        'day3-frankie-reyes',
+        'day4-norma-reyes',
+        'day4-ze-newsstand',
+        'day5-valter-trambique',
+        'day5-vance-collector',
+      ])
+    }
+  })
+
+  it('serves one coffee a day, if bought, while the clock runs', () => {
+    game().startShift()
     game().callNextClient()
     game().drinkCoffee()
-    expect(game().cases[game().caseIndex].id).toBe(second.id)
-    expect(game().coffeeCaseId).toBe(first.id)
+    expect(game().coffeeSeconds).toBeNull()
 
+    game().startGame(42)
+    useGameStore.setState({ ownedItems: ['coffee'] })
+    game().startShift()
+    game().drinkCoffee()
+    expect(game().coffeeSeconds).toBeNull()
+
+    game().callNextClient()
+    game().drinkCoffee()
+    wait(120)
+    expect(game()).toMatchObject({ coffeeSeconds: 0, clock: 60 })
+    game().drinkCoffee()
+    wait(10)
+    expect(game()).toMatchObject({ coffeeSeconds: 0, clock: 70 })
+
+    game().decide(byTheManual(game().cases[0]))
+    game().callNextClient()
+    wait(1000)
+    game().decide(byTheManual(game().cases[1]))
+    game().callNextClient()
+    useGameStore.setState({ balance: 500 })
+    game().closeDay()
+    game().leaveShop()
+    expect(game()).toMatchObject({ day: 2, coffeeSeconds: null, clock: 0 })
+  })
+
+  it('changes the rules with the TV bulletin, from the next client on', () => {
     playDayAndSkipShop(byTheManual)
-    expect(game().coffeeCaseId).toBeNull()
+    playDayAndSkipShop(byTheManual)
+    game().startShift()
+    const { bulletin } = game()
+    expect(bulletin).not.toBeNull()
+    game().callNextClient()
+    // Serves clients until the one at the booth came in just before the bulletin.
+    while (game().clock < bulletin!.at - 10) {
+      wait(10)
+      game().decide(byTheManual(selectCurrentCase(game())!))
+      game().callNextClient()
+    }
+    const before = selectCurrentCase(game())!
+    expect(selectCaseBulletin(game())).toBeNull()
+    wait(60)
+    expect(game().clock).toBeGreaterThanOrEqual(bulletin!.at)
+    expect(selectAiredBulletin(game())?.id).toBe(bulletin!.id)
+    // The client at the booth keeps the manual of the morning.
+    expect(selectCurrentCase(game())).toBe(before)
+    expect(selectCaseBulletin(game())).toBeNull()
+
+    game().decide(byTheManual(before))
+    game().callNextClient()
+    const affected = selectCurrentCase(game())!
+    expect(selectCaseBulletin(game())?.id).toBe(bulletin!.id)
+    expect(affected.form.claimedSuperId).toBe(selectAiredBulletin(game())!.affected.superId)
   })
 })

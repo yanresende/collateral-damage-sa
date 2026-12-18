@@ -1,12 +1,30 @@
 import { rules, supers } from '../data'
-import type { CaseResult, ClaimCase, Decision, GameDay, Rule, Verdict } from '../types/game'
+import type { Bulletin, CaseResult, ClaimCase, Decision, GameDay, Rule, Verdict } from '../types/game'
 
 /** The parts of a case the manual looks at. */
 export type InspectedCase = Pick<ClaimCase, 'form' | 'polaroid' | 'mapRecord'>
 
-/** Rules accumulate: every rule introduced up to `day` applies. */
-export function getActiveRules(day: GameDay): Rule[] {
-  return rules.filter((rule) => rule.activeFromDay <= day)
+/** The rules after a TV bulletin. */
+export function applyBulletin(active: Rule[], bulletin: Bulletin | null): Rule[] {
+  const effect = bulletin?.effect
+  switch (effect?.type) {
+    case 'add_rule':
+      return [...active, effect.rule]
+    case 'suspend_rule':
+      return active.filter(({ id }) => id !== effect.ruleId)
+    case 'replace_rule':
+      return active.map((rule) => (rule.id === effect.rule.id ? effect.rule : rule))
+    default:
+      return active
+  }
+}
+
+/** Rules accumulate: every rule introduced up to `day` applies, as changed by the bulletin. */
+export function getActiveRules(day: GameDay, bulletin: Bulletin | null = null): Rule[] {
+  return applyBulletin(
+    rules.filter((rule) => rule.activeFromDay <= day),
+    bulletin,
+  )
 }
 
 export function isRuleViolated(rule: Rule, { form, polaroid, mapRecord }: InspectedCase): boolean {
@@ -38,11 +56,28 @@ export function isRuleViolated(rule: Rule, { form, polaroid, mapRecord }: Inspec
       )
     case 'affiliation_exclusion':
       return claimedSuper?.affiliation === condition.affiliation
+    case 'super_exclusion':
+      return form.claimedSuperId === condition.superId
   }
 }
 
-export function findViolatedRules(inspected: InspectedCase, day: GameDay): Rule[] {
-  return getActiveRules(day).filter((rule) => isRuleViolated(rule, inspected))
+export function findViolatedRules(
+  inspected: InspectedCase,
+  day: GameDay,
+  bulletin: Bulletin | null = null,
+): Rule[] {
+  return getActiveRules(day, bulletin).filter((rule) => isRuleViolated(rule, inspected))
+}
+
+/** Judges a case again by the rules in force when its client was called. */
+export function reviewCase(claimCase: ClaimCase, bulletin: Bulletin | null): ClaimCase {
+  if (!bulletin) return claimCase
+  const violated = findViolatedRules(claimCase, claimCase.day, bulletin)
+  return {
+    ...claimCase,
+    violatedRuleIds: violated.map(({ id }) => id),
+    expectedVerdict: getExpectedVerdict(violated),
+  }
 }
 
 /** Fraud outranks denial; with no violation the claim must be approved. */

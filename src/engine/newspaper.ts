@@ -1,4 +1,4 @@
-import { briefings, economy, fixedCases, moraleConfig } from '../data'
+import { briefings, economy, fixedCases, moraleConfig, pressData } from '../data'
 import type {
   CaseResult,
   Claimant,
@@ -9,6 +9,7 @@ import type {
   PublicMood,
   StoryVerdicts,
 } from '../types/game'
+import { deal } from './rng'
 import { isMet } from './story'
 
 /** What fits on the front page. */
@@ -46,6 +47,15 @@ export function getDayEdition(
   const stories = getDayBriefing(day).stories.filter(({ requires }) => isMet(requires, verdicts))
   const hasRoom = consequences.length + stories.length < MAX_STORIES
   return [...consequences, ...(aboutInspector && hasRoom ? [aboutInspector] : []), ...stories]
+}
+
+/** The note and the classified ad of the day, none repeated in a run. A full page has no room. */
+export function getSmallPrint(day: GameDay, seed: number, stories: PrintedStory[]) {
+  if (stories.length >= MAX_STORIES) return undefined
+  return {
+    note: deal(pressData.notes, seed + 3, day - 1),
+    classified: deal(pressData.classifieds, seed + 5, day - 1),
+  }
 }
 
 /** Printed the morning after the last day. */

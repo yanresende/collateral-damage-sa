@@ -1,0 +1,26 @@
+{
+  "branchLabels": {
+    "day1-ze-da-banca": {
+      "approved": "Banca do Zé paga",
+      "denied": "Banca do Zé negada",
+      "fraud": "Seu Zé acusado"
+    },
+    "day2-fake-web": {
+      "approved": "Valdir pago",
+      "denied": "Valdir dispensado",
+      "fraud": "Valdir preso"
+    },
+    "day3-frankie-reyes": {
+      "approved": "Frankie aprovado",
+      "denied": "Frankie negado",
+      "fraud": "Frankie acusado"
+    }
+  },
+  "untitled": "Partida",
+  "endings": {
+    "evicted": "Despejo",
+    "loved": "A cidade a favor",
+    "neutral": "A cidade dividida",
+    "hated": "A cidade contra"
+  }
+}

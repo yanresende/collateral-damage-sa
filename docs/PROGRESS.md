@@ -1,6 +1,6 @@
 # Progresso — MVP (3 dias)
 
-**MVP concluído, com sons.** Em andamento: visual definitivo da tela principal, com o pacote de arte do autor (`tela/collateral-damage-pecas/`). O autor testa e aprova cada etapa antes da próxima.
+**Dias 1 a 5 jogáveis, com arte, sons, músicas, turno por tempo, calendário e plantão da TV.** O autor testa e aprova cada etapa antes da próxima. O caminho daqui em diante está em `docs/PLANO.md`.
 
 - [x] **1. Setup Vite/deps**
 - [x] **2. Schemas e JSONs em `src/data/`**
@@ -20,7 +20,17 @@
 - [x] **5. Lupa e interfone** (aprovada)
 - [x] **6. Eventos na janela** (aprovada)
 
+### Plano dos 30 dias (`docs/PLANO.md`)
+
+- [x] **1a. Turno por tempo** (aguarda teste do autor)
+- [x] **1b. Calendário: voltar a um dia anterior** (aguarda teste do autor)
+- [x] **2. Plantão da TV** (aguarda teste do autor)
+- [x] **3. Variedade e humor**: textos, objetos e 20 rostos novos (aguarda teste do autor)
+- [ ] **4. Família** (próximo)
+
 ## Pendências conhecidas
+
+- O ritmo de cerca de 1 minuto por cliente, usado para calcular cota e dinheiro, é suposição. Conferir com pessoas jogando.
 
 - O pacote de arte veio sem a pasta `referencia/`, citada pelo autor. O autor mandou seguir sem ela; os textos do catálogo e do mapa vêm dos dados do jogo.
 - Ainda sem regras definidas: penalidade em dinheiro por recusar o seguro.
@@ -31,9 +41,13 @@
 
 `useGameStore` em `src/store/gameStore.ts`. Fases: `title` → `briefing` → `shift` → `closing` → próximo `briefing`, `game_over` ou `finished`.
 
-- `startGame()`, `continueGame()`, `quitToTitle()`, `startShift()`
+- `startGame()`, `continueGame()`, `quitToTitle()`, `startShift()` (abre o guichê vazio)
+- `tick()` passa um segundo real; quem chama é `ShiftScreen`
+- `cases` são os clientes já chamados, `line` os que esperam na rua e `visits` os da história que ainda vêm
+- `bulletin` é o plantão do dia; `selectAiredBulletin` diz se já foi ao ar e `selectCaseBulletin`, se vale para o cliente do guichê
+- `replayDay(branchId, day)` recomeça de uma manhã do calendário (`loadCalendar`, em `src/store/calendar.ts`)
 - `decide(decision)` carimba; o cliente continua no guichê para reagir (`dialogue.reactions`)
-- `callNextClient()` chama o próximo ou encerra o turno
+- `callNextClient()` chama o primeiro, o próximo ou, depois das 17:00, encerra o turno
 - `closeDay(skippedExpenseIds)` paga as contas; para a prévia na tela, use `buildDayReport`
 - O jornal usa `getDayEdition` e `getFinalEdition`, de `src/engine/newspaper.ts`
 
@@ -65,3 +79,9 @@
 - **2026-12-17 (Claude Code):** loja do escritório entre os dias: quadro organizado, café, vidro blindado e terminal de busca. 65 testes de unidade, 21 E2E e `npm run build` sem erros.
 - **2026-12-17 (Claude Code):** 13 sons feitos pelo autor no ElevenLabs entraram no jogo. 65 testes de unidade, 21 E2E e `npm run build` sem erros.
 - **2026-12-17 (Claude Code):** duas músicas do autor: uma no menu, no jornal e no final, outra no fechamento do dia e na loja. 66 testes de unidade, 22 E2E e `npm run build` sem erros.
+- **2026-12-17 (Claude Code):** turno por tempo: relógio de 8 minutos, fila sem fim, hora marcada para a história, clientes que voltam, café que desacelera e dinheiro rebalanceado. 70 testes de unidade, 24 E2E e `npm run build` sem erros.
+- **2026-12-17 (Claude Code):** calendário: recomeçar de qualquer manhã já alcançada, com ramos da história e finais vistos, no menu, no despejo e no final. 76 testes de unidade, 26 E2E e `npm run build` sem erros.
+- **2026-12-17 (Claude Code):** plantão da TV: do dia 3 em diante, uma notícia no meio do turno suspende um herói, derruba ou muda uma cláusula, ou põe um ataque novo no mapa. 81 testes de unidade, 26 E2E e `npm run build` sem erros.
+- **2026-12-17 (Claude Code):** variedade, parte 1: 25 saudações, 30 falas iguais para honestos e golpistas, 60 reações, 8 relatos por super, 20 endereços, letreiro da TV e notas e classificados no jornal, sem repetir na partida. 82 testes de unidade, 26 E2E e `npm run build` sem erros.
+- **2026-12-17 (Claude Code):** variedade, parte 2: 8 objetos novos nas fotos, com lugar para cada dano e 2 relatos próprios cada. 83 testes de unidade, 26 E2E e `npm run build` sem erros.
+- **2026-12-17 (Claude Code):** variedade, parte 3: 20 clientes novos montados por partes (cabelo, roupa, idade e acessórios), de 19 para 39 rostos. 83 testes de unidade, 26 E2E e `npm run build` sem erros.

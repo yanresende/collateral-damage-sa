@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { economy, fixedCases, rules, shopItems } from '../data'
+import { economy, shopItems } from '../data'
 import type { GameDay, StoryVerdicts } from '../types/game'
-import { generateDayCases } from './caseGenerator'
-import { getCoffeeHint } from './coffee'
 import { buildDayReport } from './economy'
 import { search } from './search'
 import { canBuy, getExpectedBills, getShopItem } from './shop'
@@ -36,29 +34,6 @@ describe('shop', () => {
     expect(armored.balanceAfter - plain.balanceAfter).toBe(amount)
     expect(armored.preventedExpenses.map(({ id }) => id)).toEqual(['collector-visit'])
     expect(plain.preventedExpenses).toEqual([])
-  })
-})
-
-describe('coffee', () => {
-  it('points to the paper where the problem is', () => {
-    expect(getCoffeeHint({ violatedRuleIds: [] })).toBe('clear')
-    expect(getCoffeeHint({ violatedRuleIds: ['evidence-match', 'incident-on-record'] })).toBe('photo')
-    expect(getCoffeeHint({ violatedRuleIds: ['incident-on-record'] })).toBe('map')
-    expect(getCoffeeHint({ violatedRuleIds: ['signature-required'] })).toBe('form')
-    expect(getCoffeeHint({ violatedRuleIds: ['laser-exclusion'] })).toBe('form')
-  })
-
-  it('says all is clear only for clients the manual approves', () => {
-    for (let seed = 0; seed < 50; seed++) {
-      for (const day of [1, 2, 3, 4, 5] as GameDay[]) {
-        for (const claim of generateDayCases(day, seed)) {
-          expect(getCoffeeHint(claim) === 'clear').toBe(claim.expectedVerdict === 'approved')
-        }
-      }
-    }
-    expect(fixedCases.every(({ violatedRuleIds }) =>
-      violatedRuleIds.every((id) => rules.some((rule) => rule.id === id)),
-    )).toBe(true)
   })
 })
 

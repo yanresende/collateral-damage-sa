@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { inspectClient, playDay, stampForm, startGame } from './inspector.ts'
+import { inspectClient, playDay, stampForm, startGame, openBooth } from './inspector.ts'
 
 /** Length in seconds of each sound file, to tell them apart when they play. */
 const LENGTHS = {
@@ -44,7 +44,7 @@ test('plays the theme, the office ambience and the stamp', async ({ page }) => {
   await expectPlayed(page, 'click')
   await expectPlayed(page, 'theme')
 
-  await page.getByRole('button', { name: 'ABRIR GUICHÊ' }).click()
+  await openBooth(page)
   await expectPlayed(page, 'intercom')
   await expectPlayed(page, 'ambience')
 

@@ -1,5 +1,5 @@
-import { economy, rules } from '../../data'
-import type { ClaimCase } from '../../types/game'
+import { economy } from '../../data'
+import type { ClaimCase, Rule } from '../../types/game'
 import { formatMoney } from '../format'
 import { px } from '../office'
 import { VERDICT_STYLES } from '../verdicts'
@@ -8,10 +8,12 @@ interface ErrorNoticeProps {
   claimCase: ClaimCase
   /** Errors made today, this one included. */
   errorCount: number
+  /** The clauses in force for this client. */
+  rules: Rule[]
 }
 
 /** Slip from the boss after a decision that breaks the manual. */
-export function ErrorNotice({ claimCase, errorCount }: ErrorNoticeProps) {
+export function ErrorNotice({ claimCase, errorCount, rules }: ErrorNoticeProps) {
   const codes = rules
     .filter(({ id }) => claimCase.violatedRuleIds.includes(id))
     .map(({ code }) => code)

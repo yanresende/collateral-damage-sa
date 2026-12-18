@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { briefings, caseTemplates, days, districts, fixedCases, rules, supers } from '../data'
 import type { CaseResult, GameDay, StoryVerdicts, Verdict } from '../types/game'
-import { generateDayCases } from './caseGenerator'
+import { drawClient, getVisits, LINE_LENGTH, nameSwindler, rememberClients, type RunHistory } from './caseGenerator'
 import { buildDayReport, getDueExpenses } from './economy'
 import { getIncidentLog } from './incidents'
 import { getDayEdition, getFinalEdition } from './newspaper'
+import { getCasesOnMap, isClosingTime } from './shift'
 import { getKnownSupers, isMet } from './story'
 import { evaluateDecision, findViolatedRules, getExpectedVerdict } from './rules'
 
@@ -26,6 +27,9 @@ const result = (isCorrect: boolean, verdict: Exclude<Verdict, 'denied'> = 'appro
   isCorrect,
   outcome: null,
 })
+
+const drawLine = (day: GameDay, seed: number, history: RunHistory = {}, length = LINE_LENGTH) =>
+  Array.from({ length }, (_, turn) => drawClient(day, seed, turn, history))
 
 describe('rules', () => {
   it('agrees with the verdicts written in fixedCases.json', () => {
@@ -68,23 +72,58 @@ describe('rules', () => {
 
 describe('case generator', () => {
   it('is deterministic for a seed', () => {
-    expect(generateDayCases(2, 42)).toEqual(generateDayCases(2, 42))
-    expect(generateDayCases(2, 42)).not.toEqual(generateDayCases(2, 43))
+    expect(drawLine(2, 42)).toEqual(drawLine(2, 42))
+    expect(drawLine(2, 42)).not.toEqual(drawLine(2, 43))
   })
 
-  it('serves the right number of clients, never drawing the same one twice', () => {
-    for (const seed of SEEDS) {
-      for (const verdicts of STORIES) {
-        const queues = days.map(({ day }) => generateDayCases(day, seed, { verdicts }))
-        expect(queues.map((queue) => queue.length)).toEqual([4, 5, 5, 6, 6])
-        const drawn = queues.flat().filter(({ id }) => !fixedCases.some((fixed) => fixed.id === id))
-        expect(new Set(drawn.map(({ claimant }) => claimant.name)).size).toBe(19)
-        days.forEach(({ day, fixedCasePositions }, i) => {
-          const visits = fixedCases.filter((f) => f.day === day && isMet(f.requires, verdicts))
-          expect(fixedCasePositions.map((place) => queues[i][place].id)).toEqual(
-            visits.map(({ id }) => id),
-          )
-        })
+  it('never runs out of clients, and repeats nobody until all have come', () => {
+    const line = drawLine(2, 42, {}, 40)
+    expect(new Set(line.map(({ id }) => id)).size).toBe(40)
+    expect(new Set(line.slice(0, 19).map(({ claimant }) => claimant.name)).size).toBe(19)
+  })
+
+  it('calls new faces first, and greets who came before as such', () => {
+    const { returningGreetings, releasedGreetings } = caseTemplates.dialogue
+    for (const seed of SEEDS.slice(0, 50)) {
+      const yesterday = drawLine(2, seed, {}, 10)
+      const results = yesterday.map(({ id, expectedVerdict }) => ({
+        ...result(true),
+        caseId: id,
+        decision: expectedVerdict === 'denied' ? { verdict: expectedVerdict, citedRuleId: 'x' } : { verdict: expectedVerdict },
+      }))
+      const clients = rememberClients({}, yesterday, results)
+      expect(Object.keys(clients)).toHaveLength(10)
+
+      const everyone = caseTemplates.claimants.length
+      const today = drawLine(3, seed, { clients }, everyone)
+      today.forEach(({ claimant, dialogue }, turn) => {
+        const past = clients[claimant.portraitId]
+        expect(past === undefined).toBe(turn < everyone - 10)
+        expect(releasedGreetings.includes(dialogue.greeting)).toBe(past === 'arrested')
+        expect(returningGreetings.includes(dialogue.greeting)).toBe(past === 'served' && turn % 2 === 0)
+      })
+    }
+  })
+
+  it('remembers only the drawn clients who were served', () => {
+    const line = drawLine(2, 42)
+    const clients = rememberClients({}, [fakeWeb, ...line], [
+      evaluateDecision(fakeWeb, { verdict: 'fraud' }),
+      { ...result(true), caseId: line[0].id },
+    ])
+    expect(clients).toEqual({ [line[0].claimant.portraitId]: 'served' })
+  })
+
+  it('schedules the fixed cases that fit the story, within the shift', () => {
+    for (const verdicts of STORIES) {
+      for (const { day, visitTimes } of days) {
+        const visits = getVisits(day, verdicts)
+        expect(visits).toHaveLength(visitTimes.length)
+        expect(visits.map(({ at }) => at)).toEqual(visits.map(({ at }) => at).sort((a, b) => a - b))
+        for (const { at, claimCase } of visits) {
+          expect(isClosingTime(at)).toBe(false)
+          expect(isMet(claimCase.requires, verdicts)).toBe(true)
+        }
       }
     }
   })
@@ -92,10 +131,11 @@ describe('case generator', () => {
   it('makes every case solvable with the day tools, with a single possible verdict', () => {
     for (const seed of SEEDS) {
       for (const { day, stamps, tools } of days) {
-        const known = getKnownSupers(day, STORIES[seed % 3]).map(({ id }) => id)
-        for (const claim of generateDayCases(day, seed, { verdicts: STORIES[seed % 3] })) {
+        const verdicts = STORIES[seed % 3]
+        const known = getKnownSupers(day, verdicts).map(({ id }) => id)
+        const fixed = getVisits(day, verdicts).map(({ claimCase }) => claimCase)
+        for (const claim of [...fixed, ...drawLine(day, seed, { verdicts }, 12)]) {
           expect(known).toContain(claim.form.claimedSuperId)
-          expect(JSON.stringify(claim)).not.toContain('{swindler}')
           expect(stamps).toContain(claim.expectedVerdict)
           const verdicts = rules
             .filter(({ id }) => claim.violatedRuleIds.includes(id))
@@ -111,50 +151,57 @@ describe('case generator', () => {
     }
   })
 
-  it('reaches every verdict from day 2 on, and each day exercises its new rule', () => {
+  it('exercises the rules of each day before repeating any kind of case', () => {
     for (const seed of SEEDS) {
       const violated = (day: GameDay) =>
-        generateDayCases(day, seed, { verdicts: BY_THE_MANUAL }).flatMap(({ violatedRuleIds }) => violatedRuleIds)
+        drawLine(day, seed, { verdicts: BY_THE_MANUAL }, days[day - 1].proceduralSlots.length).flatMap(
+          ({ violatedRuleIds }) => violatedRuleIds,
+        )
       expect(violated(1).sort()).toEqual(['coverage-limit', 'signature-required'])
       expect(violated(2)).toContain('evidence-match')
-      expect(violated(3).filter((id) => id === 'laser-exclusion')).toHaveLength(2)
+      expect(violated(3)).toContain('laser-exclusion')
       expect(violated(3)).toContain('incident-on-record')
-      // Seu Zé and one drawn client.
-      expect(violated(4).filter((id) => id === 'terrorism-exclusion')).toHaveLength(2)
+      expect(violated(4)).toContain('terrorism-exclusion')
     }
   })
 
   it('has a day 3 fraud that only the map reveals, and an honest client to approve', () => {
     for (const seed of SEEDS) {
-      const queue = generateDayCases(3, seed)
-      const mapOnly = queue.filter(({ violatedRuleIds }) => violatedRuleIds.join() === 'incident-on-record')
+      const line = drawLine(3, seed, {}, days[2].proceduralSlots.length)
+      const mapOnly = line.filter(({ violatedRuleIds }) => violatedRuleIds.join() === 'incident-on-record')
       expect(mapOnly).toHaveLength(1)
       expect(mapOnly[0].mapRecord?.incident.district).not.toBe(mapOnly[0].form.incident.district)
-      expect(queue.some(({ expectedVerdict }) => expectedVerdict === 'approved')).toBe(true)
+      expect(line.some(({ expectedVerdict }) => expectedVerdict === 'approved')).toBe(true)
     }
   })
 
   it('brings Frankie back with a true tip, or O Cobrador in his place', () => {
     for (const seed of SEEDS) {
-      const [frankieBack, ...behind] = generateDayCases(4, seed, { verdicts: ALL_APPROVED })
-      expect(frankieBack.claimant).toEqual(frankie.claimant)
-      const swindler = behind.find(({ claimant }) =>
-        frankieBack.dialogue.statements[0].includes(claimant.name),
-      )
+      const [frankieBack] = getVisits(4, ALL_APPROVED)
+      expect(frankieBack.at).toBe(0)
+      expect(frankieBack.claimCase.claimant).toEqual(frankie.claimant)
+      const line = drawLine(4, seed, { verdicts: ALL_APPROVED })
+      const [tip] = nameSwindler(frankieBack.claimCase, line).dialogue.statements
+      expect(tip).not.toContain('{swindler}')
+      const swindler = line.find(({ claimant }) => tip.includes(claimant.name))
       expect(swindler?.expectedVerdict).toBe('fraud')
     }
     const has = (verdicts: StoryVerdicts, day: GameDay) =>
       getKnownSupers(day, verdicts).some(({ id }) => id === 'collector')
     expect([has(ALL_APPROVED, 5), has(BY_THE_MANUAL, 4), has(BY_THE_MANUAL, 5)]).toEqual([false, false, true])
-    const last = generateDayCases(5, 42, { verdicts: BY_THE_MANUAL }).at(-1)
-    expect(last?.form.claimedSuperId).toBe('collector')
+    expect(getVisits(5, BY_THE_MANUAL).at(-1)?.claimCase.form.claimedSuperId).toBe('collector')
   })
 
-  it('logs the recorded incidents in order', () => {
-    const queue = generateDayCases(3, 42)
-    const times = getIncidentLog(queue).map(({ incident }) => `${incident.date} ${incident.time}`)
+  it('logs on the map, in order, who is at the booth, who is in line and the next visit', () => {
+    const [current, ...line] = drawLine(3, 42, {}, 5)
+    const visits = getVisits(3)
+    const onMap = getCasesOnMap(current, line, visits)
+    expect(onMap).toEqual([current, ...line, visits[0].claimCase])
+    const times = getIncidentLog(onMap).map(({ incident }) => `${incident.date} ${incident.time}`)
     expect(times).toEqual([...times].sort())
-    expect(times).toHaveLength(queue.filter(({ mapRecord }) => mapRecord).length)
+    expect(times).toHaveLength(onMap.filter(({ mapRecord }) => mapRecord).length)
+    // Every district has room for all the pins.
+    for (const { pins } of districts) expect(pins.length).toBeGreaterThanOrEqual(onMap.length)
   })
 })
 
@@ -250,8 +297,8 @@ describe('economy', () => {
   })
 
   it('pays a perfect day 1', () => {
-    const report = buildDayReport(1, Array(4).fill(result(true)), 40)
-    expect(report).toMatchObject({ casePay: 60, quotaBonus: 25, fines: 0, balanceAfter: 65 })
+    const report = buildDayReport(1, Array(5).fill(result(true)), 40)
+    expect(report).toMatchObject({ casePay: 50, quotaBonus: 25, fines: 0, balanceAfter: 55 })
   })
 
   it('warns on the first error and fines from the second', () => {
@@ -268,5 +315,15 @@ describe('economy', () => {
     const report = buildDayReport(3, [], 100, ['home-insurance', 'rent'])
     expect(report.paidExpenses.map(({ id }) => id)).toEqual(['rent', 'food'])
     expect(report.balanceAfter).toBe(40)
+  })
+
+  it('says every line once before repeating any, across the days of the run', () => {
+    const { greetings, statements } = caseTemplates.dialogue
+    const run = [
+      ...Array.from({ length: 10 }, (_, turn) => drawClient(1, 77, turn)),
+      ...Array.from({ length: 15 }, (_, turn) => drawClient(2, 77, turn, { served: 10 })),
+    ]
+    expect(new Set(run.map(({ dialogue }) => dialogue.greeting)).size).toBe(greetings.length)
+    expect(new Set(run.flatMap(({ dialogue }) => dialogue.statements)).size).toBe(statements.length)
   })
 })

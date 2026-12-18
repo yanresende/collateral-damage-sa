@@ -31,3 +31,9 @@ export function shuffle<T>(rng: Rng, items: readonly T[]): T[] {
   }
   return result
 }
+
+/** The item for this turn, going through all of them in random order before starting over. */
+export function deal<T>(items: readonly T[], seed: number, turn: number): T {
+  const round = Math.floor(turn / items.length)
+  return shuffle(createRng(seed + round * 7907), items)[turn % items.length]
+}

@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { closeDay, inspectClient, playDay, stampForm, startGame } from './inspector.ts'
+import { closeDay, inspectClient, playDay, stampForm, startGame, openBooth } from './inspector.ts'
 
 const paper = (page: Page, text: string) => page.getByRole('article').filter({ hasText: text })
 
@@ -19,7 +19,7 @@ async function drag(page: Page, from: Locator, to: { x: number; y: number }, at 
 
 test('a paper carries its text, and never leaves the desk', async ({ page }) => {
   await startGame(page, 0.42)
-  await page.getByRole('button', { name: 'ABRIR GUICHÊ' }).click()
+  await openBooth(page)
   await page.getByRole('button', { name: 'Formulário do cliente' }).click()
   const form = paper(page, 'FORMULÁRIO DE SINISTRO')
   const title = form.getByRole('heading')
@@ -50,7 +50,7 @@ test('the photo is pulled from the tray and put back', async ({ page }) => {
   await startGame(page, 0.42)
   await playDay(page, { day: 1 })
   await closeDay(page)
-  await page.getByRole('button', { name: 'ABRIR GUICHÊ' }).click()
+  await openBooth(page)
   const tray = page.getByRole('button', { name: 'Foto do cliente' })
   const photo = paper(page, 'Polaroid')
   await expect(photo).toBeHidden()
@@ -78,7 +78,7 @@ test('the photo is pulled from the tray and put back', async ({ page }) => {
 
 test('a denial can be cancelled, and a stamp dropped off the form does nothing', async ({ page }) => {
   await startGame(page, 0.42)
-  await page.getByRole('button', { name: 'ABRIR GUICHÊ' }).click()
+  await openBooth(page)
   const tab = page.getByRole('button', { name: 'CARIMBOS' })
   const stamps = page.getByRole('group', { name: 'Carimbos' })
   const denied = page.getByRole('button', { name: 'NEGADO', exact: true })
@@ -110,7 +110,7 @@ test('the catalog turns its pages, and the map lists the pins of each district',
     await playDay(page, { day })
     await closeDay(page)
   }
-  await page.getByRole('button', { name: 'ABRIR GUICHÊ' }).click()
+  await openBooth(page)
 
   await page.getByRole('button', { name: 'Catálogo', exact: true }).click()
   const catalog = paper(page, 'CATÁLOGO DE SUPERS')
@@ -135,7 +135,7 @@ test('the magnifier follows the pointer over the photo, and only there', async (
   await startGame(page, 0.42)
   await playDay(page, { day: 1 })
   await closeDay(page)
-  await page.getByRole('button', { name: 'ABRIR GUICHÊ' }).click()
+  await openBooth(page)
   await page.getByRole('button', { name: 'Foto do cliente' }).click()
   const photo = paper(page, 'Polaroid')
   await photo.click({ trial: true })
@@ -161,7 +161,7 @@ test('the form is pulled from the tray, stamped, and given back before the next 
   page,
 }) => {
   await startGame(page, 0.42)
-  await page.getByRole('button', { name: 'ABRIR GUICHÊ' }).click()
+  await openBooth(page)
   const tray = page.getByRole('button', { name: 'Formulário do cliente' })
   const form = paper(page, 'FORMULÁRIO DE SINISTRO')
   const name = page.getByRole('region', { name: 'Diálogo' }).getByRole('heading')

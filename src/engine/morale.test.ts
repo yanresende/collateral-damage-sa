@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { fixedCases, moraleConfig } from '../data'
-import type { PublicMood, Verdict } from '../types/game'
-import { generateDayCases } from './caseGenerator'
+import type { ClaimCase, PublicMood, Verdict } from '../types/game'
+import { drawClient } from './caseGenerator'
 import { applyMorale, getMoraleChange, getPublicMood } from './morale'
 import { getDayEdition, getFinalEdition } from './newspaper'
 
@@ -47,17 +47,14 @@ describe('public morale', () => {
 
 describe('reactions of the city', () => {
   it('changes only what the drawn clients say, never the cases', () => {
-    const neutral = generateDayCases(2, 42)
+    const draw = (mood?: PublicMood) => [0, 1, 2, 3].map((turn) => drawClient(2, 42, turn, { mood }))
+    const strip = (cases: ClaimCase[]) => cases.map((claim) => ({ ...claim, dialogue: null }))
     for (const mood of ['loved', 'hated'] as const) {
-      const queue = generateDayCases(2, 42, { mood })
-      const strip = (cases: typeof queue) => cases.map((claim) => ({ ...claim, dialogue: null }))
-      expect(strip(queue)).toEqual(strip(neutral))
-
-      const drawn = queue.filter(({ id }) => id !== fakeWeb.id)
-      const greetings = drawn.map(({ dialogue }) => dialogue.greeting)
-      expect(new Set(greetings).size).toBe(drawn.length)
+      const line = draw(mood)
+      expect(strip(line)).toEqual(strip(draw()))
+      const greetings = line.map(({ dialogue }) => dialogue.greeting)
+      expect(new Set(greetings).size).toBe(line.length)
       expect(moraleConfig.moods[mood].greetings).toEqual(expect.arrayContaining(greetings))
-      expect(queue.find(({ id }) => id === fakeWeb.id)).toEqual(fakeWeb)
     }
   })
 

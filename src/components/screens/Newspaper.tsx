@@ -1,3 +1,4 @@
+import { pressData } from '../../data'
 import type { PrintedStory } from '../../engine/newspaper'
 import { ClaimantPortrait } from '../booth/ClaimantPortrait'
 import { formatDate } from '../format'
@@ -7,9 +8,11 @@ interface NewspaperProps {
   date: string
   /** The first one gets the front-page spot. */
   stories: PrintedStory[]
+  /** The note and the ad at the foot of the page, on the days that have them. */
+  smallPrint?: { note: string; classified: string }
 }
 
-export function Newspaper({ date, stories }: NewspaperProps) {
+export function Newspaper({ date, stories, smallPrint }: NewspaperProps) {
   const [lead, ...others] = stories
 
   return (
@@ -42,6 +45,19 @@ export function Newspaper({ date, stories }: NewspaperProps) {
           <p className="mt-2 text-xl leading-tight">{body}</p>
         </section>
       ))}
+      {smallPrint && (
+        <footer className="mt-auto grid grid-cols-2 gap-5 border-t-[0.25rem] border-double border-ink pt-3">
+          {[
+            [pressData.notesTitle, smallPrint.note],
+            [pressData.classifiedsTitle, smallPrint.classified],
+          ].map(([title, text]) => (
+            <section key={title}>
+              <h2 className="font-pixel text-[0.625rem] leading-none">{title}</h2>
+              <p className="mt-1.5 text-lg leading-none">{text}</p>
+            </section>
+          ))}
+        </footer>
+      )}
     </article>
   )
 }

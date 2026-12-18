@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { inspectClient, payBills, playDay, startGame } from './inspector.ts'
+import { payBills, playDay, startGame, openBooth, passSeconds } from './inspector.ts'
 
 test('buys coffee with the first money, and drinks it once a day', async ({ page }) => {
   await startGame(page, 0.42)
@@ -16,13 +16,13 @@ test('buys coffee with the first money, and drinks it once a day', async ({ page
   await page.getByRole('button', { name: 'CONTINUAR DIA 1' }).click()
   await expect(page.getByText('COMPRADO')).toBeVisible()
   await page.getByRole('button', { name: 'PRÓXIMO DIA' }).click()
-  await page.getByRole('button', { name: 'ABRIR GUICHÊ' }).click()
+  await openBooth(page)
   const notes = page.getByRole('list', { name: 'Lembretes das cláusulas' }).getByRole('listitem')
   await expect(notes).toHaveCount(3)
   await expect(page.getByRole('button', { name: 'Café' })).toBeDisabled()
 })
 
-test('the coffee and the terminal help with the client at the booth', async ({ page }) => {
+test('the coffee slows the clock, and the terminal searches the manual', async ({ page }) => {
   await startGame(page, 0.42)
   await playDay(page, { day: 1 })
   await payBills(page)
@@ -39,13 +39,16 @@ test('the coffee and the terminal help with the client at the booth', async ({ p
     await page.getByRole('button', { name: `Comprar ${item}` }).click()
   }
   await page.getByRole('button', { name: 'PRÓXIMO DIA' }).click()
-  await page.getByRole('button', { name: 'ABRIR GUICHÊ' }).click()
+  await openBooth(page)
 
+  const clock = page.getByRole('definition').nth(1)
   await page.getByRole('button', { name: 'Café' }).click()
-  const hint = await page.getByRole('status').innerText()
+  await expect(page.getByRole('button', { name: 'Devagar' })).toBeDisabled()
+  await passSeconds(page, 60)
+  await expect(clock).toHaveText('09:30')
+  await passSeconds(page, 120)
+  await expect(clock).toHaveText('11:00')
   await expect(page.getByRole('button', { name: 'Acabou' })).toBeDisabled()
-  const { stamp } = await inspectClient(page, 2)
-  expect(hint.includes('em ordem')).toBe(stamp === 'APROVADO')
 
   await page.getByRole('button', { name: 'Terminal' }).click()
   const query = page.getByRole('textbox', { name: 'Palavra para buscar' })

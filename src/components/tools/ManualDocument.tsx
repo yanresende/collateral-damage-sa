@@ -1,12 +1,15 @@
 import { useState } from 'react'
-import { getActiveRules } from '../../engine/rules'
-import { useGameStore } from '../../store/gameStore'
+import { bulletinsData } from '../../data'
+import { getManualPages } from '../../engine/bulletins'
+import { selectCaseBulletin, useGameStore } from '../../store/gameStore'
+import officeLayout from '../../data/officeLayout.json'
 import { box, getPiece, getSpriteUrl, px, type OfficePieceId } from '../office'
 import { OfficeText, PieceArt } from '../OfficeSprite'
 
 const INK = '#2e261c'
 const LABEL = '#6a5a40'
 const TAB_WIDTH = 63
+const hasTab = (code: string) => `aba_manual_${code}` in officeLayout
 /** Tabs overlap a little when there are too many for the side of the book. */
 const getTabStep = (count: number) => Math.min(87, Math.floor(435 / count / 3) * 3)
 
@@ -18,9 +21,12 @@ function splitRuleText(text: string) {
 
 export function ManualDocument() {
   const day = useGameStore((state) => state.day)
-  const rules = getActiveRules(day)
+  const bulletin = useGameStore(selectCaseBulletin)
+  const pages = getManualPages(day, bulletin)
+  const rules = pages.map(({ rule }) => rule)
   const [selectedId, setSelectedId] = useState(rules[0].id)
   const selected = rules.find(({ id }) => id === selectedId) ?? rules[0]
+  const status = pages.find(({ rule }) => rule === selected)?.status ?? 'normal'
   const book = getPiece('manual_livro')
 
   const text = splitRuleText(selected.text)
@@ -35,9 +41,26 @@ export function ManualDocument() {
       style={{ width: px(book.width), height: px(book.height) }}
     >
       <PieceArt file="papeis/manual_vazio.png" />
-      <OfficeText x={48} y={36} size={24} color={LABEL}>
-        Manual de Cláusulas
+      <OfficeText x={48} y={36} size={24} color={status === 'updated' ? '#b8322a' : LABEL}>
+        {status === 'updated' ? bulletinsData.updatedLabel : 'Manual de Cláusulas'}
       </OfficeText>
+      {status === 'suspended' && (
+        <p
+          className="pointer-events-none absolute z-10 border-page-red text-center font-display text-page-red"
+          style={{
+            ...box(40, 200, 340, 0),
+            height: 'auto',
+            borderWidth: px(6),
+            padding: px(6),
+            fontSize: px(48),
+            lineHeight: px(44),
+            transform: 'rotate(-12deg)',
+            backgroundColor: 'rgb(244 231 168 / 0.85)',
+          }}
+        >
+          {bulletinsData.suspendedStamp}
+        </p>
+      )}
       <h2 className="font-display" style={box(48, 66, 270)}>
         <span className="block text-page-red" style={{ fontSize: px(66), lineHeight: px(62) }}>
           {selected.code}{' '}
@@ -85,8 +108,10 @@ export function ManualDocument() {
       )}
 
       <nav aria-label="Cláusulas">
-        {rules.map(({ id, code }, index) => {
-          const tab = getPiece(`aba_manual_${code}` as OfficePieceId)
+        {pages.map(({ rule: { id, code }, status: pageStatus }, index) => {
+          // A clause made by a bulletin borrows the shape of the last tab, in red.
+          const isNew = !hasTab(code)
+          const tab = getPiece((isNew ? 'aba_manual_5-A' : `aba_manual_${code}`) as OfficePieceId)
           const isSelected = id === selected.id
           return (
             <button
@@ -109,7 +134,12 @@ export function ManualDocument() {
                 alt=""
                 draggable={false}
                 className="pointer-events-none max-w-none"
-                style={{ ...box(0, 0, tab.width, tab.height), left: undefined, right: 0 }}
+                style={{
+                  ...box(0, 0, tab.width, tab.height),
+                  left: undefined,
+                  right: 0,
+                  filter: isNew ? 'hue-rotate(150deg) saturate(1.6)' : pageStatus === 'suspended' ? 'grayscale(1)' : undefined,
+                }}
               />
               <span
                 className="relative text-outline"

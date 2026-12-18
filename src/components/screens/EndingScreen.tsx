@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { moraleConfig } from '../../data'
 import { getDayConfig } from '../../engine/economy'
 import { getPublicMood } from '../../engine/morale'
@@ -6,6 +7,8 @@ import { useGameStore } from '../../store/gameStore'
 import { formatMoney } from '../format'
 import { PrimaryButton } from '../PrimaryButton'
 import { Newspaper } from './Newspaper'
+import { SecondaryButton } from '../SecondaryButton'
+import { CalendarPanel } from './CalendarPanel'
 import { PaperDrop } from './PaperDrop'
 
 function nextDate(isoDate: string): string {
@@ -21,6 +24,7 @@ export function EndingScreen() {
   const previousResults = useGameStore((state) => state.previousResults)
   const mood = useGameStore((state) => getPublicMood(state.publicMorale))
   const startGame = useGameStore((state) => state.startGame)
+  const [isCalendarOpen, setIsCalendarOpen] = useState(false)
 
   const correct = reports.reduce((total, { correctCount }) => total + correctCount, 0)
   const errors = reports.reduce((total, { errorCount }) => total + errorCount, 0)
@@ -64,15 +68,17 @@ export function EndingScreen() {
             <p className="mt-3 text-right text-xl leading-none">Sr. Vance</p>
           </article>
         </PaperDrop>
-        <div className="flex items-center justify-between">
-          <p className="text-2xl leading-tight text-paper">
-            Fim da demonstração.
-            <br />
-            Continua no dia {day + 1}.
+        <div className="flex flex-col items-end gap-4">
+          <p className="self-start text-2xl leading-tight text-paper">
+            Fim da demonstração. Continua no dia {day + 1}.
           </p>
-          <PrimaryButton onClick={() => startGame()}>RECOMEÇAR</PrimaryButton>
+          <div className="flex gap-4">
+            <SecondaryButton onClick={() => setIsCalendarOpen(true)}>CALENDÁRIO</SecondaryButton>
+            <PrimaryButton onClick={() => startGame()}>RECOMEÇAR</PrimaryButton>
+          </div>
         </div>
       </div>
+      {isCalendarOpen && <CalendarPanel onClose={() => setIsCalendarOpen(false)} />}
     </main>
   )
 }

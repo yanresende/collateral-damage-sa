@@ -21,18 +21,20 @@ describe('saved game', () => {
   it('resumes at the same client, with the decisions already made', () => {
     game().startGame(42)
     game().startShift()
+    game().callNextClient()
+    game().tick()
     game().decide({ verdict: 'approved' })
     game().callNextClient()
     game().decide({ verdict: 'approved' })
-    const { phase, cases, caseIndex, results, balance } = game()
+    const { phase, cases, caseIndex, results, balance, clock, line } = game()
 
     game().quitToTitle()
     expect(game().phase).toBe('title')
-    useGameStore.setState({ cases: [], caseIndex: 0, results: [], balance: 0 })
+    useGameStore.setState({ cases: [], line: [], caseIndex: 0, results: [], balance: 0, clock: 0 })
 
     game().continueGame()
-    expect(game()).toMatchObject({ phase, cases, caseIndex, results, balance })
-    expect(game().caseIndex).toBe(1)
+    expect(game()).toMatchObject({ phase, cases, caseIndex, results, balance, clock, line })
+    expect(game()).toMatchObject({ caseIndex: 1, clock: 1 })
   })
 
   it('forgets a game that ended', () => {
@@ -42,15 +44,6 @@ describe('saved game', () => {
     game().closeDay()
     expect(game().phase).toBe('game_over')
     expect(loadSavedGame()).toBeNull()
-  })
-
-  it('resumes a game saved before the shop existed', () => {
-    game().startGame(42)
-    const saved = JSON.parse(storage.get(KEY) ?? '')
-    delete saved.game.ownedItems
-    delete saved.game.coffeeCaseId
-    storage.set(KEY, JSON.stringify(saved))
-    expect(loadSavedGame()).toMatchObject({ day: 1, ownedItems: [], coffeeCaseId: null })
   })
 
   it('ignores damaged saves and saves of another version', () => {

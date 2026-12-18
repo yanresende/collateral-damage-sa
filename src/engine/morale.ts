@@ -35,29 +35,24 @@ export function getPublicMood(morale: number): PublicMood {
  * The drawn clients arrive already talking about the inspector. Honest people and swindlers
  * share the same lines, so these are never a clue. Fixed cases keep their own script.
  */
-export function applyMoodToQueue(
-  cases: ClaimCase[],
-  drawnIds: string[],
+export function applyMood(
+  claimCase: ClaimCase,
+  turn: number,
   mood: PublicMood,
   seed: number,
-): ClaimCase[] {
-  if (mood === 'neutral') return cases
+): ClaimCase {
+  if (mood === 'neutral') return claimCase
   const rng = createRng(seed)
   const greetings = shuffle(rng, moraleConfig.moods[mood].greetings)
-  const remarks = shuffle(rng, moraleConfig.moods[mood].remarks)
-
-  return cases.map((claimCase) => {
-    const turn = drawnIds.indexOf(claimCase.id)
-    if (turn < 0) return claimCase
-    const { dialogue } = claimCase
-    const remark = remarks[turn]
-    return {
-      ...claimCase,
-      dialogue: {
-        ...dialogue,
-        greeting: greetings[turn % greetings.length],
-        statements: remark ? [remark, ...dialogue.statements] : dialogue.statements,
-      },
-    }
-  })
+  // One client each: past the last remark, nobody else has one.
+  const remark = shuffle(rng, moraleConfig.moods[mood].remarks)[turn]
+  const { dialogue } = claimCase
+  return {
+    ...claimCase,
+    dialogue: {
+      ...dialogue,
+      greeting: greetings[turn % greetings.length],
+      statements: remark ? [remark, ...dialogue.statements] : dialogue.statements,
+    },
+  }
 }

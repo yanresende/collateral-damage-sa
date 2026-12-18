@@ -1,4 +1,7 @@
 import type {
+  BulletinsData,
+  PressData,
+  CalendarText,
   Briefings,
   CaseTemplates,
   ClaimCase,
@@ -7,9 +10,13 @@ import type {
   EconomyConfig,
   MoraleConfig,
   Rule,
+  ShiftConfig,
   ShopItem,
   Super,
 } from '../types/game'
+import calendarJson from './calendar.json'
+import bulletinsJson from './bulletins.json'
+import pressJson from './press.json'
 import briefingsJson from './briefings.json'
 import caseTemplatesJson from './caseTemplates.json'
 import daysJson from './days.json'
@@ -19,9 +26,13 @@ import fixedCasesJson from './fixedCases.json'
 import heroesJson from './heroes.json'
 import moraleJson from './morale.json'
 import rulesJson from './rules.json'
+import shiftJson from './shift.json'
 import shopJson from './shop.json'
 
 // JSON imports widen literals to `string`, hence the assertions (see D-003).
+export const bulletinsData = bulletinsJson as BulletinsData
+export const pressData: PressData = pressJson
+export const calendarText = calendarJson as CalendarText
 export const supers = heroesJson as Super[]
 export const rules = rulesJson as Rule[]
 export const fixedCases = fixedCasesJson as ClaimCase[]
@@ -30,5 +41,6 @@ export const briefings = briefingsJson as Briefings
 export const districts = districtsJson as District[]
 export const moraleConfig = moraleJson as MoraleConfig
 export const economy = economyJson as EconomyConfig
+export const shiftConfig = shiftJson as ShiftConfig
 export const shopItems = shopJson as ShopItem[]
 export const caseTemplates = caseTemplatesJson as CaseTemplates

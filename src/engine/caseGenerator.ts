@@ -1,8 +1,11 @@
-import { caseTemplates, days, fixedCases } from '../data'
+import { bulletinsData, caseTemplates, fixedCases, supers } from '../data'
 import type {
+  Bulletin,
+  CaseResult,
   ClaimCase,
   Claimant,
   ClaimSubject,
+  ClientHistory,
   DayConfig,
   GameDay,
   Incident,
@@ -16,15 +19,19 @@ import type {
   StoryVerdicts,
   Super,
   Verdict,
+  Visit,
 } from '../types/game'
 import { getDayConfig } from './economy'
-import { applyMoodToQueue } from './morale'
-import { createRng, pick, randomInt, shuffle, type Rng } from './rng'
-import { findViolatedRules, getActiveRules, getExpectedVerdict } from './rules'
+import { applyMood } from './morale'
+import { createRng, deal, pick, randomInt, shuffle, type Rng } from './rng'
+import { findViolatedRules, getActiveRules, getExpectedVerdict, reviewCase } from './rules'
+import { formatClock, getMinutesAfterOpening } from './shift'
 import { getKnownSupers, isMet } from './story'
+import { isArrest } from './street'
 
 const AMOUNT_STEP = 50
 const MAX_OVER_LIMIT_STEPS = 160
+const FRAUD_KINDS: ProceduralKind[] = ['forged_evidence', 'wrong_super', 'map_mismatch']
 
 type Condition<T extends RuleCondition['type']> = Extract<RuleCondition, { type: T }>
 
@@ -225,10 +232,7 @@ export function generateProceduralCase(
     mapRecord,
     dialogue: {
       greeting: pick(rng, dialogue.greetings),
-      statements: shuffle(
-        rng,
-        isLegitimate ? dialogue.honestStatements : dialogue.dishonestStatements,
-      ).slice(0, 2),
+      statements: shuffle(rng, dialogue.statements).slice(0, 2),
       reactions: generateReactions(
         rng,
         stamps,
@@ -243,63 +247,177 @@ export function generateProceduralCase(
   }
 }
 
+/** What the game remembers from the previous days. */
 export interface RunHistory {
+  /** Drawn clients of the days before, so that lines go round the whole run. */
+  served?: number
   mood?: PublicMood
   verdicts?: StoryVerdicts
+  clients?: ClientHistory
+}
+
+/** Drawn clients visible in line, already decided so that the map can show their incidents. */
+export const LINE_LENGTH = 4
+
+/** The first line of the day always has a swindler in it, for the fixed client who knows one. */
+function dealSlot({ day, proceduralSlots }: DayConfig, seed: number, turn: number) {
+  if (turn >= proceduralSlots.length) return deal(proceduralSlots, seed + day, turn)
+  const slots = shuffle(createRng(seed + day), proceduralSlots)
+  const isFraud = (kinds: ProceduralKind[]) => kinds.every((kind) => FRAUD_KINDS.includes(kind))
+  const swindler = slots.findIndex(isFraud)
+  if (swindler >= LINE_LENGTH) slots.unshift(...slots.splice(swindler, 1))
+  return slots[turn]
+}
+
+/** New faces first. Who came on another day returns once there are no more of them. */
+function pickClaimant(seed: number, turn: number, clients: ClientHistory): Claimant {
+  const everyone = shuffle(createRng(seed), caseTemplates.claimants)
+  const isKnown = ({ portraitId }: Claimant) => portraitId in clients
+  const order = [...everyone.filter((c) => !isKnown(c)), ...everyone.filter(isKnown)]
+  return order[turn % order.length]
+}
+
+/**
+ * The drawn client who takes this place in the day's line, counting from zero. With an aired
+ * bulletin, the client is one it affects, at `clock`.
+ */
+export function drawClient(
+  day: GameDay,
+  seed: number,
+  turn: number,
+  { served = 0, mood = 'neutral', verdicts = {}, clients = {} }: RunHistory = {},
+  aired: { bulletin: Bulletin; clock: number } | null = null,
+): ClaimCase {
+  const config = getDayConfig(day)
+  const daySeed = seed + day
+  const rng = createRng(daySeed * 1009 + turn)
+  const claimant = pickClaimant(seed, turn, clients)
+  const affected = aired?.bulletin.affected
+  const minAmount = affected?.minAmount ?? 0
+  const subjects = caseTemplates.subjects.filter(({ maxAmount }) => maxAmount > minAmount)
+  const known = getKnownSupers(day, verdicts)
+  const subject = deal(subjects, daySeed, turn)
+  let claimCase = generateProceduralCase(rng, {
+    id: `day${day}-drawn-${turn + 1}`,
+    kind: affected?.kind ?? pick(rng, dealSlot(config, seed, turn)),
+    claimant,
+    subject,
+    config,
+    supers: affected ? known.filter(({ id }) => id === affected.superId) : known,
+  })
+  if (aired) claimCase = reviewCase(fitBulletin(rng, claimCase, aired.bulletin, aired.clock), aired.bulletin)
+
+  claimCase = dealLines(claimCase, subject, seed, served + turn)
+  const { greetings, returningGreetings, releasedGreetings } = caseTemplates.dialogue
+  const past = clients[claimant.portraitId]
+  const greet = (lines: string[]) => ({
+    ...claimCase,
+    dialogue: { ...claimCase.dialogue, greeting: deal(lines, seed, served + turn) },
+  })
+  if (past === 'arrested') return greet(releasedGreetings)
+  // Every other one, so that the city's mood is still heard when most clients are known.
+  if (past && turn % 2 === 0) return greet(returningGreetings)
+  return applyMood(greet(greetings), turn, mood, daySeed)
+}
+
+const VERDICTS: Verdict[] = ['approved', 'denied', 'fraud']
+
+/**
+ * The account and the lines of the client in this place of the run. Each list is gone through
+ * in random order, so a line comes back only after the others were said.
+ */
+function dealLines(
+  claimCase: ClaimCase,
+  subject: ClaimSubject,
+  seed: number,
+  order: number,
+): ClaimCase {
+  const { form, dialogue, truth } = claimCase
+  const { superTemplates, dialogue: lines } = caseTemplates
+  const superIndex = Object.keys(superTemplates).indexOf(form.claimedSuperId)
+  // The accounts bring their own article: "O Cobrador" goes in as "Cobrador".
+  const superName = (supers.find(({ id }) => id === form.claimedSuperId)?.name ?? '').replace(/^O /, '')
+  const accounts = [
+    ...superTemplates[form.claimedSuperId].descriptions,
+    ...(subject.accounts ?? []).map((account) => account.replace('{super}', superName)),
+  ]
+  const description = deal(accounts, seed + 31 * superIndex, order).replace('{subject}', subject.phrase)
+  const reactionPool = truth.isLegitimate ? lines.honestReactions : lines.dishonestReactions
+  const reactions = Object.fromEntries(
+    Object.keys(dialogue.reactions).map((verdict) => [
+      verdict,
+      deal(reactionPool[verdict as Verdict], seed + 101 * VERDICTS.indexOf(verdict as Verdict), order),
+    ]),
+  )
+  return {
+    ...claimCase,
+    form: { ...form, description },
+    dialogue: {
+      ...dialogue,
+      statements: [0, 1].map((line) => deal(lines.statements, seed + 7, 2 * order + line)),
+      reactions,
+    },
+  }
+}
+
+/** The fixed cases of the day that fit the story so far. */
+export function getVisits(day: GameDay, verdicts: StoryVerdicts = {}): Visit[] {
+  const { visitTimes } = getDayConfig(day)
+  return fixedCases
+    .filter((fixed) => fixed.day === day && isMet(fixed.requires, verdicts))
+    .map((claimCase, index) => ({ at: getMinutesAfterOpening(visitTimes[index]), claimCase }))
+}
+
+/** The history after a day, for the drawn clients who were served in it. */
+export function rememberClients(
+  clients: ClientHistory,
+  cases: ClaimCase[],
+  results: CaseResult[],
+): ClientHistory {
+  const portraits = new Set(caseTemplates.claimants.map(({ portraitId }) => portraitId))
+  const served = results.flatMap((result) => {
+    const portraitId = cases.find(({ id }) => id === result.caseId)?.claimant.portraitId
+    if (!portraitId || !portraits.has(portraitId)) return []
+    return [[portraitId, isArrest(result) ? 'arrested' : 'served'] as const]
+  })
+  return { ...clients, ...Object.fromEntries(served) }
+}
+
+/** Makes the client one the bulletin affects: a higher amount, or the attack just aired. */
+function fitBulletin(rng: Rng, claimCase: ClaimCase, bulletin: Bulletin, clock: number): ClaimCase {
+  const { effect, affected } = bulletin
+  const subject = caseTemplates.subjects.find(({ id }) => id === claimCase.polaroid?.subjectId)
+  let { form, mapRecord } = claimCase
+  if (affected.minAmount) {
+    const max = Math.min(subject?.maxAmount ?? Infinity, getActiveRules(claimCase.day)
+      .flatMap(({ condition }) => (condition.type === 'max_amount' ? [condition.limit] : []))[0])
+    form = { ...form, claimedAmount: randomAmount(rng, affected.minAmount, max) }
+  }
+  if (effect.type === 'add_incident') {
+    const incident = {
+      date: getDayConfig(claimCase.day).date,
+      time: formatClock(clock),
+      district: effect.district,
+      address: effect.address,
+    }
+    form = { ...form, incident }
+    mapRecord = { incident, superId: effect.superId, note: bulletinsData.mapNote }
+  }
+  return { ...claimCase, form, mapRecord }
 }
 
 /** Lets a fixed client tip the player off about a swindler still in line. */
-function nameSwindler(claimCase: ClaimCase, behind: ClaimCase[]): ClaimCase {
-  if (!claimCase.dialogue.statements.some((line) => line.includes('{swindler}'))) return claimCase
-  const swindler = behind.find(
-    ({ requires, expectedVerdict }) => !requires && expectedVerdict === 'fraud',
-  )
+export function nameSwindler(claimCase: ClaimCase, line: ClaimCase[]): ClaimCase {
+  const swindler = line.find(({ expectedVerdict }) => expectedVerdict === 'fraud')
   if (!swindler) return claimCase
   const { dialogue } = claimCase
   return {
     ...claimCase,
     dialogue: {
       ...dialogue,
-      statements: dialogue.statements.map((line) =>
-        line.replace('{swindler}', swindler.claimant.name),
+      statements: dialogue.statements.map((text) =>
+        text.replace('{swindler}', swindler.claimant.name),
       ),
     },
   }
-}
-
-/** Builds the day's queue: procedural clients in random order plus the fixed cases. */
-export function generateDayCases(
-  day: GameDay,
-  seed: number,
-  { mood = 'neutral', verdicts = {} }: RunHistory = {},
-): ClaimCase[] {
-  const config = getDayConfig(day)
-
-  // Shuffled by run seed alone, so no claimant shows up twice in the same run.
-  const claimantOffset = days
-    .filter((other) => other.day < day)
-    .reduce((total, { proceduralSlots }) => total + proceduralSlots.length, 0)
-  const claimants = shuffle(createRng(seed), caseTemplates.claimants).slice(claimantOffset)
-
-  const supers = getKnownSupers(day, verdicts)
-  const rng = createRng(seed + day)
-  const subjects = shuffle(rng, caseTemplates.subjects)
-  const queue = shuffle(rng, config.proceduralSlots).map((kinds, index) =>
-    generateProceduralCase(rng, {
-      id: `day${day}-procedural-${index + 1}`,
-      kind: pick(rng, kinds),
-      claimant: claimants[index],
-      subject: subjects[index],
-      config,
-      supers,
-    }),
-  )
-
-  const drawnIds = queue.map(({ id }) => id)
-  const visits = fixedCases.filter((fixed) => fixed.day === day && isMet(fixed.requires, verdicts))
-  visits.forEach((fixed, index) => queue.splice(config.fixedCasePositions[index], 0, fixed))
-  const named = queue.map((claimCase, index) =>
-    drawnIds.includes(claimCase.id) ? claimCase : nameSwindler(claimCase, queue.slice(index + 1)),
-  )
-  return applyMoodToQueue(named, drawnIds, mood, seed + day)
 }

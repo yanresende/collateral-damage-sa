@@ -1,5 +1,4 @@
 import { expect, type Locator, type Page } from '@playwright/test'
-import days from '../src/data/days.json' with { type: 'json' }
 import caseTemplates from '../src/data/caseTemplates.json' with { type: 'json' }
 import fixedCases from '../src/data/fixedCases.json' with { type: 'json' }
 import heroes from '../src/data/heroes.json' with { type: 'json' }
@@ -11,11 +10,43 @@ export interface Ruling {
   clause?: string
 }
 
+declare global {
+  interface Window {
+    /** Only on pages opened by `startGame`. */
+    passSeconds: (seconds: number) => void
+  }
+}
+
+/** The clock of the shift ticks once a second. Here, it only does when the test says so. */
+async function holdClock(page: Page) {
+  await page.addInitScript(() => {
+    const ticks = new Map<number, () => void>()
+    const { setInterval, clearInterval } = window
+    window.setInterval = ((handler: () => void, delay?: number) => {
+      const id = setInterval(delay === 1000 ? () => {} : handler, delay)
+      if (delay === 1000) ticks.set(id, handler)
+      return id
+    }) as typeof window.setInterval
+    window.clearInterval = (id) => {
+      ticks.delete(Number(id))
+      clearInterval(id)
+    }
+    window.passSeconds = (seconds) => {
+      for (let i = 0; i < seconds; i++) for (const tick of [...ticks.values()]) tick()
+    }
+  })
+}
+
+/** Real seconds on the clock of the shift, without waiting for them. */
+export const passSeconds = (page: Page, seconds: number) =>
+  page.evaluate((count) => window.passSeconds(count), seconds)
+
 /** Fixes the run seed, which the title screen draws with Math.random. */
 export async function startGame(page: Page, random: number) {
   await page.addInitScript((value) => {
     Math.random = () => value
   }, random)
+  await holdClock(page)
   await page.goto('/')
   await page.getByRole('button', { name: 'COMEÇAR' }).click()
 }
@@ -105,8 +136,34 @@ async function isOnMap(page: Page, form: Awaited<ReturnType<typeof readForm>>) {
   return isRecorded
 }
 
+/** What the TV bulletin of the day changed, read from the boss's note. */
+export interface BulletinChange {
+  suspendedSuper?: string
+  isLaserCovered?: boolean
+  limit?: number
+}
+
+/** Reads the note of a bulletin that just aired, and puts it away. Null if none. */
+export async function readBulletin(page: Page): Promise<BulletinChange | null> {
+  const note = page.getByRole('article', { name: 'PLANTÃO NA TV' })
+  if (!(await note.isVisible())) return null
+  const text = await note.innerText()
+  await note.getByRole('button', { name: 'Guardar o bilhete' }).click()
+  const suspended = text.match(/pedido contra o (.+?) é NEGADO pela cláusula P-1/)
+  const limit = text.match(/a 1-B cobre só até \$([\d.]+)/)
+  return {
+    suspendedSuper: suspended?.[1],
+    isLaserCovered: text.includes('a 4-B não vale'),
+    limit: limit ? Number(limit[1].replace('.', '')) : undefined,
+  }
+}
+
 /** Rules on the current client using only the papers on the desk, like a player would. */
-export async function inspectClient(page: Page, day: number): Promise<Ruling> {
+export async function inspectClient(
+  page: Page,
+  day: number,
+  bulletin: BulletinChange | null = null,
+): Promise<Ruling> {
   await ensureOpen(page, 'Formulário do cliente')
   const form = await readForm(page)
 
@@ -117,8 +174,9 @@ export async function inspectClient(page: Page, day: number): Promise<Ruling> {
   }
   if (day >= 3 && !(await isOnMap(page, form))) return { stamp: 'FRAUDE' }
   if (form.signature === '') return { stamp: 'NEGADO', clause: '1-A' }
-  if (form.amount > 20_000) return { stamp: 'NEGADO', clause: '1-B' }
-  if (day >= 3 && form.superName === 'Capitão Cometa' && form.amount < 15_000) {
+  if (form.amount > (bulletin?.limit ?? 20_000)) return { stamp: 'NEGADO', clause: '1-B' }
+  const isLaserExcluded = day >= 3 && !bulletin?.isLaserCovered
+  if (isLaserExcluded && form.superName === 'Capitão Cometa' && form.amount < 15_000) {
     return { stamp: 'NEGADO', clause: '4-B' }
   }
   // The team comes from the content files, like the meaning of the photo details.
@@ -126,6 +184,7 @@ export async function inspectClient(page: Page, day: number): Promise<Ruling> {
     ({ name, affiliation }) => name === form.superName && affiliation === 'syndicate',
   )
   if (day >= 4 && isSyndicate) return { stamp: 'NEGADO', clause: '5-A' }
+  if (form.superName === bulletin?.suspendedSuper) return { stamp: 'NEGADO', clause: 'P-1' }
   return { stamp: 'APROVADO' }
 }
 
@@ -171,6 +230,16 @@ export async function callNext(page: Page) {
   await page.getByRole('button', { name: /^(Próximo|Encerrar)$/ }).click()
 }
 
+/** Opens the booth and calls the first client. */
+export async function openBooth(page: Page) {
+  await page.getByRole('button', { name: 'ABRIR GUICHÊ' }).click()
+  await page.getByRole('button', { name: 'Próximo' }).click()
+}
+
+/** At one client every 80 seconds, the shift of 8 minutes has 6. */
+const SECONDS_PER_CLIENT = 80
+export const CLIENTS_PER_DAY = 6
+
 interface DayOptions {
   day: number
   /** Replaces the inspector's ruling for some clients. */
@@ -179,19 +248,23 @@ interface DayOptions {
 
 /** Plays from the newspaper to the closing screen. Returns how many technical errors were made. */
 export async function playDay(page: Page, { day, override }: DayOptions): Promise<number> {
-  await page.getByRole('button', { name: 'ABRIR GUICHÊ' }).click()
+  await openBooth(page)
 
   let errors = 0
-  const { fixedCasePositions, proceduralSlots } = days[day - 1]
-  const clientCount = fixedCasePositions.length + proceduralSlots.length
-  for (let client = 1; client <= clientCount; client++) {
+  // A bulletin counts from the client after the one at the booth when it aired.
+  let bulletin: BulletinChange | null = null
+  let aired: BulletinChange | null = null
+  for (let client = 1; client <= CLIENTS_PER_DAY; client++) {
+    bulletin = aired
     const claimant = await page.getByRole('region', { name: 'Diálogo' }).getByRole('heading').innerText()
     await ensureOpen(page, 'Formulário do cliente')
     await expect(getForm(page)).toContainText(claimant)
 
-    const ruling = await inspectClient(page, day)
+    const ruling = await inspectClient(page, day, bulletin)
     await stampForm(page, override?.(claimant, ruling) ?? ruling)
     if (await page.getByRole('alert').isVisible()) errors++
+    await passSeconds(page, SECONDS_PER_CLIENT)
+    aired = (await readBulletin(page)) ?? aired
     await callNext(page)
   }
 

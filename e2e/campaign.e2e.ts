@@ -3,6 +3,7 @@ import {
   callNext,
   closeDay,
   inspectClient,
+  openBooth,
   openStamps,
   playDay,
   stampForm,
@@ -29,7 +30,6 @@ async function expectPhotoInFrame(page: Page) {
 
 for (const random of [0.1, 0.42, 0.87]) {
   test(`plays the 5 days by the manual without errors (random ${random})`, async ({ page }) => {
-    test.setTimeout(120_000)
     const pageErrors: Error[] = []
     page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -47,7 +47,7 @@ for (const random of [0.1, 0.42, 0.87]) {
       }
     }
 
-    await expect(page.getByText('26 de 26')).toBeVisible()
+    await expect(page.getByText('30 de 30')).toBeVisible()
     await expect(page.getByText('5 de 5')).toBeVisible()
     // The manual alone never wins the city, nor loses it.
     await expect(page.getByText('Dividida')).toBeVisible()
@@ -57,7 +57,6 @@ for (const random of [0.1, 0.42, 0.87]) {
 }
 
 test('sparing Frankie costs one error, and he comes back with a tip', async ({ page }) => {
-  test.setTimeout(120_000)
   await startGame(page, 0.42)
   // And pay the boss, who is far above the limit.
   const spare = (claimant: string, ruling: Ruling): Ruling =>
@@ -77,7 +76,7 @@ test('sparing Frankie costs one error, and he comes back with a tip', async ({ p
   }
 
   expect(errors).toEqual([0, 0, 1, 0, 1])
-  await expect(page.getByText('24 de 26')).toBeVisible()
+  await expect(page.getByText('28 de 30')).toBeVisible()
   await expect(page.getByText('DIRETOR RECEBE $38.000')).toBeVisible()
   await expect(page.getByText('dormiu de casaco')).toBeVisible()
 })
@@ -87,7 +86,7 @@ test('a day of wrong rulings ends in eviction, and the game can restart', async 
   const alwaysWrong = (_claimant: string, ruling: Ruling): Ruling =>
     ruling.stamp === 'APROVADO' ? { stamp: 'NEGADO', clause: '1-A' } : { stamp: 'APROVADO' }
 
-  expect(await playDay(page, { day: 1, override: alwaysWrong })).toBe(4)
+  expect(await playDay(page, { day: 1, override: alwaysWrong })).toBe(6)
   await expect(page.getByText('você será despejado')).toBeVisible()
   await closeDay(page)
   await expect(page.getByRole('heading', { name: 'ORDEM DE DESPEJO' })).toBeVisible()
@@ -98,7 +97,7 @@ test('a day of wrong rulings ends in eviction, and the game can restart', async 
 
 test('the stage keeps 16:9 without scrolling in any window', async ({ page }) => {
   await startGame(page, 0.42)
-  await page.getByRole('button', { name: 'ABRIR GUICHÊ' }).click()
+  await openBooth(page)
 
   for (const viewport of [
     { width: 1920, height: 1080 },
@@ -124,7 +123,7 @@ test('the stage keeps 16:9 without scrolling in any window', async ({ page }) =>
 
 test('the desk stays still while papers and stamps are used', async ({ page }) => {
   await startGame(page, 0.42)
-  await page.getByRole('button', { name: 'ABRIR GUICHÊ' }).click()
+  await openBooth(page)
   await openStamps(page)
   const dock = page.getByRole('group', { name: 'Carimbos' })
   const before = await dock.getByRole('button').first().boundingBox()

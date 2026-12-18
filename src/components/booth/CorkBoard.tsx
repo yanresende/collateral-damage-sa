@@ -1,26 +1,30 @@
+import { shiftConfig } from '../../data'
 import { getDayConfig } from '../../engine/economy'
 import { getActiveRules } from '../../engine/rules'
-import { useGameStore } from '../../store/gameStore'
+import { selectCaseBulletin, useGameStore } from '../../store/gameStore'
 import { formatDate } from '../format'
 import { box, getSpriteUrl, pieceBox, px } from '../office'
 import { OfficeSprite, OfficeText } from '../OfficeSprite'
 import { VERDICT_STYLES } from '../verdicts'
 
 /** The same colors as the tabs of the manual. */
-const NOTE_COLORS = ['#f1ead2', '#f0c24e', '#ee9257', '#7cc596', '#86b4e4', '#c3a0ea']
-const NOTE_STEP = 50
+const NOTE_COLORS = ['#f1ead2', '#f0c24e', '#ee9257', '#7cc596', '#86b4e4', '#c3a0ea', '#f2b8ae']
+/** Seven notes are the most the board holds; then they touch. */
+const getNoteStep = (count: number) => (count > 6 ? 45 : 50)
 
 /** One reminder for each clause in force. */
 function ClauseNotes() {
   const day = useGameStore((state) => state.day)
+  const bulletin = useGameStore(selectCaseBulletin)
+  const rules = getActiveRules(day, bulletin)
   return (
     <ul aria-label="Lembretes das cláusulas">
-      {getActiveRules(day).map(({ id, code, summary, verdictOnViolation }, index) => (
+      {rules.map(({ id, code, summary, verdictOnViolation }, index) => (
         <li
           key={id}
           className="whitespace-nowrap text-[#2a2018]"
           style={{
-            ...box(1507, 105 + index * NOTE_STEP, 224, 45),
+            ...box(1507, 105 + index * getNoteStep(rules.length), 224, 45),
             backgroundColor: NOTE_COLORS[index],
             boxShadow: `${px(3)} ${px(3)} 0 #00000059`,
             padding: `${px(2)} ${px(8)}`,
@@ -44,7 +48,6 @@ function ClauseNotes() {
 
 export function CorkBoard() {
   const day = useGameStore((state) => state.day)
-  const clientCount = useGameStore((state) => state.cases.length)
   const isTidy = useGameStore((state) => state.ownedItems.includes('cork-notes'))
   const { date, quota } = getDayConfig(day)
 
@@ -75,7 +78,7 @@ export function CorkBoard() {
       {isTidy ? (
         <div className="absolute z-20">
           <OfficeText x={1335} y={314} width={130} size={26} leading={28} color="#3a3010">
-            {clientCount} clientes.
+            Até {shiftConfig.closesAt}.
             <br />
             Cota: {quota}.
           </OfficeText>
@@ -87,7 +90,7 @@ export function CorkBoard() {
       ) : (
         <div className="absolute z-20">
           <OfficeText x={1524} y={160} width={180} size={28} leading={34} color="#3a3010">
-            {clientCount} clientes na fila.
+            Fecha às {shiftConfig.closesAt}.
             <br />
             Cota: {quota} acertos.
           </OfficeText>

@@ -1,7 +1,7 @@
-import { rules } from '../../data'
+import { rules, shiftConfig } from '../../data'
 import { getDayConfig } from '../../engine/economy'
 import { getPublicMood } from '../../engine/morale'
-import { getDayBriefing, getDayEdition } from '../../engine/newspaper'
+import { getDayBriefing, getDayEdition, getSmallPrint } from '../../engine/newspaper'
 import { useGameStore } from '../../store/gameStore'
 import { PrimaryButton } from '../PrimaryButton'
 import { Newspaper } from './Newspaper'
@@ -9,19 +9,24 @@ import { PaperDrop } from './PaperDrop'
 
 export function BriefingScreen() {
   const day = useGameStore((state) => state.day)
-  const clientCount = useGameStore((state) => state.cases.length)
   const previousResults = useGameStore((state) => state.previousResults)
   const mood = useGameStore((state) => getPublicMood(state.publicMorale))
   const verdicts = useGameStore((state) => state.storyVerdicts)
   const startShift = useGameStore((state) => state.startShift)
+  const seed = useGameStore((state) => state.seed)
 
   const { date, quota } = getDayConfig(day)
+  const stories = getDayEdition(day, previousResults, mood, verdicts)
   const newRules = rules.filter(({ activeFromDay }) => activeFromDay === day)
 
   return (
     <main className="flex h-full items-center justify-center gap-8 bg-wood wood-grain">
       <PaperDrop>
-        <Newspaper date={date} stories={getDayEdition(day, previousResults, mood, verdicts)} />
+        <Newspaper
+          date={date}
+          stories={stories}
+          smallPrint={getSmallPrint(day, seed, stories)}
+        />
       </PaperDrop>
       <div className="flex h-[38rem] w-[28rem] flex-col justify-between">
         <PaperDrop delay={0.2}>
@@ -46,7 +51,7 @@ export function BriefingScreen() {
               ))}
             </ul>
             <p className="mt-4 text-xl leading-tight">
-              Hoje são {clientCount} clientes. A cota é de {quota} acertos.
+              O guichê fecha às {shiftConfig.closesAt}. A cota é de {quota} acertos.
             </p>
             <p className="mt-3 text-right text-xl leading-none">Sr. Vance</p>
           </article>

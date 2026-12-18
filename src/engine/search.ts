@@ -1,4 +1,4 @@
-import type { GameDay, Rule, StoryVerdicts, Super } from '../types/game'
+import type { Bulletin, GameDay, Rule, StoryVerdicts, Super } from '../types/game'
 import { getActiveRules } from './rules'
 import { getKnownSupers } from './story'
 
@@ -33,11 +33,17 @@ const normalize = (text: string) =>
 function isExcludedBy({ condition }: Rule, entry: Super): boolean {
   if (condition.type === 'damage_exclusion') return condition.damageType === entry.damageType
   if (condition.type === 'affiliation_exclusion') return condition.affiliation === entry.affiliation
+  if (condition.type === 'super_exclusion') return condition.superId === entry.id
   return false
 }
 
 /** Looks every word up in today's manual and catalog. A super brings along the clause that excludes it. */
-export function search(query: string, day: GameDay, verdicts: StoryVerdicts = {}): SearchResult[] {
+export function search(
+  query: string,
+  day: GameDay,
+  verdicts: StoryVerdicts = {},
+  bulletin: Bulletin | null = null,
+): SearchResult[] {
   const words = normalize(query).split(/\s+/).filter(Boolean)
   if (words.join('').length < MIN_QUERY_LENGTH) return []
   const matches = (...texts: string[]) => {
@@ -56,7 +62,7 @@ export function search(query: string, day: GameDay, verdicts: StoryVerdicts = {}
       ...entry.visualSignatures.map(({ description }) => description),
     ),
   )
-  const rules = getActiveRules(day)
+  const rules = getActiveRules(day, bulletin)
   const direct = rules.filter((rule) => matches(rule.code, rule.title, rule.text, rule.howToCheck))
   const related = rules.filter(
     (rule) => !direct.includes(rule) && entries.some((entry) => isExcludedBy(rule, entry)),

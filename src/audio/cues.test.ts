@@ -28,20 +28,23 @@ describe('getCues', () => {
 
   it('plays a sound at each change of screen', () => {
     expect(cuesOf(() => game().startGame(7))).toEqual([])
-    expect(cuesOf(() => game().startShift())).toEqual(['intercom'])
+    expect(cuesOf(() => game().startShift())).toEqual([])
+    expect(cuesOf(() => game().callNextClient())).toEqual(['intercom'])
+    for (let second = 0; second < 480; second++) expect(cuesOf(() => game().tick())).toEqual([])
     while (game().phase === 'shift') {
       expect(cuesOf(() => decide(currentCase().expectedVerdict))[0]).toBe('stamp')
       const cues = cuesOf(() => game().callNextClient())
       expect(cues).toEqual([game().phase === 'shift' ? 'intercom' : 'cash'])
     }
+    useGameStore.setState({ balance: 200 })
     expect(cuesOf(() => game().closeDay())).toEqual(['paper'])
-    useGameStore.setState({ balance: 60 })
     expect(cuesOf(() => game().buyItem('cork-notes'))).toEqual(['cash'])
     expect(cuesOf(() => game().leaveShop())).toEqual(['newspaper'])
   })
 
   it('follows a wrong stamp with the error slip', () => {
     game().startShift()
+    game().callNextClient()
     const wrong = currentCase().expectedVerdict === 'approved' ? 'denied' : 'approved'
     expect(
       cuesOf(() =>
@@ -53,18 +56,14 @@ describe('getCues', () => {
   })
 
   it('calls security when a fraud is caught', () => {
-    while (game().day === 1 || currentCase().expectedVerdict !== 'fraud') {
-      game().startShift()
-      if (game().phase === 'closing') {
-        game().closeDay()
-        game().leaveShop()
-      } else if (currentCase().expectedVerdict === 'fraud') break
-      else {
-        decide(currentCase().expectedVerdict)
-        game().callNextClient()
-      }
-    }
+    useGameStore.setState({ phase: 'shop' })
+    game().leaveShop()
     game().startShift()
+    game().callNextClient()
+    while (currentCase().expectedVerdict !== 'fraud') {
+      decide(currentCase().expectedVerdict)
+      game().callNextClient()
+    }
     expect(cuesOf(() => decide('fraud'))).toEqual(['stamp', 'alarm'])
   })
 

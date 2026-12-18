@@ -1,7 +1,13 @@
 import { useRef, useState } from 'react'
 import { playSound } from '../../audio/sounds'
 import { getActiveRules } from '../../engine/rules'
-import { selectCurrentCase, useGameStore } from '../../store/gameStore'
+import { useBulletinSlip } from '../../store/bulletinSlip'
+import {
+  selectAiredBulletin,
+  selectCaseBulletin,
+  selectCurrentCase,
+  useGameStore,
+} from '../../store/gameStore'
 import type { Verdict } from '../../types/game'
 import { box, getPiece, pieceBox, px, type OfficePieceId } from '../office'
 import { PieceArt } from '../OfficeSprite'
@@ -14,12 +20,13 @@ import { ClaimFormDocument } from './ClaimFormDocument'
 import { ClausePicker } from './ClausePicker'
 import { DocumentTray, type ClientPaperId } from './DocumentTray'
 import { DraggableDocument } from './DraggableDocument'
+import { BulletinNote } from './BulletinNote'
 import { ErrorNotice } from './ErrorNotice'
 import { StampDock, type Point } from './StampDock'
 import { StampImprint } from './StampImprint'
 import { ToolShelf, type ToggleToolId } from './ToolShelf'
 
-type DocumentId = ClientPaperId | 'manual' | 'catalog' | 'map' | 'terminal' | 'notice'
+type DocumentId = ClientPaperId | 'manual' | 'catalog' | 'map' | 'terminal' | 'notice' | 'bulletin'
 
 /** Where the current form was stamped. A denial waits here until a clause is cited. */
 interface StampMark {
@@ -40,6 +47,13 @@ export function Desk() {
     (state) => state.results.filter(({ isCorrect }) => !isCorrect).length,
   )
   const day = useGameStore((state) => state.day)
+  const caseBulletin = useGameStore(selectCaseBulletin)
+  const airedBulletin = useGameStore(selectAiredBulletin)
+  const scheduled = useGameStore((state) => state.bulletin)
+  const putAwayFrom = useBulletinSlip((state) => state.putAwayFrom)
+  const putAway = useBulletinSlip((state) => state.putAway)
+  // The note lands on the desk when the bulletin airs, and stays until put away.
+  const isNoteOpen = airedBulletin !== null && putAwayFrom !== scheduled
   const decide = useGameStore((state) => state.decide)
 
   const boundsRef = useRef<HTMLDivElement>(null)
@@ -65,7 +79,7 @@ export function Desk() {
   const mark = lastMark?.caseId === claimCase?.id ? lastMark : null
   const activeStamp = held ?? armed
   const isCitingClause = mark !== null && result === null
-  const activeRules = getActiveRules(day)
+  const activeRules = getActiveRules(day, caseBulletin)
   const citedRuleId = result?.decision.verdict === 'denied' ? result.decision.citedRuleId : null
 
   /** Places a paper where the design puts `piece`. */
@@ -134,7 +148,7 @@ export function Desk() {
       <ToolShelf
         openTools={openTools}
         onToggle={toggleTool}
-        canCallNext={isReturned}
+        canCallNext={claimCase === null || isReturned}
       />
       <DocumentTray
         claimCase={claimCase}
@@ -231,6 +245,18 @@ export function Desk() {
           </DraggableDocument>
         )}
 
+        {airedBulletin && isNoteOpen && (
+          <DraggableDocument
+            key={`bulletin-${airedBulletin.id}`}
+            {...documentProps('bulletin', 'polaroid')}
+            x={1060}
+            y={470}
+            // On top of the papers until grabbed.
+            zIndex={stack.includes('bulletin') ? stack.indexOf('bulletin') + 1 : stack.length + 1}
+          >
+            <BulletinNote bulletin={airedBulletin} onClose={() => scheduled && putAway(scheduled)} />
+          </DraggableDocument>
+        )}
         {claimCase && result && !result.isCorrect && (
           <DraggableDocument
             key={`notice-${claimCase.id}`}
@@ -238,7 +264,7 @@ export function Desk() {
             x={1080}
             y={640}
           >
-            <ErrorNotice claimCase={claimCase} errorCount={errorCount} />
+            <ErrorNotice claimCase={claimCase} errorCount={errorCount} rules={activeRules} />
           </DraggableDocument>
         )}
       </div>
