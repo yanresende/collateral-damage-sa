@@ -1,5 +1,5 @@
 import { bulletinsData, rules, shiftConfig } from '../data'
-import type { Bulletin, GameDay, Rule, ScheduledBulletin } from '../types/game'
+import type { Bulletin, GameDay, MapRecord, Rule, ScheduledBulletin } from '../types/game'
 import { createRng, deal, pick, randomInt } from './rng'
 import { getActiveRules } from './rules'
 import { getMinutesAfterOpening } from './shift'
@@ -21,7 +21,15 @@ export function scheduleBulletin(day: GameDay, seed: number): ScheduledBulletin 
   const rng = createRng(seed * 31 + day)
   const first = getMinutesAfterOpening(from) / TIME_STEP
   const last = getMinutesAfterOpening(to) / TIME_STEP
-  return { id: pick(rng, pool).id, at: randomInt(rng, first, last) * TIME_STEP }
+  const { id, at } = pick(rng, pool)
+  return { id, at: at ? getMinutesAfterOpening(at) : randomInt(rng, first, last) * TIME_STEP }
+}
+
+/** Records the story puts on the map until a bulletin erases them. */
+export function getRecordsBeforeBulletin(scheduled: ScheduledBulletin | null, clock: number): MapRecord[] {
+  if (!scheduled || getAiredBulletin(scheduled, clock)) return []
+  const { effect } = getBulletin(scheduled.id)
+  return effect.type === 'erase_record' ? [effect.record] : []
 }
 
 /** The bulletin that has aired by `clock`. */

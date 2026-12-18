@@ -130,6 +130,76 @@
         "Ontem um vilão passou pelo seu guichê. Não acontece de novo sem papelada.",
         "Vilão agora traz a apólice grampeada no formulário. Confira o bem da foto e a atividade."
       ]
+    },
+    {
+      "day": 8,
+      "stories": [
+        {
+          "headline": "CAPITÃO COMETA LANÇA LINHA DE BONECOS QUE VOAM",
+          "body": "O boneco voa por quatro segundos e cai de cara, como o original. Já esgotou."
+        }
+      ],
+      "memo": [
+        "Hoje vai haver movimento. Mantenha a cabeça baixa e o carimbo em dia.",
+        "Lembrete: brindes de clientes acima de $5 devem ser recusados. Isto vale para canetas, chaveiros e envelopes."
+      ]
+    },
+    {
+      "day": 9,
+      "stories": [
+        {
+          "headline": "EMPRESÁRIO DO COMETA AGRADECE A \"COMPREENSÃO\" DA SEGURADORA",
+          "body": "Duda Faria não disse compreensão de quem. Disse que mandaria flores, mas a florista da Rua das Acácias fechou.",
+          "requires": {
+            "caseId": "day8-bribe",
+            "verdicts": [
+              "approved"
+            ]
+          }
+        },
+        {
+          "headline": "ONDE ESTAVA O CAPITÃO COMETA ONTEM À NOITE?",
+          "body": "Por Vera Lins. Três moradores da Rua do Apito viram um raio vermelho às 23h10 e um táxi em chamas. A assessoria do herói não respondeu às ligações. Esta repórter vai continuar ligando."
+        }
+      ],
+      "memo": [
+        {
+          "text": "O empresário do Capitão Cometa ligou ontem à noite, muito ofendido. Disse que pagou e a florista recebeu mesmo assim. Eu não sabia que ele tinha pago. Agora sei. Vai devolver o dobro, em parcelas, e hoje trabalha sob auditoria: todo erro é multado, inclusive o primeiro.",
+          "requires": [
+            {
+              "caseId": "day8-bribe",
+              "verdicts": [
+                "fraud"
+              ]
+            },
+            {
+              "caseId": "day8-celeste-amaral",
+              "verdicts": [
+                "approved"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Ontem à noite o senhor gastou na loja um dinheiro que não tinha de manhã. De onde ele saiu? Não precisa responder: a empresa já sabe. Vai devolver o dobro, em parcelas, e hoje trabalha sob auditoria: todo erro é multado, inclusive o primeiro.",
+          "requires": [
+            {
+              "caseId": "day8-bribe",
+              "verdicts": [
+                "fraud"
+              ]
+            },
+            {
+              "caseId": "day8-celeste-amaral",
+              "verdicts": [
+                "denied",
+                "fraud"
+              ]
+            }
+          ]
+        },
+        "Hoje o Capitão Cometa vem pessoalmente. Trate como qualquer segurado. Mas sorria."
+      ]
     }
   ],
   "epilogue": {

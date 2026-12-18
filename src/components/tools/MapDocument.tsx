@@ -1,5 +1,7 @@
 import { useState } from 'react'
+import { useShallow } from 'zustand/react/shallow'
 import { districts, supers } from '../../data'
+import { getRecordsBeforeBulletin } from '../../engine/bulletins'
 import { getIncidentLog } from '../../engine/incidents'
 import { getCasesOnMap } from '../../engine/shift'
 import { selectCurrentCase, useGameStore } from '../../store/gameStore'
@@ -35,7 +37,10 @@ export function MapDocument() {
   const [selectedName, setSelectedName] = useState(districts[0].name)
   const { width, height } = getPiece('mapa_ocorrencias')
 
-  const log = getIncidentLog(getCasesOnMap(current, line, visits))
+  const erasable = useGameStore(
+    useShallow((state) => getRecordsBeforeBulletin(state.bulletin, state.clock)),
+  )
+  const log = getIncidentLog(getCasesOnMap(current, line, visits), erasable)
   const inDistrict = (name: string) => log.filter(({ incident }) => incident.district === name)
   const selectedRecords = inDistrict(selectedName)
   const lineCount = selectedRecords.reduce((total, { note }) => total + (note ? 6 : 3), 0)

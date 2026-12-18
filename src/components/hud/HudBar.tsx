@@ -1,3 +1,5 @@
+import { bribe } from '../../data'
+import { isAudited } from '../../engine/bribe'
 import { getDayConfig } from '../../engine/economy'
 import { formatClock, getEfficiency, isLastCall } from '../../engine/shift'
 import { useGameStore } from '../../store/gameStore'
@@ -34,6 +36,7 @@ export function HudBar({ onPause }: { onPause: () => void }) {
   const results = useGameStore((state) => state.results)
   const clock = useGameStore((state) => state.clock)
   const isSlow = useGameStore((state) => Boolean(state.coffeeSeconds))
+  const isUnderAudit = useGameStore((state) => isAudited(state.day, state.storyVerdicts))
 
   const correctCount = results.filter(({ isCorrect }) => isCorrect).length
   const efficiency = getEfficiency(results)
@@ -46,7 +49,12 @@ export function HudBar({ onPause }: { onPause: () => void }) {
       color: isLastCall(clock) ? '#ff6a55' : isSlow ? '#8fc7ff' : undefined,
     },
     { label: 'COTA', value: `${correctCount}/${getDayConfig(day).quota}` },
-    { label: 'EFICIÊNCIA', value: efficiency === null ? '--' : `${efficiency}%` },
+    {
+      // Under audit the boss watches the efficiency, and so does the player.
+      label: isUnderAudit ? bribe.auditLabel : 'EFICIÊNCIA',
+      value: efficiency === null ? '--' : `${efficiency}%`,
+      color: isUnderAudit ? '#ff6a55' : undefined,
+    },
     { label: 'SALDO', value: formatMoney(balance) },
   ]
 

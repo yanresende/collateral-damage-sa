@@ -421,7 +421,7 @@ function fitBulletin(rng: Rng, claimCase: ClaimCase, bulletin: Bulletin, clock: 
   const { effect, affected } = bulletin
   const subject = caseTemplates.subjects.find(({ id }) => id === claimCase.polaroid?.subjectId)
   let { form, mapRecord } = claimCase
-  if (affected.minAmount) {
+  if (affected?.minAmount) {
     const max = Math.min(subject?.maxAmount ?? Infinity, getActiveRules(claimCase.day)
       .flatMap(({ condition }) => (condition.type === 'max_amount' ? [condition.limit] : []))[0])
     form = { ...form, claimedAmount: randomAmount(rng, affected.minAmount, max) }

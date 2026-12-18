@@ -1,5 +1,6 @@
 import { create } from 'zustand'
-import { bulletinsData, days, economy, fixedCases, moraleConfig } from '../data'
+import { bribe, bulletinsData, days, economy, fixedCases, moraleConfig } from '../data'
+import { isFoundAtClosing, isFoundAtShop, markFound } from '../engine/bribe'
 import {
   drawClient,
   getVisits,
@@ -109,6 +110,8 @@ export interface GameActions {
   leaveShop: () => void
   /** Once a day, to slow the clock down (see shift.ts). */
   drinkCoffee: () => void
+  /** Keeps or returns the envelope of the bribe, once, on its day. */
+  answerBribe: (isKept: boolean) => void
 }
 
 function createInitialState(seed: number): GameState {
@@ -272,15 +275,17 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
     const state = get()
     if (state.phase !== 'closing') return
 
+    const storyVerdicts = settleBribe(state.day, state.storyVerdicts)
     const report = buildDayReport(
       state.day,
       state.results,
       state.balance,
       skippedExpenseIds,
-      state.storyVerdicts,
+      storyVerdicts,
       state.ownedItems,
     )
     const closed = {
+      storyVerdicts,
       familyChoices: recordChoices(state.familyChoices, state.day, skippedExpenseIds),
       publicMorale: forgetOvernight(state.publicMorale),
       balance: report.balanceAfter,
@@ -293,10 +298,14 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
   },
 
   buyItem: (id) => {
-    const { phase, balance, ownedItems } = get()
+    const { phase, balance, ownedItems, day, storyVerdicts } = get()
     const item = getShopItem(id)
     if (phase !== 'shop' || !canBuy(item, balance, ownedItems)) return
-    set({ balance: balance - item.price, ownedItems: [...ownedItems, id] })
+    set({
+      balance: balance - item.price,
+      ownedItems: [...ownedItems, id],
+      ...(isFoundAtShop(day, storyVerdicts, balance, item.price) && { storyVerdicts: markFound(storyVerdicts) }),
+    })
   },
 
   leaveShop: () => {
@@ -311,7 +320,24 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
   drinkCoffee: () => {
     if (selectCanDrinkCoffee(get())) set({ coffeeSeconds: COFFEE_SECONDS })
   },
+
+  answerBribe: (isKept) => {
+    const state = get()
+    if (!selectIsBribePending(state)) return
+    set({ storyVerdicts: { ...state.storyVerdicts, [bribe.caseId]: isKept ? 'approved' : 'denied' } })
+  },
 }))
+
+/** An envelope left unanswered goes back at the end of the day; then the agent may complain. */
+function settleBribe(day: GameDay, verdicts: StoryVerdicts): StoryVerdicts {
+  if (day !== bribe.day) return verdicts
+  const answered = verdicts[bribe.caseId] ? verdicts : { ...verdicts, [bribe.caseId]: 'denied' as const }
+  return isFoundAtClosing(answered) ? markFound(answered) : answered
+}
+
+/** The envelope waits on the desk, during its day, until the player answers it. */
+export const selectIsBribePending = (state: GameState): boolean =>
+  state.phase === 'shift' && state.day === bribe.day && !state.storyVerdicts[bribe.caseId]
 
 useGameStore.subscribe(saveGame)
 useGameStore.subscribe(trackCalendar)

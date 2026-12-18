@@ -1,7 +1,7 @@
 import { rules, shiftConfig } from '../../data'
 import { getDayConfig } from '../../engine/economy'
 import { getPublicMood } from '../../engine/morale'
-import { getDayBriefing, getDayEdition, getSmallPrint } from '../../engine/newspaper'
+import { getDayEdition, getMemo, getSmallPrint } from '../../engine/newspaper'
 import { useGameStore } from '../../store/gameStore'
 import { PrimaryButton } from '../PrimaryButton'
 import { Newspaper } from './Newspaper'
@@ -35,7 +35,7 @@ export function BriefingScreen() {
             <h2 className="mt-2.5 border-b-[0.1875rem] border-ink pb-3 font-pixel text-sm leading-none">
               MEMORANDO: DIA {day}
             </h2>
-            {getDayBriefing(day).memo.map((paragraph) => (
+            {getMemo(day, verdicts).map((paragraph) => (
               <p key={paragraph} className="mt-3 text-xl leading-tight">
                 {paragraph}
               </p>

@@ -19,6 +19,11 @@
       "approved": "Robô do Mecha-Doom pago",
       "denied": "Robô do Mecha-Doom negado",
       "fraud": "Mecha-Doom acusado"
+    },
+    "day8-bribe": {
+      "approved": "Envelope aceito",
+      "denied": "Envelope recusado",
+      "fraud": "Envelope descoberto"
     }
   },
   "untitled": "Partida",

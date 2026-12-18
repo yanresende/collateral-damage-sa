@@ -1,0 +1,22 @@
+{
+  "caseId": "day8-bribe",
+  "day": 8,
+  "targetCaseId": "day8-celeste-amaral",
+  "amount": 120,
+  "auditDay": 9,
+  "incomeLabel": "Envelope pardo",
+  "note": {
+    "title": "ENVELOPE PARDO",
+    "lines": [
+      "Deixado no balcão antes da abertura, por um homem de óculos escuros.",
+      "Dentro, $120 e um cartão:",
+      "\"A senhora Celeste Amaral, da floricultura, vem hoje. O pedido dela não precisa ser aprovado. A cláusula fica a seu critério. Feliz aniversário para a sua filha.\"",
+      "— Duda Faria, empresário do Capitão Cometa"
+    ],
+    "accept": "GUARDAR NO BOLSO",
+    "refuse": "DEVOLVER",
+    "accepted": "O envelope está no seu bolso. Pesa mais que $120.",
+    "refused": "O envelope voltou pelo mesmo balcão. O homem de óculos escuros não pareceu surpreso."
+  },
+  "auditLabel": "AUDITORIA"
+}

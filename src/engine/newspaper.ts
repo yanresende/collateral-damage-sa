@@ -26,6 +26,16 @@ export function getDayBriefing(day: GameDay): DayBriefing {
   return briefing
 }
 
+/** The paragraphs of the boss's memo that fit the story so far. */
+export const getMemo = (day: GameDay, verdicts: StoryVerdicts = {}): string[] =>
+  getDayBriefing(day).memo.flatMap((line) =>
+    typeof line === 'string'
+      ? [line]
+      : line.requires.every((condition) => isMet(condition, verdicts))
+        ? [line.text]
+        : [],
+  )
+
 /** Stories caused by the player's decisions. */
 function getConsequences(results: CaseResult[]): PrintedStory[] {
   return results.flatMap(({ caseId, outcome }) =>

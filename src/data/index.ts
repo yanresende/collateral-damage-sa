@@ -2,6 +2,7 @@ import type {
   BulletinsData,
   PressData,
   CalendarText,
+  BribeData,
   Briefings,
   CaseTemplates,
   ClaimCase,
@@ -18,6 +19,7 @@ import type {
 import calendarJson from './calendar.json'
 import bulletinsJson from './bulletins.json'
 import pressJson from './press.json'
+import bribeJson from './bribe.json'
 import briefingsJson from './briefings.json'
 import caseTemplatesJson from './caseTemplates.json'
 import daysJson from './days.json'
@@ -39,6 +41,7 @@ export const supers = heroesJson as Super[]
 export const rules = rulesJson as Rule[]
 export const fixedCases = fixedCasesJson as ClaimCase[]
 export const days = daysJson as DayConfig[]
+export const bribe = bribeJson as BribeData
 export const briefings = briefingsJson as Briefings
 export const districts = districtsJson as District[]
 export const moraleConfig = moraleJson as MoraleConfig

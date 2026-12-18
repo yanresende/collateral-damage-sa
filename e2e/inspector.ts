@@ -266,11 +266,18 @@ interface DayOptions {
   day: number
   /** Replaces the inspector's ruling for some clients. */
   override?: (claimant: string, ruling: Ruling) => Ruling
+  /** What to do with an envelope on the desk. By default, it goes back. */
+  keepsEnvelope?: boolean
 }
 
 /** Plays from the newspaper to the closing screen. Returns how many technical errors were made. */
-export async function playDay(page: Page, { day, override }: DayOptions): Promise<number> {
+export async function playDay(page: Page, { day, override, keepsEnvelope = false }: DayOptions): Promise<number> {
   await openBooth(page)
+  const envelope = page.getByRole('article', { name: 'ENVELOPE PARDO' })
+  if (await envelope.isVisible()) {
+    await envelope.getByRole('button', { name: keepsEnvelope ? 'GUARDAR NO BOLSO' : 'DEVOLVER' }).click()
+    await envelope.getByRole('button', { name: 'Guardar o envelope' }).click()
+  }
 
   let errors = 0
   // A bulletin counts from the client after the one at the booth when it aired.

@@ -5,6 +5,7 @@ import { useBulletinSlip } from '../../store/bulletinSlip'
 import {
   selectAiredBulletin,
   selectCaseBulletin,
+  selectIsBribePending,
   selectCurrentCase,
   useGameStore,
 } from '../../store/gameStore'
@@ -20,8 +21,10 @@ import { ClaimFormDocument } from './ClaimFormDocument'
 import { ClausePicker } from './ClausePicker'
 import { DocumentTray, type ClientPaperId } from './DocumentTray'
 import { DraggableDocument } from './DraggableDocument'
+import { isAudited } from '../../engine/bribe'
 import { getHomeNotes } from '../../engine/family'
 import { HomeNote } from '../screens/HomeNote'
+import { BribeEnvelope } from './BribeEnvelope'
 import { BulletinNote } from './BulletinNote'
 import { ErrorNotice } from './ErrorNotice'
 import { StampDock, type Point } from './StampDock'
@@ -37,6 +40,7 @@ type DocumentId =
   | 'notice'
   | 'bulletin'
   | 'home'
+  | 'envelope'
 
 /** Where the current form was stamped. A denial waits here until a clause is cited. */
 interface StampMark {
@@ -68,7 +72,13 @@ export function Desk() {
   const familyChoices = useGameStore((state) => state.familyChoices)
   const homeNotes = getHomeNotes(day, familyChoices)
   const [isHomeNoteOpen, setIsHomeNoteOpen] = useState(true)
+  // The envelope waits on the desk until answered, then says what happened until put away.
+  const isBribePending = useGameStore(selectIsBribePending)
+  const answerBribe = useGameStore((state) => state.answerBribe)
+  const [bribeAnswer, setBribeAnswer] = useState<boolean | null>(null)
+  const [isEnvelopeOpen, setIsEnvelopeOpen] = useState(true)
   const decide = useGameStore((state) => state.decide)
+  const isUnderAudit = useGameStore((state) => isAudited(state.day, state.storyVerdicts))
 
   const boundsRef = useRef<HTMLDivElement>(null)
   const clientBoundsRef = useRef<HTMLDivElement>(null)
@@ -266,6 +276,18 @@ export function Desk() {
             </div>
           </DraggableDocument>
         )}
+        {isEnvelopeOpen && (isBribePending || bribeAnswer !== null) && (
+          <DraggableDocument {...documentProps('envelope', 'polaroid')} x={740} y={540}>
+            <BribeEnvelope
+              answer={bribeAnswer}
+              onAnswer={(isKept) => {
+                answerBribe(isKept)
+                setBribeAnswer(isKept)
+              }}
+              onClose={() => setIsEnvelopeOpen(false)}
+            />
+          </DraggableDocument>
+        )}
         {airedBulletin && isNoteOpen && (
           <DraggableDocument
             key={`bulletin-${airedBulletin.id}`}
@@ -285,7 +307,12 @@ export function Desk() {
             x={1080}
             y={640}
           >
-            <ErrorNotice claimCase={claimCase} errorCount={errorCount} rules={activeRules} />
+            <ErrorNotice
+              claimCase={claimCase}
+              errorCount={errorCount}
+              isAudited={isUnderAudit}
+              rules={activeRules}
+            />
           </DraggableDocument>
         )}
       </div>

@@ -83,6 +83,40 @@ def pyro_maniac():
     p.save("pyro-maniac")
 
 
+def story_people():
+    """The florist of day 8 and the taxi driver of day 9, both hit by the Cometa."""
+    for person in (
+        Person("celeste-amaral", PALE, "bun", "grey", "apron", "#4f8a4a", "#f3ead6", "old", mouth="calm", extras=["round-glasses", "earrings"]),
+        Person("osvaldo-brito", TAN, "combover", "grey", "shirt", "#e0b23a", "#2a2522", "old", mouth="calm", extras=["mustache", "worried"]),
+    ):
+        draw_person(person)
+
+
+def captain_comet():
+    """The hero in person: square jaw, red cape, a comet on the chest and a smile for the cameras."""
+    p = Portrait(PALE)
+    red, blue = "#c8322b", "#2a4fa8"
+    p.body(red, 4)
+    p.body(blue, 0)
+    p.neck(2)
+    p.collar(red, 82)
+    # The comet on the chest.
+    p.oval(46, 88, 62, 104, GOLD)
+    p.poly([(54, 92), (58, 97), (54, 102), (50, 97)], red)
+    p.path([(36, 88), (46, 96)], GOLD, 2)
+    p.ears(25)
+    p.head(25, 26, 74, 15)
+    p.eyes("#2a6fc0", lid=1)
+    p.brows("#3a2418", -1, 2, 40)
+    p.nose(1)
+    p.mouth("grin")
+    # A chin dimple and a perfect wave of hair.
+    p.rect(53, 69, 55, 70, p.shadow)
+    p.poly([(28, 40), (32, 24), (48, 16), (66, 18), (80, 30), (80, 40), (72, 30), (56, 28), (40, 34)], "#3a2418")
+    p.poly([(44, 22), (58, 18), (70, 22), (60, 26), (48, 28)], "#6a4a30")
+    p.save("captain-comet")
+
+
 def henchmen():
     """Two henchmen: a jumpsuit of the Sindicato and a mask that hides nothing."""
     for person in (
@@ -96,3 +130,5 @@ if __name__ == "__main__":
     mecha_doom()
     pyro_maniac()
     henchmen()
+    story_people()
+    captain_comet()

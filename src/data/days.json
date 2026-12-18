@@ -292,5 +292,100 @@
         "over_limit"
       ]
     ]
+  },
+  {
+    "day": 8,
+    "date": "1994-03-21",
+    "quota": 6,
+    "tools": [
+      "form",
+      "manual",
+      "polaroid",
+      "magnifier",
+      "catalog",
+      "map"
+    ],
+    "stamps": [
+      "approved",
+      "denied",
+      "fraud"
+    ],
+    "visitTimes": [
+      "11:00"
+    ],
+    "proceduralSlots": [
+      [
+        "valid"
+      ],
+      [
+        "villain_covered"
+      ],
+      [
+        "villain_undeclared",
+        "villain_crime"
+      ],
+      [
+        "forged_evidence",
+        "wrong_super",
+        "map_mismatch"
+      ],
+      [
+        "valid",
+        "villain_covered"
+      ],
+      [
+        "terrorism",
+        "excluded_damage",
+        "over_limit"
+      ]
+    ]
+  },
+  {
+    "day": 9,
+    "date": "1994-03-22",
+    "quota": 6,
+    "tools": [
+      "form",
+      "manual",
+      "polaroid",
+      "magnifier",
+      "catalog",
+      "map"
+    ],
+    "stamps": [
+      "approved",
+      "denied",
+      "fraud"
+    ],
+    "visitTimes": [
+      "10:00",
+      "13:30"
+    ],
+    "proceduralSlots": [
+      [
+        "valid"
+      ],
+      [
+        "villain_covered"
+      ],
+      [
+        "villain_undeclared",
+        "villain_crime"
+      ],
+      [
+        "forged_evidence",
+        "wrong_super",
+        "map_mismatch"
+      ],
+      [
+        "valid",
+        "villain_covered"
+      ],
+      [
+        "terrorism",
+        "excluded_damage",
+        "over_limit"
+      ]
+    ]
   }
 ]

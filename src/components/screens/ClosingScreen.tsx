@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { economy, familyData } from '../../data'
+import { bribe, economy, familyData } from '../../data'
 import {
   buildDayReport,
   getDayConfig,
@@ -96,6 +96,7 @@ export function ClosingScreen() {
               label={report.isQuotaMet ? 'Bônus da cota' : 'Bônus da cota (não atingida)'}
               amount={report.quotaBonus}
             />
+            {report.bribe > 0 && <Line label={bribe.incomeLabel} amount={report.bribe} />}
             {report.fines > 0 && <Line label="Multas por erro técnico" amount={-report.fines} />}
           </ul>
           <h2 className="mt-5 border-b-[0.125rem] border-paper-dark pb-1.5 text-xl leading-none text-denied">

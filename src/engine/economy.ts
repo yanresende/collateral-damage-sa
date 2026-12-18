@@ -8,6 +8,7 @@ import type {
   ShopItemId,
   StoryVerdicts,
 } from '../types/game'
+import { getBribeIncome, isAudited } from './bribe'
 import { getFamilyRequests, toExpense } from './family'
 import { isMet } from './story'
 
@@ -21,8 +22,8 @@ export function getDayConfig(day: GameDay): DayConfig {
 export function getDueExpenses(day: number, verdicts: StoryVerdicts = {}): Expense[] {
   return [
     ...economy.expenses.filter(
-      ({ everyDays, fromDay = 1, requires }) =>
-        day >= fromDay && day % everyDays === 0 && isMet(requires, verdicts),
+      ({ everyDays, fromDay = 1, toDay = Infinity, requires }) =>
+        day >= fromDay && day <= toDay && day % everyDays === 0 && isMet(requires, verdicts),
     ),
     ...getFamilyRequests(day).map(toExpense),
   ]
@@ -53,7 +54,9 @@ export function buildDayReport(
   const casePay = correct.length * economy.payPerCorrectCase
   const fraudBonus = fraudsCaught * economy.fraudBonus
   const quotaBonus = isQuotaMet ? economy.quotaBonus : 0
-  const fines = Math.max(0, errorCount - economy.freeErrorsPerDay) * economy.errorFine
+  const freeErrors = isAudited(day, verdicts) ? 0 : economy.freeErrorsPerDay
+  const fines = Math.max(0, errorCount - freeErrors) * economy.errorFine
+  const bribe = getBribeIncome(day, verdicts)
   const isPrevented = ({ preventedBy }: Expense) =>
     preventedBy !== undefined && ownedItems.includes(preventedBy)
   const dueExpenses = getDueExpenses(day, verdicts)
@@ -74,7 +77,8 @@ export function buildDayReport(
     fines,
     paidExpenses,
     preventedExpenses: dueExpenses.filter(isPrevented),
+    bribe,
     balanceBefore,
-    balanceAfter: balanceBefore + casePay + fraudBonus + quotaBonus - fines - expenseTotal,
+    balanceAfter: balanceBefore + casePay + fraudBonus + quotaBonus + bribe - fines - expenseTotal,
   }
 }

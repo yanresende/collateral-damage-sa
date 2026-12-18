@@ -1,4 +1,4 @@
-export type GameDay = 1 | 2 | 3 | 4 | 5 | 6 | 7
+export type GameDay = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
 
 export type Verdict = 'approved' | 'denied' | 'fraud'
 
@@ -324,7 +324,7 @@ export interface DayBriefing {
   /** Printed after the consequences of the previous day. */
   stories: (NewsStory & { requires?: StoryCondition })[]
   /** Paragraphs of the memo from the boss. New clauses and the quota are added by the screen. */
-  memo: string[]
+  memo: (string | { text: string; requires: StoryCondition[] })[]
 }
 
 export interface Briefings {
@@ -358,6 +358,8 @@ export type BulletinEffect =
   | { type: 'replace_rule'; rule: Rule }
   /** An attack that just happened, at the time of the bulletin. */
   | { type: 'add_incident'; superId: string; district: string; address: string }
+  /** A record on the map until the bulletin, gone after it. The case of `caseId` has none. */
+  | { type: 'erase_record'; caseId: string; record: MapRecord }
 
 export interface Bulletin {
   id: string
@@ -368,8 +370,10 @@ export interface Bulletin {
   /** What changes, in plain words, for the note on the desk. */
   change: string
   effect: BulletinEffect
-  /** The client the line brings right after the bulletin. */
-  affected: { kind: ProceduralKind; superId: string; minAmount?: number }
+  /** Airs at this time, if the story needs it; otherwise drawn. */
+  at?: string
+  /** The client the line brings right after the bulletin, if any. */
+  affected?: { kind: ProceduralKind; superId: string; minAmount?: number }
 }
 
 export interface BulletinsData {
@@ -455,6 +459,8 @@ export interface Expense {
   fromDay?: number
   /** Charged on this day only. */
   onDay?: number
+  /** Not charged after this day. */
+  toDay?: number
   isOptional: boolean
   requires?: StoryCondition
   /** Not charged to whoever owns this item. */
@@ -495,8 +501,37 @@ export interface DayReport {
   paidExpenses: Expense[]
   /** Bills that an item from the shop spared the player. */
   preventedExpenses: Expense[]
+  /** What the player took in an envelope today. */
+  bribe: number
   balanceBefore: number
   balanceAfter: number
+}
+
+// --- Bribe (bribe.json) ---
+
+/** The envelope of day 8. Its choice is kept in `StoryVerdicts` under `caseId`. */
+export interface BribeData {
+  /**
+   * Not a case: approved means the envelope was kept, denied that it went back, and fraud that
+   * it was kept and the company found out.
+   */
+  caseId: string
+  day: GameDay
+  /** The client the envelope asks to deny. */
+  targetCaseId: string
+  amount: number
+  /** The day after the company finds out: every error is fined. */
+  auditDay: GameDay
+  incomeLabel: string
+  note: {
+    title: string
+    lines: string[]
+    accept: string
+    refuse: string
+    accepted: string
+    refused: string
+  }
+  auditLabel: string
 }
 
 // --- Procedural templates (caseTemplates.json) ---

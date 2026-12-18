@@ -23,6 +23,12 @@
         "from": "Mãe",
         "text": "A Bia perguntou se você já prendeu algum vilão. Eu disse que você prende papel. Ela achou pior."
       }
+    ],
+    "8": [
+      {
+        "from": "Bia",
+        "text": "HOJE É MEU ANIVERSÁRIO!!! Pai, se você encontrar o Capitão Cometa no trabalho, pede um autógrafo. Pede dois. Um é pro boneco."
+      }
     ]
   },
   "requests": [
@@ -120,6 +126,18 @@
       "replies": {
         "paid": "O bolo chegou. O Capitão Cometa de açúcar já perdeu um braço, provado pela Bia.",
         "refused": "Vou fazer o bolo em casa. Vai ser de cenoura, com o Capitão Cometa desenhado de chocolate. Mais ou menos."
+      }
+    },
+    {
+      "id": "birthday-present",
+      "day": 8,
+      "label": "Presente de aniversário (Bia)",
+      "amount": 30,
+      "from": "Mãe",
+      "ask": "A Bia quer o boneco do Cometa que voa. Custa $30. Eu disse que o pai dela trabalha com os estragos dele. Ela disse que por isso mesmo.",
+      "replies": {
+        "paid": "O boneco voou quatro segundos e caiu de cara no bolo. A Bia disse que foi o melhor aniversário da vida dela.",
+        "refused": "A Bia ganhou um boneco de meia com capa de pano de prato. Batizou de Capitão Pai. Ele não voa, mas ela disse que tudo bem."
       }
     }
   ],

@@ -42,12 +42,12 @@ describe('TV bulletins', () => {
   })
 
   it('sends right after it a client it affects', () => {
-    for (const bulletin of bulletins) {
+    for (const bulletin of bulletins.filter(({ affected }) => affected)) {
       for (const day of bulletin.days) {
         for (let seed = 1; seed <= 20; seed++) {
           const client = drawClient(day, seed, 9, {}, { bulletin, clock: 200 })
           const label = `${bulletin.id}, day ${day}, seed ${seed}`
-          expect(client.form.claimedSuperId, label).toBe(bulletin.affected.superId)
+          expect(client.form.claimedSuperId, label).toBe(bulletin.affected!.superId)
           if (bulletin.effect.type === 'add_incident') {
             expect(client.mapRecord?.note, label).toBe(bulletinsData.mapNote)
             expect(client.form.incident.time, label).toBe('12:20')

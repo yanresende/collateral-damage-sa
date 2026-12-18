@@ -11,7 +11,7 @@ Ideias em discussão com o autor. **O que já foi programado está marcado como 
 | Humor como ponto forte do jogo | Autor, depois de testar com uma pessoa | Direção definida pelo autor |
 | Etapa 1: variedade | Autor | **Feito** (D-042 a D-044), aguarda teste do autor |
 | Etapa 2: vilões com seguro | Autor | **Feito** (D-046), aguarda teste do autor |
-| Etapa 3: herói corrupto | Autor | Proposta, aguarda aprovação |
+| Etapa 3: herói corrupto | Autor | **Feito** (D-047), aguarda teste do autor |
 | Turno por tempo, como em Papers, Please | Autor | **Feito** (D-039), aguarda teste do autor |
 | Calendário: voltar a um dia anterior | Autor | **Feito** (D-040), aguarda teste do autor |
 | Plantão da TV: regras que mudam no meio do dia | GDD e autor | Feito (D-041), aguarda teste |
@@ -158,6 +158,8 @@ O jogo é repetitivo por natureza. A mesma ocasião precisa de muitas falas, e o
 - **Suborno descoberto (decidido):** o Sr. Vance **se irrita e o jogador é punido**. A punição e a forma de descobrir estão em "Decidido pelo autor".
 
 - **A Repórter é séria (decidido).** Contrasta com o resto, como Frankie e Norma.
+- **Feito (D-047):** envelope de $120 no dia 8 para negar a florista Celeste; descoberta por pagar a florista mesmo assim ou por gastar o envelope na loja; auditoria e devolução em dobro. No dia 9, o Cometa em pessoa e o plantão que apaga do mapa o ataque ao táxi do Osvaldo. A Repórter assina uma matéria no jornal do dia 9.
+- **Ficou para depois:** o bilhete da Repórter no formulário, que o quadro dos 30 dias põe no dia 14.
 
 ## Turno por tempo (pedido do autor)
 
@@ -226,7 +228,7 @@ Proposta:
 3. ~~Etapa 1: variedade e humor~~ (feito).
 4. ~~Família~~ (feito).
 5. ~~Etapa 2: vilões com seguro (dias 6 e 7)~~ (feito).
-6. Etapa 3: herói corrupto (dias 8 e 9) (próximo).
+6. ~~Etapa 3: herói corrupto (dias 8 e 9)~~ (feito).
 
 ## Para depois
 

@@ -8,16 +8,18 @@ interface ErrorNoticeProps {
   claimCase: ClaimCase
   /** Errors made today, this one included. */
   errorCount: number
+  /** Under audit, even the first error is fined. */
+  isAudited: boolean
   /** The clauses in force for this client. */
   rules: Rule[]
 }
 
 /** Slip from the boss after a decision that breaks the manual. */
-export function ErrorNotice({ claimCase, errorCount, rules }: ErrorNoticeProps) {
+export function ErrorNotice({ claimCase, errorCount, isAudited, rules }: ErrorNoticeProps) {
   const codes = rules
     .filter(({ id }) => claimCase.violatedRuleIds.includes(id))
     .map(({ code }) => code)
-  const isWarning = errorCount <= economy.freeErrorsPerDay
+  const isWarning = !isAudited && errorCount <= economy.freeErrorsPerDay
 
   return (
     <article
@@ -45,7 +47,7 @@ export function ErrorNotice({ claimCase, errorCount, rules }: ErrorNoticeProps) 
       <p style={{ marginTop: px(10) }}>
         {isWarning
           ? 'Desta vez é só um aviso.'
-          : `Multa de ${formatMoney(economy.errorFine)} no fim do dia.`}
+          : `Multa de ${formatMoney(economy.errorFine)} no fim do dia.${isAudited ? ' Você está sob auditoria.' : ''}`}
       </p>
       <p className="text-right" style={{ marginTop: px(10) }}>
         Sr. Vance

@@ -166,6 +166,30 @@
         "kind": "valid",
         "superId": "iron-titan"
       }
+    },
+    {
+      "id": "comet-erased",
+      "days": [
+        9
+      ],
+      "at": "12:00",
+      "headline": "COMETA: ATAQUE NA VILA OPERÁRIA \"NUNCA ACONTECEU\"",
+      "body": "A assessoria do herói diz que ele passou a noite de ontem em casa, lendo. O registro da Rua do Apito foi retirado do mapa.",
+      "change": "O ataque do Capitão Cometa na Rua do Apito, ontem às 23:10, saiu do Mapa de Incidentes. Pelo manual, o que não está no mapa não aconteceu.",
+      "effect": {
+        "type": "erase_record",
+        "caseId": "day9-osvaldo-brito",
+        "record": {
+          "incident": {
+            "date": "1994-03-21",
+            "time": "23:10",
+            "district": "Vila Operária",
+            "address": "Rua do Apito, 140"
+          },
+          "superId": "captain-comet",
+          "note": "Táxi atingido no ponto."
+        }
+      }
     }
   ],
   "ticker": [

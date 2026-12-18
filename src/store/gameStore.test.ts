@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { days } from '../data'
+import { bribe, days, economy, shopItems } from '../data'
+import { getMemo } from '../engine/newspaper'
 import type { ClaimCase, Decision } from '../types/game'
 import {
   selectAiredBulletin,
@@ -150,6 +151,9 @@ describe('game store', () => {
         'day5-vance-collector',
         'day6-mecha-doom',
         'day7-ze-robot',
+        'day8-celeste-amaral',
+        'day9-captain-comet',
+        'day9-osvaldo-brito',
       ])
     }
   })
@@ -211,6 +215,65 @@ describe('game store', () => {
     game().callNextClient()
     const affected = selectCurrentCase(game())!
     expect(selectCaseBulletin(game())?.id).toBe(bulletin!.id)
-    expect(affected.form.claimedSuperId).toBe(selectAiredBulletin(game())!.affected.superId)
+    expect(affected.form.claimedSuperId).toBe(selectAiredBulletin(game())!.affected!.superId)
+  })
+})
+
+describe('the envelope of day 8', () => {
+  /** Plays by the manual up to the shift of day 8, with money to spare. */
+  function reachDay8() {
+    game().startGame(42)
+    for (let day = 1; day < 8; day++) {
+      useGameStore.setState({ balance: 1000 })
+      playDayAndSkipShop(byTheManual)
+    }
+    game().startShift()
+    expect(game().day).toBe(8)
+  }
+  const bribeVerdict = () => game().storyVerdicts[bribe.caseId]
+  /** Denies the florist, as the envelope asks: by a clause she does not break. */
+  const denyingTheFlorist = (claim: ClaimCase): Decision =>
+    claim.id === bribe.targetCaseId
+      ? { verdict: 'denied', citedRuleId: 'signature-required' }
+      : byTheManual(claim)
+
+  it('goes back if the player does not answer it, and pays nothing', () => {
+    reachDay8()
+    playDay(byTheManual)
+    expect(bribeVerdict()).toBe('denied')
+    expect(game().reports.at(-1)?.bribe).toBe(0)
+  })
+
+  it('pays when kept, and nobody knows if the florist is denied and nothing is bought', () => {
+    reachDay8()
+    game().answerBribe(true)
+    playDay(denyingTheFlorist)
+    expect(game().reports.at(-1)?.bribe).toBe(bribe.amount)
+    game().leaveShop()
+    expect(bribeVerdict()).toBe('approved')
+    expect(getMemo(9, game().storyVerdicts).join()).not.toContain('auditoria')
+  })
+
+  it('is found out when the florist is paid anyway, with an audit and the money back twice', () => {
+    reachDay8()
+    game().answerBribe(true)
+    playDay(byTheManual)
+    expect(bribeVerdict()).toBe('fraud')
+    game().leaveShop()
+    expect(getMemo(9, game().storyVerdicts).join()).toContain('auditoria')
+    playDay((claim) => ({ verdict: claim.expectedVerdict === 'approved' ? 'fraud' : 'approved' }))
+    const report = game().reports.at(-1)!
+    expect(report.fines).toBe(report.errorCount * economy.errorFine)
+    expect(report.paidExpenses.map(({ id }) => id)).toContain('bribe-repayment')
+  })
+
+  it('is found out when the money pays for something at the shop that night', () => {
+    reachDay8()
+    game().answerBribe(true)
+    playDay(denyingTheFlorist)
+    const [item] = shopItems
+    useGameStore.setState({ balance: item.price + bribe.amount - 1 })
+    game().buyItem(item.id)
+    expect(bribeVerdict()).toBe('fraud')
   })
 })

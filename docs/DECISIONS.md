@@ -421,3 +421,19 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - **Dinheiro:** dias 6 e 7 com cota 6, mesmas contas, e dois pedidos da família ligados ao aniversário da Bia no dia 8 (convites, $10; bolo, $25). No ritmo de 1 minuto por cliente, o manual à risca termina os 7 dias com cerca de $200.
 - `SAVE_VERSION` passou a 8.
 
+## D-047 — Herói corrupto (2026-12-17)
+
+**Decisão:** etapa 3 do plano. O jogo vai até o dia 9. Textos e números do suborno em `src/data/bribe.json`; regras em `src/engine/bribe.ts`.
+
+- **Dia 8, o envelope:** ao abrir o guichê, um envelope pardo com $120 espera na mesa, do empresário do Capitão Cometa, pedindo para negar a florista Celeste Amaral. O jogador escolhe GUARDAR NO BOLSO ou DEVOLVER; sem resposta, volta no fim do dia. O dinheiro entra no fechamento, na linha "Envelope pardo". A florista é honesta e o manual manda pagar: negar por ela custa um erro.
+- **A escolha fica em `storyVerdicts`,** com a chave `day8-bribe`, para jornal, memorando, contas e calendário usarem o mesmo `requires`: `approved` é envelope guardado, `denied` devolvido e `fraud` guardado e descoberto.
+- **Descoberta, só pelas escolhas (como o autor pediu):** guardar o envelope e pagar a florista mesmo assim (o empresário reclama com a empresa), ou gastar na loja, naquela noite, o que só o envelope pagaria. O memorando do dia 9 conta qual das duas foi. O memorando agora aceita várias condições juntas.
+- **Punição (decidida pelo autor):** devolver o dobro em 4 parcelas de $60, dos dias 9 a 12, na linha "Devolução voluntária (obrigatória)" (`toDay` em `Expense`), e o dia 9 sob auditoria: todo erro é multado, e o topo da tela mostra AUDITORIA no lugar de EFICIÊNCIA.
+- **Dia 9:** o Capitão Cometa em pessoa pede pelo conversível serrado pelo Mecha-Doom (a 5-A manda negar) e tenta jogar o ataque da véspera no Zero Absoluto. Depois, o taxista Osvaldo Brito pede pelo táxi que o Cometa derreteu.
+- **O registro apagado:** novo efeito de plantão, `erase_record`. O registro do ataque ao táxi fica no mapa até as 12:00 (`at` no plantão), e o plantão o tira diante do jogador. O caso do Osvaldo não tem registro nos dados; pelo manual, é FRAUDE. Plantão sem cliente afetado passou a ser possível (`affected` opcional).
+- **A Repórter** assina uma matéria séria no jornal do dia 9. O bilhete no formulário fica para o dia 14, como no quadro dos 30 dias.
+- **Família:** no dia 8, aniversário da Bia, com bilhete dela e o pedido do boneco do Cometa ($30).
+- **Simulação, 100 partidas de 9 dias a 1 minuto por cliente:** seguindo o manual, a cidade termina dividida em todas e o saldo fica perto de $240; quem poupa um cliente pobre por dia conquista a cidade em 82. A 1,5 minuto por cliente, 11 de 100 são despejados.
+- Retratos de Celeste, Osvaldo e do Cometa em `scripts/draw_villain_claimants.py`.
+- `SAVE_VERSION` passou a 9.
+

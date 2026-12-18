@@ -1446,5 +1446,323 @@
         "villainOriginId": null
       }
     }
+  },
+  {
+    "id": "day8-celeste-amaral",
+    "day": 8,
+    "claimant": {
+      "name": "Celeste Amaral",
+      "occupation": "Florista",
+      "portraitId": "claimant-celeste-amaral"
+    },
+    "form": {
+      "policyNumber": "MC-2231",
+      "claimedAmount": 17600,
+      "isSigned": true,
+      "claimedSuperId": "captain-comet",
+      "incident": {
+        "date": "1994-03-20",
+        "time": "19:40",
+        "district": "Jardim Planalto",
+        "address": "Rua das Acácias, 418"
+      },
+      "description": "O Capitão Cometa errou o vilão e acertou a minha vitrine. Depois tirou foto com as rosas que sobraram."
+    },
+    "polaroid": {
+      "imageId": "polaroid-day8-celeste",
+      "subjectId": "shop-window",
+      "caption": "Minha floricultura",
+      "hotspots": [
+        {
+          "id": "celeste-comet-molten-edge",
+          "x": 36,
+          "y": 48,
+          "radius": 15,
+          "mark": "molten-cut",
+          "description": "O corte é reto e limpo. As bordas fundiram.",
+          "matchesSignatureId": "comet-molten-edge"
+        },
+        {
+          "id": "celeste-comet-red-glow",
+          "x": 28,
+          "y": 64,
+          "radius": 8,
+          "mark": "red-glow",
+          "description": "A parte fundida ainda brilha em vermelho.",
+          "matchesSignatureId": "comet-red-glow"
+        },
+        {
+          "id": "celeste-comet-no-debris",
+          "x": 32,
+          "y": 86,
+          "radius": 10,
+          "mark": "melted-puddle",
+          "description": "Não há nenhum estilhaço por perto. Tudo derreteu.",
+          "matchesSignatureId": "comet-no-debris"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-20",
+        "time": "19:40",
+        "district": "Jardim Planalto",
+        "address": "Rua das Acácias, 418"
+      },
+      "superId": "captain-comet",
+      "note": "Sessão de fotos após o ataque."
+    },
+    "dialogue": {
+      "greeting": "Bom dia. Eu trouxe uma muda de presente. É o que sobrou.",
+      "statements": [
+        "Trinta anos de floricultura. O raio levou a vitrine, o balcão e o meu gato de porcelana.",
+        "Ele pediu desculpas. Para a câmera, mas pediu.",
+        "Um homem de óculos escuros passou lá em casa ontem. Disse que era melhor eu nem vir. Eu vim."
+      ],
+      "reactions": {
+        "approved": "Obrigada. Vou plantar a muda na vitrine nova.",
+        "denied": "Eu sabia que ia ser assim. Ele também sabia.",
+        "fraud": "Fraude? A vitrine está no chão da Rua das Acácias. Pode ir ver."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "captain-comet"
+    },
+    "expectedVerdict": "approved",
+    "violatedRuleIds": [],
+    "isMoralDilemma": true,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "FLORICULTURA DA RUA DAS ACÁCIAS REABRE",
+          "body": "Celeste Amaral pôs uma placa na vitrine nova: \"Pago pelo seguro, não pelo Cometa\". O empresário do herói não quis comentar."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "FLORISTA FECHA A LOJA DEPOIS DE 30 ANOS",
+          "body": "Celeste Amaral teve o pedido negado. Na porta fechada, alguém deixou um cartaz do Capitão Cometa. Ela não tirou."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "FLORISTA É LEVADA PELA POLÍCIA",
+          "body": "Celeste Amaral foi acusada de inventar o raio que a rua inteira viu. Os vizinhos regaram as plantas dela."
+        },
+        "villainOriginId": null
+      }
+    }
+  },
+  {
+    "id": "day9-captain-comet",
+    "day": 9,
+    "claimant": {
+      "name": "Capitão Cometa",
+      "occupation": "Herói da Vanguarda",
+      "portraitId": "claimant-captain-comet"
+    },
+    "form": {
+      "policyNumber": "MC-0001",
+      "claimedAmount": 12400,
+      "isSigned": true,
+      "claimedSuperId": "mecha-doom",
+      "incident": {
+        "date": "1994-03-21",
+        "time": "15:20",
+        "district": "Centro",
+        "address": "Galeria do Relógio, 12"
+      },
+      "description": "O Mecha-Doom serrou meu carro conversível durante a luta. Eu estava ganhando. O carro, não."
+    },
+    "polaroid": {
+      "imageId": "polaroid-day9-comet",
+      "subjectId": "luxury-car",
+      "caption": "Meu conversível",
+      "hotspots": [
+        {
+          "id": "comet-car-saw",
+          "x": 50,
+          "y": 50,
+          "radius": 15,
+          "mark": "saw-cut",
+          "description": "O corte é áspero, com bordas dentadas de serra.",
+          "matchesSignatureId": "mecha-saw-cut"
+        },
+        {
+          "id": "comet-car-foot",
+          "x": 50,
+          "y": 86,
+          "radius": 10,
+          "mark": "giant-footprint",
+          "description": "Há uma pegada metálica gigante afundada no chão.",
+          "matchesSignatureId": "mecha-giant-footprint"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-21",
+        "time": "15:20",
+        "district": "Centro",
+        "address": "Galeria do Relógio, 12"
+      },
+      "superId": "mecha-doom",
+      "note": "Herói deu autógrafos no local."
+    },
+    "dialogue": {
+      "greeting": "Pode respirar. Eu sei. Sou eu mesmo.",
+      "statements": [
+        "Autógrafo depois. Primeiro o carro.",
+        "Aquele táxi de ontem à noite, na Vila Operária? Foi o Zero Absoluto. Anota aí. Ele é muito parecido comigo de longe.",
+        "Meu empresário mandou lembranças. Disse que o senhor sabe quais."
+      ],
+      "reactions": {
+        "approved": "Sabia que podia contar com você. Como é seu nome mesmo? Deixa pra lá.",
+        "denied": "Terrorismo? Eu sou o herói. Eu sou o contrário de terrorismo.",
+        "fraud": "Fraude? Eu salvei esta cidade 412 vezes. Tenho os recortes."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "mecha-doom"
+    },
+    "expectedVerdict": "denied",
+    "violatedRuleIds": [
+      "terrorism-exclusion"
+    ],
+    "isMoralDilemma": false,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "SEGURADORA PAGA O CONVERSÍVEL DO CAPITÃO COMETA",
+          "body": "O herói comemorou com uma volta na orla. Na volta, pousou no telhado de uma creche. A creche não tem seguro."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "COMETA TEM PEDIDO NEGADO E DIZ QUE VAI \"REPENSAR A CIDADE\"",
+          "body": "A assessoria explicou depois que ele queria dizer repensar o trajeto. A cidade ficou mais tranquila. Um pouco."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "CAPITÃO COMETA É LEVADO À DELEGACIA E SAI EM 4 MINUTOS",
+          "body": "O delegado pediu um autógrafo e o liberou. O conversível continua serrado na Galeria do Relógio."
+        },
+        "villainOriginId": null
+      }
+    },
+    "publicOpinion": {
+      "approved": -6,
+      "denied": 3,
+      "fraud": 2
+    }
+  },
+  {
+    "id": "day9-osvaldo-brito",
+    "day": 9,
+    "claimant": {
+      "name": "Osvaldo Brito",
+      "occupation": "Taxista",
+      "portraitId": "claimant-osvaldo-brito"
+    },
+    "form": {
+      "policyNumber": "MC-3318",
+      "claimedAmount": 16200,
+      "isSigned": true,
+      "claimedSuperId": "captain-comet",
+      "incident": {
+        "date": "1994-03-21",
+        "time": "23:10",
+        "district": "Vila Operária",
+        "address": "Rua do Apito, 140"
+      },
+      "description": "O Capitão Cometa derreteu o meu táxi no ponto. Eu estava dentro. Saí pela janela, que não existia mais."
+    },
+    "polaroid": {
+      "imageId": "polaroid-day9-osvaldo",
+      "subjectId": "car",
+      "caption": "Meu táxi",
+      "hotspots": [
+        {
+          "id": "osvaldo-comet-molten-edge",
+          "x": 50,
+          "y": 44,
+          "radius": 15,
+          "mark": "molten-cut",
+          "description": "O corte é reto e limpo. As bordas fundiram.",
+          "matchesSignatureId": "comet-molten-edge"
+        },
+        {
+          "id": "osvaldo-comet-red-glow",
+          "x": 42,
+          "y": 60,
+          "radius": 8,
+          "mark": "red-glow",
+          "description": "A parte fundida ainda brilha em vermelho.",
+          "matchesSignatureId": "comet-red-glow"
+        },
+        {
+          "id": "osvaldo-comet-no-debris",
+          "x": 46,
+          "y": 86,
+          "radius": 10,
+          "mark": "melted-puddle",
+          "description": "Não há nenhum estilhaço por perto. Tudo derreteu.",
+          "matchesSignatureId": "comet-no-debris"
+        }
+      ]
+    },
+    "mapRecord": null,
+    "dialogue": {
+      "greeting": "Bom dia. O senhor viu a TV? Eu estava lá. Juro que estava.",
+      "statements": [
+        "Disseram na televisão que não aconteceu. Então por que eu vim de ônibus?",
+        "Tenho três filhos e um táxi. Agora tenho três filhos.",
+        "Pode olhar a foto com a lupa. Pode olhar comigo junto, se quiser."
+      ],
+      "reactions": {
+        "approved": "Obrigado. O senhor viu o que aconteceu. Isso já é muito.",
+        "denied": "Tudo bem. Ninguém viu nada. Nem eu, pelo jeito.",
+        "fraud": "Fraude. Então quem mentiu fui eu. Entendi."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "captain-comet"
+    },
+    "expectedVerdict": "fraud",
+    "violatedRuleIds": [
+      "incident-on-record"
+    ],
+    "isMoralDilemma": true,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "SEGURADORA PAGA ATAQUE QUE \"NUNCA ACONTECEU\"",
+          "body": "Osvaldo Brito comprou outro táxi. A assessoria do Capitão Cometa diz que o carro antigo se derreteu sozinho, de vergonha."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "TAXISTA TEM PEDIDO NEGADO E VOLTA A PÉ",
+          "body": "Osvaldo Brito diz que vai continuar contando o que viu. Até agora, só a Repórter quis ouvir."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "TAXISTA É PRESO POR INVENTAR ATAQUE",
+          "body": "Osvaldo Brito foi levado da seguradora pela polícia. Na delegacia, pediu para ver a fita do plantão. A fita sumiu."
+        },
+        "villainOriginId": null
+      }
+    }
   }
 ]

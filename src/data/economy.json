@@ -6,10 +6,35 @@
   "errorFine": 10,
   "freeErrorsPerDay": 1,
   "expenses": [
-    { "id": "rent", "label": "Aluguel", "amount": 40, "everyDays": 1, "isOptional": false },
-    { "id": "food", "label": "Comida", "amount": 20, "everyDays": 1, "isOptional": false },
-    { "id": "home-insurance", "label": "Seu seguro residencial", "amount": 35, "everyDays": 3, "isOptional": true },
-    { "id": "transport", "label": "Transporte (a ponte caiu)", "amount": 20, "everyDays": 1, "fromDay": 4, "isOptional": false },
+    {
+      "id": "rent",
+      "label": "Aluguel",
+      "amount": 40,
+      "everyDays": 1,
+      "isOptional": false
+    },
+    {
+      "id": "food",
+      "label": "Comida",
+      "amount": 20,
+      "everyDays": 1,
+      "isOptional": false
+    },
+    {
+      "id": "home-insurance",
+      "label": "Seu seguro residencial",
+      "amount": 35,
+      "everyDays": 3,
+      "isOptional": true
+    },
+    {
+      "id": "transport",
+      "label": "Transporte (a ponte caiu)",
+      "amount": 20,
+      "everyDays": 1,
+      "fromDay": 4,
+      "isOptional": false
+    },
     {
       "id": "collector-visit",
       "label": "Seu guichê, soldado pelo Cobrador",
@@ -17,7 +42,28 @@
       "everyDays": 5,
       "isOptional": false,
       "preventedBy": "armored-glass",
-      "requires": { "caseId": "day3-frankie-reyes", "verdicts": ["denied", "fraud"] }
+      "requires": {
+        "caseId": "day3-frankie-reyes",
+        "verdicts": [
+          "denied",
+          "fraud"
+        ]
+      }
+    },
+    {
+      "id": "bribe-repayment",
+      "label": "Devolução voluntária (obrigatória)",
+      "amount": 60,
+      "everyDays": 1,
+      "fromDay": 9,
+      "toDay": 12,
+      "isOptional": false,
+      "requires": {
+        "caseId": "day8-bribe",
+        "verdicts": [
+          "fraud"
+        ]
+      }
     }
   ]
 }
