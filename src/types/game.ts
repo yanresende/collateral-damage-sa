@@ -1,4 +1,4 @@
-export type GameDay = 1 | 2 | 3 | 4 | 5
+export type GameDay = 1 | 2 | 3 | 4 | 5 | 6 | 7
 
 export type Verdict = 'approved' | 'denied' | 'fraud'
 
@@ -67,6 +67,8 @@ export type RuleCondition =
   | { type: 'affiliation_exclusion'; affiliation: Affiliation }
   /** Violated by this one super, whatever the amount. */
   | { type: 'super_exclusion'; superId: string }
+  /** Violated by a villain whose item is not declared, or who was hurt during a crime. */
+  | { type: 'villain_policy' }
 
 export interface Rule {
   id: string
@@ -101,6 +103,18 @@ export interface Incident {
   address: string
 }
 
+/** What a villain declares: the policy stapled to the form, and what they were doing. */
+export interface VillainPolicy {
+  /** The items on the policy. */
+  declaredItems: string[]
+  /** The damaged item, as the caption of the photo names it. */
+  item: string
+  /** What the villain was doing, written on the form. */
+  activity: string
+  /** Hidden from the player, who judges it from `activity`. */
+  isCrime: boolean
+}
+
 export interface ClaimForm {
   policyNumber: string
   claimedAmount: number
@@ -108,6 +122,8 @@ export interface ClaimForm {
   claimedSuperId: string
   incident: Incident
   description: string
+  /** Only for villains, from the day the policy is checked. */
+  villainPolicy?: VillainPolicy
 }
 
 /** How a clue is drawn (see `DAMAGE_MARKS`). */
@@ -254,6 +270,12 @@ export type ProceduralKind =
   | 'excluded_type_covered'
   /** Falls under an active `affiliation_exclusion` rule. */
   | 'terrorism'
+  /** A villain whose policy covers the item, hurt outside a crime. */
+  | 'villain_covered'
+  /** A villain whose item is not on the policy. */
+  | 'villain_undeclared'
+  /** A villain hurt while committing a crime. */
+  | 'villain_crime'
 
 export interface DayConfig {
   day: GameDay
@@ -401,6 +423,8 @@ export interface MoraleConfig {
   starting: number
   lovedFrom: number
   hatedUpTo: number
+  /** Part of the distance to `starting` the city forgets each night, from 0 to 1. */
+  forgetsOvernight: number
   /** Points for each way of treating an honest client. */
   changes: {
     approved: number
@@ -525,6 +549,22 @@ export interface CaseTemplates {
     honestReactions: Record<Verdict, string[]>
     dishonestReactions: Record<Verdict, string[]>
   }
+  /** Villains who come as clients, from the day the policy is checked. */
+  villains: VillainTemplates
+}
+
+export interface VillainTemplates {
+  claimants: Claimant[]
+  /** What only villains own. The caption is the name on the policy. */
+  subjects: ClaimSubject[]
+  /** Other items a policy may declare. */
+  decoyItems: string[]
+  activities: { text: string; isCrime: boolean }[]
+  /** With `{super}` and `{subject}`, mixed with the accounts of the subject. */
+  accounts: string[]
+  greetings: string[]
+  statements: string[]
+  reactions: Record<Verdict, string[]>
 }
 
 // --- City map (districts.json) ---

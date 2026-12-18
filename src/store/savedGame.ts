@@ -4,7 +4,7 @@ import type { GameState } from './gameStore'
 const STORAGE_KEY = 'collateral-damage-save'
 
 /** Raise it when a saved game from before would break the current code. */
-export const SAVE_VERSION = 7
+export const SAVE_VERSION = 8
 
 /** The game in progress in this browser, or null when there is none that can be resumed. */
 export function loadSavedGame(): GameState | null {

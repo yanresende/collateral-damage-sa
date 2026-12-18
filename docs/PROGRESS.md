@@ -1,6 +1,6 @@
 # Progresso — MVP (3 dias)
 
-**Dias 1 a 5 jogáveis, com arte, sons, músicas, turno por tempo, calendário e plantão da TV.** O autor testa e aprova cada etapa antes da próxima. O caminho daqui em diante está em `docs/PLANO.md`.
+**Dias 1 a 7 jogáveis, com arte, sons, músicas, turno por tempo, calendário e plantão da TV.** O autor testa e aprova cada etapa antes da próxima. O caminho daqui em diante está em `docs/PLANO.md`.
 
 - [x] **1. Setup Vite/deps**
 - [x] **2. Schemas e JSONs em `src/data/`**
@@ -27,7 +27,8 @@
 - [x] **2. Plantão da TV** (aguarda teste do autor)
 - [x] **3. Variedade e humor**: textos, objetos e 20 rostos novos (aguarda teste do autor)
 - [x] **4. Família**: pedidos de casa, bilhetes, desenhos da Bia e frase no final (aguarda teste do autor)
-- [ ] **5. Vilões com seguro (dias 6 e 7)** (próximo)
+- [x] **5. Vilões com seguro (dias 6 e 7)** (aguarda teste do autor)
+- [ ] **6. Herói corrupto (dias 8 e 9)** (próximo)
 
 ## Pendências conhecidas
 
@@ -87,3 +88,4 @@
 - **2026-12-17 (Claude Code):** variedade, parte 2: 8 objetos novos nas fotos, com lugar para cada dano e 2 relatos próprios cada. 83 testes de unidade, 26 E2E e `npm run build` sem erros.
 - **2026-12-17 (Claude Code):** variedade, parte 3: 20 clientes novos montados por partes (cabelo, roupa, idade e acessórios), de 19 para 39 rostos. 83 testes de unidade, 26 E2E e `npm run build` sem erros.
 - **2026-12-17 (Claude Code):** família: 6 pedidos de casa nos dias 2 a 5, bilhete de casa na mesa a cada manhã, 3 desenhos da Bia no mural e uma frase sobre a casa no final. 87 testes de unidade, 26 E2E e `npm run build` sem erros.
+- **2026-12-17 (Claude Code):** vilões com seguro: dias 6 e 7, Mecha-Doom no guichê, Seção 6-A com apólice grampeada, 4 vilões sorteados, 3 objetos de vilão e a cidade que esquece um pouco a cada noite. 88 testes de unidade, 26 E2E e `npm run build` sem erros.

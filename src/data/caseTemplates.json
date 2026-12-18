@@ -2234,5 +2234,462 @@
       "Minha avó diz que, no tempo dela, os heróis pediam licença. E desciam pela escada.",
       "O gato viu tudo, mas gato não assina formulário. Eu perguntei."
     ]
+  },
+  "villains": {
+    "claimants": [
+      {
+        "name": "Mecha-Doom",
+        "occupation": "Vilão do Sindicato da Fissura",
+        "portraitId": "claimant-mecha-doom"
+      },
+      {
+        "name": "Piro-Maníaco",
+        "occupation": "Vilão autônomo",
+        "portraitId": "claimant-pyro-maniac"
+      },
+      {
+        "name": "Jurandir Peixoto",
+        "occupation": "Capanga, sem carteira assinada",
+        "portraitId": "claimant-henchman-jurandir"
+      },
+      {
+        "name": "Rosineide Prates",
+        "occupation": "Capanga sênior",
+        "portraitId": "claimant-henchman-rosineide"
+      }
+    ],
+    "subjects": [
+      {
+        "id": "giant-robot",
+        "phrase": "meu robô gigante",
+        "caption": "Robô gigante",
+        "minAmount": 9000,
+        "maxAmount": 20000,
+        "accounts": [
+          "Paguei o robô gigante em 48 vezes. O {super} levou três segundos.",
+          "O {super} chamou meu robô gigante de sucata na frente da imprensa. Depois provou."
+        ],
+        "damageSpots": {
+          "laser": {
+            "main": {
+              "x": 50,
+              "y": 24
+            },
+            "below": {
+              "x": 50,
+              "y": 88
+            },
+            "side": {
+              "x": 82,
+              "y": 26
+            }
+          },
+          "ice": {
+            "main": {
+              "x": 50,
+              "y": 14
+            },
+            "below": {
+              "x": 50,
+              "y": 88
+            },
+            "side": {
+              "x": 82,
+              "y": 26
+            }
+          },
+          "web": {
+            "main": {
+              "x": 50,
+              "y": 24
+            },
+            "below": {
+              "x": 36,
+              "y": 56
+            },
+            "side": {
+              "x": 18,
+              "y": 24
+            }
+          },
+          "mechanical": {
+            "main": {
+              "x": 36,
+              "y": 56
+            },
+            "below": {
+              "x": 50,
+              "y": 88
+            }
+          },
+          "impact": {
+            "main": {
+              "x": 36,
+              "y": 56
+            },
+            "below": {
+              "x": 50,
+              "y": 88
+            },
+            "side": {
+              "x": 18,
+              "y": 24
+            }
+          },
+          "fire": {
+            "main": {
+              "x": 50,
+              "y": 14
+            },
+            "below": {
+              "x": 50,
+              "y": 88
+            },
+            "side": {
+              "x": 82,
+              "y": 26
+            }
+          },
+          "branding": {
+            "main": {
+              "x": 36,
+              "y": 56
+            },
+            "below": {
+              "x": 50,
+              "y": 88
+            },
+            "side": {
+              "x": 18,
+              "y": 24
+            }
+          }
+        }
+      },
+      {
+        "id": "death-ray",
+        "phrase": "meu raio da morte",
+        "caption": "Raio da morte",
+        "minAmount": 3000,
+        "maxAmount": 15000,
+        "accounts": [
+          "Meu raio da morte nunca matou ninguém. Defeito de fábrica. Agora o {super} acabou com ele de vez.",
+          "O {super} disse que meu raio da morte era perigoso. Ele nem tinha ligado ainda."
+        ],
+        "damageSpots": {
+          "laser": {
+            "main": {
+              "x": 34,
+              "y": 30
+            },
+            "below": {
+              "x": 50,
+              "y": 88
+            },
+            "side": {
+              "x": 66,
+              "y": 32
+            }
+          },
+          "ice": {
+            "main": {
+              "x": 34,
+              "y": 20
+            },
+            "below": {
+              "x": 50,
+              "y": 88
+            },
+            "side": {
+              "x": 66,
+              "y": 32
+            }
+          },
+          "web": {
+            "main": {
+              "x": 34,
+              "y": 30
+            },
+            "below": {
+              "x": 46,
+              "y": 52
+            },
+            "side": {
+              "x": 86,
+              "y": 32
+            }
+          },
+          "mechanical": {
+            "main": {
+              "x": 46,
+              "y": 52
+            },
+            "below": {
+              "x": 50,
+              "y": 88
+            }
+          },
+          "impact": {
+            "main": {
+              "x": 46,
+              "y": 52
+            },
+            "below": {
+              "x": 50,
+              "y": 88
+            },
+            "side": {
+              "x": 86,
+              "y": 32
+            }
+          },
+          "fire": {
+            "main": {
+              "x": 34,
+              "y": 20
+            },
+            "below": {
+              "x": 50,
+              "y": 88
+            },
+            "side": {
+              "x": 66,
+              "y": 32
+            }
+          },
+          "branding": {
+            "main": {
+              "x": 46,
+              "y": 52
+            },
+            "below": {
+              "x": 50,
+              "y": 88
+            },
+            "side": {
+              "x": 86,
+              "y": 32
+            }
+          }
+        }
+      },
+      {
+        "id": "shark-tank",
+        "phrase": "meu tanque de tubarões",
+        "caption": "Tanque de tubarões",
+        "minAmount": 2000,
+        "maxAmount": 12000,
+        "accounts": [
+          "Os tubarões do tanque fugiram por causa do {super}. Estão no lago do parque, assustando os patos.",
+          "O {super} caiu no meu tanque de tubarões. Os tubarões é que ficaram com medo."
+        ],
+        "damageSpots": {
+          "laser": {
+            "main": {
+              "x": 50,
+              "y": 42
+            },
+            "below": {
+              "x": 50,
+              "y": 90
+            },
+            "side": {
+              "x": 24,
+              "y": 42
+            }
+          },
+          "ice": {
+            "main": {
+              "x": 50,
+              "y": 20
+            },
+            "below": {
+              "x": 50,
+              "y": 90
+            },
+            "side": {
+              "x": 24,
+              "y": 42
+            }
+          },
+          "web": {
+            "main": {
+              "x": 50,
+              "y": 42
+            },
+            "below": {
+              "x": 50,
+              "y": 58
+            },
+            "side": {
+              "x": 80,
+              "y": 30
+            }
+          },
+          "mechanical": {
+            "main": {
+              "x": 50,
+              "y": 58
+            },
+            "below": {
+              "x": 50,
+              "y": 90
+            }
+          },
+          "impact": {
+            "main": {
+              "x": 50,
+              "y": 58
+            },
+            "below": {
+              "x": 50,
+              "y": 90
+            },
+            "side": {
+              "x": 80,
+              "y": 30
+            }
+          },
+          "fire": {
+            "main": {
+              "x": 50,
+              "y": 20
+            },
+            "below": {
+              "x": 50,
+              "y": 90
+            },
+            "side": {
+              "x": 24,
+              "y": 42
+            }
+          },
+          "branding": {
+            "main": {
+              "x": 50,
+              "y": 58
+            },
+            "below": {
+              "x": 50,
+              "y": 90
+            },
+            "side": {
+              "x": 80,
+              "y": 30
+            }
+          }
+        }
+      }
+    ],
+    "decoyItems": [
+      "Vulcão alugado",
+      "Dirigível",
+      "Capa de reserva",
+      "Esconderijo submarino",
+      "Trono giratório",
+      "Gato branco de colo",
+      "Furgão do esconderijo"
+    ],
+    "activities": [
+      {
+        "text": "Dia de folga",
+        "isCrime": false
+      },
+      {
+        "text": "Revisão dos 10 mil km",
+        "isCrime": false
+      },
+      {
+        "text": "Feira de ciências",
+        "isCrime": false
+      },
+      {
+        "text": "Estacionando",
+        "isCrime": false
+      },
+      {
+        "text": "Aula de ioga",
+        "isCrime": false
+      },
+      {
+        "text": "Batizado do afilhado",
+        "isCrime": false
+      },
+      {
+        "text": "Assalto a banco",
+        "isCrime": true
+      },
+      {
+        "text": "Sequestro do prefeito",
+        "isCrime": true
+      },
+      {
+        "text": "Roubo de diamantes",
+        "isCrime": true
+      },
+      {
+        "text": "Invasão da prefeitura",
+        "isCrime": true
+      },
+      {
+        "text": "Assalto a carro-forte",
+        "isCrime": true
+      },
+      {
+        "text": "Ameaça à cidade",
+        "isCrime": true
+      }
+    ],
+    "accounts": [
+      "O {super} interrompeu meu dia e acabou com {subject}. Exijo o mesmo respeito que dão aos honestos.",
+      "Tenho apólice, tenho recibo e tenho rancor. O {super} destruiu {subject}.",
+      "O {super} disse que não era nada pessoal. Para {subject}, foi.",
+      "Eu estava cuidando da minha vida quando o {super} chegou fazendo discurso. Sobrou para {subject}."
+    ],
+    "greetings": [
+      "Bom dia. Vim pela porta, como um cidadão. Anote isso.",
+      "Senha 66. Eu pedi a 666, mas tinha acabado.",
+      "Não se assuste. Hoje eu sou só cliente.",
+      "Meu advogado mandou eu sorrir. Estou sorrindo.",
+      "Boa tarde. Deixei o raio da morte no carro, por educação.",
+      "Vim de ônibus. Por motivos que o senhor vai ver na foto.",
+      "Pago o seguro em dia. Mais em dia que muito herói.",
+      "Bom dia. A capa é de serviço, não repare."
+    ],
+    "statements": [
+      "No Sindicato todo mundo tem plano de saúde. Menos as máquinas.",
+      "Eu ameaço a cidade de segunda a sexta. No fim de semana sou contribuinte.",
+      "O senhor sabe quanto custa um parafuso de titânio? Nem eu. Por isso o seguro.",
+      "Minha mãe acha que eu trabalho com seguros também. De certa forma, sim.",
+      "Li o contrato inteiro. Sou vilão, não sou burro.",
+      "Se negar, tudo bem. Eu anoto. Eu anoto tudo.",
+      "Não é pessoal. Quando eu dominar o mundo, a seguradora fica.",
+      "O herói nem pediu desculpa. Eu pedi, por escrito, antes do ataque.",
+      "Trouxe a apólice plastificada. Já perdi uma num incêndio que eu mesmo causei.",
+      "Estou aqui na condição de vítima. É uma condição nova para mim."
+    ],
+    "reactions": {
+      "approved": [
+        "Excelente. Vou poupar seu bairro. Pelo menos esta semana.",
+        "Sua gentileza foi anotada no meu caderno do bem. É bem fino.",
+        "Um vilão satisfeito é um vilão menos ocupado.",
+        "Obrigado. Vou recomendar a seguradora no Sindicato.",
+        "Mande lembranças ao seu chefe. Ele sabe quais."
+      ],
+      "denied": [
+        "Negado. Interessante. Vou guardar o carimbo na memória.",
+        "O senhor tem coragem. Ou não leu meu nome.",
+        "Sem problema. Tenho um plano B. É pior.",
+        "Vou recorrer. Depois vou fazer outra coisa.",
+        "Muito bem. Hoje eu saio pela porta mesmo."
+      ],
+      "fraud": [
+        "Fraude? Eu sou criminoso, não mentiroso.",
+        "Chame a polícia. Eles me conhecem pelo nome.",
+        "Isso vai para a minha ficha. A ficha já não fecha.",
+        "Levem-me. Mas cuidado com a capa, é alugada.",
+        "Que ofensa. Eu nunca falsificaria um formulário. Eu explodiria."
+      ]
+    }
   }
 }

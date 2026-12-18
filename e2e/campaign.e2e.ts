@@ -28,17 +28,30 @@ async function expectPhotoInFrame(page: Page) {
   expect(face.bottom).toBeLessThanOrEqual(photo.bottom + 1)
 }
 
+const DAYS = [1, 2, 3, 4, 5, 6, 7]
+
+/** "Decisões corretas" on the final evaluation: how many were right, of how many. */
+async function readCorrect(page: Page): Promise<[number, number]> {
+  const text = await page.getByText('Decisões corretas').locator('xpath=following-sibling::dd[1]').innerText()
+  const [right, total] = text.split(' de ').map(Number)
+  return [right, total]
+}
+
 for (const random of [0.1, 0.42, 0.87]) {
-  test(`plays the 5 days by the manual without errors (random ${random})`, async ({ page }) => {
+  test(`plays the 7 days by the manual without errors (random ${random})`, async ({ page }) => {
+    test.setTimeout(240_000)
     const pageErrors: Error[] = []
     page.on('pageerror', (error) => pageErrors.push(error))
 
     await startGame(page, random)
-    for (const day of [1, 2, 3, 4, 5]) {
+    for (const day of DAYS) {
       expect(await playDay(page, { day })).toBe(0)
       if (day === 2) await expect(page.getByText('Vence amanhã')).toBeVisible()
       if (day === 5) await expect(page.getByText('soldado pelo Cobrador')).toBeVisible()
       await closeDay(page)
+      if (day === 5) await expect(page.getByText('SEGURADORA NEGA PEDIDO DO PRÓPRIO DIRETOR')).toBeVisible()
+      // Paying the robot is right by the manual, and the robot steps on Seu Zé.
+      if (day === 6) await expect(page.getByText('SEGURADORA PAGA O ROBÔ DO MECHA-DOOM')).toBeVisible()
       await expectPhotoInFrame(page)
       // Denying Frankie is correct, and makes a villain.
       if (day === 3) {
@@ -47,25 +60,27 @@ for (const random of [0.1, 0.42, 0.87]) {
       }
     }
 
-    await expect(page.getByText('30 de 30')).toBeVisible()
-    await expect(page.getByText('5 de 5')).toBeVisible()
+    const [right, total] = await readCorrect(page)
+    expect(right).toBe(total)
+    await expect(page.getByText(`${DAYS.length} de ${DAYS.length}`)).toBeVisible()
     // The manual alone never wins the city, nor loses it.
     await expect(page.getByText('Dividida')).toBeVisible()
-    await expect(page.getByText('SEGURADORA NEGA PEDIDO DO PRÓPRIO DIRETOR')).toBeVisible()
+    await expect(page.getByText('SEU ZÉ FECHA A BANCA PELA QUARTA VEZ')).toBeVisible()
     expect(pageErrors).toEqual([])
   })
 }
 
 test('sparing Frankie costs one error, and he comes back with a tip', async ({ page }) => {
+  test.setTimeout(240_000)
   await startGame(page, 0.42)
   // And pay the boss, who is far above the limit.
   const spare = (claimant: string, ruling: Ruling): Ruling =>
     ['Frankie Reyes', 'Sr. Vance'].includes(claimant) ? { stamp: 'APROVADO' } : ruling
 
   const errors: number[] = []
-  for (const day of [1, 2, 3, 4, 5]) {
+  for (const day of DAYS) {
     errors.push(await playDay(page, { day, override: spare }))
-    if (day === 3) await page.getByRole('checkbox', { name: 'Seu seguro residencial' }).uncheck()
+    if (day === 3 || day === 6) await page.getByRole('checkbox', { name: 'Seu seguro residencial' }).uncheck()
     await closeDay(page)
     if (day === 3) {
       await expect(page.getByText('MOTORISTA DA VILA OPERÁRIA VOLTA ÀS RUAS')).toBeVisible()
@@ -73,11 +88,12 @@ test('sparing Frankie costs one error, and he comes back with a tip', async ({ p
     if (day === 4) {
       await expect(page.getByText('MOTORISTA FAZ CORRIDAS DE GRAÇA')).toBeVisible()
     }
+    if (day === 5) await expect(page.getByText('DIRETOR RECEBE $38.000')).toBeVisible()
   }
 
-  expect(errors).toEqual([0, 0, 1, 0, 1])
-  await expect(page.getByText('28 de 30')).toBeVisible()
-  await expect(page.getByText('DIRETOR RECEBE $38.000')).toBeVisible()
+  expect(errors).toEqual([0, 0, 1, 0, 1, 0, 0])
+  const [right, total] = await readCorrect(page)
+  expect(total - right).toBe(2)
   await expect(page.getByText('dormiu de casaco')).toBeVisible()
 })
 

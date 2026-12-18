@@ -2,7 +2,14 @@
   "starting": 50,
   "lovedFrom": 65,
   "hatedUpTo": 30,
-  "changes": { "approved": 3, "spared": 10, "denied": -4, "wronged": -8, "accused": -12 },
+  "forgetsOvernight": 0.35,
+  "changes": {
+    "approved": 3,
+    "spared": 10,
+    "denied": -4,
+    "wronged": -8,
+    "accused": -12
+  },
   "moods": {
     "loved": {
       "label": "A favor",

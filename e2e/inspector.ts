@@ -101,13 +101,29 @@ async function readForm(page: Page) {
     place: await read('Local'),
     superName: await read('Causador do dano'),
     signature: (await form.locator('footer p').first().innerText()).trim(),
+    activity: (await form.getByText('Atividade na hora', { exact: true }).count()) ? await read('Atividade na hora') : null,
+    declared: await form.getByRole('complementary', { name: 'Apólice grampeada' }).getByRole('listitem').allInnerTexts(),
   }
 }
 
-async function readPhotoDetails(page: Page): Promise<string[]> {
+/** Whether an activity is a crime: like the photo details, the meaning comes from the content files. */
+function isCrime(activity: string): boolean {
+  const known = [
+    ...caseTemplates.villains.activities,
+    ...(fixedCases as ClaimCase[]).flatMap(({ form }) =>
+      form.villainPolicy ? [{ text: form.villainPolicy.activity, isCrime: form.villainPolicy.isCrime }] : [],
+    ),
+  ].find(({ text }) => text === activity)
+  if (!known) throw new Error(`Unknown activity: ${activity}`)
+  return known.isCrime
+}
+
+/** The caption of the photo, and what the lens says about each detail. */
+async function readPhoto(page: Page): Promise<{ caption: string; details: string[] }> {
   await ensureOpen(page, 'Lupa')
   await ensureOpen(page, 'Foto do cliente')
   const photo = page.getByRole('article').filter({ hasText: 'Polaroid' })
+  const caption = (await photo.locator('p').innerText()).trim()
   const details: string[] = []
   for (const spot of await photo.getByRole('button', { name: 'Examinar detalhe' }).all()) {
     await spot.focus()
@@ -115,7 +131,7 @@ async function readPhotoDetails(page: Page): Promise<string[]> {
   }
   expect(details.length).toBeGreaterThan(0)
   await ensureClosed(page, 'Foto do cliente')
-  return details
+  return { caption, details }
 }
 
 async function isOnMap(page: Page, form: Awaited<ReturnType<typeof readForm>>) {
@@ -167,10 +183,12 @@ export async function inspectClient(
   await ensureOpen(page, 'Formulário do cliente')
   const form = await readForm(page)
 
+  let caption = ''
   if (day >= 2) {
     const genuine = getGenuineDetails(form.superName)
-    const details = await readPhotoDetails(page)
-    if (details.some((detail) => !genuine.includes(detail))) return { stamp: 'FRAUDE' }
+    const photo = await readPhoto(page)
+    caption = photo.caption
+    if (photo.details.some((detail) => !genuine.includes(detail))) return { stamp: 'FRAUDE' }
   }
   if (day >= 3 && !(await isOnMap(page, form))) return { stamp: 'FRAUDE' }
   if (form.signature === '') return { stamp: 'NEGADO', clause: '1-A' }
@@ -185,6 +203,10 @@ export async function inspectClient(
   )
   if (day >= 4 && isSyndicate) return { stamp: 'NEGADO', clause: '5-A' }
   if (form.superName === bulletin?.suspendedSuper) return { stamp: 'NEGADO', clause: 'P-1' }
+  if (day >= 7 && form.activity !== null) {
+    const isDeclared = form.declared.some((item) => item.replace(/^•\s*/, '') === caption)
+    if (isCrime(form.activity) || !isDeclared) return { stamp: 'NEGADO', clause: '6-A' }
+  }
   return { stamp: 'APROVADO' }
 }
 

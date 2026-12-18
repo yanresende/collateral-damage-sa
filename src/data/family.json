@@ -97,6 +97,30 @@
         "paid": "A dona Lurdes ganhou o lenço. Disse que é lindo, para outra pessoa. Usa todo dia.",
         "refused": "A dona Lurdes não ganhou nada e contou para a família inteira. Também contou para o Sr. Vance, que ela acha um partidão."
       }
+    },
+    {
+      "id": "party-invitations",
+      "day": 6,
+      "label": "Convites do aniversário (Bia)",
+      "amount": 10,
+      "from": "Bia",
+      "ask": "Pai, faltam dois dias. Os convites custam $10. Convidei a sala inteira e o Capitão Cometa.",
+      "replies": {
+        "paid": "Os convites foram entregues. O Capitão Cometa não respondeu. A sala inteira respondeu duas vezes.",
+        "refused": "A Bia fez os convites à mão. Ficaram mais bonitos, e ela quer que você saiba disso."
+      }
+    },
+    {
+      "id": "birthday-cake",
+      "day": 7,
+      "label": "Bolo do aniversário (Bia)",
+      "amount": 25,
+      "from": "Mãe",
+      "ask": "O bolo do Capitão Cometa custa $25. O do Mecha-Doom sai pela metade, mas a Bia chorou só de ouvir.",
+      "replies": {
+        "paid": "O bolo chegou. O Capitão Cometa de açúcar já perdeu um braço, provado pela Bia.",
+        "refused": "Vou fazer o bolo em casa. Vai ser de cenoura, com o Capitão Cometa desenhado de chocolate. Mais ou menos."
+      }
     }
   ],
   "endings": {

@@ -18,6 +18,34 @@ function Field({ x, y, label, children }: { x: number; y: number; label: string;
   )
 }
 
+/** The villain's policy, stapled to the right edge of the form. */
+function PolicySlip({ number, items }: { number: string; items: string[] }) {
+  return (
+    <aside
+      aria-label="Apólice grampeada"
+      className="absolute bg-[#efe6c8] shadow-[0.25rem_0.25rem_0_rgba(0,0,0,0.3)]"
+      style={{ left: px(548), top: px(70), width: px(250), padding: px(14), rotate: '3deg' }}
+    >
+      <span
+        aria-hidden
+        className="absolute bg-[#9aa2ab]"
+        style={{ left: px(10), top: px(8), width: px(34), height: px(5) }}
+      />
+      <h3 className="font-display" style={{ fontSize: px(26), lineHeight: 1, marginTop: px(6), color: INK }}>
+        APÓLICE {number}
+      </h3>
+      <p style={{ fontSize: px(19), lineHeight: 1.1, color: LABEL, marginTop: px(4) }}>Bens declarados</p>
+      <ul style={{ marginTop: px(6), color: INK }}>
+        {items.map((item) => (
+          <li key={item} style={{ fontSize: px(26), lineHeight: px(28) }}>
+            • {item}
+          </li>
+        ))}
+      </ul>
+    </aside>
+  )
+}
+
 export function ClaimFormDocument({ claimCase }: { claimCase: ClaimCase }) {
   const { claimant, form } = claimCase
   const { incident } = form
@@ -55,7 +83,13 @@ export function ClaimFormDocument({ claimCase }: { claimCase: ClaimCase }) {
         <Field x={24} y={286} label="Causador do dano">
           {claimedSuper?.name}
         </Field>
+        {form.villainPolicy && (
+          <Field x={324} y={286} label="Atividade na hora">
+            {form.villainPolicy.activity}
+          </Field>
+        )}
       </dl>
+      {form.villainPolicy && <PolicySlip number={form.policyNumber} items={form.villainPolicy.declaredItems} />}
       <OfficeText x={24} y={356} size={21} color={LABEL}>
         Relato
       </OfficeText>

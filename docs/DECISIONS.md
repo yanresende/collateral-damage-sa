@@ -408,3 +408,16 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - Pagar tudo custa $110 nos 5 dias. Não foi simulado; quem joga em ritmo médio e compra 3 itens fica perto de zero. Conferir com pessoas jogando.
 - `SAVE_VERSION` passou a 7.
 
+## D-046 — Vilões com seguro (2026-12-17)
+
+**Decisão:** etapa 2 do plano. O jogo vai até o dia 7, e vilões viram clientes.
+
+- **Dia 6:** o próprio Mecha-Doom pede $19.850 pelo robô gigante que o Capitão Cometa derreteu. Nenhuma cláusula o barra: a 5-A exclui o que o Sindicato causa, não o que ele sofre. O certo é aprovar. `publicOpinion` faz pagar custar 10 pontos e negar render 6, como o autor pediu.
+- **Dia 7, conforme o dia 6:** pago, o robô volta às ruas e pisa na banca do Seu Zé, que vem pedir. Dano do Sindicato, então a 5-A manda negar. Negado ou acusado, vem um capanga pedir o furgão amassado num assalto, que a 6-A nega.
+- **Seção 6-A (condição `villain_policy`):** vilão só recebe por bem declarado, e nunca por dano sofrido durante um crime. O vilão traz `villainPolicy` no formulário: a apólice grampeada lista os bens, o campo "Atividade na hora" diz o que ele fazia. O bem é a legenda da foto, para o jogador comparar dois papéis. Se a atividade é crime fica só no dado (`isCrime`); o jogador julga pelo texto.
+- **Vilões sorteados, do dia 7 em diante:** três tipos de caso, `villain_covered`, `villain_undeclared` e `villain_crime`. O causador é sempre herói, para a 5-A não se misturar. Clientes, objetos, falas, atividades e bens falsos ficam em `caseTemplates.json`, em `villains`. Pagar um vilão sorteado custa 2 pontos na cidade; negar rende 2.
+- **Arte:** Mecha-Doom, Piro-Maníaco e dois capangas em `scripts/draw_villain_claimants.py`; robô gigante, raio da morte e tanque de tubarões em `photoScenes.ts`. A aba 6-A usa a da 5-A em verde; a do plantão continua vermelha.
+- **A cidade esquece (muda D-034):** a cada noite, a moral volta 30% do caminho até 50 (`forgetsOvernight`, em `morale.json`). Sem isso, as negativas do manual se acumulavam, e em 7 dias a cidade ficava contra o perito em metade das partidas. Em 200 partidas simuladas, seguir o manual termina no meio em 99%, e poupar um honesto por dia conquista a cidade em 87%.
+- **Dinheiro:** dias 6 e 7 com cota 6, mesmas contas, e dois pedidos da família ligados ao aniversário da Bia no dia 8 (convites, $10; bolo, $25). No ritmo de 1 minuto por cliente, o manual à risca termina os 7 dias com cerca de $200.
+- `SAVE_VERSION` passou a 8.
+

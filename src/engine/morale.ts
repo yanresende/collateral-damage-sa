@@ -26,6 +26,10 @@ export function getMoraleChange(
 export const applyMorale = (morale: number, change: number): number =>
   Math.min(100, Math.max(0, morale + change))
 
+/** Overnight the city forgets a part of what it thought, back toward where it started. */
+export const forgetOvernight = (morale: number): number =>
+  Math.round(morale + (moraleConfig.starting - morale) * moraleConfig.forgetsOvernight)
+
 export function getPublicMood(morale: number): PublicMood {
   if (morale >= moraleConfig.lovedFrom) return 'loved'
   return morale <= moraleConfig.hatedUpTo ? 'hated' : 'neutral'

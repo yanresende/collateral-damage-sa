@@ -11,7 +11,8 @@
       "id": "zero-suspended",
       "days": [
         3,
-        4
+        4,
+        6
       ],
       "headline": "ZERO ABSOLUTO CONGELA CHAFARIZ COM O PREFEITO DENTRO",
       "body": "A Vanguarda suspendeu a licença do herói até amanhã. O prefeito passa bem. O chafariz foi tombado como patrimônio.",
@@ -43,7 +44,9 @@
       "days": [
         3,
         4,
-        5
+        5,
+        6,
+        7
       ],
       "headline": "ARACNO-VIGIA ESTACIONA TEIA NO TELHADO DO HOSPITAL",
       "body": "A teia ocupou duas vagas de ambulância. A prefeitura suspendeu a licença dele até amanhã. O guincho foi chamado e voltou sozinho.",
@@ -74,7 +77,9 @@
       "id": "laser-suspended",
       "days": [
         4,
-        5
+        5,
+        6,
+        7
       ],
       "headline": "JUIZ DERRUBA A SEÇÃO 4-B POR UMA TARDE",
       "body": "A decisão vale até o fim do expediente. A seguradora recorreu antes de o juiz terminar a frase.",
@@ -122,7 +127,9 @@
     {
       "id": "zero-attack",
       "days": [
-        3
+        3,
+        6,
+        7
       ],
       "headline": "ZERO ABSOLUTO CONGELA ASSALTO A CARRO-FORTE NO CAIS",
       "body": "Foi agora há pouco, na Zona Portuária. Os ladrões foram presos. O dinheiro, por enquanto, só sai em cubos.",
@@ -142,7 +149,9 @@
       "id": "titan-attack",
       "days": [
         4,
-        5
+        5,
+        6,
+        7
       ],
       "headline": "TITÃ DE FERRO ENFRENTA ASSALTANTES NO CENTRO",
       "body": "Foi agora há pouco. O herói pediu desculpas a uma banca de revista, que desabou logo depois, por educação.",

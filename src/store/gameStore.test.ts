@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
+import { days } from '../data'
 import type { ClaimCase, Decision } from '../types/game'
 import {
   selectAiredBulletin,
@@ -40,7 +41,7 @@ describe('game store', () => {
   beforeEach(() => game().startGame(42))
 
   it('finishes every day when playing by the manual, creating a villain', () => {
-    for (let day = 1; day <= 5; day++) {
+    for (let day = 1; day <= days.length; day++) {
       expect(game()).toMatchObject({ phase: 'briefing', day })
       playDayAndSkipShop(byTheManual)
     }
@@ -147,6 +148,8 @@ describe('game store', () => {
         'day4-ze-newsstand',
         'day5-valter-trambique',
         'day5-vance-collector',
+        'day6-mecha-doom',
+        'day7-ze-robot',
       ])
     }
   })

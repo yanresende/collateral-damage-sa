@@ -3,76 +3,294 @@
     "day": 1,
     "date": "1994-03-14",
     "quota": 5,
-    "tools": ["form", "manual"],
-    "stamps": ["approved", "denied"],
-    "visitTimes": ["09:00"],
+    "tools": [
+      "form",
+      "manual"
+    ],
+    "stamps": [
+      "approved",
+      "denied"
+    ],
+    "visitTimes": [
+      "09:00"
+    ],
     "proceduralSlots": [
-      ["valid"],
-      ["valid"],
-      ["missing_signature"],
-      ["over_limit"]
+      [
+        "valid"
+      ],
+      [
+        "valid"
+      ],
+      [
+        "missing_signature"
+      ],
+      [
+        "over_limit"
+      ]
     ]
   },
   {
     "day": 2,
     "date": "1994-03-15",
     "quota": 5,
-    "tools": ["form", "manual", "polaroid", "magnifier", "catalog"],
-    "stamps": ["approved", "denied", "fraud"],
-    "visitTimes": ["11:00"],
+    "tools": [
+      "form",
+      "manual",
+      "polaroid",
+      "magnifier",
+      "catalog"
+    ],
+    "stamps": [
+      "approved",
+      "denied",
+      "fraud"
+    ],
+    "visitTimes": [
+      "11:00"
+    ],
     "proceduralSlots": [
-      ["valid"],
-      ["valid"],
-      ["valid", "wrong_super"],
-      ["forged_evidence", "wrong_super"],
-      ["missing_signature", "over_limit"]
+      [
+        "valid"
+      ],
+      [
+        "valid"
+      ],
+      [
+        "valid",
+        "wrong_super"
+      ],
+      [
+        "forged_evidence",
+        "wrong_super"
+      ],
+      [
+        "missing_signature",
+        "over_limit"
+      ]
     ]
   },
   {
     "day": 3,
     "date": "1994-03-16",
     "quota": 5,
-    "tools": ["form", "manual", "polaroid", "magnifier", "catalog", "map"],
-    "stamps": ["approved", "denied", "fraud"],
-    "visitTimes": ["14:30"],
+    "tools": [
+      "form",
+      "manual",
+      "polaroid",
+      "magnifier",
+      "catalog",
+      "map"
+    ],
+    "stamps": [
+      "approved",
+      "denied",
+      "fraud"
+    ],
+    "visitTimes": [
+      "14:30"
+    ],
     "proceduralSlots": [
-      ["valid"],
-      ["valid", "excluded_type_covered"],
-      ["excluded_damage"],
-      ["map_mismatch"],
-      ["forged_evidence", "wrong_super"],
-      ["missing_signature", "over_limit"]
+      [
+        "valid"
+      ],
+      [
+        "valid",
+        "excluded_type_covered"
+      ],
+      [
+        "excluded_damage"
+      ],
+      [
+        "map_mismatch"
+      ],
+      [
+        "forged_evidence",
+        "wrong_super"
+      ],
+      [
+        "missing_signature",
+        "over_limit"
+      ]
     ]
   },
   {
     "day": 4,
     "date": "1994-03-17",
     "quota": 6,
-    "tools": ["form", "manual", "polaroid", "magnifier", "catalog", "map"],
-    "stamps": ["approved", "denied", "fraud"],
-    "visitTimes": ["09:00", "12:00"],
+    "tools": [
+      "form",
+      "manual",
+      "polaroid",
+      "magnifier",
+      "catalog",
+      "map"
+    ],
+    "stamps": [
+      "approved",
+      "denied",
+      "fraud"
+    ],
+    "visitTimes": [
+      "09:00",
+      "12:00"
+    ],
     "proceduralSlots": [
-      ["valid"],
-      ["valid", "excluded_type_covered"],
-      ["terrorism"],
-      ["forged_evidence", "wrong_super", "map_mismatch"],
-      ["excluded_damage", "over_limit", "missing_signature"]
+      [
+        "valid"
+      ],
+      [
+        "valid",
+        "excluded_type_covered"
+      ],
+      [
+        "terrorism"
+      ],
+      [
+        "forged_evidence",
+        "wrong_super",
+        "map_mismatch"
+      ],
+      [
+        "excluded_damage",
+        "over_limit",
+        "missing_signature"
+      ]
     ]
   },
   {
     "day": 5,
     "date": "1994-03-18",
     "quota": 6,
-    "tools": ["form", "manual", "polaroid", "magnifier", "catalog", "map"],
-    "stamps": ["approved", "denied", "fraud"],
-    "visitTimes": ["10:30", "15:30"],
+    "tools": [
+      "form",
+      "manual",
+      "polaroid",
+      "magnifier",
+      "catalog",
+      "map"
+    ],
+    "stamps": [
+      "approved",
+      "denied",
+      "fraud"
+    ],
+    "visitTimes": [
+      "10:30",
+      "15:30"
+    ],
     "proceduralSlots": [
-      ["valid"],
-      ["valid", "excluded_type_covered"],
-      ["forged_evidence", "wrong_super"],
-      ["map_mismatch"],
-      ["terrorism", "excluded_damage"],
-      ["missing_signature", "over_limit"]
+      [
+        "valid"
+      ],
+      [
+        "valid",
+        "excluded_type_covered"
+      ],
+      [
+        "forged_evidence",
+        "wrong_super"
+      ],
+      [
+        "map_mismatch"
+      ],
+      [
+        "terrorism",
+        "excluded_damage"
+      ],
+      [
+        "missing_signature",
+        "over_limit"
+      ]
+    ]
+  },
+  {
+    "day": 6,
+    "date": "1994-03-19",
+    "quota": 6,
+    "tools": [
+      "form",
+      "manual",
+      "polaroid",
+      "magnifier",
+      "catalog",
+      "map"
+    ],
+    "stamps": [
+      "approved",
+      "denied",
+      "fraud"
+    ],
+    "visitTimes": [
+      "10:30"
+    ],
+    "proceduralSlots": [
+      [
+        "valid"
+      ],
+      [
+        "valid",
+        "excluded_type_covered"
+      ],
+      [
+        "forged_evidence",
+        "wrong_super"
+      ],
+      [
+        "map_mismatch",
+        "terrorism"
+      ],
+      [
+        "excluded_damage",
+        "over_limit",
+        "missing_signature"
+      ]
+    ]
+  },
+  {
+    "day": 7,
+    "date": "1994-03-20",
+    "quota": 6,
+    "tools": [
+      "form",
+      "manual",
+      "polaroid",
+      "magnifier",
+      "catalog",
+      "map"
+    ],
+    "stamps": [
+      "approved",
+      "denied",
+      "fraud"
+    ],
+    "visitTimes": [
+      "10:00"
+    ],
+    "proceduralSlots": [
+      [
+        "valid"
+      ],
+      [
+        "villain_covered"
+      ],
+      [
+        "villain_undeclared",
+        "villain_crime"
+      ],
+      [
+        "forged_evidence",
+        "wrong_super",
+        "map_mismatch"
+      ],
+      [
+        "valid",
+        "villain_covered"
+      ],
+      [
+        "terrorism",
+        "excluded_damage",
+        "over_limit"
+      ]
     ]
   }
 ]

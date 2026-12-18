@@ -104,6 +104,32 @@
         "Alguém importante passa hoje pelo seu guichê. Use o bom senso. O meu, de preferência.",
         "O Catálogo tem vilão novo. Leia antes de abrir."
       ]
+    },
+    {
+      "day": 6,
+      "stories": [
+        {
+          "headline": "ROBÔ DO MECHA-DOOM PERDE UMA PERNA NO CENTRO",
+          "body": "O Capitão Cometa derreteu a máquina em três segundos e posou para fotos por vinte minutos. O resto do robô ficou estacionado em fila dupla."
+        }
+      ],
+      "memo": [
+        "Hoje é sábado. A cidade não descansa, então você também não.",
+        "Lembrete: o manual vale para todos os segurados. Todos. Infelizmente."
+      ]
+    },
+    {
+      "day": 7,
+      "stories": [
+        {
+          "headline": "SINDICATO DA FISSURA CONTRATA CORRETOR DE SEGUROS",
+          "body": "O anúncio pedia experiência com letra miúda e estômago forte. A vaga foi preenchida em uma hora."
+        }
+      ],
+      "memo": [
+        "Ontem um vilão passou pelo seu guichê. Não acontece de novo sem papelada.",
+        "Vilão agora traz a apólice grampeada no formulário. Confira o bem da foto e a atividade."
+      ]
     }
   ],
   "epilogue": {

@@ -10,14 +10,14 @@ import { getKnownSupers, isMet } from './story'
 import { evaluateDecision, findViolatedRules, getExpectedVerdict } from './rules'
 
 const [ze, fakeWeb, frankie] = fixedCases
-/** The two ways the story can branch after each of the first cases. */
-const ALL_APPROVED: StoryVerdicts = Object.fromEntries(
-  [ze, fakeWeb, frankie].map(({ id }) => [id, 'approved']),
-)
+const mechaDoom = fixedCases.find(({ id }) => id === 'day6-mecha-doom')!
+const BRANCHING = [ze, fakeWeb, frankie, mechaDoom]
+/** The ways the story can branch after each of the cases that branch it. */
+const ALL_APPROVED: StoryVerdicts = Object.fromEntries(BRANCHING.map(({ id }) => [id, 'approved']))
 const BY_THE_MANUAL: StoryVerdicts = {
-  ...Object.fromEntries([ze, fakeWeb, frankie].map(({ id, expectedVerdict }) => [id, expectedVerdict])),
+  ...Object.fromEntries(BRANCHING.map(({ id, expectedVerdict }) => [id, expectedVerdict])),
 }
-const ZE_DENIED: StoryVerdicts = { ...BY_THE_MANUAL, [ze.id]: 'denied' }
+const ZE_DENIED: StoryVerdicts = { ...BY_THE_MANUAL, [ze.id]: 'denied', [mechaDoom.id]: 'denied' }
 const STORIES = [ALL_APPROVED, BY_THE_MANUAL, ZE_DENIED]
 const SEEDS = Array.from({ length: 300 }, (_, i) => i * 7919)
 
@@ -162,7 +162,25 @@ describe('case generator', () => {
       expect(violated(3)).toContain('laser-exclusion')
       expect(violated(3)).toContain('incident-on-record')
       expect(violated(4)).toContain('terrorism-exclusion')
+      expect(violated(7)).toContain('villain-policy')
     }
+  })
+
+  it('brings villains on day 7, judged only by the policy stapled to the form', () => {
+    for (const seed of SEEDS.slice(0, 60)) {
+      const villains = drawLine(7, seed, { verdicts: BY_THE_MANUAL }, 12).filter(({ form }) => form.villainPolicy)
+      expect(villains.length).toBeGreaterThan(0)
+      for (const { form, expectedVerdict, violatedRuleIds, claimant } of villains) {
+        const policy = form.villainPolicy!
+        const isCovered = policy.declaredItems.includes(policy.item) && !policy.isCrime
+        expect(expectedVerdict).toBe(isCovered ? 'approved' : 'denied')
+        expect(violatedRuleIds).toEqual(isCovered ? [] : ['villain-policy'])
+        expect(supers.find(({ id }) => id === form.claimedSuperId)?.alignment).toBe('hero')
+        expect(caseTemplates.villains.claimants).toContainEqual(claimant)
+      }
+    }
+    for (const day of [1, 2, 3, 4, 5, 6] as GameDay[])
+      expect(drawLine(day, 7, { verdicts: BY_THE_MANUAL }, 12).some(({ form }) => form.villainPolicy)).toBe(false)
   })
 
   it('has a day 3 fraud that only the map reveals, and an honest client to approve', () => {

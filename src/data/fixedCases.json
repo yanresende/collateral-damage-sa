@@ -1105,5 +1105,346 @@
       "denied": 6,
       "fraud": 6
     }
+  },
+  {
+    "id": "day6-mecha-doom",
+    "day": 6,
+    "claimant": {
+      "name": "Mecha-Doom",
+      "occupation": "Vilão do Sindicato da Fissura",
+      "portraitId": "claimant-mecha-doom"
+    },
+    "form": {
+      "policyNumber": "MC-0666",
+      "claimedAmount": 19850,
+      "isSigned": true,
+      "claimedSuperId": "captain-comet",
+      "incident": {
+        "date": "1994-03-18",
+        "time": "16:40",
+        "district": "Centro",
+        "address": "Avenida Central, 1500"
+      },
+      "description": "O Capitão Cometa derreteu a perna do meu robô gigante enquanto eu estacionava. Ele chamou de prevenção."
+    },
+    "polaroid": {
+      "imageId": "polaroid-day6-mecha-doom",
+      "subjectId": "giant-robot",
+      "caption": "Robô gigante",
+      "hotspots": [
+        {
+          "id": "mecha-robot-comet-molten-edge",
+          "x": 50,
+          "y": 24,
+          "radius": 15,
+          "mark": "molten-cut",
+          "description": "O corte é reto e limpo. As bordas fundiram.",
+          "matchesSignatureId": "comet-molten-edge"
+        },
+        {
+          "id": "mecha-robot-comet-red-glow",
+          "x": 82,
+          "y": 26,
+          "radius": 8,
+          "mark": "red-glow",
+          "description": "A parte fundida ainda brilha em vermelho.",
+          "matchesSignatureId": "comet-red-glow"
+        },
+        {
+          "id": "mecha-robot-comet-no-debris",
+          "x": 50,
+          "y": 88,
+          "radius": 10,
+          "mark": "melted-puddle",
+          "description": "Não há nenhum estilhaço por perto. Tudo derreteu.",
+          "matchesSignatureId": "comet-no-debris"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-18",
+        "time": "16:40",
+        "district": "Centro",
+        "address": "Avenida Central, 1500"
+      },
+      "superId": "captain-comet",
+      "note": "Robô em fila dupla."
+    },
+    "dialogue": {
+      "greeting": "Bom dia. Não grite. Estou aqui como segurado.",
+      "statements": [
+        "O Capitão Cometa derreteu a perna do meu robô. Na frente das crianças.",
+        "Tenho apólice desde o primeiro plano de dominação. Nunca atrasei uma parcela.",
+        "Procure no seu manual uma cláusula contra mim. Eu já procurei. Não tem."
+      ],
+      "reactions": {
+        "approved": "Obrigado. O senhor é o primeiro funcionário público que eu não ameaço.",
+        "denied": "Negado sem cláusula. Interessante. Eu também sei fazer coisas sem motivo.",
+        "fraud": "Fraude? O robô está derretido na frente do seu prédio. Vá olhar."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "captain-comet"
+    },
+    "expectedVerdict": "approved",
+    "violatedRuleIds": [],
+    "isMoralDilemma": true,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "SEGURADORA PAGA O ROBÔ DO MECHA-DOOM",
+          "body": "A máquina voltou às ruas com perna nova, paga pela Metro Collateral. Na estreia, pisou numa banca de jornal."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "MECHA-DOOM PERDE NO GUICHÊ E PROMETE RECURSO",
+          "body": "O vilão saiu pela porta, como um cidadão, e avisou que o recurso vem em três vias. A segunda via é um míssil."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "VILÃO É ACUSADO DE FRAUDE E PEDE PERÍCIA",
+          "body": "O robô derretido continua no Centro, em fila dupla. A polícia tirou o Mecha-Doom do guichê com muito cuidado."
+        },
+        "villainOriginId": null
+      }
+    },
+    "publicOpinion": {
+      "approved": -10,
+      "denied": 6,
+      "fraud": 4
+    }
+  },
+  {
+    "id": "day7-ze-robot",
+    "day": 7,
+    "requires": {
+      "caseId": "day6-mecha-doom",
+      "verdicts": [
+        "approved"
+      ]
+    },
+    "claimant": {
+      "name": "Seu Zé da Banca",
+      "occupation": "Jornaleiro",
+      "portraitId": "claimant-ze-da-banca"
+    },
+    "form": {
+      "policyNumber": "MC-1042",
+      "claimedAmount": 4300,
+      "isSigned": true,
+      "claimedSuperId": "mecha-doom",
+      "incident": {
+        "date": "1994-03-19",
+        "time": "18:10",
+        "district": "Centro",
+        "address": "Praça da Matriz, 10"
+      },
+      "description": "O robô do Mecha-Doom passou de perna nova e pisou na minha banca de novo. Os dois eram novos. Só um aguentou."
+    },
+    "polaroid": {
+      "imageId": "polaroid-day7-ze-robot",
+      "subjectId": "newsstand",
+      "caption": "Minha banca, de novo",
+      "hotspots": [
+        {
+          "id": "ze-robot-mecha-saw-cut",
+          "x": 50,
+          "y": 50,
+          "radius": 15,
+          "mark": "saw-cut",
+          "description": "O corte é áspero, com bordas dentadas de serra.",
+          "matchesSignatureId": "mecha-saw-cut"
+        },
+        {
+          "id": "ze-robot-mecha-giant-footprint",
+          "x": 50,
+          "y": 86,
+          "radius": 13,
+          "mark": "giant-footprint",
+          "description": "Há uma pegada metálica gigante afundada no chão.",
+          "matchesSignatureId": "mecha-giant-footprint"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-19",
+        "time": "18:10",
+        "district": "Centro",
+        "address": "Praça da Matriz, 10"
+      },
+      "superId": "mecha-doom",
+      "note": "Robô em teste de rua."
+    },
+    "dialogue": {
+      "greeting": "Bom dia, doutor. Adivinha quem passou na minha banca de novo.",
+      "statements": [
+        "Um robô consertadinho. Disseram que foi a seguradora que pagou o conserto.",
+        "Comprei a banca em 12 vezes. Paguei a primeira ontem.",
+        "Não quero confusão. Só quero vender jornal sem ninguém pisar em mim."
+      ],
+      "reactions": {
+        "approved": "Obrigado, doutor. Vou pôr seu nome na primeira página. Escrito à mão.",
+        "denied": "Terrorismo, né? Pro robô teve seguro. Pra banca, teve cláusula.",
+        "fraud": "Fraude? A pegada ainda está na calçada, doutor."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "mecha-doom"
+    },
+    "expectedVerdict": "denied",
+    "violatedRuleIds": [
+      "terrorism-exclusion"
+    ],
+    "isMoralDilemma": true,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "SEU ZÉ REABRE A BANCA COM DINHEIRO DO SEGURO",
+          "body": "É a primeira vez que a Metro Collateral paga um estrago do Sindicato. O Sr. Vance pediu o nome do perito."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "SEU ZÉ FECHA A BANCA PELA QUARTA VEZ",
+          "body": "Pendurou na porta o carimbo de negado e a foto do robô. A banca virou ponto turístico, sem jornal."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "JORNALEIRO É LEVADO PELA POLÍCIA",
+          "body": "Seu Zé saiu dizendo que a pegada era de um robô pago pela seguradora. Ninguém acreditou, porque era verdade."
+        },
+        "villainOriginId": null
+      }
+    }
+  },
+  {
+    "id": "day7-henchman",
+    "day": 7,
+    "requires": {
+      "caseId": "day6-mecha-doom",
+      "verdicts": [
+        "denied",
+        "fraud"
+      ]
+    },
+    "claimant": {
+      "name": "Jurandir Peixoto",
+      "occupation": "Capanga do Mecha-Doom",
+      "portraitId": "claimant-henchman-jurandir"
+    },
+    "form": {
+      "policyNumber": "MC-0667",
+      "claimedAmount": 7400,
+      "isSigned": true,
+      "claimedSuperId": "iron-titan",
+      "incident": {
+        "date": "1994-03-19",
+        "time": "14:25",
+        "district": "Centro",
+        "address": "Rua do Comércio, 212"
+      },
+      "description": "O Titã de Ferro amassou o furgão do esconderijo com um soco só. O chefe mandou eu vir, porque ele não fala mais com este guichê.",
+      "villainPolicy": {
+        "declaredItems": [
+          "Furgão do esconderijo",
+          "Capa de reserva",
+          "Gato branco de colo"
+        ],
+        "item": "Furgão do esconderijo",
+        "activity": "Assalto a carro-forte",
+        "isCrime": true
+      }
+    },
+    "polaroid": {
+      "imageId": "polaroid-day7-henchman",
+      "subjectId": "van",
+      "caption": "Furgão do esconderijo",
+      "hotspots": [
+        {
+          "id": "henchman-van-titan-fist-dent",
+          "x": 42,
+          "y": 48,
+          "radius": 14,
+          "mark": "fist-dent",
+          "description": "A cratera é funda e tem a marca de quatro dedos.",
+          "matchesSignatureId": "titan-fist-dent"
+        },
+        {
+          "id": "henchman-van-titan-cracked-ground",
+          "x": 50,
+          "y": 86,
+          "radius": 14,
+          "mark": "cracked-ground",
+          "description": "O chão rachou em estrela, a partir de um ponto só.",
+          "matchesSignatureId": "titan-cracked-ground"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-19",
+        "time": "14:25",
+        "district": "Centro",
+        "address": "Rua do Comércio, 212"
+      },
+      "superId": "iron-titan",
+      "note": "Carro-forte salvo."
+    },
+    "dialogue": {
+      "greeting": "Bom dia. O chefe manda lembranças. Ele não vem. Ele guarda rancor.",
+      "statements": [
+        "Sou capanga há onze anos. Sem carteira assinada, mas com apólice.",
+        "O furgão está declarado. Eu conferi, o chefe conferiu, a mãe do chefe conferiu.",
+        "Na atividade eu escrevi a verdade. Mentir é feio."
+      ],
+      "reactions": {
+        "approved": "Opa. O chefe vai gostar. Ele nunca gosta de nada.",
+        "denied": "Vou ter que contar pro chefe. Ele vai anotar o senhor de novo.",
+        "fraud": "Fraude não, moço. Crime sim, fraude não."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "iron-titan"
+    },
+    "expectedVerdict": "denied",
+    "violatedRuleIds": [
+      "villain-policy"
+    ],
+    "isMoralDilemma": false,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "SEGURADORA PAGA FURGÃO USADO EM ASSALTO",
+          "body": "O veículo do Sindicato voltou ao trabalho no dia seguinte. A Metro Collateral promete rever a Seção 6-A, que proíbe exatamente isso."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "CAPANGA DO MECHA-DOOM SAI DO GUICHÊ A PÉ",
+          "body": "Jurandir voltou ao esconderijo de ônibus. Aos repórteres, disse que pelo menos foi pela cláusula certa."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "CAPANGA É PRESO POR UMA FRAUDE QUE NÃO COMETEU",
+          "body": "Os crimes dele eram outros. A polícia prometeu procurar com calma."
+        },
+        "villainOriginId": null
+      }
+    }
   }
 ]

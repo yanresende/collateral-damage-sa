@@ -14,6 +14,11 @@
       "approved": "Frankie aprovado",
       "denied": "Frankie negado",
       "fraud": "Frankie acusado"
+    },
+    "day6-mecha-doom": {
+      "approved": "Robô do Mecha-Doom pago",
+      "denied": "Robô do Mecha-Doom negado",
+      "fraud": "Mecha-Doom acusado"
     }
   },
   "untitled": "Partida",

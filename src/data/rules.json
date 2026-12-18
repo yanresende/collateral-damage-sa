@@ -80,5 +80,18 @@
       "affiliation": "syndicate"
     },
     "verdictOnViolation": "denied"
+  },
+  {
+    "id": "villain-policy",
+    "code": "6-A",
+    "title": "Seguro de vilão",
+    "text": "Seção 6-A: vilão só recebe por bem declarado na apólice, e nunca por dano sofrido durante um crime. Fora disso, o pedido deve ser NEGADO.",
+    "howToCheck": "Vilão traz a apólice grampeada no formulário. O bem da legenda da foto precisa estar na lista, e a atividade no formulário não pode ser crime.",
+    "summary": "Vilão sem cobertura",
+    "activeFromDay": 7,
+    "condition": {
+      "type": "villain_policy"
+    },
+    "verdictOnViolation": "denied"
   }
 ]

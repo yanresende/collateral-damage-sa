@@ -8,7 +8,7 @@ import {
   rememberClients,
 } from '../engine/caseGenerator'
 import { buildDayReport, getDayConfig } from '../engine/economy'
-import { applyMorale, getMoraleChange, getPublicMood } from '../engine/morale'
+import { applyMorale, forgetOvernight, getMoraleChange, getPublicMood } from '../engine/morale'
 import { evaluateDecision, reviewCase } from '../engine/rules'
 import { getAiredBulletin, getTickerLine, scheduleBulletin } from '../engine/bulletins'
 import { advanceClock, COFFEE_SECONDS, getDueVisit, isClosingTime } from '../engine/shift'
@@ -282,6 +282,7 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
     )
     const closed = {
       familyChoices: recordChoices(state.familyChoices, state.day, skippedExpenseIds),
+      publicMorale: forgetOvernight(state.publicMorale),
       balance: report.balanceAfter,
       reports: [...state.reports, report],
       previousResults: state.results,

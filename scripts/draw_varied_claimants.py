@@ -210,6 +210,12 @@ def extras(p, person):
     if "earrings" in person.extras:
         for x in (29, 78):
             p.oval(x, 56, x + 3, 61, GOLD)
+    if "mask" in person.extras:
+        # A villain's mask: it hides the eyebrows and nothing else.
+        p.poly([(33, 42), (54, 44), (75, 42), (73, 53), (54, 51), (35, 53)], INK)
+        for x in (41, 60):
+            p.rect(x, 46, x + 7, 49, WHITE)
+            p.rect(x + 3, 46, x + 5, 49, person.iris)
     if "glasses" in person.extras:
         p.glasses("#2b2523")
     if "round-glasses" in person.extras:

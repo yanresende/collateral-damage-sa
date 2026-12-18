@@ -5,7 +5,11 @@ import { hasScene } from './tools/photoScenes'
 
 describe('portraits', () => {
   it('has art for every client', () => {
-    const claimants = [...caseTemplates.claimants, ...fixedCases.map(({ claimant }) => claimant)]
+    const claimants = [
+      ...caseTemplates.claimants,
+      ...caseTemplates.villains.claimants,
+      ...fixedCases.map(({ claimant }) => claimant),
+    ]
     const urls = claimants.map(({ portraitId }) => getClaimantPortraitUrl(portraitId))
     expect(urls.every(Boolean)).toBe(true)
     expect(new Set(urls).size).toBe(new Set(claimants.map(({ name }) => name)).size)
@@ -18,7 +22,7 @@ describe('portraits', () => {
 
 describe('photos', () => {
   it('has a scene for every photographed object, and accounts that name the super', () => {
-    for (const { id, accounts = [] } of caseTemplates.subjects) {
+    for (const { id, accounts = [] } of [...caseTemplates.subjects, ...caseTemplates.villains.subjects]) {
       expect(hasScene(id), id).toBe(true)
       for (const account of accounts) expect(account, id).toContain('{super}')
     }

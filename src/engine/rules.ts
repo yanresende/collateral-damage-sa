@@ -58,6 +58,10 @@ export function isRuleViolated(rule: Rule, { form, polaroid, mapRecord }: Inspec
       return claimedSuper?.affiliation === condition.affiliation
     case 'super_exclusion':
       return form.claimedSuperId === condition.superId
+    case 'villain_policy': {
+      const policy = form.villainPolicy
+      return Boolean(policy && (policy.isCrime || !policy.declaredItems.includes(policy.item)))
+    }
   }
 }
 

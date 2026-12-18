@@ -10,7 +10,7 @@ Ideias em discussão com o autor. **O que já foi programado está marcado como 
 |---|---|---|
 | Humor como ponto forte do jogo | Autor, depois de testar com uma pessoa | Direção definida pelo autor |
 | Etapa 1: variedade | Autor | **Feito** (D-042 a D-044), aguarda teste do autor |
-| Etapa 2: vilões com seguro | Autor | Proposta, aguarda aprovação |
+| Etapa 2: vilões com seguro | Autor | **Feito** (D-046), aguarda teste do autor |
 | Etapa 3: herói corrupto | Autor | Proposta, aguarda aprovação |
 | Turno por tempo, como em Papers, Please | Autor | **Feito** (D-039), aguarda teste do autor |
 | Calendário: voltar a um dia anterior | Autor | **Feito** (D-040), aguarda teste do autor |
@@ -146,6 +146,8 @@ O jogo é repetitivo por natureza. A mesma ocasião precisa de muitas falas, e o
   - Capangas: reembolso do uniforme; acidente de trabalho sem carteira assinada.
   - Qualquer vilão: raio da morte que não matou ninguém (defeito de fábrica); vulcão alugado que entrou em erupção; tubarões do tanque que fugiram; plano de dominação mundial molhado pela chuva.
 - **Consequência (decidido):** pagar o robô **irrita a cidade**, que viu ele pisar na banca do Seu Zé. Seguir o manual vira a escolha impopular. Pagar também faz o robô voltar às ruas; negar deixa um vilão ofendido.
+- **Feito (D-046):** Mecha-Doom no dia 6; no dia 7, a 6-A, a apólice grampeada e quatro vilões sorteados (Mecha-Doom, Piro-Maníaco e dois capangas) com robô gigante, raio da morte e tanque de tubarões. Pagar o robô traz o Seu Zé com a banca pisada; negar traz o capanga do assalto.
+- **Ficaram para depois:** o formulário soldado do Cobrador, a fábrica de fósforos do Piro-Maníaco, o vulcão alugado e o acidente de trabalho do capanga.
 
 ## Etapa 3: o herói corrupto (dias 8 e 9)
 
@@ -223,8 +225,8 @@ Proposta:
 2. ~~Plantão da TV~~ (feito). Faltam: super que muda de lado, alarme falso e dois plantões nos dias difíceis.
 3. ~~Etapa 1: variedade e humor~~ (feito).
 4. ~~Família~~ (feito).
-5. Etapa 2: vilões com seguro (dias 6 e 7) (próximo).
-6. Etapa 3: herói corrupto (dias 8 e 9).
+5. ~~Etapa 2: vilões com seguro (dias 6 e 7)~~ (feito).
+6. Etapa 3: herói corrupto (dias 8 e 9) (próximo).
 
 ## Para depois
 

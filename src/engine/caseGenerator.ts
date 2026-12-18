@@ -19,6 +19,7 @@ import type {
   StoryVerdicts,
   Super,
   Verdict,
+  VillainPolicy,
   Visit,
 } from '../types/game'
 import { getDayConfig } from './economy'
@@ -32,6 +33,26 @@ import { isArrest } from './street'
 const AMOUNT_STEP = 50
 const MAX_OVER_LIMIT_STEPS = 160
 const FRAUD_KINDS: ProceduralKind[] = ['forged_evidence', 'wrong_super', 'map_mismatch']
+const VILLAIN_KINDS: ProceduralKind[] = ['villain_covered', 'villain_undeclared', 'villain_crime']
+const POLICY_ITEMS = 3
+/** Paying a villain annoys the city a little; turning one away changes nothing. */
+const VILLAIN_OPINION: Record<Verdict, number> = { approved: -2, denied: 2, fraud: 2 }
+
+export const isVillainKind = (kind: ProceduralKind): boolean => VILLAIN_KINDS.includes(kind)
+
+/** The policy stapled to a villain's form: what is declared, and what they were doing. */
+function generateVillainPolicy(rng: Rng, kind: ProceduralKind, subject: ClaimSubject): VillainPolicy {
+  const { decoyItems, activities } = caseTemplates.villains
+  const decoys = shuffle(rng, decoyItems.filter((item) => item !== subject.caption))
+  const isCovered = kind !== 'villain_undeclared'
+  const declaredItems = shuffle(rng, [
+    ...(isCovered ? [subject.caption] : []),
+    ...decoys.slice(0, isCovered ? POLICY_ITEMS - 1 : POLICY_ITEMS),
+  ])
+  const isCrime = kind === 'villain_crime'
+  const { text } = pick(rng, activities.filter((activity) => activity.isCrime === isCrime))
+  return { declaredItems, item: subject.caption, activity: text, isCrime }
+}
 
 type Condition<T extends RuleCondition['type']> = Extract<RuleCondition, { type: T }>
 
@@ -204,7 +225,7 @@ export function generateProceduralCase(
 
   const { superTemplates, dialogue } = caseTemplates
   const incident = generateIncident(rng, date)
-  const form = {
+  const form: ClaimCase['form'] = {
     policyNumber: `MC-${randomInt(rng, 4000, 9999)}`,
     claimedAmount: generateAmount(rng, kind, subject, day),
     isSigned: kind !== 'missing_signature',
@@ -215,6 +236,7 @@ export function generateProceduralCase(
       subject.phrase,
     ),
   }
+  if (isVillainKind(kind)) form.villainPolicy = generateVillainPolicy(rng, kind, subject)
   const polaroid = tools.includes('polaroid')
     ? generatePolaroid(rng, claimedSuper, actualSuper, subject)
     : null
@@ -244,6 +266,7 @@ export function generateProceduralCase(
     violatedRuleIds: violatedRules.map((rule) => rule.id),
     isMoralDilemma: false,
     outcomes: {},
+    ...(isVillainKind(kind) && { publicOpinion: VILLAIN_OPINION }),
   }
 }
 
@@ -291,23 +314,29 @@ export function drawClient(
   const config = getDayConfig(day)
   const daySeed = seed + day
   const rng = createRng(daySeed * 1009 + turn)
-  const claimant = pickClaimant(seed, turn, clients)
   const affected = aired?.bulletin.affected
+  const kind = affected?.kind ?? pick(rng, dealSlot(config, seed, turn))
   const minAmount = affected?.minAmount ?? 0
   const subjects = caseTemplates.subjects.filter(({ maxAmount }) => maxAmount > minAmount)
   const known = getKnownSupers(day, verdicts)
-  const subject = deal(subjects, daySeed, turn)
+  const { villains } = caseTemplates
+  const isVillain = isVillainKind(kind)
+  // Villains are hurt by heroes: villains among themselves would be a different policy.
+  const attackers = isVillain ? known.filter(({ alignment }) => alignment === 'hero') : known
+  const subject = isVillain ? deal(villains.subjects, daySeed + 3, turn) : deal(subjects, daySeed, turn)
   let claimCase = generateProceduralCase(rng, {
     id: `day${day}-drawn-${turn + 1}`,
-    kind: affected?.kind ?? pick(rng, dealSlot(config, seed, turn)),
-    claimant,
+    kind,
+    claimant: isVillain ? deal(villains.claimants, seed + 17, turn) : pickClaimant(seed, turn, clients),
     subject,
     config,
-    supers: affected ? known.filter(({ id }) => id === affected.superId) : known,
+    supers: affected ? attackers.filter(({ id }) => id === affected.superId) : attackers,
   })
   if (aired) claimCase = reviewCase(fitBulletin(rng, claimCase, aired.bulletin, aired.clock), aired.bulletin)
 
   claimCase = dealLines(claimCase, subject, seed, served + turn)
+  if (isVillain) return claimCase
+  const claimant = claimCase.claimant
   const { greetings, returningGreetings, releasedGreetings } = caseTemplates.dialogue
   const past = clients[claimant.portraitId]
   const greet = (lines: string[]) => ({
@@ -337,12 +366,15 @@ function dealLines(
   const superIndex = Object.keys(superTemplates).indexOf(form.claimedSuperId)
   // The accounts bring their own article: "O Cobrador" goes in as "Cobrador".
   const superName = (supers.find(({ id }) => id === form.claimedSuperId)?.name ?? '').replace(/^O /, '')
+  const villains = form.villainPolicy ? caseTemplates.villains : null
   const accounts = [
-    ...superTemplates[form.claimedSuperId].descriptions,
-    ...(subject.accounts ?? []).map((account) => account.replace('{super}', superName)),
-  ]
+    ...(villains?.accounts ?? superTemplates[form.claimedSuperId].descriptions),
+    ...(subject.accounts ?? []),
+  ].map((account) => account.replace('{super}', superName))
   const description = deal(accounts, seed + 31 * superIndex, order).replace('{subject}', subject.phrase)
-  const reactionPool = truth.isLegitimate ? lines.honestReactions : lines.dishonestReactions
+  const reactionPool =
+    villains?.reactions ?? (truth.isLegitimate ? lines.honestReactions : lines.dishonestReactions)
+  const statements = villains?.statements ?? lines.statements
   const reactions = Object.fromEntries(
     Object.keys(dialogue.reactions).map((verdict) => [
       verdict,
@@ -354,8 +386,9 @@ function dealLines(
     form: { ...form, description },
     dialogue: {
       ...dialogue,
-      statements: [0, 1].map((line) => deal(lines.statements, seed + 7, 2 * order + line)),
+      statements: [0, 1].map((line) => deal(statements, seed + 7, 2 * order + line)),
       reactions,
+      ...(villains && { greeting: deal(villains.greetings, seed + 11, order) }),
     },
   }
 }
