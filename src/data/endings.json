@@ -1,0 +1,42 @@
+{
+  "whistleblower": {
+    "id": "whistleblower",
+    "title": "DENUNCIANTE",
+    "subtitle": "A verdade saiu por baixo do vidro",
+    "epilogue": "As escrituras que você vazou para Vera Lins derrubaram a diretoria da Metro Collateral. O Sr. Vance foi preso tentando negar a própria fiança citando a Seção 1-B. Você perdeu o guichê, mas a cidade inteira sabe quem abriu o arquivo.",
+    "newspaper": {
+      "headline": "ESQUEMA IMOBILIÁRIO DA METRO COLLATERAL CAI APÓS VAZAMENTO INTERNO",
+      "body": "Por Vera Lins. Documentos entregues por um perito anônimo provaram a parceria entre a diretoria e o Sindicato da Fissura. O prédio foi lacrado; a fila finalmente acabou."
+    }
+  },
+  "corrupt": {
+    "id": "corrupt",
+    "title": "CORRUPTO",
+    "subtitle": "O carimbo mais caro da metrópole",
+    "epilogue": "Entre envelopes pardos, acordos por fora e favores de empresários, você descobriu que a verdadeira apólice nunca estava no manual. Quando a auditoria federal bateu na porta no dia 31, seu guichê já estava vazio — e sua passagem só de ida, paga em dinheiro vivo.",
+    "newspaper": {
+      "headline": "PERITO DESAPARECE APÓS AUDITORIA FEDERAL NA SEGURADORA",
+      "body": "Investigadores encontraram apenas um carimbo gasto e um bilhete: \"Sinistro fora da área de cobertura\". O empresário do Capitão Cometa recusou comentar."
+    }
+  },
+  "guardian": {
+    "id": "guardian",
+    "title": "ANJO DA GUARDA",
+    "subtitle": "Herói sem capa, atrás do balcão",
+    "epilogue": "Você ignorou letras miúdas cruéis para salvar quem realmente precisava. O Sr. Vance o demitiu com uma pilha de avisos vermelhos, mas na saída a rua inteira — Seu Zé, Dona Marlene e dezenas de segurados — esperava para aplaudir. Você nunca usou capa, mas salvou mais gente do que muita gente na Vanguarda.",
+    "newspaper": {
+      "headline": "CIDADE HOMENAGEIA PERITO DEMITIDO POR \"EXCESSO DE HUMANIDADE\"",
+      "body": "Moradores fizeram vaquinha e montaram uma banca de café em frente à seguradora. \"Foi o único que leu a nossa história, não só a cláusula\", disse Seu Zé."
+    }
+  },
+  "employee": {
+    "id": "employee",
+    "title": "FUNCIONÁRIO DO MÊS",
+    "subtitle": "A engrenagem perfeita da Metro Collateral",
+    "epilogue": "Trinta dias, dezenas de cláusulas e nenhuma pergunta fora do manual. O Sr. Vance o promoveu a Supervisor de Exclusões, com sala própria, cafeteira ilimitada e o direito de escrever novas letras miúdas. A cidade teme o seu carimbo — exatamente como a diretoria gosta.",
+    "newspaper": {
+      "headline": "METRO COLLATERAL BATE RECORDE HISTÓRICO DE LUCRO APÓS GUERRA URBANA",
+      "body": "A diretoria atribuiu o resultado a um perito exemplar que aplicou cada cláusula sem hesitar. A placa de Funcionário do Mês já foi parafusada na parede."
+    }
+  }
+}

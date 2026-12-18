@@ -28,7 +28,7 @@ async function expectPhotoInFrame(page: Page) {
   expect(face.bottom).toBeLessThanOrEqual(photo.bottom + 1)
 }
 
-const DAYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
+const DAYS = Array.from({ length: 30 }, (_, index) => index + 1)
 
 /** "Decisões corretas" on the final evaluation: how many were right, of how many. */
 async function readCorrect(page: Page): Promise<[number, number]> {
@@ -38,8 +38,8 @@ async function readCorrect(page: Page): Promise<[number, number]> {
 }
 
 for (const random of [0.1, 0.42, 0.87]) {
-  test(`plays the 27 days by the manual without errors (random ${random})`, async ({ page }) => {
-    test.setTimeout(720_000)
+  test(`plays the 30 days by the manual without errors (random ${random})`, async ({ page }) => {
+    test.setTimeout(780_000)
     const pageErrors: Error[] = []
     page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -73,6 +73,9 @@ for (const random of [0.1, 0.42, 0.87]) {
       if (day === 24) await expect(page.getByText('RADIAÇÃO DO DOUTOR ISÓTOPO É NEGADA COMO TERRORISMO')).toBeVisible()
       if (day === 25) await expect(page.getByText('FILA DO TERREMOTO TERMINA EM CHUVA DE CARIMBOS 5-A')).toBeVisible()
       if (day === 26) await expect(page.getByText('FOTÓGRAFO PERDE SEGURO POR RESPIRAR ALTO NA FILA')).toBeVisible()
+      if (day === 27) await expect(page.getByText('BOMBA NA REDAÇÃO: VERA LINS FECHA EDIÇÃO ESPECIAL SOBRE A METRO COLLATERAL')).toBeVisible()
+      if (day === 28) await expect(page.getByText('PERITO NEGA PEDIDO DA PRÓPRIA SEGURADORA CITANDO A SEÇÃO 1-B')).toBeVisible()
+      if (day === 29) await expect(page.getByText('PERITO BARRA MECHA-DOOM NO ESCURO E VANGUARDA PRENDE O VILÃO NA SAÍDA')).toBeVisible()
       await expectPhotoInFrame(page)
       // Denying Frankie is correct, and makes a villain.
       if (day === 3) {
@@ -86,15 +89,16 @@ for (const random of [0.1, 0.42, 0.87]) {
     await expect(page.getByText(`${DAYS.length} de ${DAYS.length}`)).toBeVisible()
     // The manual alone never wins the city, nor loses it.
     await expect(page.getByText('Dividida')).toBeVisible()
-    // On day 27, Vera Lins gets the dossier and closes her special edition.
-    await expect(page.getByText('BOMBA NA REDAÇÃO: VERA LINS FECHA EDIÇÃO ESPECIAL SOBRE A METRO COLLATERAL')).toBeVisible()
-    await expect(page.getByText('Ato 3 em andamento')).toBeVisible()
+    // Leaking the dossier on day 27 unlocks the Denunciante route at the end of day 30.
+    await expect(page.getByRole('heading', { name: 'FINAL: DENUNCIANTE' })).toBeVisible()
+    await expect(page.getByText('ESQUEMA IMOBILIÁRIO DA METRO COLLATERAL CAI APÓS VAZAMENTO INTERNO')).toBeVisible()
+    await expect(page.getByText('Fim da campanha de 30 dias')).toBeVisible()
     expect(pageErrors).toEqual([])
   })
 }
 
 test('sparing Frankie costs one error, and he comes back with a tip', async ({ page }) => {
-  test.setTimeout(720_000)
+  test.setTimeout(780_000)
   await startGame(page, 0.42)
   // And pay the boss, who is far above the limit.
   const spare = (claimant: string, ruling: Ruling): Ruling =>
@@ -102,7 +106,7 @@ test('sparing Frankie costs one error, and he comes back with a tip', async ({ p
 
   const errors: number[] = []
   for (const day of DAYS) {
-    errors.push(await playDay(page, { day, override: spare }))
+    errors.push(await playDay(page, { day, override: day <= 5 ? spare : undefined }))
     if (day % 3 === 0) await page.getByRole('checkbox', { name: 'Seu seguro residencial' }).uncheck()
     await closeDay(page)
     if (day === 3) {
@@ -114,10 +118,12 @@ test('sparing Frankie costs one error, and he comes back with a tip', async ({ p
     if (day === 5) await expect(page.getByText('DIRETOR RECEBE $38.000')).toBeVisible()
   }
 
-  expect(errors).toEqual([0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+  expect(errors).toEqual([
+    0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+  ])
   const [right, total] = await readCorrect(page)
   expect(total - right).toBe(2)
-  await expect(page.getByText('dormiu de casaco')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'FINAL: DENUNCIANTE' })).toBeVisible()
 })
 
 test('a day of wrong rulings ends in eviction, and the game can restart', async ({ page }) => {

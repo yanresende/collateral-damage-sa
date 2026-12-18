@@ -434,6 +434,45 @@
         "Perdi uma pasta confidencial no corredor hoje cedo. Se aparecer alguma escritura na sua mesa, TRITURE IMEDIATAMENTE na fragmentadora.",
         "Não leia, não copie e não converse com jornalistas."
       ]
+    },
+    {
+      "day": 28,
+      "stories": [
+        {
+          "headline": "METRO COLLATERAL ENTRA NA PRÓPRIA FILA PARA PEDIR INDENIZAÇÃO",
+          "body": "Após o saguão da sede rachar durante um combate, a seguradora abriu sinistro contra si mesma. Advogados estudam se a empresa pode processar o próprio carimbo."
+        }
+      ],
+      "memo": [
+        "Nosso prédio sofreu avarias ontem à noite. Vou pessoalmente ao seu guichê protocolar o sinistro da própria Metro Collateral.",
+        "Trate como prioridade absoluta. Lembre-se de quem assina o seu contracheque."
+      ]
+    },
+    {
+      "day": 29,
+      "stories": [
+        {
+          "headline": "APAGÃO GERAL DEIXA ESCRITÓRIO NO ESCURO SOB ATAQUE DO SINDICATO",
+          "body": "A rede elétrica do Centro caiu durante o cerco. A Metro Collateral informou que o expediente segue normal à luz de lanterna e lupa."
+        }
+      ],
+      "memo": [
+        "Sem energia hoje. A luz da mesa foi junto, mas a lupa e o foco do cursor ainda iluminam o papel.",
+        "O Mecha-Doom ameaçou voltar para acertar as contas. Mantenha a mão perto do Botão de Pânico."
+      ]
+    },
+    {
+      "day": 30,
+      "stories": [
+        {
+          "headline": "DIA 30: CIDADE ACORDA EM SILÊNCIO APÓS O ÚLTIMO COMBATE",
+          "body": "A Vanguarda conteve o Sindicato na madrugada. Hoje fecha o mês na Metro Collateral — e se decide o destino da seguradora, dos peritos e de quem ficou na fila."
+        }
+      ],
+      "memo": [
+        "Último dia do mês. Trinta dias de manual, carimbo e cota.",
+        "Feche este turno sem baixar a guarda. À noite sai o veredito final sobre a sua carreira aqui."
+      ]
     }
   ],
   "epilogue": {

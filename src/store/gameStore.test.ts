@@ -176,6 +176,9 @@ describe('game store', () => {
         'day25-terremoto-mass',
         'day26-absurd-sigh',
         'day27-vera-dossier',
+        'day28-metro-collateral-claim',
+        'day29-blackout-attack',
+        'day30-ze-final',
       ])
     }
   })

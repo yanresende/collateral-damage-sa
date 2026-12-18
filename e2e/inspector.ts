@@ -391,7 +391,7 @@ export async function payBills(page: Page) {
 export async function closeDay(page: Page) {
   await payBills(page)
   const shop = page.getByRole('heading', { name: 'MATERIAL DE ESCRITÓRIO' })
-  const ending = page.getByRole('heading', { name: /AVALIAÇÃO DE EXPERIÊNCIA|ORDEM DE DESPEJO/ })
+  const ending = page.getByRole('heading', { name: /FINAL:|ORDEM DE DESPEJO/ })
   await expect(shop.or(ending)).toBeVisible()
   if (await shop.isVisible()) await page.getByRole('button', { name: 'PRÓXIMO DIA' }).click()
 }

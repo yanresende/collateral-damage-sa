@@ -10,10 +10,10 @@ interface PaidEntry {
 }
 
 const ARCHIVE_DECOYS: PaidEntry[] = [
-  { policyNumber: 'MC-1042', claimant: 'Seu Zé da Banca', paidDate: '1994-03-14', amount: 3400 },
-  { policyNumber: 'MC-3108', claimant: 'Dona Marlene', paidDate: '1994-03-16', amount: 6200 },
-  { policyNumber: 'MC-4812', claimant: 'Kenji Morita', paidDate: '1994-03-19', amount: 7500 },
-  { policyNumber: 'MC-6024', claimant: 'Bruna Leal', paidDate: '1994-03-23', amount: 5100 },
+  { policyNumber: 'MC-0101', claimant: 'Arnaldo Siqueira', paidDate: '1994-03-14', amount: 3400 },
+  { policyNumber: 'MC-0102', claimant: 'Tereza Bastos', paidDate: '1994-03-16', amount: 6200 },
+  { policyNumber: 'MC-0103', claimant: 'Kenji Morita', paidDate: '1994-03-19', amount: 7500 },
+  { policyNumber: 'MC-0104', claimant: 'Bruna Leal', paidDate: '1994-03-23', amount: 5100 },
 ]
 
 /** Paid-claims ledger (Seção 12-A): lists policies that were already paid before. */

@@ -26,6 +26,9 @@ export type GameDay =
   | 25
   | 26
   | 27
+  | 28
+  | 29
+  | 30
 
 export type Verdict = 'approved' | 'denied' | 'fraud' | 'settlement'
 
@@ -541,8 +544,21 @@ export interface ScheduledBulletin {
 
 // --- Calendar (calendar.json) ---
 
-/** How a game can end: evicted, or at the last day with the city's opinion. */
-export type EndingId = 'evicted' | PublicMood
+/** The 4 definitive GDD campaign routes reached at the end of day 30. */
+export type CampaignEndingId = 'whistleblower' | 'corrupt' | 'guardian' | 'employee'
+
+/** How a game can end: evicted early, or one of the 4 definitive campaign routes. */
+export type EndingId = 'evicted' | CampaignEndingId
+
+export interface CampaignEnding {
+  id: CampaignEndingId
+  title: string
+  subtitle: string
+  epilogue: string
+  newspaper: NewsStory
+}
+
+export type EndingsData = Record<CampaignEndingId, CampaignEnding>
 
 export interface CalendarText {
   /** What tells one branch of the story from another, by fixed case and stamp. */

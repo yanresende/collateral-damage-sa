@@ -42,8 +42,9 @@
   "untitled": "Partida",
   "endings": {
     "evicted": "Despejo",
-    "loved": "A cidade a favor",
-    "neutral": "A cidade dividida",
-    "hated": "A cidade contra"
+    "whistleblower": "Final: Denunciante",
+    "corrupt": "Final: Corrupto",
+    "guardian": "Final: Anjo da Guarda",
+    "employee": "Final: Funcionário do Mês"
   }
 }

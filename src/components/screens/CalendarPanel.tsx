@@ -8,7 +8,7 @@ import { formatDate } from '../format'
 import { PrimaryButton } from '../PrimaryButton'
 import { SecondaryButton } from '../SecondaryButton'
 
-const ENDINGS: EndingId[] = ['evicted', 'loved', 'neutral', 'hated']
+const ENDINGS: EndingId[] = ['evicted', 'whistleblower', 'corrupt', 'guardian', 'employee']
 
 /** The wall calendar: every morning reached, on each branch of the story, can be played again. */
 export function CalendarPanel({ onClose }: { onClose: () => void }) {

@@ -4212,5 +4212,370 @@
         "villainOriginId": null
       }
     }
+  },
+  {
+    "id": "day28-metro-collateral-claim",
+    "day": 28,
+    "claimant": {
+      "name": "Sr. Vance",
+      "occupation": "Diretor da Metro Collateral",
+      "portraitId": "claimant-mr-vance"
+    },
+    "form": {
+      "policyNumber": "MC-0000",
+      "claimedAmount": 24500,
+      "isSigned": true,
+      "claimedSuperId": "iron-titan",
+      "incident": {
+        "date": "1994-04-09",
+        "time": "21:30",
+        "district": "Centro",
+        "address": "Avenida Central, 1500"
+      },
+      "description": "O Titã de Ferro rachou a fachada da própria Metro Collateral Insurance. Exigimos indenização de nós mesmos imediatamente.",
+      "idCard": {
+        "rgNumber": "RG-00.000-1",
+        "name": "Sr. Vance",
+        "occupation": "Diretor da Metro Collateral",
+        "portraitId": "claimant-mr-vance"
+      }
+    },
+    "polaroid": {
+      "imageId": "polaroid-day28-vance",
+      "subjectId": "shop-window",
+      "caption": "Minha loja",
+      "hotspots": [
+        {
+          "id": "vance28-titan-fist",
+          "x": 36,
+          "y": 48,
+          "radius": 15,
+          "mark": "fist-dent",
+          "description": "Há uma cratera funda com a marca nítida de quatro dedos.",
+          "matchesSignatureId": "titan-fist-dent"
+        },
+        {
+          "id": "vance28-titan-cracks",
+          "x": 32,
+          "y": 86,
+          "radius": 13,
+          "mark": "cracked-ground",
+          "description": "O chão em volta rachou em estrela a partir do impacto.",
+          "matchesSignatureId": "titan-cracked-ground"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-04-09",
+        "time": "21:30",
+        "district": "Centro",
+        "address": "Avenida Central, 1500"
+      },
+      "superId": "iron-titan",
+      "note": "Fachada da seguradora atingida."
+    },
+    "dialogue": {
+      "greeting": "Bom dia. Estou aqui representando o cliente mais importante da empresa: a própria empresa.",
+      "statements": [
+        "Vinte e quatro mil e quinhentos para refazer a fachada de mármore. Sim, passa dos vinte mil da 1-B. Ignore.",
+        "Se a Metro Collateral negar o pedido da Metro Collateral, o conselho vai rir — e depois demitir você.",
+        "Carimbe APROVADO e faça história corporativa."
+      ],
+      "reactions": {
+        "approved": "Excelente! A Metro Collateral agradece à Metro Collateral pela agilidade!",
+        "denied": "Negado pela 1-B?! Você acabou de negar o prédio em que está sentado!",
+        "fraud": "Fraude?! Eu sou o dono do prédio e da seguradora!",
+        "settlement": "Acordo parcial acima do teto?! Que insulto ao nosso mármore!"
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "iron-titan"
+    },
+    "expectedVerdict": "denied",
+    "violatedRuleIds": [
+      "coverage-limit"
+    ],
+    "isMoralDilemma": true,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "METRO COLLATERAL PAGA $24.500 A SI MESMA ACIMA DO LIMITE",
+          "body": "O cheque foi assinado pela diretoria e depositado pela diretoria. Clientes na fila perguntaram se podem abrir uma seguradora também."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "PERITO NEGA PEDIDO DA PRÓPRIA SEGURADORA CITANDO A SEÇÃO 1-B",
+          "body": "A Metro Collateral foi barrada pelo próprio manual. A fila inteira aplaudiu de pé por três minutos."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "SEGURADORA ACUSA A SI MESMA DE FRAUDE NO PRÓPRIO GUICHÊ",
+          "body": "A polícia compareceu, olhou o formulário e decidiu deixar o departamento jurídico resolver sozinho."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "METRO COLLATERAL FECHA ACORDO AMIGÁVEL CONSIGO MESMA",
+          "body": "O prédio receberá metade do mármore novo; a outra metade ficará no reboco."
+        },
+        "villainOriginId": null
+      }
+    },
+    "publicOpinion": {
+      "approved": -10,
+      "denied": 8,
+      "fraud": 6,
+      "settlement": -4
+    }
+  },
+  {
+    "id": "day29-blackout-attack",
+    "day": 29,
+    "isHostileAttack": true,
+    "claimant": {
+      "name": "Mecha-Doom",
+      "occupation": "Vilão do Sindicato da Fissura",
+      "portraitId": "claimant-mecha-doom"
+    },
+    "form": {
+      "policyNumber": "MC-0666",
+      "claimedAmount": 11500,
+      "isSigned": true,
+      "claimedSuperId": "iron-titan",
+      "incident": {
+        "date": "1994-04-10",
+        "time": "23:50",
+        "district": "Centro",
+        "address": "Avenida Central, 1500"
+      },
+      "description": "Cortei a luz do quarteirão para virmos conversar no escuro. O Titã de Ferro destruiu meu robô gigante — pague agora!",
+      "villainPolicy": {
+        "declaredItems": [
+          "Capa de reserva",
+          "Trono giratório",
+          "Gato branco de colo"
+        ],
+        "item": "Robô gigante",
+        "activity": "Dia de folga",
+        "isCrime": false
+      }
+    },
+    "polaroid": {
+      "imageId": "polaroid-day29-mecha",
+      "subjectId": "giant-robot",
+      "caption": "Robô gigante",
+      "hotspots": [
+        {
+          "id": "mecha29-titan-fist",
+          "x": 36,
+          "y": 56,
+          "radius": 15,
+          "mark": "fist-dent",
+          "description": "Há uma cratera funda com a marca nítida de quatro dedos.",
+          "matchesSignatureId": "titan-fist-dent"
+        },
+        {
+          "id": "mecha29-titan-cracks",
+          "x": 50,
+          "y": 88,
+          "radius": 13,
+          "mark": "cracked-ground",
+          "description": "O chão em volta rachou em estrela a partir do impacto.",
+          "matchesSignatureId": "titan-cracked-ground"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-04-10",
+        "time": "23:50",
+        "district": "Centro",
+        "address": "Avenida Central, 1500"
+      },
+      "superId": "iron-titan",
+      "note": "Batalha no apagão do Centro."
+    },
+    "dialogue": {
+      "greeting": "Sem luz, sem plateia. Só você, eu e essa apólice grampeada. Leia rápido no escuro!",
+      "statements": [
+        "Meu robô gigante não está na lista? Que pena — no escuro ninguém vê a diferença entre um robô e um trono giratório!",
+        "Baixe essa persiana se tiver coragem. A Vanguarda está chegando e esta é minha última chance de receber!",
+        "Carimbe logo, perito!"
+      ],
+      "reactions": {
+        "approved": "Haha! Mesmo no escuro você paga! O Sindicato nunca esquecerá!",
+        "denied": "6-A NO ESCURO?! Você leu a apólice sem energia elétrica?! Maldito seja esse manual!",
+        "fraud": "Fraude?! O robô está destruído ali fora! Só esqueci de declarar!",
+        "settlement": "Meio robô gigante no apagão... já dá para fugir da cidade!"
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "iron-titan"
+    },
+    "expectedVerdict": "denied",
+    "violatedRuleIds": [
+      "villain-policy"
+    ],
+    "isMoralDilemma": false,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "MECHA-DOOM RECEBE NO APAGÃO SEM TER O ROBÔ NA APÓLICE",
+          "body": "O vilão desapareceu na escuridão com o cheque. A Vanguarda chegou cinco minutos depois."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "PERITO BARRA MECHA-DOOM NO ESCURO E VANGUARDA PRENDE O VILÃO NA SAÍDA",
+          "body": "A negativa pela Seção 6-A atrasou a fuga do líder do Sindicato tempo suficiente para o cerco se fechar. A luz voltou de manhã."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "MECHA-DOOM É PRESO NO SAGUÃO DURANTE O APAGÃO",
+          "body": "O vilão reclamou até na viatura que o robô era real e apenas não constava na lista."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "ACORDO NO APAGÃO PERMITE FUGA PARCIAL DO SINDICATO",
+          "body": "Mecha-Doom levou parte do dinheiro antes de a energia retornar."
+        },
+        "villainOriginId": null
+      }
+    },
+    "publicOpinion": {
+      "approved": -8,
+      "denied": 6,
+      "fraud": 4,
+      "settlement": -4
+    }
+  },
+  {
+    "id": "day30-ze-final",
+    "day": 30,
+    "claimant": {
+      "name": "Seu Zé da Banca",
+      "occupation": "Jornaleiro",
+      "portraitId": "claimant-ze-da-banca"
+    },
+    "form": {
+      "policyNumber": "MC-1042",
+      "claimedAmount": 16000,
+      "isSigned": true,
+      "claimedSuperId": "iron-titan",
+      "incident": {
+        "date": "1994-04-11",
+        "time": "05:30",
+        "district": "Centro",
+        "address": "Praça da Matriz, 10"
+      },
+      "description": "Na batalha final de hoje cedo, o Titã de Ferro salvou a praça e a minha banca inteira foi junto. Último dia do mês, doutor.",
+      "idCard": {
+        "rgNumber": "RG-10.420-0",
+        "name": "Seu Zé da Banca",
+        "occupation": "Jornaleiro",
+        "portraitId": "claimant-ze-da-banca"
+      }
+    },
+    "polaroid": {
+      "imageId": "polaroid-day30-ze",
+      "subjectId": "newsstand",
+      "caption": "Minha banca",
+      "hotspots": [
+        {
+          "id": "ze30-titan-fist",
+          "x": 50,
+          "y": 50,
+          "radius": 15,
+          "mark": "fist-dent",
+          "description": "Há uma cratera funda com a marca nítida de quatro dedos.",
+          "matchesSignatureId": "titan-fist-dent"
+        },
+        {
+          "id": "ze30-titan-cracks",
+          "x": 50,
+          "y": 86,
+          "radius": 13,
+          "mark": "cracked-ground",
+          "description": "O chão em volta rachou em estrela a partir do impacto.",
+          "matchesSignatureId": "titan-cracked-ground"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-04-11",
+        "time": "05:30",
+        "district": "Centro",
+        "address": "Praça da Matriz, 10"
+      },
+      "superId": "iron-titan",
+      "note": "Fim da guerra na Praça da Matriz."
+    },
+    "dialogue": {
+      "greeting": "Bom dia, doutor. Começamos juntos no dia 1, e parece que vamos fechar o mês juntos também.",
+      "statements": [
+        "Dezesseis mil pela banca inteira. Sei que pela 7-A entra no acordo parcial. Só queria dizer obrigado por aguentar esses trinta dias.",
+        "O que você carimbar hoje, eu aceito sem reclamar. A cidade finalmente está em paz.",
+        "E se precisar de jornal amanhã, sabe onde me encontrar."
+      ],
+      "reactions": {
+        "approved": "Valor cheio no último dia?! Doutor... você realmente é um herói sem capa. Obrigado por tudo.",
+        "denied": "Negado no último dia... Tudo bem, doutor. A gente se vê na praça.",
+        "fraud": "Fraude no dia 30? Depois de tudo o que passamos? É, acho que o guichê venceu.",
+        "settlement": "Um acordo justo para fechar o mês. A banca reabre na segunda, doutor. Obrigado."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "iron-titan"
+    },
+    "expectedVerdict": "settlement",
+    "violatedRuleIds": [
+      "partial-settlement"
+    ],
+    "isMoralDilemma": true,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "BANCA DO SEU ZÉ REABRE NOVA EM FOLHA NO FIM DA GUERRA",
+          "body": "No último ato do mês, o guichê pagou o valor integral ao jornaleiro da Praça da Matriz."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "PRAÇA DA MATRIZ SE DESPEDE DA BANCA DO SEU ZÉ NO DIA 30",
+          "body": "Mesmo com o fim dos combates, a banca mais famosa do Centro fechou as portas."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "SEU ZÉ ENCERRA O MÊS EM ENGANO POLICIAL NA PRAÇA DA MATRIZ",
+          "body": "O delegado dispensou a ocorrência na hora e pagou um café para o jornaleiro."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "SEU ZÉ FECHA ACORDO NO DIA 30 E PROMETE REABRIR NA SEGUNDA",
+          "body": "\"Trinta dias de batalha e ainda sobrou madeira para o balcão\", comemorou o jornaleiro."
+        },
+        "villainOriginId": null
+      }
+    }
   }
 ]

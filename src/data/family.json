@@ -47,6 +47,12 @@
         "from": "Mãe",
         "text": "O Marquinhos acordou cedo hoje e passou o uniforme de empreendedor. Disse que vai passar no seu guichê. Seja justo, mas lembre que ele é seu irmão."
       }
+    ],
+    "30": [
+      {
+        "from": "Bia",
+        "text": "Pai, hoje é o último dia do mês! Fiz bolo com a vovó para quando você voltar. Traz o carimbo de lembrança!"
+      }
     ]
   },
   "requests": [

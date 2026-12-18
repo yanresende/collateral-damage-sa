@@ -1,4 +1,4 @@
-import { getPublicMood } from '../engine/morale'
+import { resolveEnding } from '../engine/endings'
 import type { EndingId, GameDay, StoryVerdicts } from '../types/game'
 import type { GameState } from './gameStore'
 import { SAVE_VERSION } from './savedGame'
@@ -113,7 +113,7 @@ export function trackCalendar(next: GameState, previous: GameState) {
       : next.phase === 'game_over'
         ? 'evicted'
         : next.phase === 'finished'
-          ? getPublicMood(next.publicMorale)
+          ? resolveEnding(next.storyVerdicts, next.publicMorale)
           : null
   if (!isNewMorning && !ending && next.storyVerdicts === previous.storyVerdicts) return
 
