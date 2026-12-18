@@ -195,6 +195,7 @@ export interface BulletinChange {
   suspendedSuper?: string
   isLaserCovered?: boolean
   limit?: number
+  warzoneDistrict?: string
 }
 
 /** Reads the note of a bulletin that just aired, and puts it away. Null if none. */
@@ -205,10 +206,12 @@ export async function readBulletin(page: Page): Promise<BulletinChange | null> {
   await note.getByRole('button', { name: 'Guardar o bilhete' }).click()
   const suspended = text.match(/pedido contra o (.+?) é NEGADO pela cláusula P-1/)
   const limit = text.match(/a 1-B cobre só até \$([\d.]+)/)
+  const warzone = text.match(/a Seção 13-A vale para a (.+?) \(/)
   return {
     suspendedSuper: suspended?.[1],
     isLaserCovered: text.includes('a 4-B não vale'),
     limit: limit ? Number(limit[1].replace('.', '')) : undefined,
+    warzoneDistrict: warzone?.[1],
   }
 }
 
@@ -253,6 +256,13 @@ export async function inspectClient(
     if (isCrime(form.activity) || !isDeclared) return { stamp: 'NEGADO', clause: '6-A' }
   }
   if (day >= 12 && form.superName === 'Dama Espectral') return { stamp: 'NEGADO', clause: '8-A' }
+  if (day >= 21) {
+    const warzone = bulletin?.warzoneDistrict ?? 'Zona Portuária'
+    if (form.place.startsWith(`${warzone}, `)) return { stamp: 'NEGADO', clause: '13-A' }
+  }
+  if (day >= 22 && form.superName === 'Cronos' && form.amount < 10_000) {
+    return { stamp: 'NEGADO', clause: '14-A' }
+  }
   if (day >= 10 && form.amount > 12_000) return { stamp: 'ACORDO', rate: '40%' }
   return { stamp: 'APROVADO' }
 }
@@ -282,7 +292,7 @@ export async function stampForm(page: Page, { stamp, clause, rate }: Ruling) {
   if (stamp === 'NEGADO') {
     await page
       .getByRole('dialog', { name: 'Escolher cláusula violada' })
-      .getByRole('button', { name: clause })
+      .getByRole('button', { name: new RegExp(`^${clause}\\b`) })
       .click()
   }
   if (stamp === 'ACORDO') {

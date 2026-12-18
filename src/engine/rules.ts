@@ -80,6 +80,8 @@ export function isRuleViolated(rule: Rule, { claimant, form, polaroid, mapRecord
     }
     case 'no_duplicate_claim':
       return Boolean(form.alreadyPaid)
+    case 'district_exclusion':
+      return form.incident.district === condition.district
   }
 }
 

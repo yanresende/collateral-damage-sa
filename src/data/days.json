@@ -938,5 +938,163 @@
         "villain_crime"
       ]
     ]
+  },
+  {
+    "day": 21,
+    "date": "1994-04-03",
+    "quota": 6,
+    "tools": [
+      "form",
+      "manual",
+      "polaroid",
+      "magnifier",
+      "catalog",
+      "map",
+      "uv",
+      "phone",
+      "id_card",
+      "price_table",
+      "archive"
+    ],
+    "stamps": [
+      "approved",
+      "denied",
+      "fraud",
+      "settlement"
+    ],
+    "visitTimes": [
+      "11:00"
+    ],
+    "proceduralSlots": [
+      [
+        "warzone"
+      ],
+      [
+        "valid"
+      ],
+      [
+        "settlement"
+      ],
+      [
+        "duplicate_claim",
+        "inflated_price",
+        "fake_id"
+      ],
+      [
+        "unregistered_entity",
+        "terrorism"
+      ],
+      [
+        "villain_covered",
+        "villain_undeclared",
+        "villain_crime"
+      ]
+    ]
+  },
+  {
+    "day": 22,
+    "date": "1994-04-04",
+    "quota": 6,
+    "tools": [
+      "form",
+      "manual",
+      "polaroid",
+      "magnifier",
+      "catalog",
+      "map",
+      "uv",
+      "phone",
+      "id_card",
+      "price_table",
+      "archive"
+    ],
+    "stamps": [
+      "approved",
+      "denied",
+      "fraud",
+      "settlement"
+    ],
+    "visitTimes": [
+      "11:30"
+    ],
+    "proceduralSlots": [
+      [
+        "chronos_aging"
+      ],
+      [
+        "valid"
+      ],
+      [
+        "warzone",
+        "settlement"
+      ],
+      [
+        "duplicate_claim",
+        "fake_police_report",
+        "forged_evidence"
+      ],
+      [
+        "unregistered_entity",
+        "terrorism"
+      ],
+      [
+        "villain_covered",
+        "villain_undeclared",
+        "villain_crime"
+      ]
+    ]
+  },
+  {
+    "day": 23,
+    "date": "1994-04-05",
+    "quota": 6,
+    "tools": [
+      "form",
+      "manual",
+      "polaroid",
+      "magnifier",
+      "catalog",
+      "map",
+      "uv",
+      "phone",
+      "id_card",
+      "price_table",
+      "archive"
+    ],
+    "stamps": [
+      "approved",
+      "denied",
+      "fraud",
+      "settlement"
+    ],
+    "visitTimes": [
+      "12:00"
+    ],
+    "proceduralSlots": [
+      [
+        "valid"
+      ],
+      [
+        "warzone"
+      ],
+      [
+        "chronos_aging",
+        "settlement"
+      ],
+      [
+        "inflated_price",
+        "duplicate_claim",
+        "fake_id"
+      ],
+      [
+        "unregistered_entity",
+        "excluded_damage"
+      ],
+      [
+        "villain_covered",
+        "villain_undeclared",
+        "villain_crime"
+      ]
+    ]
   }
 ]

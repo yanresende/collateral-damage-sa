@@ -356,6 +356,31 @@ def draw_mimic():
     save(image, "mimic")
 
 
+def draw_chronos():
+    """Cronos: bronze clockwork hood with brass monocle and glowing hourglass crest."""
+    image, draw = new_portrait("#2e2618", "#3d3320")
+    bronze, bronze_dark, brass = "#9c7236", "#5e431c", "#e6c15a"
+    glow, skin = "#7de8ff", "#d8c4a8"
+
+    draw.polygon([(1, 37), (4, 28), (11, 25), (24, 25), (31, 28), (34, 37)], fill=bronze)
+    draw.polygon([(24, 25), (31, 28), (34, 37), (25, 37)], fill=bronze_dark)
+    # Hourglass crest on chest.
+    draw.polygon([(15, 29), (20, 29), (17, 33)], fill=brass)
+    draw.polygon([(15, 36), (20, 36), (17, 32)], fill=brass)
+    draw.point((17, 31), fill=glow)
+    # Hood and face.
+    draw.polygon([(8, 25), (8, 10), (13, 4), (22, 4), (27, 10), (27, 25)], fill=bronze_dark)
+    draw.rectangle((11, 10, 24, 23), fill=skin)
+    # White beard / age lines.
+    draw.polygon([(11, 20), (24, 20), (21, 26), (14, 26)], fill="#e6e2d8")
+    # Brass clockwork monocle on right eye.
+    draw.rectangle((12, 14, 15, 16), fill=OUTLINE)
+    draw.point((13, 15), fill=glow)
+    draw.ellipse((19, 12, 25, 18), fill=brass, outline=OUTLINE)
+    draw.rectangle((21, 14, 23, 16), fill=glow)
+    save(image, "chronos")
+
+
 def crop_arachno_vigil():
     sheet = Image.open(OFFICE / "papeis" / "catalogo_supers.png").convert("RGB")
     save(sheet.crop((12, 24, 12 + SIZE[0], 24 + SIZE[1])), "arachno-vigil")
@@ -371,4 +396,5 @@ if __name__ == "__main__":
     draw_collector()
     draw_spectral_lady()
     draw_mimic()
+    draw_chronos()
     crop_arachno_vigil()

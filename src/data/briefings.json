@@ -343,6 +343,45 @@
         "Fim da segunda quinzena. O clima na rua está tenso e recebemos ameaças diretas do Sindicato.",
         "Se um vilão tentar invadir o guichê hoje, aperte o BOTÃO DE PÂNICO para baixar a persiana de aço e continue o atendimento pela fresta. A cota não para por ameaça."
       ]
+    },
+    {
+      "day": 21,
+      "stories": [
+        {
+          "headline": "GUERRA ABERTA: ZONA PORTUÁRIA É DECLARADA ZONA DE GUERRA",
+          "body": "A Vanguarda e o Sindicato da Fissura transformaram o cais em campo de batalha. A Metro Collateral suspendeu imediatamente a cobertura no bairro inteiro."
+        }
+      ],
+      "memo": [
+        "Bem-vindo ao Ato 3. A cidade está em guerra aberta e o caixa não aguenta pagar um bairro inteiro.",
+        "Confira a Seção 13-A: sinistros na Zona Portuária devem ser NEGADOS. Fique de olho na TV — o bairro em zona de guerra pode mudar no meio do expediente."
+      ]
+    },
+    {
+      "day": 22,
+      "stories": [
+        {
+          "headline": "CRONOS ENVELHECE FROTA INTEIRA EM TRÊS SEGUNDOS; SEGURADORA CHAMA DE \"USO NORMAL\"",
+          "body": "Carros zero quilômetro ganharam ferrugem de 1954. O jurídico da Metro Collateral classificou o fenômeno como desgaste natural acelerado."
+        }
+      ],
+      "memo": [
+        "Cronos entrou no Catálogo. Confira a Seção 14-A: danos de envelhecimento abaixo de $10.000 são considerados desgaste natural e devem ser NEGADOS.",
+        "Atenção às fraudes com tinta ferrugem em spray."
+      ]
+    },
+    {
+      "day": 23,
+      "stories": [
+        {
+          "headline": "METRO COLLATERAL LANÇA \"DESAFIO DA COTA\" ENTRE GUICHÊS",
+          "body": "Cláudio, do Guichê 2, já bateu recorde de carimbos por minuto usando dois carimbos ao mesmo tempo. Sindicatos classificam o evento como \"cruel e desnecessariamente competitivo\"."
+        }
+      ],
+      "memo": [
+        "O Cláudio do Guichê 2 está disputando a liderança de produtividade com você hoje. Não fique para trás.",
+        "Boato de corredor diz que o próprio Cláudio vai passar no seu guichê como cliente. Trate como qualquer segurado."
+      ]
     }
   ],
   "epilogue": {

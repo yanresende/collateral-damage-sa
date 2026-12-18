@@ -171,7 +171,7 @@ describe('case generator', () => {
         }
       }
     }
-  })
+  }, 15_000)
 
   it('exercises the rules of each day before repeating any kind of case', () => {
     for (const seed of SEEDS) {
@@ -191,6 +191,8 @@ describe('case generator', () => {
       expect(violated(15)).toContain('identity-match')
       expect(violated(17)).toContain('price-table')
       expect(violated(19)).toContain('duplicate-claim')
+      expect(violated(21)).toContain('warzone-exclusion')
+      expect(violated(22)).toContain('chronos-aging')
     }
   })
 

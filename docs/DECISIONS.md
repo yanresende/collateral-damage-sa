@@ -502,6 +502,17 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - **Fim do Ato 2:** `EndingScreen.tsx` agora marca `"Fim do Ato 2. Continua no dia 21."`, preparando o **Ato 3: Dano Total (dias 21 a 30)** e os 4 finais do GDD.
 - `SAVE_VERSION` passou a 15.
 
+## D-054 — Dias 21 a 23: Início do Ato 3 — Zona de Guerra (13-A), Cronos (14-A) e Rival do Guichê 2 (2026-12-18)
+
+**Decisão:** inicia o Ato 3 (*Dano Total*) com exclusão dinâmica de bairro, o herói temporal Cronos e o desafio de produtividade do colega do Guichê 2.
+
+- **Dia 21 (Zona de Guerra — Seção 13-A):** nova condição `district_exclusion` em `rules.ts` excluindo sinistros ocorridos na `Zona Portuária` (`NEGADO 13-A`), slot procedural `warzone` em `caseGenerator.ts` e visita fixa `day21-dona-marlene-warzone` (Dona Marlene Prado, dilema moral). O plantão `warzone-shift` (`bulletins.json`, dias 22–23) substitui a `13-A` no meio do turno para `Vila Operária`.
+- **Dia 22 (Cronos — Seção 14-A):** novo herói independente `chronos` em `heroes.json` (retrato em `scripts/draw_super_portraits.py`), dano `aging` com 4 marcas em `damageMarks.ts` e pontos em `caseTemplates.json`. A Seção 14-A (`damage_exclusion`, `aging < $10.000`) classifica o envelhecimento súbito como "desgaste natural" (`NEGADO 14-A`). `caseGenerator.ts` agora suporta múltiplas regras `damage_exclusion` simultâneas (`4-B` laser e `14-A` aging). Visita fixa: `day22-otavio-chronos` (dilema moral).
+- **Dia 23 (Rival do Guichê 2):** `day23-claudio-rival` (Cláudio Mendes, retrato em `scripts/draw_villain_claimants.py`) disputa a cota com o jogador e, na pressa, entrega o próprio formulário sem assinatura (`NEGADO 1-A`).
+- **Layout:** `ClausePicker.tsx` usa modo compacto acima de 10 cláusulas para comportar até 16+ regras sem ultrapassar a tela 16:9.
+- `SAVE_VERSION` passou a 16.
+
+
 
 
 

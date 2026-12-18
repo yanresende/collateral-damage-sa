@@ -169,6 +169,9 @@ describe('game store', () => {
         'day18-pedro-soares',
         'day19-waldemar-paiva',
         'day20-mecha-attack',
+        'day21-dona-marlene-warzone',
+        'day22-otavio-chronos',
+        'day23-claudio-rival',
       ])
     }
   })

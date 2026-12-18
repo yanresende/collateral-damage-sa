@@ -85,9 +85,9 @@ Meta para o nosso: nunca mais de 2 dias seguidos sem novidade de mecânica.
 | 18 | Super com **identidade secreta** pede seguro como civil | Escolha | **Feito (D-052)** |
 | 19 | **Arquivo:** o mesmo dano cobrado duas vezes | Investigação | **Feito (D-053)** |
 | 20 | **Ataque ao guichê:** botão de pânico e persiana; fim do Ato 2 | Ação | **Feito (D-053)** |
-| 21 | Zona de guerra: bairros inteiros sem cobertura, mudando durante o dia | Regra | Ideia nova |
-| 22 | Cronos: dano ou desgaste natural? | Super e regra | GDD |
-| 23 | Colega do guichê ao lado disputa a cota com o jogador | Evento | Ideia nova |
+| 21 | Zona de guerra: bairros inteiros sem cobertura, mudando durante o dia | Regra | **Feito (D-054)** |
+| 22 | Cronos: dano ou desgaste natural? | Super e regra | **Feito (D-054)** |
+| 23 | Colega do guichê ao lado disputa a cota com o jogador | Evento | **Feito (D-054)** |
 | 24 | Doutor Isótopo: documento contaminado, que precisa de luva e carimbo rápido | Ação | GDD, adaptado |
 | 25 | Terremoto: fila enorme em um dia só | Evento | GDD |
 | 26 | Cláusula absurda do Sr. Vance: negar por qualquer motivo | Regra | Ideia nova |
@@ -234,7 +234,8 @@ Proposta:
 9. ~~Dias 13 e 14: Telefone interno, Seção 9-A, bilhete da Repórter e fragmentadora~~ (feito, D-050).
 10. ~~Dias 15 e 16: Carteira de Identidade (RG), Seção 10-A, O Mímico e retorno da clientela fixa~~ (feito, D-051).
 11. ~~Dias 17 e 18: Tabela de Preços (Seção 11-A) e super com identidade secreta~~ (feito, D-052).
-12. ~~Dias 19 e 20: Arquivo de Sinistros (Seção 12-A), ataque ao guichê com Botão de Pânico e fim do Ato 2~~ (feito, D-053). Próximo bloco: **Ato 3: Dano Total (dias 21 a 30)** e os **4 finais definitivos** do GDD.
+12. ~~Dias 19 e 20: Arquivo de Sinistros (Seção 12-A), ataque ao guichê com Botão de Pânico e fim do Ato 2~~ (feito, D-053).
+13. ~~Dias 21 a 23: início do Ato 3 — Zona de Guerra (13-A), Cronos (14-A) e Rival do Guichê 2~~ (feito, D-054). Faltam **Dias 24 a 30** (Doutor Isótopo, Terremoto, cláusula absurda do Sr. Vance, provas para a Repórter, seguradora pedindo indenização, blecaute no escritório e os **4 finais definitivos** do GDD).
 
 ## Para depois
 

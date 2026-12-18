@@ -88,17 +88,23 @@ function isExclusionKind(kind: ProceduralKind): boolean {
 
 /** Keeps each case about one problem: only the kinds made for an exclusion use what it excludes. */
 function pickClaimedSuper(rng: Rng, kind: ProceduralKind, day: GameDay, supers: Super[]): Super {
-  const excludedType = findCondition(day, 'damage_exclusion')?.damageType
+  const excludedTypes = getActiveRules(day)
+    .map(({ condition }) => condition)
+    .filter((c): c is Condition<'damage_exclusion'> => c.type === 'damage_exclusion')
+    .map(({ damageType }) => damageType)
   const excludedTeam = findCondition(day, 'affiliation_exclusion')?.affiliation
   const excludedSuper = findCondition(day, 'super_exclusion')?.superId
   return pick(
     rng,
-    supers.filter(
-      ({ id, damageType, affiliation }) =>
-        (damageType === excludedType) === isExclusionKind(kind) &&
+    supers.filter(({ id, damageType, affiliation }) => {
+      if (kind === 'chronos_aging') return damageType === 'aging'
+      if (isExclusionKind(kind)) return damageType === 'laser'
+      return (
+        !excludedTypes.includes(damageType) &&
         (affiliation === excludedTeam) === (kind === 'terrorism') &&
-        (id === excludedSuper) === (kind === 'unregistered_entity'),
-    ),
+        (id === excludedSuper) === (kind === 'unregistered_entity')
+      )
+    }),
   )
 }
 
@@ -141,6 +147,17 @@ function generateAmount(
         Math.min(subject.maxAmount, belowAmount - AMOUNT_STEP, regularCap),
       )
     }
+    case 'chronos_aging': {
+      const aging = getActiveRules(day)
+        .map(({ condition }) => condition)
+        .find((c): c is Condition<'damage_exclusion'> => c.type === 'damage_exclusion' && c.damageType === 'aging')
+      if (!aging) throw new Error(`Day ${day} has no active aging damage_exclusion rule`)
+      return randomAmount(
+        rng,
+        subject.minAmount,
+        Math.min(subject.maxAmount, aging.belowAmount - AMOUNT_STEP, regularCap),
+      )
+    }
     case 'excluded_type_covered':
       return randomAmount(rng, requireCondition(day, 'damage_exclusion').belowAmount, limit)
     default:
@@ -148,16 +165,20 @@ function generateAmount(
   }
 }
 
-function generateIncident(rng: Rng, today: string): Incident {
+function generateIncident(rng: Rng, today: string, day: GameDay, kind: ProceduralKind): Incident {
   const date = new Date(`${today}T00:00:00Z`)
   date.setUTCDate(date.getUTCDate() - randomInt(rng, 1, 3))
   const hours = String(randomInt(rng, 0, 23)).padStart(2, '0')
   const minutes = String(randomInt(rng, 0, 11) * 5).padStart(2, '0')
+  const warzone = findCondition(day, 'district_exclusion')?.district
+  const locations = warzone
+    ? caseTemplates.locations.filter(({ district }) => (district === warzone) === (kind === 'warzone'))
+    : caseTemplates.locations
 
   return {
     date: date.toISOString().slice(0, 10),
     time: `${hours}:${minutes}`,
-    ...pick(rng, caseTemplates.locations),
+    ...pick(rng, locations),
   }
 }
 
@@ -259,7 +280,7 @@ export function generateProceduralCase(
     kind !== 'duplicate_claim'
 
   const { superTemplates, dialogue } = caseTemplates
-  const incident = generateIncident(rng, date)
+  const incident = generateIncident(rng, date, day, kind)
   const form: ClaimCase['form'] = {
     policyNumber: `MC-${randomInt(rng, 4000, 9999)}`,
     claimedAmount: generateAmount(rng, kind, subject, day),

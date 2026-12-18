@@ -175,5 +175,34 @@
       "type": "no_duplicate_claim"
     },
     "verdictOnViolation": "fraud"
+  },
+  {
+    "id": "warzone-exclusion",
+    "code": "13-A",
+    "title": "Zona de guerra",
+    "text": "Seção 13-A: sinistros ocorridos na Zona Portuária (declarada zona de guerra) não têm cobertura. O pedido deve ser NEGADO.",
+    "howToCheck": "Leia o bairro em Local no formulário. Atenção ao Plantão da TV: o bairro em zona de guerra pode mudar no meio do turno.",
+    "summary": "Zona de guerra: Zona Portuária",
+    "activeFromDay": 21,
+    "condition": {
+      "type": "district_exclusion",
+      "district": "Zona Portuária"
+    },
+    "verdictOnViolation": "denied"
+  },
+  {
+    "id": "chronos-aging",
+    "code": "14-A",
+    "title": "Desgaste natural (Cronos)",
+    "text": "Seção 14-A: danos de envelhecimento súbito causados pelo Cronos abaixo de $10.000 são considerados desgaste natural e não têm cobertura. O pedido deve ser NEGADO.",
+    "howToCheck": "Veja se o causador é o Cronos e se o Valor pedido é menor que $10.000. $10.000 exatos têm cobertura.",
+    "summary": "Cronos abaixo de $10.000",
+    "activeFromDay": 22,
+    "condition": {
+      "type": "damage_exclusion",
+      "damageType": "aging",
+      "belowAmount": 10000
+    },
+    "verdictOnViolation": "denied"
   }
 ]

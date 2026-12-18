@@ -198,5 +198,26 @@
     "catalogNote": "Independente (não é do Sindicato). Costuma se disfarçar de segurado: confira o RG no guichê.",
     "portraitId": "super-mimic",
     "unlockDay": 15
+  },
+  {
+    "id": "chronos",
+    "name": "Cronos",
+    "alignment": "hero",
+    "affiliation": "independent",
+    "tagline": "Chega ontem. Cobra hoje.",
+    "damageType": "aging",
+    "visualSignatures": [
+      {
+        "id": "chronos-rapid-rust",
+        "description": "Ferrugem súbita de 40 anos em metal novo, com bordas cristalizadas."
+      },
+      {
+        "id": "chronos-time-dust",
+        "description": "Poeira dourada de ampulheta brilhando em azul no chão."
+      }
+    ],
+    "catalogNote": "Envelhecimento temporal instantâneo. Tinta ferrugem em spray ou etiqueta de antiquário é fraude.",
+    "portraitId": "super-chronos",
+    "unlockDay": 22
   }
 ]

@@ -19,6 +19,9 @@ export type GameDay =
   | 18
   | 19
   | 20
+  | 21
+  | 22
+  | 23
 
 export type Verdict = 'approved' | 'denied' | 'fraud' | 'settlement'
 
@@ -37,6 +40,8 @@ export type DamageType =
   | 'ectoplasm'
   /** O Mímico's shifting prismatic residue. */
   | 'mimic'
+  /** Cronos's sudden aging and rusting effect. */
+  | 'aging'
 
 // --- Story ---
 
@@ -105,6 +110,8 @@ export type RuleCondition =
   | { type: 'price_table_limit'; maxLimit: number }
   /** Violated when the policy already appears as paid in the paid-claims archive (12-A). */
   | { type: 'no_duplicate_claim' }
+  /** Violated by any claim whose incident occurred in a declared warzone district (13-A). */
+  | { type: 'district_exclusion'; district: string }
 
 export interface Rule {
   id: string
@@ -238,6 +245,10 @@ export type DamageMarkId =
   | 'mimic-prism'
   | 'paper-mask'
   | 'stage-paint'
+  | 'rapid-rust'
+  | 'time-dust'
+  | 'spray-rust'
+  | 'antique-tag'
 
 /** A spot on the Polaroid revealed by the magnifier. */
 export interface PhotoHotspot {
@@ -376,6 +387,10 @@ export type ProceduralKind =
   | 'inflated_price'
   /** Policy was already paid before, listed in the Archive (12-A). */
   | 'duplicate_claim'
+  /** Incident happened inside an active warzone district (13-A). */
+  | 'warzone'
+  /** Cronos aging damage below the natural-wear threshold (14-A). */
+  | 'chronos_aging'
 
 export interface DayConfig {
   day: GameDay

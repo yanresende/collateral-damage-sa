@@ -13,6 +13,7 @@ interface ClausePickerProps {
  */
 export function ClausePicker({ rules, onPick, onCancel }: ClausePickerProps) {
   const isTwoColumns = rules.length > 6
+  const isCompact = rules.length > 10
 
   return (
     <div
@@ -20,7 +21,7 @@ export function ClausePicker({ rules, onPick, onCancel }: ClausePickerProps) {
       aria-label="Escolher cláusula violada"
       className="z-10 cursor-default border-outline bg-[#f5edd6] text-page-ink"
       style={{
-        ...box(18, 212, 564),
+        ...box(18, isCompact ? 110 : 212, 564),
         borderWidth: px(4),
         padding: `${px(10)} ${px(14)}`,
         boxShadow: `${px(9)} ${px(9)} 0 rgb(0 0 0 / 0.35)`,
@@ -52,17 +53,17 @@ export function ClausePicker({ rules, onPick, onCancel }: ClausePickerProps) {
               onClick={() => onPick(id)}
               className="flex w-full items-center border-page-label bg-page text-left hover:bg-[#f2cf7a]"
               style={{
-                height: px(42),
+                height: px(isCompact ? 36 : 42),
                 gap: px(isTwoColumns ? 8 : 14),
                 padding: `0 ${px(isTwoColumns ? 8 : 12)}`,
                 borderWidth: px(2),
-                fontSize: px(isTwoColumns ? 22 : 28),
+                fontSize: px(isCompact ? 20 : isTwoColumns ? 22 : 28),
                 lineHeight: 1,
               }}
             >
               <span
                 className="shrink-0 font-display text-page-red"
-                style={{ fontSize: px(isTwoColumns ? 25 : 30) }}
+                style={{ fontSize: px(isCompact ? 23 : isTwoColumns ? 25 : 30) }}
               >
                 {code}
               </span>{' '}

@@ -3392,5 +3392,359 @@
       "fraud": 4,
       "settlement": -4
     }
+  },
+  {
+    "id": "day21-dona-marlene-warzone",
+    "day": 21,
+    "claimant": {
+      "name": "Dona Marlene Prado",
+      "occupation": "Dona de lanchonete",
+      "portraitId": "claimant-marlene-prado"
+    },
+    "form": {
+      "policyNumber": "MC-3109",
+      "claimedAmount": 7400,
+      "isSigned": true,
+      "claimedSuperId": "iron-titan",
+      "incident": {
+        "date": "1994-04-02",
+        "time": "19:30",
+        "district": "Zona Portuária",
+        "address": "Avenida do Cais, 90"
+      },
+      "description": "O Titã de Ferro derrubou meu quiosque no cais durante o combate. Pago seguro desde que o porto abriu.",
+      "idCard": {
+        "rgNumber": "RG-31.090-5",
+        "name": "Dona Marlene Prado",
+        "occupation": "Dona de lanchonete",
+        "portraitId": "claimant-marlene-prado"
+      }
+    },
+    "polaroid": {
+      "imageId": "polaroid-day21-marlene",
+      "subjectId": "snack-stand",
+      "caption": "Meu quiosque",
+      "hotspots": [
+        {
+          "id": "marlene21-titan-fist",
+          "x": 50,
+          "y": 54,
+          "radius": 15,
+          "mark": "fist-dent",
+          "description": "Há uma cratera funda com a marca nítida de quatro dedos.",
+          "matchesSignatureId": "titan-fist-dent"
+        },
+        {
+          "id": "marlene21-titan-cracks",
+          "x": 50,
+          "y": 86,
+          "radius": 13,
+          "mark": "cracked-ground",
+          "description": "O chão em volta rachou em estrela a partir do impacto.",
+          "matchesSignatureId": "titan-cracked-ground"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-04-02",
+        "time": "19:30",
+        "district": "Zona Portuária",
+        "address": "Avenida do Cais, 90"
+      },
+      "superId": "iron-titan",
+      "note": "Combate na Zona Portuária."
+    },
+    "dialogue": {
+      "greeting": "Bom dia, meu filho. O cais virou guerra ontem, mas minha lanchonete só serve pastel.",
+      "statements": [
+        "Disseram na TV que a Zona Portuária agora é zona de guerra e não tem seguro. E eu mudo o bairro de lugar como?",
+        "Sete mil e quatrocentos. Tudo certinho, RG, assinatura, foto.",
+        "Eu sei que inventaram essa cláusula 13-A hoje de manhã. Só queria poder fritar pastel em paz."
+      ],
+      "reactions": {
+        "approved": "Deus te abençoe, meu filho! Vou guardar pastel quente para você toda sexta!",
+        "denied": "Zona de guerra... A gente paga na paz para ser negado na guerra.",
+        "fraud": "Fraude?! Eu sou a Dona Marlene! Meu quiosque está em pedaços no cais!",
+        "settlement": "Com metade eu pelo menos compro o tacho novo. Obrigada por tentar."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "iron-titan"
+    },
+    "expectedVerdict": "denied",
+    "violatedRuleIds": [
+      "warzone-exclusion"
+    ],
+    "isMoralDilemma": true,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "LANCHONETE DA ZONA PORTUÁRIA RECEBE SEGURO CONTRA A CLÁUSULA DE GUERRA",
+          "body": "Dona Marlene reabriu o quiosque entre dois blindados. Clientes comem pastel de capacete e elogiam o perito."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "ZONA PORTUÁRIA FICA SEM SEGURO E SEM PASTEL",
+          "body": "A nova Seção 13-A barrou Dona Marlene. Moradores reclamam que a guerra veio de graça, mas a apólice continua sendo cobrada."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "DONA MARLENE É LEVADA POR ENGANO E DISTRIBUI PASTEL NA DELEGACIA",
+          "body": "O delegado liberou a comerciante em dez minutos e pediu mais dois de queijo."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "GUICHÊ QUEBRA CLÁUSULA DE GUERRA COM ACORDO PARCIAL",
+          "body": "Dona Marlene recebeu parte do valor e prometeu reabrir assim que o Sindicato sair da esquina."
+        },
+        "villainOriginId": null
+      }
+    }
+  },
+  {
+    "id": "day22-otavio-chronos",
+    "day": 22,
+    "claimant": {
+      "name": "Otávio Reis",
+      "occupation": "Chef de cozinha",
+      "portraitId": "claimant-otavio-reis"
+    },
+    "form": {
+      "policyNumber": "MC-8822",
+      "claimedAmount": 7800,
+      "isSigned": true,
+      "claimedSuperId": "chronos",
+      "incident": {
+        "date": "1994-04-03",
+        "time": "14:20",
+        "district": "Centro",
+        "address": "Praça da Matriz, 10"
+      },
+      "description": "O Cronos desviou um ataque e envelheceu meu carro zero em quarenta anos. Agora o rádio só pega valsa.",
+      "idCard": {
+        "rgNumber": "RG-88.220-3",
+        "name": "Otávio Reis",
+        "occupation": "Chef de cozinha",
+        "portraitId": "claimant-otavio-reis"
+      }
+    },
+    "polaroid": {
+      "imageId": "polaroid-day22-otavio",
+      "subjectId": "car",
+      "caption": "Meu carro",
+      "hotspots": [
+        {
+          "id": "otavio22-chronos-rust",
+          "x": 50,
+          "y": 46,
+          "radius": 15,
+          "mark": "rapid-rust",
+          "description": "Ferrugem súbita de 40 anos em metal novo, com bordas cristalizadas.",
+          "matchesSignatureId": "chronos-rapid-rust"
+        },
+        {
+          "id": "otavio22-chronos-dust",
+          "x": 50,
+          "y": 86,
+          "radius": 13,
+          "mark": "time-dust",
+          "description": "Há poeira dourada de ampulheta brilhando em azul no chão.",
+          "matchesSignatureId": "chronos-time-dust"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-04-03",
+        "time": "14:20",
+        "district": "Centro",
+        "address": "Praça da Matriz, 10"
+      },
+      "superId": "chronos",
+      "note": "Distorção temporal na praça."
+    },
+    "dialogue": {
+      "greeting": "Boa tarde. Meu carro tinha dois dias de uso. Hoje tem ferrugem da década de cinquenta.",
+      "statements": [
+        "Sete mil e oitocentos para refazer a lataria. O jurídico de vocês chamou quarenta anos em dois segundos de \"desgaste natural\".",
+        "Se eu tivesse pedido dez mil exatos, vocês pagavam! Que tipo de física é essa?",
+        "Está tudo aí: RG, mapa, poeira de ampulheta. Só falta bom senso."
+      ],
+      "reactions": {
+        "approved": "Obrigado! Finalmente alguém que sabe a diferença entre ferrugem e viagem no tempo!",
+        "denied": "Desgaste natural... Vou mandar a conta para o século passado, então.",
+        "fraud": "Fraude?! O carro tem poeira de ampulheta no capô!",
+        "settlement": "Um acordo já tira pelo menos vinte anos de ferrugem do motor."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "chronos"
+    },
+    "expectedVerdict": "denied",
+    "violatedRuleIds": [
+      "chronos-aging"
+    ],
+    "isMoralDilemma": true,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "PERITO IGNORA \"DESGASTE NATURAL\" E PAGA CARRO ENVELHECIDO PELO CRONOS",
+          "body": "O chef Otávio Reis comemorou oferecendo sopa gratuita na fila do guichê. O jurídico da seguradora abriu um inquérito."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "CARRO ZERO ENVELHECIDO EM 2 SEGUNDOS É CLASSIFICADO COMO \"DESGASTE NATURAL\"",
+          "body": "A Seção 14-A negou o pedido de Otávio Reis. Especialistas confirmam que, legalmente, o carro agora tem direito a placa preta."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "CHEF É DETIDO POR APRESENTAR CARRO \"VELHO DEMAIS\"",
+          "body": "A perícia confirmou que o veículo saiu da concessionária na terça-feira e foi liberado."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "ACORDO TEMPORAL REJUVENESCE METADE DE SEDAN NO CENTRO",
+          "body": "Otávio Reis aceitou o acordo parcial fora da regra. A metade dianteira do carro já está em 1994."
+        },
+        "villainOriginId": null
+      }
+    }
+  },
+  {
+    "id": "day23-claudio-rival",
+    "day": 23,
+    "claimant": {
+      "name": "Cláudio Mendes",
+      "occupation": "Perito do Guichê 2",
+      "portraitId": "claimant-claudio-rival"
+    },
+    "form": {
+      "policyNumber": "MC-0002",
+      "claimedAmount": 9200,
+      "isSigned": false,
+      "claimedSuperId": "iron-titan",
+      "incident": {
+        "date": "1994-04-04",
+        "time": "18:05",
+        "district": "Jardim Planalto",
+        "address": "Rua das Acácias, 418"
+      },
+      "description": "O Titã de Ferro amassou meu carro no estacionamento. Carimbe rápido — eu já atendi seis hoje e você está atrasado!",
+      "idCard": {
+        "rgNumber": "RG-00.002-2",
+        "name": "Cláudio Mendes",
+        "occupation": "Perito do Guichê 2",
+        "portraitId": "claimant-claudio-rival"
+      }
+    },
+    "polaroid": {
+      "imageId": "polaroid-day23-claudio",
+      "subjectId": "car",
+      "caption": "Meu carro",
+      "hotspots": [
+        {
+          "id": "claudio23-titan-fist",
+          "x": 50,
+          "y": 46,
+          "radius": 15,
+          "mark": "fist-dent",
+          "description": "Há uma cratera funda com a marca nítida de quatro dedos.",
+          "matchesSignatureId": "titan-fist-dent"
+        },
+        {
+          "id": "claudio23-titan-cracks",
+          "x": 50,
+          "y": 86,
+          "radius": 13,
+          "mark": "cracked-ground",
+          "description": "O chão em volta rachou em estrela a partir do impacto.",
+          "matchesSignatureId": "titan-cracked-ground"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-04-04",
+        "time": "18:05",
+        "district": "Jardim Planalto",
+        "address": "Rua das Acácias, 418"
+      },
+      "superId": "iron-titan",
+      "note": "Herói derrubou placa do estacionamento."
+    },
+    "dialogue": {
+      "greeting": "E aí, colega! Já bati minha cota antes do almoço. Agiliza o meu aí para eu voltar a vencer!",
+      "statements": [
+        "Nove mil e duzentos, foto perfeita, RG, mapa, fora da zona de guerra. Preenchi correndo em 12 segundos!",
+        "Quem lê o rodapé perde tempo! Produtividade é velocidade!",
+        "Vamos, vamos, o relógio está correndo!"
+      ],
+      "reactions": {
+        "approved": "Haha! Aprovou sem assinatura! Mais um erro técnico para você e o troféu é meu!",
+        "denied": "1-A?! Eu esqueci de assinar?! Na pressa de bater o recorde?! Não conta pro Sr. Vance!",
+        "fraud": "Fraude?! Eu trabalho aqui do lado! Só esqueci a assinatura!",
+        "settlement": "Acordo em nove mil e sem assinatura? O Guichê 2 venceu de lavada!"
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "iron-titan"
+    },
+    "expectedVerdict": "denied",
+    "violatedRuleIds": [
+      "signature-required"
+    ],
+    "isMoralDilemma": false,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "PERITO DO GUICHÊ 2 VENCE DESAFIO APÓS PASSAR FORMULÁRIO SEM ASSINATURA",
+          "body": "Cláudio Mendes ergueu a caneca de campeão no corredor. O Sr. Vance descontou a multa no guichê ao lado."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "CAMPEÃO DE VELOCIDADE DO GUICHÊ 2 ESQUECE DE ASSINAR O PRÓPRIO FORMULÁRIO",
+          "body": "Cláudio Mendes recebeu um 1-A do colega ao lado e perdeu a liderança do desafio. \"Pressa é inimiga do rodapé\", comentou o Sr. Vance."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "RIVALIDADE ENTRE GUICHÊS TERMINA COM PERITO NA DELEGACIA",
+          "body": "Cláudio Mendes jurou que apenas esqueceu a assinatura e pediu transferência de corredor."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "GUICHÊ 1 OFERECE ACORDO INDEVIDO AO RIVAL DO GUICHÊ 2",
+          "body": "O formulário não tinha assinatura, mas ganhou desconto mesmo assim."
+        },
+        "villainOriginId": null
+      }
+    },
+    "publicOpinion": {
+      "approved": -2,
+      "denied": 3,
+      "fraud": 0,
+      "settlement": -1
+    }
   }
 ]

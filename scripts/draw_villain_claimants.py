@@ -98,6 +98,7 @@ def story_people():
         Person("gilson-pecanha", TAN, "combover", "brown", "vest", "#6e4b3a", "#e8dfc8", "mid", mouth="grin", extras=["mustache"]),
         Person("pedro-soares", PALE, "parted", "brown", "hoodie", "#b0261e", "#2b4d8c", "young", mouth="calm", extras=["round-glasses", "worried"]),
         Person("waldemar-paiva", OLIVE, "bald", "grey", "shirt", "#5a6b7c", "#f3ead6", "old", mouth="grin", extras=["glasses", "mustache"]),
+        Person("claudio-rival", PALE, "slick", "black", "suit", "#3a4a5e", "#e0b23a", "mid", mouth="grin", extras=["glasses"]),
     ):
         draw_person(person)
 

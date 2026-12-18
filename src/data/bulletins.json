@@ -57,7 +57,10 @@
         17,
         18,
         19,
-        20
+        20,
+        21,
+        22,
+        23
       ],
       "headline": "ARACNO-VIGIA ESTACIONA TEIA NO TELHADO DO HOSPITAL",
       "body": "A teia ocupou duas vagas de ambulância. A prefeitura suspendeu a licença dele até amanhã. O guincho foi chamado e voltou sozinho.",
@@ -101,7 +104,10 @@
         17,
         18,
         19,
-        20
+        20,
+        21,
+        22,
+        23
       ],
       "headline": "JUIZ DERRUBA A SEÇÃO 4-B POR UMA TARDE",
       "body": "A decisão vale até o fim do expediente. A seguradora recorreu antes de o juiz terminar a frase.",
@@ -213,6 +219,33 @@
           },
           "superId": "captain-comet",
           "note": "Táxi atingido no ponto."
+        }
+      }
+    },
+    {
+      "id": "warzone-shift",
+      "days": [
+        22,
+        23
+      ],
+      "headline": "COMBATE AVANÇA PARA A VILA OPERÁRIA; ZONA DE GUERRA MUDA DE BAIRRO",
+      "body": "O cais acalmou, mas agora a Vila Operária está sob fogo cruzado. A Metro Collateral atualizou a Seção 13-A no ato.",
+      "change": "Até o fim do dia, a Seção 13-A vale para a Vila Operária (e não mais para a Zona Portuária).",
+      "effect": {
+        "type": "replace_rule",
+        "rule": {
+          "id": "warzone-exclusion",
+          "code": "13-A",
+          "title": "Zona de guerra",
+          "text": "Plantão de hoje: a Vila Operária foi declarada zona de guerra. Sinistros na Vila Operária não têm cobertura e devem ser NEGADOS.",
+          "howToCheck": "Leia o bairro em Local no formulário. Hoje a exclusão vale para a Vila Operária.",
+          "summary": "Zona de guerra: Vila Operária",
+          "activeFromDay": 21,
+          "condition": {
+            "type": "district_exclusion",
+            "district": "Vila Operária"
+          },
+          "verdictOnViolation": "denied"
         }
       }
     }

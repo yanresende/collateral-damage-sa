@@ -79,7 +79,9 @@ export function EndingScreen() {
               ? 'Fim do Ato 1.'
               : day === 20
                 ? 'Fim do Ato 2.'
-                : 'Ato 2 em andamento.'}{' '}
+                : day > 20
+                  ? 'Ato 3 em andamento.'
+                  : 'Ato 2 em andamento.'}{' '}
             Continua no dia {day + 1}.
           </p>
           <div className="flex gap-4">

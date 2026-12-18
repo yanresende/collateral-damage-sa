@@ -23,6 +23,7 @@ const DAMAGE_WORDS: Record<Super['damageType'], string> = {
   branding: 'solda',
   ectoplasm: 'ectoplasma uv',
   mimic: 'mimico prisma disfarce',
+  aging: 'ferrugem tempo envelhecimento cronos',
 }
 
 /** Lower case and no accents, so that "titã" and "TITA" are the same. */

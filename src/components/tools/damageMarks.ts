@@ -634,6 +634,44 @@ export const DAMAGE_MARKS: Record<DamageMarkId, Sprite> = {
     ],
     palette: { B: '#3b73c4', R: '#d43d3d' },
   },
+  'rapid-rust': {
+    rows: [
+      '...RRRRRR...',
+      '.RROOYYOORR.',
+      'RROYYKKYYORR',
+      '.RROOYYOORR.',
+      '...RRRRRR...',
+    ],
+    palette: { R: '#8c3b1a', O: '#c45b28', Y: '#d99a3b', K: '#3d1c0c' },
+  },
+  'time-dust': {
+    rows: [
+      '..G..C..G..',
+      '.GGGCCCGGG.',
+      '..G..C..G..',
+      '....CCC....',
+    ],
+    palette: { G: '#e0c26b', C: '#7de8ff' },
+  },
+  'spray-rust': {
+    rows: [
+      '.OOOO.O..',
+      'OOOOOOO..',
+      '.OOOO..O.',
+      '..OO....O',
+    ],
+    palette: { O: '#d96b27' },
+  },
+  'antique-tag': {
+    rows: [
+      'YYYYYYYY',
+      'YKKYYKKY',
+      'YYYYYYYY',
+      'YKKKKKKY',
+      'YYYYYYYY',
+    ],
+    palette: { Y: '#f2e4b8', K: '#4a3a28' },
+  },
 }
 
 /** The real marks of each kind of damage, as printed in the catalog. */
@@ -647,4 +685,5 @@ export const CATALOG_MARKS: Record<DamageType, DamageMarkId[]> = {
   branding: ['welded-denial', 'tire-marks'],
   ectoplasm: ['ectoplasm-glow', 'ectoplasm-mist'],
   mimic: ['mimic-shift', 'mimic-prism'],
+  aging: ['rapid-rust', 'time-dust'],
 }
