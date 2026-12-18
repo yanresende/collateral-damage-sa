@@ -381,6 +381,48 @@ def draw_chronos():
     save(image, "chronos")
 
 
+def draw_dr_isotope():
+    """Doutor Isótopo: hazmat helmet with glowing neon-green radioactive visor."""
+    image, draw = new_portrait("#162b1c", "#1f3d28")
+    suit, suit_dark = "#d9c23b", "#8f7a1c"
+    rad, rad_bright = "#52ff4a", "#d8ffd4"
+
+    draw.polygon([(1, 37), (4, 28), (11, 25), (24, 25), (31, 28), (34, 37)], fill=suit)
+    draw.polygon([(24, 25), (31, 28), (34, 37), (25, 37)], fill=suit_dark)
+    # Radioactive chest emblem.
+    draw.ellipse((14, 29, 21, 36), fill=OUTLINE)
+    draw.ellipse((16, 31, 19, 34), fill=rad)
+    # Bulky hazmat helmet.
+    draw.ellipse((7, 5, 28, 26), fill=suit, outline=OUTLINE)
+    # Glowing green visor.
+    draw.rectangle((10, 11, 25, 20), fill="#143818", outline=OUTLINE)
+    draw.rectangle((12, 13, 23, 18), fill=rad)
+    draw.line((13, 14, 19, 14), fill=rad_bright)
+    save(image, "dr-isotope")
+
+
+def draw_earthquake():
+    """Terremoto: jagged granite-armored Syndicate heavyweight with glowing magma cracks."""
+    image, draw = new_portrait("#33231a", "#453024")
+    rock, rock_dark, rock_light = "#6e5c52", "#453831", "#99857a"
+    magma = "#ff6b24"
+
+    draw.polygon([(1, 37), (2, 26), (9, 23), (26, 23), (33, 26), (34, 37)], fill=rock)
+    draw.polygon([(24, 23), (33, 26), (34, 37), (25, 37)], fill=rock_dark)
+    # Blocky stone head.
+    draw.polygon([(8, 24), (7, 10), (12, 4), (23, 4), (28, 10), (27, 24)], fill=rock)
+    draw.line((12, 4, 23, 4), fill=rock_light)
+    # Glowing magma cracks on chest and brow.
+    draw.line((15, 25, 18, 31), fill=magma)
+    draw.line((18, 31, 14, 36), fill=magma)
+    draw.line((10, 9, 16, 11), fill=magma)
+    # Fierce orange eyes.
+    draw.rectangle((11, 14, 15, 16), fill=magma)
+    draw.rectangle((20, 14, 24, 16), fill=magma)
+    draw.rectangle((13, 20, 22, 22), fill=rock_dark)
+    save(image, "earthquake")
+
+
 def crop_arachno_vigil():
     sheet = Image.open(OFFICE / "papeis" / "catalogo_supers.png").convert("RGB")
     save(sheet.crop((12, 24, 12 + SIZE[0], 24 + SIZE[1])), "arachno-vigil")
@@ -397,4 +439,6 @@ if __name__ == "__main__":
     draw_spectral_lady()
     draw_mimic()
     draw_chronos()
+    draw_dr_isotope()
+    draw_earthquake()
     crop_arachno_vigil()

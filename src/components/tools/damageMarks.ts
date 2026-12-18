@@ -672,6 +672,83 @@ export const DAMAGE_MARKS: Record<DamageMarkId, Sprite> = {
     ],
     palette: { Y: '#f2e4b8', K: '#4a3a28' },
   },
+  'radiation-glow': {
+    rows: [
+      '....GGGG....',
+      '..GGLLLLGG..',
+      '.GLLWWWWLLG.',
+      '.GLWWKKWWLG.',
+      '..GGLLLLGG..',
+      '....GGGG....',
+    ],
+    palette: { G: '#2eb82e', L: '#75ff66', W: '#e0ffdc', K: '#132613' },
+  },
+  'hazard-ring': {
+    rows: [
+      '..YYYY..',
+      '.YKKKYY.',
+      'YYKYYKYY',
+      '.YYKKYY.',
+      '..YYYY..',
+    ],
+    palette: { Y: '#e6d02e', K: '#1e1c14' },
+  },
+  'lime-paint': {
+    rows: [
+      '.GGGGGG.',
+      'GGGGGGGG',
+      '.GG..GG.',
+      '..G...G.',
+    ],
+    palette: { G: '#8cd93b' },
+  },
+  'glow-stick': {
+    rows: [
+      'KKGGGGGGGGKK',
+      'KKLLLLLLLLKK',
+      'KKGGGGGGGGKK',
+    ],
+    palette: { K: '#2a2a2a', G: '#4ad94a', L: '#b8ffb8' },
+  },
+  'quake-fissure': {
+    rows: [
+      '....KK......',
+      '...KKK......',
+      '....KKKK....',
+      '.....KKK....',
+      '....KKKKK...',
+      '...KKK..KK..',
+      '..KK.....KK.',
+    ],
+    palette: { K: '#261e1a' },
+  },
+  'rubble-pile': {
+    rows: [
+      '....SSSS....',
+      '..SSDDDDSS..',
+      '.SDDKKKKDDS.',
+      'SSDDKKKKDDSS',
+    ],
+    palette: { S: '#96877c', D: '#695b52', K: '#3d332d' },
+  },
+  'painted-crack': {
+    rows: [
+      '..BBBB..',
+      '...BB...',
+      '..BBBB..',
+      '...BB...',
+    ],
+    palette: { B: '#4a4a4a' },
+  },
+  'loose-bricks': {
+    rows: [
+      'RRRR..RRRR',
+      'RRRR..RRRR',
+      '..RRRRRR..',
+      '..RRRRRR..',
+    ],
+    palette: { R: '#b54632' },
+  },
 }
 
 /** The real marks of each kind of damage, as printed in the catalog. */
@@ -686,4 +763,6 @@ export const CATALOG_MARKS: Record<DamageType, DamageMarkId[]> = {
   ectoplasm: ['ectoplasm-glow', 'ectoplasm-mist'],
   mimic: ['mimic-shift', 'mimic-prism'],
   aging: ['rapid-rust', 'time-dust'],
+  radiation: ['radiation-glow', 'hazard-ring'],
+  seismic: ['quake-fissure', 'rubble-pile'],
 }

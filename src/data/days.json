@@ -1096,5 +1096,216 @@
         "villain_crime"
       ]
     ]
+  },
+  {
+    "day": 24,
+    "date": "1994-04-06",
+    "quota": 6,
+    "tools": [
+      "form",
+      "manual",
+      "polaroid",
+      "magnifier",
+      "catalog",
+      "map",
+      "uv",
+      "phone",
+      "id_card",
+      "price_table",
+      "archive"
+    ],
+    "stamps": [
+      "approved",
+      "denied",
+      "fraud",
+      "settlement"
+    ],
+    "visitTimes": [
+      "11:00"
+    ],
+    "proceduralSlots": [
+      [
+        "terrorism"
+      ],
+      [
+        "valid"
+      ],
+      [
+        "settlement",
+        "warzone"
+      ],
+      [
+        "duplicate_claim",
+        "inflated_price",
+        "fake_id"
+      ],
+      [
+        "chronos_aging",
+        "unregistered_entity"
+      ],
+      [
+        "villain_covered",
+        "villain_undeclared",
+        "villain_crime"
+      ]
+    ]
+  },
+  {
+    "day": 25,
+    "date": "1994-04-07",
+    "quota": 6,
+    "tools": [
+      "form",
+      "manual",
+      "polaroid",
+      "magnifier",
+      "catalog",
+      "map",
+      "uv",
+      "phone",
+      "id_card",
+      "price_table",
+      "archive"
+    ],
+    "stamps": [
+      "approved",
+      "denied",
+      "fraud",
+      "settlement"
+    ],
+    "visitTimes": [
+      "10:30"
+    ],
+    "proceduralSlots": [
+      [
+        "terrorism"
+      ],
+      [
+        "valid"
+      ],
+      [
+        "warzone"
+      ],
+      [
+        "forged_evidence",
+        "fake_police_report",
+        "duplicate_claim"
+      ],
+      [
+        "settlement",
+        "chronos_aging"
+      ],
+      [
+        "villain_covered",
+        "villain_undeclared",
+        "villain_crime"
+      ]
+    ]
+  },
+  {
+    "day": 26,
+    "date": "1994-04-08",
+    "quota": 6,
+    "tools": [
+      "form",
+      "manual",
+      "polaroid",
+      "magnifier",
+      "catalog",
+      "map",
+      "uv",
+      "phone",
+      "id_card",
+      "price_table",
+      "archive"
+    ],
+    "stamps": [
+      "approved",
+      "denied",
+      "fraud",
+      "settlement"
+    ],
+    "visitTimes": [
+      "11:30"
+    ],
+    "proceduralSlots": [
+      [
+        "absurd_denial"
+      ],
+      [
+        "valid"
+      ],
+      [
+        "settlement",
+        "warzone"
+      ],
+      [
+        "inflated_price",
+        "fake_id",
+        "duplicate_claim"
+      ],
+      [
+        "terrorism",
+        "chronos_aging"
+      ],
+      [
+        "villain_covered",
+        "villain_undeclared",
+        "villain_crime"
+      ]
+    ]
+  },
+  {
+    "day": 27,
+    "date": "1994-04-09",
+    "quota": 6,
+    "tools": [
+      "form",
+      "manual",
+      "polaroid",
+      "magnifier",
+      "catalog",
+      "map",
+      "uv",
+      "phone",
+      "id_card",
+      "price_table",
+      "archive"
+    ],
+    "stamps": [
+      "approved",
+      "denied",
+      "fraud",
+      "settlement"
+    ],
+    "visitTimes": [
+      "13:00"
+    ],
+    "proceduralSlots": [
+      [
+        "valid"
+      ],
+      [
+        "warzone"
+      ],
+      [
+        "settlement",
+        "chronos_aging"
+      ],
+      [
+        "duplicate_claim",
+        "inflated_price",
+        "fake_police_report"
+      ],
+      [
+        "terrorism",
+        "unregistered_entity"
+      ],
+      [
+        "villain_covered",
+        "villain_undeclared",
+        "villain_crime"
+      ]
+    ]
   }
 ]

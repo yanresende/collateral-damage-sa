@@ -88,10 +88,10 @@ Meta para o nosso: nunca mais de 2 dias seguidos sem novidade de mecânica.
 | 21 | Zona de guerra: bairros inteiros sem cobertura, mudando durante o dia | Regra | **Feito (D-054)** |
 | 22 | Cronos: dano ou desgaste natural? | Super e regra | **Feito (D-054)** |
 | 23 | Colega do guichê ao lado disputa a cota com o jogador | Evento | **Feito (D-054)** |
-| 24 | Doutor Isótopo: documento contaminado, que precisa de luva e carimbo rápido | Ação | GDD, adaptado |
-| 25 | Terremoto: fila enorme em um dia só | Evento | GDD |
-| 26 | Cláusula absurda do Sr. Vance: negar por qualquer motivo | Regra | Ideia nova |
-| 27 | Juntar provas para a Repórter, escondidas na mesa | Escolha | GDD |
+| 24 | Doutor Isótopo: documento contaminado, que precisa de luva e carimbo rápido | Ação | **Feito (D-055)** |
+| 25 | Terremoto: fila enorme em um dia só | Evento | **Feito (D-055)** |
+| 26 | Cláusula absurda do Sr. Vance: negar por qualquer motivo | Regra | **Feito (D-055)** |
+| 27 | Juntar provas para a Repórter, escondidas na mesa | Escolha | **Feito (D-055)** |
 | 28 | A própria seguradora pede indenização | História | Ideia nova |
 | 29 | O escritório sob ataque, sem luz: só a lupa ilumina | Ação | Ideia nova |
 | 30 | Decisão final e finais | História | GDD |
@@ -235,7 +235,8 @@ Proposta:
 10. ~~Dias 15 e 16: Carteira de Identidade (RG), Seção 10-A, O Mímico e retorno da clientela fixa~~ (feito, D-051).
 11. ~~Dias 17 e 18: Tabela de Preços (Seção 11-A) e super com identidade secreta~~ (feito, D-052).
 12. ~~Dias 19 e 20: Arquivo de Sinistros (Seção 12-A), ataque ao guichê com Botão de Pânico e fim do Ato 2~~ (feito, D-053).
-13. ~~Dias 21 a 23: início do Ato 3 — Zona de Guerra (13-A), Cronos (14-A) e Rival do Guichê 2~~ (feito, D-054). Faltam **Dias 24 a 30** (Doutor Isótopo, Terremoto, cláusula absurda do Sr. Vance, provas para a Repórter, seguradora pedindo indenização, blecaute no escritório e os **4 finais definitivos** do GDD).
+13. ~~Dias 21 a 23: início do Ato 3 — Zona de Guerra (13-A), Cronos (14-A) e Rival do Guichê 2~~ (feito, D-054).
+14. ~~Dias 24 a 27: Doutor Isótopo, Terremoto, Cláusula 15-A de um dia só e Dossiê Confidencial~~ (feito, D-055). Falta o bloco final: **Dias 28 a 30** (seguradora pedindo indenização, blecaute com a lupa iluminando, decisão final e os **4 finais definitivos** do GDD).
 
 ## Para depois
 

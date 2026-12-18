@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { playSound } from '../../audio/sounds'
+import { dossier } from '../../data'
 import { getDayConfig } from '../../engine/economy'
 import { getActiveRules } from '../../engine/rules'
 import { useBulletinSlip } from '../../store/bulletinSlip'
@@ -7,6 +8,7 @@ import {
   selectAiredBulletin,
   selectCaseBulletin,
   selectIsBribePending,
+  selectIsDossierPending,
   selectIsReporterPending,
   selectCurrentCase,
   useGameStore,
@@ -52,6 +54,7 @@ type DocumentId =
   | 'home'
   | 'envelope'
   | 'reporter'
+  | 'dossier'
 
 /** Where the current form was stamped. A denial or settlement waits here until picked. */
 interface StampMark {
@@ -94,6 +97,11 @@ export function Desk() {
   const answerReporter = useGameStore((state) => state.answerReporter)
   const [reporterAnswer, setReporterAnswer] = useState<boolean | null>(null)
   const [isReporterOpen, setIsReporterOpen] = useState(true)
+  // The confidential dossier waits on the desk on day 27 until leaked or shredded.
+  const isDossierPending = useGameStore(selectIsDossierPending)
+  const answerDossier = useGameStore((state) => state.answerDossier)
+  const [dossierAnswer, setDossierAnswer] = useState<boolean | null>(null)
+  const [isDossierOpen, setIsDossierOpen] = useState(true)
   const decide = useGameStore((state) => state.decide)
   const isUnderAudit = useGameStore((state) => isAudited(state.day, state.storyVerdicts))
   const isShutterDown = useGameStore((state) => state.isShutterDown)
@@ -356,6 +364,20 @@ export function Desk() {
                 setReporterAnswer(isKept)
               }}
               onClose={() => setIsReporterOpen(false)}
+            />
+          </DraggableDocument>
+        )}
+        {isDossierOpen && (isDossierPending || dossierAnswer !== null) && (
+          <DraggableDocument {...documentProps('dossier', 'polaroid')} x={700} y={500}>
+            <ReporterNote
+              data={dossier}
+              closeLabel="Guardar o dossiê"
+              answer={dossierAnswer}
+              onAnswer={(isKept) => {
+                answerDossier(isKept)
+                setDossierAnswer(isKept)
+              }}
+              onClose={() => setIsDossierOpen(false)}
             />
           </DraggableDocument>
         )}

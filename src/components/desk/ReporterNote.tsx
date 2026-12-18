@@ -1,22 +1,27 @@
 import { playSound } from '../../audio/sounds'
 import { reporter } from '../../data'
+import type { ReporterData } from '../../types/game'
 import { px } from '../office'
 
 const NEWSPRINT = '#e6e0cc'
 const INK = '#24201c'
 
-/** Folded note from investigative reporter Vera Lins on day 14: keep as evidence or shred. */
+/** Folded note from Vera Lins (day 14) or confidential dossier (day 27): keep/leak or shred. */
 export function ReporterNote({
+  data = reporter,
+  closeLabel = 'Guardar o bilhete da repórter',
   answer,
   onAnswer,
   onClose,
 }: {
+  data?: ReporterData
+  closeLabel?: string
   /** Null while the player has not decided. */
   answer: boolean | null
   onAnswer: (isKept: boolean) => void
   onClose: () => void
 }) {
-  const { note } = reporter
+  const { note } = data
   return (
     <article
       aria-label={note.title}
@@ -33,7 +38,7 @@ export function ReporterNote({
       {answer !== null && (
         <button
           type="button"
-          aria-label="Guardar o bilhete da repórter"
+          aria-label={closeLabel}
           onClick={onClose}
           className="absolute font-display leading-none hover:brightness-125"
           style={{ top: px(10), right: px(16), fontSize: px(40) }}

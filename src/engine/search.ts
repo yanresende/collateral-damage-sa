@@ -24,6 +24,8 @@ const DAMAGE_WORDS: Record<Super['damageType'], string> = {
   ectoplasm: 'ectoplasma uv',
   mimic: 'mimico prisma disfarce',
   aging: 'ferrugem tempo envelhecimento cronos',
+  radiation: 'radiacao verde isotopo uv',
+  seismic: 'terremoto rachadura desabamento',
 }
 
 /** Lower case and no accents, so that "titã" and "TITA" are the same. */

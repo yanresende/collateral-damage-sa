@@ -1,6 +1,6 @@
 # Progresso — MVP (3 dias)
 
-**Dias 1 a 23 jogáveis (Atos 1 e 2 completos + início do Ato 3), com arte, sons, músicas, turno por tempo, calendário, plantão da TV, acordo parcial, auditoria surpresa, Scanner UV, Telefone Interno, bilhete da Repórter, Carteira de Identidade (RG), O Mímico, Tabela de Preços, Arquivo de Sinistros, Botão de Pânico, Zona de Guerra e Cronos.** O autor testa e aprova cada etapa antes da próxima. O caminho daqui em diante está em `docs/PLANO.md`.
+**Dias 1 a 27 jogáveis (Atos 1 e 2 completos + Dias 21 a 27 do Ato 3), com arte, sons, músicas, turno por tempo, calendário, plantão da TV, acordo parcial, auditoria surpresa, Scanner UV, Telefone Interno, bilhete da Repórter, Carteira de Identidade (RG), O Mímico, Tabela de Preços, Arquivo de Sinistros, Botão de Pânico, Zona de Guerra, Cronos, Doutor Isótopo, Terremoto, cláusula de um dia só e Dossiê Confidencial.** O autor testa e aprova cada etapa antes da próxima. O caminho daqui em diante está em `docs/PLANO.md`.
 
 - [x] **1. Setup Vite/deps**
 - [x] **2. Schemas e JSONs em `src/data/`**
@@ -36,6 +36,7 @@
 - [x] **11. Ato 2 — Tabela de Preços (11-A) e super com identidade secreta (dias 17 e 18)** (aguarda teste do autor)
 - [x] **12. Ato 2 — Arquivo de Sinistros (12-A), ataque ao guichê com Botão de Pânico e fim do Ato 2 (dias 19 e 20)** (aguarda teste do autor)
 - [x] **13. Ato 3 — Zona de Guerra (13-A), Cronos (14-A) e rival do Guichê 2 (dias 21 a 23)** (aguarda teste do autor)
+- [x] **14. Ato 3 — Doutor Isótopo, Terremoto, cláusula absurda (15-A) e Dossiê Confidencial (dias 24 a 27)** (aguarda teste do autor)
 
 ## Pendências conhecidas
 
@@ -104,3 +105,4 @@
 - **2026-12-18 (Gemini):** dias 17 e 18 (Ato 2): Tabela de Preços (`TABELA`, `PriceTableDocument.tsx`) lida diretamente de `caseTemplates.json`, Seção 11-A (`price_table_limit`) para superfaturamento até $20.000, slot procedural `inflated_price`, caso fixo de Gilson Peçanha ("anões belgas" de $11.500) no dia 17 e Pedro Soares (Aracno-Vigia sem máscara pedindo seguro como civil, dilema na 5-A) no dia 18. 96 testes de unidade, 26 E2E (campanha completa de 18 dias) e `npm run build` sem erros.
 - **2026-12-18 (Gemini):** dias 19 e 20 (fim do Ato 2): Arquivo de Sinistros (`ARQUIVO`, `ArchiveDocument.tsx`), Seção 12-A (`no_duplicate_claim`) e slot procedural `duplicate_claim`, barra superior de ferramentas reorganizada (4 abas sem sobreposição), Waldemar Paiva no dia 19, ataque ao guichê pelo Mecha-Doom no dia 20 com `BOTÃO DE PÂNICO` e persiana de aço, e encerramento `"Fim do Ato 2"`. 96 testes de unidade, 26 E2E (campanha completa de 20 dias) e `npm run build` sem erros.
 - **2026-12-18 (Gemini):** dias 21 a 23 (início do Ato 3): Seção 13-A (`district_exclusion`, Zona Portuária) com plantão `warzone-shift` que muda a zona de guerra para a Vila Operária no meio do turno, novo herói Cronos (`chronos`, dano `aging`) + Seção 14-A ("desgaste natural" abaixo de $10.000), visitas fixas de Dona Marlene Prado (dia 21), Otávio Reis (dia 22) e Cláudio Mendes do Guichê 2 (dia 23), e `ClausePicker.tsx` compacto para 11+ cláusulas. 96 testes de unidade, E2E de 23 dias e `npm run build` sem erros.
+- **2026-12-18 (Gemini):** dias 24 a 27 (Ato 3): novos vilões do Sindicato Doutor Isótopo (`dr-isotope`, dano `radiation` só na Luz UV + aviso `☢ CONTAMINADO`) e Terremoto (`earthquake`, dano `seismic`), Seção 15-A de um dia só (`activeToDay: 26`, "Suspirou na fila") com `absurdFlag` no formulário, Dossiê Confidencial das escrituras (`dossier.json`, vazar para Vera Lins ou triturar) no dia 27 e visitas fixas de Bruna Leal, Severino Mota, Kenji Morita e Vera Lins. 96 testes de unidade, E2E de 27 dias e `npm run build` sem erros.

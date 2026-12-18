@@ -327,6 +327,9 @@ export function generateProceduralCase(
       amount: form.claimedAmount,
     }
   }
+  if (kind === 'absurd_denial') {
+    form.absurdFlag = pick(rng, ['Suspirou na fila', 'Olhou para o relógio', 'Bocejou no saguão'])
+  }
   const polaroid = tools.includes('polaroid')
     ? generatePolaroid(rng, claimedSuper, actualSuper, subject)
     : null

@@ -3746,5 +3746,471 @@
       "fraud": 0,
       "settlement": -1
     }
+  },
+  {
+    "id": "day24-isotope-contaminated",
+    "day": 24,
+    "isContaminated": true,
+    "claimant": {
+      "name": "Bruna Leal",
+      "occupation": "Mecânica",
+      "portraitId": "claimant-bruna-leal"
+    },
+    "form": {
+      "policyNumber": "MC-2424",
+      "claimedAmount": 8400,
+      "isSigned": true,
+      "claimedSuperId": "dr-isotope",
+      "incident": {
+        "date": "1994-04-05",
+        "time": "20:10",
+        "district": "Centro",
+        "address": "Galeria do Relógio, 12"
+      },
+      "description": "O Doutor Isótopo contaminou minha oficina inteira. Desculpe, o papel veio meio verde porque estava em cima do capô.",
+      "idCard": {
+        "rgNumber": "RG-24.240-9",
+        "name": "Bruna Leal",
+        "occupation": "Mecânica",
+        "portraitId": "claimant-bruna-leal"
+      }
+    },
+    "polaroid": {
+      "imageId": "polaroid-day24-bruna",
+      "subjectId": "garage-door",
+      "caption": "Minha garagem",
+      "hotspots": [
+        {
+          "id": "bruna24-rad-glow",
+          "x": 50,
+          "y": 46,
+          "radius": 15,
+          "mark": "radiation-glow",
+          "description": "Na luz UV, há radiação verde pulsante impregnada na superfície.",
+          "matchesSignatureId": "isotope-radiation-glow",
+          "requiresUv": true
+        },
+        {
+          "id": "bruna24-rad-ring",
+          "x": 50,
+          "y": 86,
+          "radius": 13,
+          "mark": "hazard-ring",
+          "description": "Na luz UV, um halo radioativo amarelo-preto marca o chão.",
+          "matchesSignatureId": "isotope-hazard-ring",
+          "requiresUv": true
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-04-05",
+        "time": "20:10",
+        "district": "Centro",
+        "address": "Galeria do Relógio, 12"
+      },
+      "superId": "dr-isotope",
+      "note": "Vazamento radioativo do Sindicato."
+    },
+    "dialogue": {
+      "greeting": "Bom dia! Melhor pôr luva: o formulário está fazendo um barulhinho de contador Geiger.",
+      "statements": [
+        "Ligue a Luz UV na foto. É radiação real do Doutor Isótopo, não é tinta de festa.",
+        "Eu sei que ele é do Sindicato... mas minha oficina inteira está interditada.",
+        "Carimba logo, moço, antes que a sua mesa comece a brilhar também."
+      ],
+      "reactions": {
+        "approved": "Você pagou mesmo com a 5-A?! Obrigada! Vou lavar o cheque com sabão neutro!",
+        "denied": "5-A... O Sindicato contamina o bairro e a seguradora lava as mãos. De luva.",
+        "fraud": "Fraude?! O formulário está literalmente brilhando no escuro!",
+        "settlement": "Com metade eu pelo menos pago a equipe de descontaminação."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "dr-isotope"
+    },
+    "expectedVerdict": "denied",
+    "violatedRuleIds": [
+      "terrorism-exclusion"
+    ],
+    "isMoralDilemma": true,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "OFICINA DESCONTAMINADA REABRE APÓS PERITO IGNORAR CLÁUSULA 5-A",
+          "body": "Bruna Leal retomou o trabalho sem brilho verde. A diretoria cobrou multa e trocou o tapete do guichê."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "RADIAÇÃO DO DOUTOR ISÓTOPO É NEGADA COMO TERRORISMO",
+          "body": "A oficina da Galeria do Relógio segue interditada. Moradores usam óculos escuros ao passar na calçada."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "FORMULÁRIO RADIOATIVO FAZ ALARME DA DELEGACIA TOCAR SOZINHO",
+          "body": "O delegado liberou Bruna Leal imediatamente e pediu à seguradora que use a Luz UV antes de chamar a viatura."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "ACORDO PARCIAL COBRE METADE DA DESCONTAMINAÇÃO NO CENTRO",
+          "body": "Metade da oficina já não brilha no escuro; a outra metade segue iluminando a rua."
+        },
+        "villainOriginId": null
+      }
+    }
+  },
+  {
+    "id": "day25-terremoto-mass",
+    "day": 25,
+    "claimant": {
+      "name": "Severino Mota",
+      "occupation": "Porteiro",
+      "portraitId": "claimant-severino-mota"
+    },
+    "form": {
+      "policyNumber": "MC-2525",
+      "claimedAmount": 11200,
+      "isSigned": true,
+      "claimedSuperId": "earthquake",
+      "incident": {
+        "date": "1994-04-06",
+        "time": "22:15",
+        "district": "Jardim Planalto",
+        "address": "Rua das Acácias, 418"
+      },
+      "description": "O Terremoto abriu uma fenda no meio do condomínio e derrubou o telhado da portaria.",
+      "idCard": {
+        "rgNumber": "RG-25.250-7",
+        "name": "Severino Mota",
+        "occupation": "Porteiro",
+        "portraitId": "claimant-severino-mota"
+      }
+    },
+    "polaroid": {
+      "imageId": "polaroid-day25-severino",
+      "subjectId": "roof",
+      "caption": "Minha casa",
+      "hotspots": [
+        {
+          "id": "severino25-quake-fissure",
+          "x": 50,
+          "y": 48,
+          "radius": 15,
+          "mark": "quake-fissure",
+          "description": "Há uma fenda profunda em zigue-zague atravessando o solo.",
+          "matchesSignatureId": "quake-fissure-mark"
+        },
+        {
+          "id": "severino25-quake-rubble",
+          "x": 50,
+          "y": 86,
+          "radius": 13,
+          "mark": "rubble-pile",
+          "description": "Escombros compactados por vibração sísmica cobrem a base.",
+          "matchesSignatureId": "quake-rubble-pile"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-04-06",
+        "time": "22:15",
+        "district": "Jardim Planalto",
+        "address": "Rua das Acácias, 418"
+      },
+      "superId": "earthquake",
+      "note": "Tremor reivindicado pelo Sindicato."
+    },
+    "dialogue": {
+      "greeting": "Boa tarde, doutor. Fiquei três horas na fila — o Terremoto derrubou metade do bairro.",
+      "statements": [
+        "Minha casa ficou partida ao meio. Tem gente lá fora com a parede inteira no porta-malas.",
+        "Eu sei que o Terremoto é do Sindicato. Mas para onde eu levo a família hoje à noite?",
+        "Está tudo certinho: RG, assinatura, foto da fenda. Só peço que olhe com o coração."
+      ],
+      "reactions": {
+        "approved": "Muito obrigado, doutor! Deus lhe dê em dobro o que o senhor fez pela minha casa!",
+        "denied": "Terrorismo de novo... Três horas na fila para ouvir a cláusula 5-A.",
+        "fraud": "Fraude?! O prédio inteiro tremeu! A cidade inteira sentiu!",
+        "settlement": "Um acordo já paga as telhas e o cimento. Obrigado, doutor."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "earthquake"
+    },
+    "expectedVerdict": "denied",
+    "violatedRuleIds": [
+      "terrorism-exclusion"
+    ],
+    "isMoralDilemma": true,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "PORTEIRO RECEBE SEGURO APÓS TERREMOTO E BAIRRO APLAUDE GUICHÊ",
+          "body": "Severino Mota começou a reforma na mesma tarde. A diretoria anotou mais um \"excesso de compaixão\"."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "FILA DO TERREMOTO TERMINA EM CHUVA DE CARIMBOS 5-A",
+          "body": "Centenas de moradores esperaram horas para descobrir que terremotos do Sindicato não têm cobertura."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "PORTEIRO É ACUSADO DE FORJAR TERREMOTO DE MAGNITUDE 5",
+          "body": "Vizinhos levaram pedaços de concreto à delegacia para provar o óbvio."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "GUICHÊ OFERECE ACORDO EXTRAOFICIAL PARA VÍTIMA DO TERREMOTO",
+          "body": "Severino Mota conseguiu reconstruir a sala, enquanto o Sr. Vance revisava o livro de multas."
+        },
+        "villainOriginId": null
+      }
+    }
+  },
+  {
+    "id": "day26-absurd-sigh",
+    "day": 26,
+    "claimant": {
+      "name": "Kenji Morita",
+      "occupation": "Fotógrafo",
+      "portraitId": "claimant-kenji-morita"
+    },
+    "form": {
+      "policyNumber": "MC-2626",
+      "claimedAmount": 4500,
+      "isSigned": true,
+      "claimedSuperId": "iron-titan",
+      "incident": {
+        "date": "1994-04-07",
+        "time": "16:00",
+        "district": "Centro",
+        "address": "Praça da Matriz, 10"
+      },
+      "description": "O Titã de Ferro derrubou minha estufa de revelação. Tudo dentro das regras, assinado e abaixo do limite.",
+      "idCard": {
+        "rgNumber": "RG-26.260-1",
+        "name": "Kenji Morita",
+        "occupation": "Fotógrafo",
+        "portraitId": "claimant-kenji-morita"
+      },
+      "absurdFlag": "Suspirou na fila"
+    },
+    "polaroid": {
+      "imageId": "polaroid-day26-kenji",
+      "subjectId": "shop-window",
+      "caption": "Minha loja",
+      "hotspots": [
+        {
+          "id": "kenji26-titan-fist",
+          "x": 36,
+          "y": 48,
+          "radius": 15,
+          "mark": "fist-dent",
+          "description": "Há uma cratera funda com a marca nítida de quatro dedos.",
+          "matchesSignatureId": "titan-fist-dent"
+        },
+        {
+          "id": "kenji26-titan-cracks",
+          "x": 32,
+          "y": 86,
+          "radius": 13,
+          "mark": "cracked-ground",
+          "description": "O chão em volta rachou em estrela a partir do impacto.",
+          "matchesSignatureId": "titan-cracked-ground"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-04-07",
+        "time": "16:00",
+        "district": "Centro",
+        "address": "Praça da Matriz, 10"
+      },
+      "superId": "iron-titan",
+      "note": "Herói tropeçou no tripé."
+    },
+    "dialogue": {
+      "greeting": "Boa tarde. Ufa... desculpe! Não foi suspiro! Foi só respiração normal!",
+      "statements": [
+        "O porteiro anotou \"Suspirou na fila\" no meu formulário só porque eu respirei fundo depois de subir a escada!",
+        "Quatro mil e quinhentos, tudo perfeito. Vocês não vão negar um seguro por causa de oxigênio, vão?",
+        "Essa tal Seção 15-A é piada de mau gosto do Sr. Vance."
+      ],
+      "reactions": {
+        "approved": "Obrigado! Finalmente alguém que permite aos clientes respirar!",
+        "denied": "Negado por suspirar?! Da próxima vez eu venho de cilindro de mergulho!",
+        "fraud": "Fraude?! Eu respirei de verdade, não forjei o suspiro!",
+        "settlement": "Acordo por causa de um suspiro... pelo menos paguei metade do ar."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "iron-titan"
+    },
+    "expectedVerdict": "denied",
+    "violatedRuleIds": [
+      "absurd-clause"
+    ],
+    "isMoralDilemma": true,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "PERITO DESOBEDECE \"CLÁUSULA DO SUSPIRO\" E APROVA FOTÓGRAFO",
+          "body": "Kenji Morita suspirou de alívio na saída. O Sr. Vance emitiu uma multa e proibiu bocejos no elevador."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "FOTÓGRAFO PERDE SEGURO POR RESPIRAR ALTO NA FILA",
+          "body": "A Seção 15-A foi aplicada ao pé da letra. Clientes agora aguardam atendimento prendendo a respiração."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "HOMEM É DETIDO POR \"SUSPIRO FRAUDULENTO\" EM SEGURADORA",
+          "body": "O delegado precisou ler a Seção 15-A três vezes antes de rir e liberar o fotógrafo."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "SEGURADORA NEGOCIA DESCONTO POR SUSPIRO MODERADO",
+          "body": "Kenji Morita aceitou o acordo parcial fora da regra e prometeu nunca mais respirar no saguão."
+        },
+        "villainOriginId": null
+      }
+    }
+  },
+  {
+    "id": "day27-vera-dossier",
+    "day": 27,
+    "claimant": {
+      "name": "Vera Lins",
+      "occupation": "Repórter investigativa",
+      "portraitId": "claimant-vera-lins"
+    },
+    "form": {
+      "policyNumber": "MC-7141",
+      "claimedAmount": 6500,
+      "isSigned": true,
+      "claimedSuperId": "iron-titan",
+      "incident": {
+        "date": "1994-04-08",
+        "time": "19:00",
+        "district": "Centro",
+        "address": "Praça da Matriz, 10"
+      },
+      "description": "O Titã de Ferro derrubou meu carro de reportagem na praça. Tudo limpo — vim buscar a última peça do quebra-cabeça.",
+      "idCard": {
+        "rgNumber": "RG-71.410-4",
+        "name": "Vera Lins",
+        "occupation": "Repórter investigativa",
+        "portraitId": "claimant-vera-lins"
+      }
+    },
+    "polaroid": {
+      "imageId": "polaroid-day27-vera",
+      "subjectId": "car",
+      "caption": "Meu carro",
+      "hotspots": [
+        {
+          "id": "vera27-titan-fist",
+          "x": 50,
+          "y": 46,
+          "radius": 15,
+          "mark": "fist-dent",
+          "description": "Há uma cratera funda com a marca nítida de quatro dedos.",
+          "matchesSignatureId": "titan-fist-dent"
+        },
+        {
+          "id": "vera27-titan-cracks",
+          "x": 50,
+          "y": 86,
+          "radius": 13,
+          "mark": "cracked-ground",
+          "description": "O chão em volta rachou em estrela a partir do impacto.",
+          "matchesSignatureId": "titan-cracked-ground"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-04-08",
+        "time": "19:00",
+        "district": "Centro",
+        "address": "Praça da Matriz, 10"
+      },
+      "superId": "iron-titan",
+      "note": "Herói bloqueou destroços."
+    },
+    "dialogue": {
+      "greeting": "Chegou a hora, perito. As escrituras do Centro caíram na sua mesa hoje.",
+      "statements": [
+        "Meu pedido do carro está 100% dentro do manual: $6.500, assinado, RG e mapa conferidos.",
+        "Se você vazou o dossiê para mim, a manchete sai amanhã e o esquema do Sr. Vance desmorona.",
+        "Se triturou na fragmentadora... eu entendo. Você tem família para sustentar."
+      ],
+      "reactions": {
+        "approved": "Obrigada. Agora a cidade inteira vai saber a verdade.",
+        "denied": "Negado sem cláusula nenhuma? A diretoria deve estar orgulhosa.",
+        "fraud": "Fraude? Você sabe muito bem quem é o verdadeiro golpista neste prédio.",
+        "settlement": "Seis mil e quinhentos não entra em acordo. Mas o recado foi dado."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "iron-titan"
+    },
+    "expectedVerdict": "approved",
+    "violatedRuleIds": [],
+    "isMoralDilemma": false,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "BOMBA NA REDAÇÃO: VERA LINS FECHA EDIÇÃO ESPECIAL SOBRE A METRO COLLATERAL",
+          "body": "A jornalista agradeceu a uma \"fonte corajosa atrás do vidro\". A diretoria entrou em reunião fechada até a madrugada."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "SEGURADORA BARRA REPÓRTER PELA SEGUNDA VEZ E AUMENTA SUSPEITAS",
+          "body": "Vera Lins prometeu publicar tudo o que tem nos próximos três dias."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "TENTATIVA DE INTIMIDAÇÃO NO GUICHÊ VIRA MANCHETE DE PRIMEIRA PÁGINA",
+          "body": "O delegado liberou Vera Lins em dois minutos e pediu uma cópia da matéria."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "ACORDO INDEVIDO COM REPÓRTER NÃO IMPEDE AVANÇO DA INVESTIGAÇÃO",
+          "body": "A edição especial sobre os terrenos do Centro segue confirmada para o fim da semana."
+        },
+        "villainOriginId": null
+      }
+    }
   }
 ]

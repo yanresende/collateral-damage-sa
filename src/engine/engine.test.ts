@@ -193,6 +193,7 @@ describe('case generator', () => {
       expect(violated(19)).toContain('duplicate-claim')
       expect(violated(21)).toContain('warzone-exclusion')
       expect(violated(22)).toContain('chronos-aging')
+      expect(violated(26)).toContain('absurd-clause')
     }
   })
 

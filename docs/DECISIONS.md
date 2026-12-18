@@ -512,6 +512,17 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - **Layout:** `ClausePicker.tsx` usa modo compacto acima de 10 cláusulas para comportar até 16+ regras sem ultrapassar a tela 16:9.
 - `SAVE_VERSION` passou a 16.
 
+## D-055 — Dias 24 a 27: Doutor Isótopo, Terremoto, Cláusula 15-A e Dossiê Confidencial (2026-12-18)
+
+**Decisão:** leva o Ato 3 até a véspera do desfecho final (dias 24 a 27), adicionando os dois vilões restantes do Sindicato, a primeira regra de um dia só e o dossiê decisivo da rota da Repórter.
+
+- **Dia 24 (Doutor Isótopo):** novo vilão do Sindicato `dr-isotope` em `heroes.json` (retrato em `scripts/draw_super_portraits.py`), dano `radiation` com 4 marcas UV em `damageMarks.ts`. Visita fixa `day24-isotope-contaminated` (Bruna Leal) exibe o selo `☢ CONTAMINADO (LUVA)` em `ClaimFormDocument.tsx` (`NEGADO 5-A` com radiação UV real).
+- **Dia 25 (Terremoto):** novo vilão do Sindicato `earthquake` em `heroes.json` (retrato em `scripts/draw_super_portraits.py`), dano `seismic` com 4 marcas em `damageMarks.ts`. Visita fixa `day25-terremoto-mass` (Severino Mota, dilema moral na `5-A`).
+- **Dia 26 (Cláusula absurda de um dia só — Seção 15-A):** `Rule` ganhou `activeToDay?: GameDay` em `rules.ts`. A Seção 15-A (`absurd-clause`, `activeFromDay: 26`, `activeToDay: 26`) nega formulários marcados com `absurdFlag` (`Obs. fila` em `ClaimFormDocument.tsx`, ex.: "Suspirou na fila"), sumindo automaticamente no dia 27. Novo slot procedural `absurd_denial` e visita fixa `day26-absurd-sigh` (Kenji Morita).
+- **Dia 27 (Dossiê Confidencial):** `src/data/dossier.json` reutiliza `ReporterNote.tsx` na mesa (`day27-dossier` em `storyVerdicts` e `calendar.json`) permitindo `VAZAR PARA VERA LINS` (`approved`) ou `TRITURAR DOSSIÊ` (`denied`), com a visita de `day27-vera-dossier`.
+- `SAVE_VERSION` passou a 17.
+
+
 
 
 

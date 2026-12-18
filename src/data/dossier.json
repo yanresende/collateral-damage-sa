@@ -1,0 +1,15 @@
+{
+  "caseId": "day27-dossier",
+  "day": 27,
+  "note": {
+    "title": "DOSSIÊ CONFIDENCIAL — ESCRITURAS DO CENTRO",
+    "lines": [
+      "As escrituras caíram da pasta do Sr. Vance no corredor. A assinatura dele está ao lado da do Mecha-Doom na compra de quatro quarteirões.",
+      "Vera Lins passa no guichê hoje. Se você vazar o dossiê para ela, a diretoria cai. Se triturar na fragmentadora, o esquema continua de pé."
+    ],
+    "keep": "VAZAR PARA VERA LINS",
+    "shred": "TRITURAR DOSSIÊ",
+    "kept": "Você escondeu as escrituras sob o balcão para entregar à Vera Lins. Não há mais volta.",
+    "shredded": "TSSSSSH! As escrituras viraram tiras na fragmentadora. O Sr. Vance jamais vai saber que você leu."
+  }
+}

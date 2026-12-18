@@ -113,6 +113,22 @@ export function ClaimFormDocument({ claimCase }: { claimCase: ClaimCase }) {
   return (
     <article className="relative text-page-ink" style={{ width: px(width), height: px(height) }}>
       <PieceArt file={file} />
+      {claimCase.isContaminated && (
+        <div
+          className="pointer-events-none absolute border-outline bg-[#35a832] font-display text-[#e8ffe6]"
+          style={{
+            top: px(16),
+            right: px(20),
+            padding: `${px(4)} ${px(10)}`,
+            borderWidth: px(3),
+            fontSize: px(22),
+            lineHeight: 1,
+            boxShadow: '0 0 0.75rem #52ff4a',
+          }}
+        >
+          ☢ CONTAMINADO (LUVA)
+        </div>
+      )}
       <OfficeText x={24} y={12} size={23} color={LABEL}>
         Metro Collateral Insurance
       </OfficeText>
@@ -149,6 +165,11 @@ export function ClaimFormDocument({ claimCase }: { claimCase: ClaimCase }) {
         {form.policeReport && (
           <Field x={324} y={286} label="B.O. Delegacia">
             {form.policeReport.number}
+          </Field>
+        )}
+        {form.absurdFlag && (
+          <Field x={324} y={286} label="Obs. fila">
+            <span className="text-page-red">{form.absurdFlag}</span>
           </Field>
         )}
       </dl>

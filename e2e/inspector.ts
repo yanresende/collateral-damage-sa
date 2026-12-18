@@ -106,6 +106,7 @@ async function readForm(page: Page) {
     signature: (await form.locator('footer p').first().innerText()).trim(),
     activity: (await form.getByText('Atividade na hora', { exact: true }).count()) ? await read('Atividade na hora') : null,
     policeReport: (await form.getByText('B.O. Delegacia', { exact: true }).count()) ? await read('B.O. Delegacia') : null,
+    absurdFlag: (await form.getByText('Obs. fila', { exact: true }).count()) ? await read('Obs. fila') : null,
     idCardName: (await form.getByRole('complementary', { name: 'Carteira de Identidade' }).count())
       ? (await form.getByRole('complementary', { name: 'Carteira de Identidade' }).locator('p').nth(2).innerText()).trim()
       : null,
@@ -263,6 +264,7 @@ export async function inspectClient(
   if (day >= 22 && form.superName === 'Cronos' && form.amount < 10_000) {
     return { stamp: 'NEGADO', clause: '14-A' }
   }
+  if (day === 26 && form.absurdFlag) return { stamp: 'NEGADO', clause: '15-A' }
   if (day >= 10 && form.amount > 12_000) return { stamp: 'ACORDO', rate: '40%' }
   return { stamp: 'APROVADO' }
 }
@@ -346,6 +348,11 @@ export async function playDay(page: Page, { day, override, keepsEnvelope = false
   if (await reporterNote.isVisible()) {
     await reporterNote.getByRole('button', { name: 'GUARDAR PROVA' }).click()
     await reporterNote.getByRole('button', { name: 'Guardar o bilhete da repórter' }).click()
+  }
+  const dossierNote = page.getByRole('article', { name: 'DOSSIÊ CONFIDENCIAL — ESCRITURAS DO CENTRO' })
+  if (await dossierNote.isVisible()) {
+    await dossierNote.getByRole('button', { name: 'VAZAR PARA VERA LINS' }).click()
+    await dossierNote.getByRole('button', { name: 'Guardar o dossiê' }).click()
   }
 
   let errors = 0

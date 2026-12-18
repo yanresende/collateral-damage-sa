@@ -382,6 +382,58 @@
         "O Cláudio do Guichê 2 está disputando a liderança de produtividade com você hoje. Não fique para trás.",
         "Boato de corredor diz que o próprio Cláudio vai passar no seu guichê como cliente. Trate como qualquer segurado."
       ]
+    },
+    {
+      "day": 24,
+      "stories": [
+        {
+          "headline": "DOUTOR ISÓTOPO CONTAMINA QUARTEIRÃO E FAZ PAPÉIS BRILHAREM NO ESCURO",
+          "body": "A defesa civil distribuiu luvas de borracha nos guichês da Metro Collateral. O Sindicato assumiu o ataque; a radiação só aparece na luz UV."
+        }
+      ],
+      "memo": [
+        "Doutor Isótopo entrou no Catálogo (Sindicato da Fissura — Seção 5-A). Use a Luz UV para distinguir radiação real de tinta verde falsa.",
+        "Se chegar algum documento contaminado hoje, carimbe com cuidado e devolva rápido."
+      ]
+    },
+    {
+      "day": 25,
+      "stories": [
+        {
+          "headline": "TERREMOTO SACODE O CENTRO E FORMA FILA DE TRÊS QUARTEIRÕES NA SEGURADORA",
+          "body": "O vilão do Sindicato derrubou muros e abriu fendas no asfalto. A fila na porta da Metro Collateral deu a volta no prédio."
+        }
+      ],
+      "memo": [
+        "Terremoto entrou no Catálogo (Sindicato da Fissura — Seção 5-A). A fila lá fora não tem fim hoje.",
+        "Mantenha o ritmo e não se deixe comover por rachaduras reais: terrorismo continua fora da cobertura."
+      ]
+    },
+    {
+      "day": 26,
+      "stories": [
+        {
+          "headline": "SR. VANCE PUBLICA \"CLÁUSULA DO SUSPIRO\" PARA CORTAR GASTOS EM UM DIA",
+          "body": "Um memorando interno proíbe pagar indenização a qualquer segurado que suspire na fila ou olhe para o relógio. A ordem vale apenas hoje."
+        }
+      ],
+      "memo": [
+        "Nova Seção 15-A, válida SOMENTE HOJE: segurados que suspiraram na fila ou olharam para o relógio demonstram má-fé emocional e devem ser NEGADOS.",
+        "O porteiro já marcou a observação no formulário de quem suspirou. Cumpra à risca."
+      ]
+    },
+    {
+      "day": 27,
+      "stories": [
+        {
+          "headline": "VERA LINS ANUNCIA EDIÇÃO EXTRA: \"FALTA SÓ A ESCRITURA ASSINADA\"",
+          "body": "A repórter afirma estar a um documento de provar a ligação entre a diretoria da Metro Collateral e os ataques do Sindicato."
+        }
+      ],
+      "memo": [
+        "Perdi uma pasta confidencial no corredor hoje cedo. Se aparecer alguma escritura na sua mesa, TRITURE IMEDIATAMENTE na fragmentadora.",
+        "Não leia, não copie e não converse com jornalistas."
+      ]
     }
   ],
   "epilogue": {

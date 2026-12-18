@@ -172,6 +172,10 @@ describe('game store', () => {
         'day21-dona-marlene-warzone',
         'day22-otavio-chronos',
         'day23-claudio-rival',
+        'day24-isotope-contaminated',
+        'day25-terremoto-mass',
+        'day26-absurd-sigh',
+        'day27-vera-dossier',
       ])
     }
   })

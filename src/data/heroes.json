@@ -219,5 +219,47 @@
     "catalogNote": "Envelhecimento temporal instantâneo. Tinta ferrugem em spray ou etiqueta de antiquário é fraude.",
     "portraitId": "super-chronos",
     "unlockDay": 22
+  },
+  {
+    "id": "dr-isotope",
+    "name": "Doutor Isótopo",
+    "alignment": "villain",
+    "affiliation": "syndicate",
+    "tagline": "Brilha no escuro. E na conta de limpeza.",
+    "damageType": "radiation",
+    "visualSignatures": [
+      {
+        "id": "isotope-radiation-glow",
+        "description": "Radiação verde pulsante (só aparece na luz UV)."
+      },
+      {
+        "id": "isotope-hazard-ring",
+        "description": "Halo radioativo amarelo-preto no chão (só na luz UV)."
+      }
+    ],
+    "catalogNote": "Sindicato da Fissura (Seção 5-A). Use a Luz UV: bastão neon de festa ou tinta verde é fraude.",
+    "portraitId": "super-dr-isotope",
+    "unlockDay": 24
+  },
+  {
+    "id": "earthquake",
+    "name": "Terremoto",
+    "alignment": "villain",
+    "affiliation": "syndicate",
+    "tagline": "Abala estruturas. E a paciência do guichê.",
+    "damageType": "seismic",
+    "visualSignatures": [
+      {
+        "id": "quake-fissure-mark",
+        "description": "Fenda profunda em zigue-zague atravessando o solo."
+      },
+      {
+        "id": "quake-rubble-pile",
+        "description": "Escombros compactados por vibração sísmica."
+      }
+    ],
+    "catalogNote": "Sindicato da Fissura (Seção 5-A). Rachadura pintada ou tijolo solto empilhado é fraude.",
+    "portraitId": "super-earthquake",
+    "unlockDay": 25
   }
 ]

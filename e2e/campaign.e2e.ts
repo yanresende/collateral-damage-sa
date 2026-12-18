@@ -28,7 +28,7 @@ async function expectPhotoInFrame(page: Page) {
   expect(face.bottom).toBeLessThanOrEqual(photo.bottom + 1)
 }
 
-const DAYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+const DAYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
 
 /** "Decisões corretas" on the final evaluation: how many were right, of how many. */
 async function readCorrect(page: Page): Promise<[number, number]> {
@@ -38,8 +38,8 @@ async function readCorrect(page: Page): Promise<[number, number]> {
 }
 
 for (const random of [0.1, 0.42, 0.87]) {
-  test(`plays the 23 days by the manual without errors (random ${random})`, async ({ page }) => {
-    test.setTimeout(600_000)
+  test(`plays the 27 days by the manual without errors (random ${random})`, async ({ page }) => {
+    test.setTimeout(720_000)
     const pageErrors: Error[] = []
     page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -69,6 +69,10 @@ for (const random of [0.1, 0.42, 0.87]) {
       if (day === 20) await expect(page.getByText('PERITO BARRA MECHA-DOOM PELA 6-A DURANTE ATAQUE AO GUICHÊ')).toBeVisible()
       if (day === 21) await expect(page.getByText('ZONA PORTUÁRIA FICA SEM SEGURO E SEM PASTEL')).toBeVisible()
       if (day === 22) await expect(page.getByText('CARRO ZERO ENVELHECIDO EM 2 SEGUNDOS É CLASSIFICADO COMO "DESGASTE NATURAL"')).toBeVisible()
+      if (day === 23) await expect(page.getByText('CAMPEÃO DE VELOCIDADE DO GUICHÊ 2 ESQUECE DE ASSINAR O PRÓPRIO FORMULÁRIO')).toBeVisible()
+      if (day === 24) await expect(page.getByText('RADIAÇÃO DO DOUTOR ISÓTOPO É NEGADA COMO TERRORISMO')).toBeVisible()
+      if (day === 25) await expect(page.getByText('FILA DO TERREMOTO TERMINA EM CHUVA DE CARIMBOS 5-A')).toBeVisible()
+      if (day === 26) await expect(page.getByText('FOTÓGRAFO PERDE SEGURO POR RESPIRAR ALTO NA FILA')).toBeVisible()
       await expectPhotoInFrame(page)
       // Denying Frankie is correct, and makes a villain.
       if (day === 3) {
@@ -82,15 +86,15 @@ for (const random of [0.1, 0.42, 0.87]) {
     await expect(page.getByText(`${DAYS.length} de ${DAYS.length}`)).toBeVisible()
     // The manual alone never wins the city, nor loses it.
     await expect(page.getByText('Dividida')).toBeVisible()
-    // On day 23, rival Cláudio Mendes forgets to sign his own form (1-A).
-    await expect(page.getByText('CAMPEÃO DE VELOCIDADE DO GUICHÊ 2 ESQUECE DE ASSINAR O PRÓPRIO FORMULÁRIO')).toBeVisible()
+    // On day 27, Vera Lins gets the dossier and closes her special edition.
+    await expect(page.getByText('BOMBA NA REDAÇÃO: VERA LINS FECHA EDIÇÃO ESPECIAL SOBRE A METRO COLLATERAL')).toBeVisible()
     await expect(page.getByText('Ato 3 em andamento')).toBeVisible()
     expect(pageErrors).toEqual([])
   })
 }
 
 test('sparing Frankie costs one error, and he comes back with a tip', async ({ page }) => {
-  test.setTimeout(600_000)
+  test.setTimeout(720_000)
   await startGame(page, 0.42)
   // And pay the boss, who is far above the limit.
   const spare = (claimant: string, ruling: Ruling): Ruling =>
@@ -110,7 +114,7 @@ test('sparing Frankie costs one error, and he comes back with a tip', async ({ p
     if (day === 5) await expect(page.getByText('DIRETOR RECEBE $38.000')).toBeVisible()
   }
 
-  expect(errors).toEqual([0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+  expect(errors).toEqual([0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
   const [right, total] = await readCorrect(page)
   expect(total - right).toBe(2)
   await expect(page.getByText('dormiu de casaco')).toBeVisible()

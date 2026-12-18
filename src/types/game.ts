@@ -22,6 +22,10 @@ export type GameDay =
   | 21
   | 22
   | 23
+  | 24
+  | 25
+  | 26
+  | 27
 
 export type Verdict = 'approved' | 'denied' | 'fraud' | 'settlement'
 
@@ -42,6 +46,10 @@ export type DamageType =
   | 'mimic'
   /** Cronos's sudden aging and rusting effect. */
   | 'aging'
+  /** Doutor Isótopo's green radiation (UV). */
+  | 'radiation'
+  /** Terremoto's ground fissures and collapse. */
+  | 'seismic'
 
 // --- Story ---
 
@@ -112,6 +120,8 @@ export type RuleCondition =
   | { type: 'no_duplicate_claim' }
   /** Violated by any claim whose incident occurred in a declared warzone district (13-A). */
   | { type: 'district_exclusion'; district: string }
+  /** Violated on day 26 when Sr. Vance's absurd queue-behavior flag is on the form (15-A). */
+  | { type: 'absurd_clause' }
 
 export interface Rule {
   id: string
@@ -123,8 +133,10 @@ export interface Rule {
   howToCheck: string
   /** The violation in a few words, for the notes on the cork board. */
   summary: string
-  /** Rules accumulate: active on this day and every later one. */
+  /** Rules accumulate: active on this day and every later one (unless `activeToDay` caps it). */
   activeFromDay: GameDay
+  /** Optional last day this rule applies (for one-day-only clauses like 15-A). */
+  activeToDay?: GameDay
   condition: RuleCondition
   verdictOnViolation: Exclude<Verdict, 'approved'>
 }
@@ -196,6 +208,8 @@ export interface ClaimForm {
   idCard?: IdCard
   /** Set when this exact claim was already paid before (shown in the Archive tool). */
   alreadyPaid?: ArchiveRecord
+  /** One-day absurd queue-behavior observation stamped on day 26 (Seção 15-A). */
+  absurdFlag?: string
 }
 
 /** How a clue is drawn (see `DAMAGE_MARKS`). */
@@ -249,6 +263,14 @@ export type DamageMarkId =
   | 'time-dust'
   | 'spray-rust'
   | 'antique-tag'
+  | 'radiation-glow'
+  | 'hazard-ring'
+  | 'lime-paint'
+  | 'glow-stick'
+  | 'quake-fissure'
+  | 'rubble-pile'
+  | 'painted-crack'
+  | 'loose-bricks'
 
 /** A spot on the Polaroid revealed by the magnifier. */
 export interface PhotoHotspot {
@@ -335,6 +357,8 @@ export interface ClaimCase {
   publicOpinion?: Partial<Record<Verdict, number>>
   /** When true, the panic button appears to lower the steel shutter during this visit. */
   isHostileAttack?: boolean
+  /** When true, the form is radioactively contaminated (day 24, Doutor Isótopo). */
+  isContaminated?: boolean
 }
 
 // --- Days (days.json) ---
@@ -391,6 +415,8 @@ export type ProceduralKind =
   | 'warzone'
   /** Cronos aging damage below the natural-wear threshold (14-A). */
   | 'chronos_aging'
+  /** One-day absurd denial on day 26 (15-A). */
+  | 'absurd_denial'
 
 export interface DayConfig {
   day: GameDay

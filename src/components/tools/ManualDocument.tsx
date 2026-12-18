@@ -12,7 +12,7 @@ const TAB_WIDTH = 63
 const hasTab = (code: string) => `aba_manual_${code}` in officeLayout
 /** Clauses without art borrow the 5-A tab, tinted per clause. */
 const tabTint = (code: string) =>
-  `hue-rotate(${code === '6-A' ? 260 : code === '7-A' ? 200 : code === '8-A' ? 110 : code === '9-A' ? 40 : code === '10-A' ? 300 : code === '11-A' ? 180 : code === '12-A' ? 80 : code === '13-A' ? 15 : code === '14-A' ? 230 : 150}deg) saturate(1.6)`
+  `hue-rotate(${code === '6-A' ? 260 : code === '7-A' ? 200 : code === '8-A' ? 110 : code === '9-A' ? 40 : code === '10-A' ? 300 : code === '11-A' ? 180 : code === '12-A' ? 80 : code === '13-A' ? 15 : code === '14-A' ? 230 : code === '15-A' ? 330 : 150}deg) saturate(1.6)`
 /** Tabs overlap a little when there are too many for the side of the book. */
 const getTabStep = (count: number) => Math.min(87, Math.floor(435 / count / 3) * 3)
 

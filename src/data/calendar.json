@@ -33,6 +33,10 @@
     "day14-reporter": {
       "approved": "Com a Repórter",
       "denied": "Bilhete fragmentado"
+    },
+    "day27-dossier": {
+      "approved": "Dossiê vazado",
+      "denied": "Dossiê triturado"
     }
   },
   "untitled": "Partida",

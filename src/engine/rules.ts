@@ -19,10 +19,13 @@ export function applyBulletin(active: Rule[], bulletin: Bulletin | null): Rule[]
   }
 }
 
-/** Rules accumulate: every rule introduced up to `day` applies, as changed by the bulletin. */
+/** Rules accumulate: every rule active on `day` applies, as changed by the bulletin. */
 export function getActiveRules(day: GameDay, bulletin: Bulletin | null = null): Rule[] {
   return applyBulletin(
-    rules.filter((rule) => rule.activeFromDay <= day),
+    rules.filter(
+      (rule) =>
+        rule.activeFromDay <= day && (rule.activeToDay === undefined || day <= rule.activeToDay),
+    ),
     bulletin,
   )
 }
@@ -82,6 +85,8 @@ export function isRuleViolated(rule: Rule, { claimant, form, polaroid, mapRecord
       return Boolean(form.alreadyPaid)
     case 'district_exclusion':
       return form.incident.district === condition.district
+    case 'absurd_clause':
+      return Boolean(form.absurdFlag)
   }
 }
 

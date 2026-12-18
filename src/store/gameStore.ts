@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { bribe, bulletinsData, days, economy, fixedCases, moraleConfig, reporter } from '../data'
+import { bribe, bulletinsData, days, dossier, economy, fixedCases, moraleConfig, reporter } from '../data'
 import { isFoundAtClosing, isFoundAtShop, markFound } from '../engine/bribe'
 import {
   drawClient,
@@ -116,6 +116,8 @@ export interface GameActions {
   answerBribe: (isKept: boolean) => void
   /** Keeps or shreds the investigative reporter's note on day 14. */
   answerReporter: (isKept: boolean) => void
+  /** Leaks or shreds the confidential real-estate dossier on day 27. */
+  answerDossier: (isKept: boolean) => void
   /** Slams down the steel shutter during a hostile booth attack (day 20). */
   triggerPanicShutter: () => void
 }
@@ -283,7 +285,10 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
     const state = get()
     if (state.phase !== 'closing') return
 
-    const storyVerdicts = settleReporter(state.day, settleBribe(state.day, state.storyVerdicts))
+    const storyVerdicts = settleDossier(
+      state.day,
+      settleReporter(state.day, settleBribe(state.day, state.storyVerdicts)),
+    )
     const report = buildDayReport(
       state.day,
       state.results,
@@ -343,6 +348,14 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
     })
   },
 
+  answerDossier: (isKept) => {
+    const state = get()
+    if (!selectIsDossierPending(state)) return
+    set({
+      storyVerdicts: { ...state.storyVerdicts, [dossier.caseId]: isKept ? 'approved' : 'denied' },
+    })
+  },
+
   triggerPanicShutter: () => {
     const state = get()
     const current = selectCurrentCase(state)
@@ -364,6 +377,12 @@ function settleReporter(day: GameDay, verdicts: StoryVerdicts): StoryVerdicts {
   return { ...verdicts, [reporter.caseId]: 'denied' as const }
 }
 
+/** A confidential dossier left unanswered is shredded at closing. */
+function settleDossier(day: GameDay, verdicts: StoryVerdicts): StoryVerdicts {
+  if (day !== dossier.day || verdicts[dossier.caseId]) return verdicts
+  return { ...verdicts, [dossier.caseId]: 'denied' as const }
+}
+
 /** The envelope waits on the desk, during its day, until the player answers it. */
 export const selectIsBribePending = (state: GameState): boolean =>
   state.phase === 'shift' && state.day === bribe.day && !state.storyVerdicts[bribe.caseId]
@@ -371,6 +390,10 @@ export const selectIsBribePending = (state: GameState): boolean =>
 /** The reporter's note waits on the desk on day 14 until kept or shredded. */
 export const selectIsReporterPending = (state: GameState): boolean =>
   state.phase === 'shift' && state.day === reporter.day && !state.storyVerdicts[reporter.caseId]
+
+/** The confidential dossier waits on the desk on day 27 until leaked or shredded. */
+export const selectIsDossierPending = (state: GameState): boolean =>
+  state.phase === 'shift' && state.day === dossier.day && !state.storyVerdicts[dossier.caseId]
 
 useGameStore.subscribe(saveGame)
 useGameStore.subscribe(trackCalendar)

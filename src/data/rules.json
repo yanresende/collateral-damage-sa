@@ -204,5 +204,19 @@
       "belowAmount": 10000
     },
     "verdictOnViolation": "denied"
+  },
+  {
+    "id": "absurd-clause",
+    "code": "15-A",
+    "title": "Conduta na fila (só hoje)",
+    "text": "Seção 15-A (válida apenas hoje): por ordem do Sr. Vance, qualquer segurado que suspirou na fila ou olhou para o relógio demonstra impaciência e deve ser NEGADO.",
+    "howToCheck": "Veja se o formulário traz a observação de conduta na fila (ex.: \"Suspirou na fila\"). Se houver, negue pela 15-A.",
+    "summary": "Suspirou na fila (15-A)",
+    "activeFromDay": 26,
+    "activeToDay": 26,
+    "condition": {
+      "type": "absurd_clause"
+    },
+    "verdictOnViolation": "denied"
   }
 ]
