@@ -95,6 +95,7 @@ export function PhoneDocument({ claimCase }: PhoneDocumentProps) {
             {status === 'answered' && (
               <div
                 role="status"
+                data-inspect="phone"
                 className="border-outline"
                 style={{
                   marginTop: px(14),

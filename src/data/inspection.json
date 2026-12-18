@@ -1,0 +1,70 @@
+{
+  "signature_required": {
+    "question": "Este formulário não está assinado.",
+    "replies": ["Precisava assinar?", "A caneta falhou na fila.", "Assinei em casa. Acho."]
+  },
+  "max_amount": {
+    "question": "{amount} passa do limite da apólice.",
+    "replies": ["E quem decidiu esse limite?", "Era caro mesmo. Eu juro.", "Ninguém me falou de limite."]
+  },
+  "evidence_must_match": {
+    "question": "A foto não mostra uma marca de {super}.",
+    "replies": ["Estava escuro! Todo super é igual.", "Ué, não foi? Eu só vi o estrago.", "Foi o que o vizinho me disse."]
+  },
+  "evidence_forged": {
+    "question": "Esse dano foi montado. Isso não é de {super}.",
+    "replies": ["Montado? Eu chamo de artesanato.", "A foto saiu ruim.", "Deu um trabalho fazer... digo, ver."]
+  },
+  "incident_must_match": {
+    "question": "O mapa não tem nada nesse local e horário.",
+    "replies": ["O mapa está errado, então.", "Foi tudo muito rápido.", "Eu posso ter trocado a rua."]
+  },
+  "damage_exclusion": {
+    "question": "Dano de {super} abaixo do mínimo não é coberto.",
+    "replies": ["Mas o estrago é de verdade!", "Isso estava em letra miúda?", "Então para que eu pago?"]
+  },
+  "affiliation_exclusion": {
+    "question": "Ataque do Sindicato não é sinistro. É política.",
+    "replies": ["Política derrubou a minha parede?", "Eu nem voto neles.", "Então mando a conta ao prefeito?"]
+  },
+  "super_exclusion": {
+    "question": "Dano de {super} está fora da cobertura.",
+    "replies": ["E como eu ia escolher o super?", "Da próxima vez eu desvio.", "Então quem paga o conserto?"]
+  },
+  "undeclared_item": {
+    "question": "O bem da foto não está na sua apólice.",
+    "replies": ["Detalhe. Eu ia declarar.", "É da família. Conta?", "Comprei na semana passada."]
+  },
+  "villain_crime": {
+    "question": "A apólice não cobre dano durante um crime.",
+    "replies": ["Crime é um ponto de vista.", "Eu estava no meu horário.", "Ninguém foi condenado ainda."]
+  },
+  "settlement_band": {
+    "question": "{amount} só pode sair com acordo.",
+    "replies": ["Acordo de quanto?", "Desde que saia hoje.", "Eu sabia que vinha desconto."]
+  },
+  "police_report_must_match": {
+    "question": "A delegacia não confirma este B.O.",
+    "replies": ["O escrivão é meu desafeto.", "Copiei o número errado.", "Delegacia também erra, viu?"]
+  },
+  "identity_must_match": {
+    "question": "Este documento não é seu.",
+    "replies": ["Eu era mais novo na foto.", "Peguei o da gaveta errada.", "Cortei o cabelo."]
+  },
+  "price_table_limit": {
+    "question": "Na tabela, esse bem não chega a {amount}.",
+    "replies": ["Tem valor sentimental.", "O meu era importado.", "A inflação está terrível."]
+  },
+  "no_duplicate_claim": {
+    "question": "Esta apólice já foi paga.",
+    "replies": ["Paga? Que coincidência.", "Quebrou de novo. Igualzinho.", "Foi o meu irmão gêmeo."]
+  },
+  "district_exclusion": {
+    "question": "Esse bairro é zona de guerra. Sem cobertura.",
+    "replies": ["É só a rua onde eu moro.", "Guerra? Eu só pago aluguel lá.", "Ninguém avisou o bairro."]
+  },
+  "absurd_clause": {
+    "question": "Anotaram uma coisa sobre você na fila.",
+    "replies": ["Isso agora é motivo?", "Não fui eu. Foi o cansaço.", "Vocês anotam isso?"]
+  }
+}

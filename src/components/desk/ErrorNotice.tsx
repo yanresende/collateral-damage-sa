@@ -1,11 +1,13 @@
 import { economy } from '../../data'
-import type { ClaimCase, Rule } from '../../types/game'
+import type { ClaimCase, Rule, TestimonyLine } from '../../types/game'
 import { formatMoney } from '../format'
 import { px } from '../office'
 import { VERDICT_STYLES } from '../verdicts'
 
 interface ErrorNoticeProps {
   claimCase: ClaimCase
+  /** What the client said wrong and went uncontested, when that is the error. */
+  missedSlip?: TestimonyLine
   /** Errors made today, this one included. */
   errorCount: number
   /** Under audit, even the first error is fined. */
@@ -15,7 +17,7 @@ interface ErrorNoticeProps {
 }
 
 /** Slip from the boss after a decision that breaks the manual. */
-export function ErrorNotice({ claimCase, errorCount, isAudited, rules }: ErrorNoticeProps) {
+export function ErrorNotice({ claimCase, missedSlip, errorCount, isAudited, rules }: ErrorNoticeProps) {
   const codes = rules
     .filter(({ id }) => claimCase.violatedRuleIds.includes(id))
     .map(({ code }) => code)
@@ -40,10 +42,16 @@ export function ErrorNotice({ claimCase, errorCount, isAudited, rules }: ErrorNo
       >
         ERRO TÉCNICO
       </h2>
-      <p style={{ marginTop: px(14) }}>
-        Pelo manual, o correto era {VERDICT_STYLES[claimCase.expectedVerdict].label}
-        {codes.length > 0 && ` (${codes.join(', ')})`}.
-      </p>
+      {missedSlip ? (
+        <p style={{ marginTop: px(14) }}>
+          O cliente disse “{missedSlip.text}” {missedSlip.challenge} Você pagou sem contestar.
+        </p>
+      ) : (
+        <p style={{ marginTop: px(14) }}>
+          Pelo manual, o correto era {VERDICT_STYLES[claimCase.expectedVerdict].label}
+          {codes.length > 0 && ` (${codes.join(', ')})`}.
+        </p>
+      )}
       <p style={{ marginTop: px(10) }}>
         {isWarning
           ? 'Desta vez é só um aviso.'

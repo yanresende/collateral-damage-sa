@@ -29,12 +29,12 @@ import { findViolatedRules, getActiveRules, getExpectedVerdict, reviewCase } fro
 import { formatClock, getMinutesAfterOpening } from './shift'
 import { getKnownSupers, isMet } from './story'
 import { isArrest } from './street'
+import { createTestimony } from './testimony'
 
 const AMOUNT_STEP = 50
 const MAX_OVER_LIMIT_STEPS = 160
 const FRAUD_KINDS: ProceduralKind[] = [
   'forged_evidence',
-  'wrong_super',
   'map_mismatch',
   'fake_police_report',
   'fake_id',
@@ -271,8 +271,9 @@ export function generateProceduralCase(
       supers.filter((candidate) => candidate.id !== claimedSuper.id),
     )
   }
+  // Who names the wrong super was hurt all the same: the claim is denied, but it is no fraud.
   const isLegitimate =
-    actualSuper?.id === claimedSuper.id &&
+    actualSuper !== null &&
     kind !== 'map_mismatch' &&
     kind !== 'fake_police_report' &&
     kind !== 'fake_id' &&
@@ -347,7 +348,7 @@ export function generateProceduralCase(
     mapRecord,
     dialogue: {
       greeting: pick(rng, dialogue.greetings),
-      statements: shuffle(rng, dialogue.statements).slice(0, 2),
+      statements: shuffle(rng, dialogue.statements).slice(0, 1),
       reactions: generateReactions(
         rng,
         stamps,
@@ -431,6 +432,9 @@ export function drawClient(
   if (aired) claimCase = reviewCase(fitBulletin(rng, claimCase, aired.bulletin, aired.clock), aired.bulletin)
 
   claimCase = dealLines(claimCase, subject, seed, served + turn)
+  // After the bulletin, which may have changed the form.
+  const testimony = createTestimony(claimCase.form, known, daySeed, turn)
+  claimCase = { ...claimCase, dialogue: { ...claimCase.dialogue, testimony } }
   if (isVillain) return claimCase
   const claimant = claimCase.claimant
   const { greetings, returningGreetings, releasedGreetings } = caseTemplates.dialogue
@@ -482,7 +486,7 @@ function dealLines(
     form: { ...form, description },
     dialogue: {
       ...dialogue,
-      statements: [0, 1].map((line) => deal(statements, seed + 7, 2 * order + line)),
+      statements: [deal(statements, seed + 7, order)],
       reactions,
       ...(villains && { greeting: deal(villains.greetings, seed + 11, order) }),
     },

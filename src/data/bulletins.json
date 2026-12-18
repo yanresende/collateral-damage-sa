@@ -260,7 +260,7 @@
           "title": "Zona de guerra",
           "text": "Plantão de hoje: a Vila Operária foi declarada zona de guerra. Sinistros na Vila Operária não têm cobertura e devem ser NEGADOS.",
           "howToCheck": "Leia o bairro em Local no formulário. Hoje a exclusão vale para a Vila Operária.",
-          "summary": "Zona de guerra: Vila Operária",
+          "summary": "Guerra: Vila Operária",
           "activeFromDay": 21,
           "condition": {
             "type": "district_exclusion",

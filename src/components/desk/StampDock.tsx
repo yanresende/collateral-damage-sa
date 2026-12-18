@@ -19,10 +19,13 @@ interface StampProps {
   isDisabled: boolean
   onToggle: () => void
   onHold: () => void
+  onMove: (point: Point) => void
   onDrop: (point: Point) => void
+  /** Held over the form: lets the preview of the mark show through. */
+  isOverForm: boolean
 }
 
-function Stamp({ verdict, isArmed, isDisabled, onToggle, onHold, onDrop }: StampProps) {
+function Stamp({ verdict, isArmed, isDisabled, onToggle, onHold, onMove, onDrop, isOverForm }: StampProps) {
   const { label, stamp } = VERDICT_STYLES[verdict]
   const clickGuard = useDragClickGuard()
 
@@ -42,6 +45,9 @@ function Stamp({ verdict, isArmed, isDisabled, onToggle, onHold, onDrop }: Stamp
         playSound('stamp-grab')
         onHold()
       }}
+      onDrag={(_event, info: PanInfo) => onMove(info.point)}
+      animate={{ opacity: isOverForm ? 0.2 : 1 }}
+      transition={{ duration: 0.12 }}
       onClick={onToggle}
       onDragEnd={(_event, info: PanInfo) => onDrop(info.point)}
       className="touch-none"
@@ -78,12 +84,16 @@ interface StampDockProps {
   isDisabled: boolean
   onArm: (verdict: Verdict | null) => void
   onHold: (verdict: Verdict) => void
+  /** Called with the window position of the stamp being dragged. */
+  onMove: (point: Point) => void
   /** Called with the window position where a dragged stamp was released. */
   onDrop: (verdict: Verdict, point: Point) => void
+  /** The stamp held over the form. */
+  overForm: Verdict | null
 }
 
 /** The stamps in the open drawer. Drag one onto the form, or click it and then click the form. */
-export function StampDock({ active, isDisabled, onArm, onHold, onDrop }: StampDockProps) {
+export function StampDock({ active, isDisabled, onArm, onHold, onMove, onDrop, overForm }: StampDockProps) {
   const day = useGameStore((state) => state.day)
   const { stamps } = getDayConfig(day)
 
@@ -97,7 +107,9 @@ export function StampDock({ active, isDisabled, onArm, onHold, onDrop }: StampDo
           isDisabled={isDisabled}
           onToggle={() => onArm(active === verdict ? null : verdict)}
           onHold={() => onHold(verdict)}
+          onMove={onMove}
           onDrop={(point) => onDrop(verdict, point)}
+          isOverForm={overForm === verdict}
         />
       ))}
       {stamps

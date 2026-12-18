@@ -56,12 +56,10 @@
         "valid"
       ],
       [
-        "valid",
         "wrong_super"
       ],
       [
-        "forged_evidence",
-        "wrong_super"
+        "forged_evidence"
       ],
       [
         "missing_signature",
@@ -104,12 +102,12 @@
         "map_mismatch"
       ],
       [
-        "forged_evidence",
-        "wrong_super"
+        "forged_evidence"
       ],
       [
         "missing_signature",
-        "over_limit"
+        "over_limit",
+        "wrong_super"
       ]
     ]
   },
@@ -147,13 +145,13 @@
       ],
       [
         "forged_evidence",
-        "wrong_super",
         "map_mismatch"
       ],
       [
         "excluded_damage",
         "over_limit",
-        "missing_signature"
+        "missing_signature",
+        "wrong_super"
       ]
     ]
   },
@@ -187,8 +185,7 @@
         "excluded_type_covered"
       ],
       [
-        "forged_evidence",
-        "wrong_super"
+        "forged_evidence"
       ],
       [
         "map_mismatch"
@@ -199,7 +196,8 @@
       ],
       [
         "missing_signature",
-        "over_limit"
+        "over_limit",
+        "wrong_super"
       ]
     ]
   },
@@ -232,8 +230,7 @@
         "excluded_type_covered"
       ],
       [
-        "forged_evidence",
-        "wrong_super"
+        "forged_evidence"
       ],
       [
         "map_mismatch",
@@ -242,7 +239,8 @@
       [
         "excluded_damage",
         "over_limit",
-        "missing_signature"
+        "missing_signature",
+        "wrong_super"
       ]
     ]
   },
@@ -279,7 +277,6 @@
       ],
       [
         "forged_evidence",
-        "wrong_super",
         "map_mismatch"
       ],
       [
@@ -289,7 +286,8 @@
       [
         "terrorism",
         "excluded_damage",
-        "over_limit"
+        "over_limit",
+        "wrong_super"
       ]
     ]
   },
@@ -326,7 +324,6 @@
       ],
       [
         "forged_evidence",
-        "wrong_super",
         "map_mismatch"
       ],
       [
@@ -336,7 +333,8 @@
       [
         "terrorism",
         "excluded_damage",
-        "over_limit"
+        "over_limit",
+        "wrong_super"
       ]
     ]
   },
@@ -374,7 +372,6 @@
       ],
       [
         "forged_evidence",
-        "wrong_super",
         "map_mismatch"
       ],
       [
@@ -384,7 +381,8 @@
       [
         "terrorism",
         "excluded_damage",
-        "over_limit"
+        "over_limit",
+        "wrong_super"
       ]
     ]
   },
@@ -423,7 +421,6 @@
       ],
       [
         "forged_evidence",
-        "wrong_super",
         "map_mismatch"
       ],
       [
@@ -433,7 +430,8 @@
       [
         "terrorism",
         "excluded_damage",
-        "over_limit"
+        "over_limit",
+        "wrong_super"
       ]
     ]
   },
@@ -472,7 +470,6 @@
       ],
       [
         "forged_evidence",
-        "wrong_super",
         "map_mismatch"
       ],
       [
@@ -481,7 +478,8 @@
       ],
       [
         "terrorism",
-        "excluded_damage"
+        "excluded_damage",
+        "wrong_super"
       ]
     ]
   },
@@ -519,7 +517,6 @@
       ],
       [
         "forged_evidence",
-        "wrong_super",
         "map_mismatch"
       ],
       [
@@ -530,7 +527,8 @@
       [
         "terrorism",
         "excluded_damage",
-        "over_limit"
+        "over_limit",
+        "wrong_super"
       ]
     ]
   },
@@ -569,11 +567,11 @@
       ],
       [
         "unregistered_entity",
-        "terrorism"
+        "terrorism",
+        "wrong_super"
       ],
       [
         "forged_evidence",
-        "wrong_super",
         "map_mismatch"
       ],
       [
@@ -618,11 +616,11 @@
       ],
       [
         "unregistered_entity",
-        "excluded_damage"
+        "excluded_damage",
+        "wrong_super"
       ],
       [
         "forged_evidence",
-        "wrong_super",
         "map_mismatch"
       ],
       [
@@ -719,12 +717,12 @@
       ],
       [
         "fake_police_report",
-        "forged_evidence",
-        "wrong_super"
+        "forged_evidence"
       ],
       [
         "unregistered_entity",
-        "excluded_damage"
+        "excluded_damage",
+        "wrong_super"
       ],
       [
         "villain_covered",

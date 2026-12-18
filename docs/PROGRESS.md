@@ -1,6 +1,6 @@
 # Progresso — MVP (3 dias)
 
-**Dias 1 a 27 jogáveis (Atos 1 e 2 completos + Dias 21 a 27 do Ato 3), com arte, sons, músicas, turno por tempo, calendário, plantão da TV, acordo parcial, auditoria surpresa, Scanner UV, Telefone Interno, bilhete da Repórter, Carteira de Identidade (RG), O Mímico, Tabela de Preços, Arquivo de Sinistros, Botão de Pânico, Zona de Guerra, Cronos, Doutor Isótopo, Terremoto, cláusula de um dia só e Dossiê Confidencial.** O autor testa e aprova cada etapa antes da próxima. O caminho daqui em diante está em `docs/PLANO.md`.
+**Os 30 dias jogáveis (Atos 1, 2 e 3, com os finais), com arte, sons, músicas, turno por tempo, calendário, plantão da TV, acordo parcial, auditoria surpresa, Scanner UV, Telefone Interno, bilhete da Repórter, Carteira de Identidade (RG), O Mímico, Tabela de Preços, Arquivo de Sinistros, Botão de Pânico, Zona de Guerra, Cronos, Doutor Isótopo, Terremoto, cláusula de um dia só e Dossiê Confidencial.** O autor testa e aprova cada etapa antes da próxima. O caminho daqui em diante está em `docs/PLANO.md`.
 
 - [x] **1. Setup Vite/deps**
 - [x] **2. Schemas e JSONs em `src/data/`**
@@ -37,6 +37,8 @@
 - [x] **12. Ato 2 — Arquivo de Sinistros (12-A), ataque ao guichê com Botão de Pânico e fim do Ato 2 (dias 19 e 20)** (aguarda teste do autor)
 - [x] **13. Ato 3 — Zona de Guerra (13-A), Cronos (14-A) e rival do Guichê 2 (dias 21 a 23)** (aguarda teste do autor)
 - [x] **14. Ato 3 — Doutor Isótopo, Terremoto, cláusula absurda (15-A) e Dossiê Confidencial (dias 24 a 27)** (aguarda teste do autor)
+- [x] **15. Ajustes do teste do autor**: feições depois do carimbo, falas que contam, modo Inspecionar, relógio e fim de tarde, prévia do carimbo, economia mais apertada, loja no dia 4 e causador trocado como NEGADO (D-056 a D-062; aguarda teste do autor)
+- [x] **16. Documentos do autor**: `docs/MECANICAS.md` (tudo que o jogo tem) e `docs/HISTORIA.md` (roteiro, mapa de decisões, finais e pontas soltas), a manter atualizados (D-063)
 
 ## Pendências conhecidas
 
@@ -106,3 +108,5 @@
 - **2026-12-18 (Gemini):** dias 19 e 20 (fim do Ato 2): Arquivo de Sinistros (`ARQUIVO`, `ArchiveDocument.tsx`), Seção 12-A (`no_duplicate_claim`) e slot procedural `duplicate_claim`, barra superior de ferramentas reorganizada (4 abas sem sobreposição), Waldemar Paiva no dia 19, ataque ao guichê pelo Mecha-Doom no dia 20 com `BOTÃO DE PÂNICO` e persiana de aço, e encerramento `"Fim do Ato 2"`. 96 testes de unidade, 26 E2E (campanha completa de 20 dias) e `npm run build` sem erros.
 - **2026-12-18 (Gemini):** dias 21 a 23 (início do Ato 3): Seção 13-A (`district_exclusion`, Zona Portuária) com plantão `warzone-shift` que muda a zona de guerra para a Vila Operária no meio do turno, novo herói Cronos (`chronos`, dano `aging`) + Seção 14-A ("desgaste natural" abaixo de $10.000), visitas fixas de Dona Marlene Prado (dia 21), Otávio Reis (dia 22) e Cláudio Mendes do Guichê 2 (dia 23), e `ClausePicker.tsx` compacto para 11+ cláusulas. 96 testes de unidade, E2E de 23 dias e `npm run build` sem erros.
 - **2026-12-18 (Gemini):** dias 24 a 27 (Ato 3): novos vilões do Sindicato Doutor Isótopo (`dr-isotope`, dano `radiation` só na Luz UV + aviso `☢ CONTAMINADO`) e Terremoto (`earthquake`, dano `seismic`), Seção 15-A de um dia só (`activeToDay: 26`, "Suspirou na fila") com `absurdFlag` no formulário, Dossiê Confidencial das escrituras (`dossier.json`, vazar para Vera Lins ou triturar) no dia 27 e visitas fixas de Bruna Leal, Severino Mota, Kenji Morita e Vera Lins. 96 testes de unidade, E2E de 27 dias e `npm run build` sem erros.
+- **2026-12-18 (Claude Code):** expressões no guichê: o cliente fica triste com NEGADO e zangado com FRAUDE, em todos os 63 retratos (antes o rosto não mudava). Teste E2E do calendário corrigido: são 5 finais desde os dias 24 a 27. 101 testes de unidade, 26 E2E e `npm run build` sem erros.
+- **2026-12-18 (Claude Code):** ajustes do teste do autor (item 15), documentos de mecânicas e história (item 16), mural com páginas e abas do manual legíveis quando há mais de 7 cláusulas. 114 testes de unidade, 30 E2E e `npm run build` sem erros.

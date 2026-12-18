@@ -10,14 +10,16 @@ import {
 } from '../engine/caseGenerator'
 import { buildDayReport, getDayConfig } from '../engine/economy'
 import { applyMorale, forgetOvernight, getMoraleChange, getPublicMood } from '../engine/morale'
-import { evaluateDecision, reviewCase } from '../engine/rules'
+import { findDiscrepancy, getContested } from '../engine/inspection'
+import { evaluateDecision, getActiveRules, reviewCase } from '../engine/rules'
 import { getAiredBulletin, getTickerLine, scheduleBulletin } from '../engine/bulletins'
 import { advanceClock, COFFEE_SECONDS, getDueVisit, isClosingTime } from '../engine/shift'
-import { canBuy, getShopItem } from '../engine/shop'
+import { canBuy, getShopItem, isShopOpen } from '../engine/shop'
 import { recordChoices, type FamilyChoices } from '../engine/family'
 import type {
   Bulletin,
   CaseResult,
+  Challenge,
   ClaimCase,
   ClientHistory,
   DayReport,
@@ -60,6 +62,8 @@ export interface GameState {
   bulletin: ScheduledBulletin | null
   /** The client at the booth: the last one called, or -1 before the first. */
   caseIndex: number
+  /** What the inspector asked the client at the booth about, in order. */
+  challenges: Challenge[]
   /** Drawn clients waiting outside. Whoever is called makes room for another. */
   line: ClaimCase[]
   /** Clients drawn today, counting the ones in line. */
@@ -101,11 +105,13 @@ export interface GameActions {
   startShift: () => void
   /** One real second of the shift. */
   tick: () => void
+  /** Compares two things (see inspection.ts) and, if they do not match, asks the client about it. */
+  inspect: (first: string, second: string) => 'found' | 'known' | 'none'
   /** Stamps the current case. The client stays at the booth to react. */
   decide: (decision: Decision) => void
   /** Dismisses the decided client and calls the next; after hours, the day moves to closing. */
   callNextClient: () => void
-  /** Pays the bills and opens the shop, unless the game ends here. */
+  /** Pays the bills and opens the shop, or the next day while there is no shop, unless the game ends here. */
   closeDay: (skippedExpenseIds?: string[]) => void
   buyItem: (id: ShopItemId) => void
   /** Starts the next day. */
@@ -133,6 +139,7 @@ function createInitialState(seed: number): GameState {
     calledAt: [],
     bulletin: null,
     caseIndex: -1,
+    challenges: [],
     line: [],
     drawnCount: 0,
     drawnBefore: 0,
@@ -176,6 +183,7 @@ function openDay(state: GameState): GameState {
     calledAt: [],
     bulletin: scheduleBulletin(state.day, state.seed),
     caseIndex: -1,
+    challenges: [],
     line: Array.from({ length: LINE_LENGTH }, (_, turn) => drawNext(state, turn)),
     drawnCount: LINE_LENGTH,
     visits: getVisits(state.day, state.storyVerdicts),
@@ -185,10 +193,30 @@ function openDay(state: GameState): GameState {
   }
 }
 
+/** Moves the clock. When it passes the bulletin, someone it affects joins the head of the line. */
+function moveClock(state: GameState, clock: number): Partial<GameState> {
+  const aired = getAiredBulletin(state.bulletin, clock)
+  if (!aired || getAiredBulletin(state.bulletin, state.clock)) return { clock }
+  return {
+    clock,
+    line: [drawNext({ ...state, clock }, state.drawnCount, aired), ...state.line],
+    drawnCount: state.drawnCount + 1,
+  }
+}
+
 const drawSeed = () => Math.floor(Math.random() * 2 ** 32)
 
 const getNextDay = (today: GameDay): GameDay | undefined =>
   days.find(({ day }) => day === today + 1)?.day
+
+function openNextDay(state: GameState): GameState {
+  return openDay({
+    ...state,
+    day: getNextDay(state.day) ?? state.day,
+    clients: rememberClients(state.clients, state.cases, state.results),
+    drawnBefore: state.drawnBefore + state.drawnCount,
+  })
+}
 
 // Actions called in the wrong phase are ignored, so double clicks are harmless.
 export const useGameStore = create<GameState & GameActions>()((set, get) => ({
@@ -222,19 +250,22 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
     if (phase !== 'shift' || caseIndex < 0 || isClosingTime(clock)) return
     const state = get()
     const hasCoffee = Boolean(coffeeSeconds)
-    const next = {
-      clock: advanceClock(clock, hasCoffee),
+    set({
+      ...moveClock(state, advanceClock(clock, hasCoffee)),
       coffeeSeconds: hasCoffee ? Number(coffeeSeconds) - 1 : coffeeSeconds,
-    }
-    // The bulletin airs: someone it affects joins the head of the line.
-    const aired = getAiredBulletin(state.bulletin, next.clock)
-    if (aired && !getAiredBulletin(state.bulletin, clock)) {
-      set({
-        ...next,
-        line: [drawNext({ ...state, ...next }, state.drawnCount, aired), ...state.line],
-        drawnCount: state.drawnCount + 1,
-      })
-    } else set(next)
+    })
+  },
+
+  inspect: (first, second) => {
+    const state = get()
+    const claimCase = selectCurrentCase(state)
+    if (!claimCase || selectIsCurrentCaseDecided(state)) return 'none'
+    const rules = getActiveRules(state.day, selectCaseBulletin(state))
+    const challenge = findDiscrepancy(claimCase, first, second, rules)
+    if (!challenge) return 'none'
+    if (state.challenges.some(({ id }) => id === challenge.id)) return 'known'
+    set({ challenges: [...state.challenges, challenge] })
+    return 'found'
   },
 
   decide: (decision) => {
@@ -243,7 +274,7 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
     if (!claimCase || selectIsCurrentCaseDecided(state)) return
     if (!getDayConfig(state.day).stamps.includes(decision.verdict)) return
 
-    const result = evaluateDecision(claimCase, decision)
+    const result = evaluateDecision(claimCase, decision, getContested(state.challenges))
     const villainOriginId = result.outcome?.villainOriginId
     set({
       results: [...state.results, result],
@@ -264,6 +295,7 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
       cases: [...state.cases, reviewCase(claimCase, getAiredBulletin(state.bulletin, state.clock))],
       calledAt: [...state.calledAt, state.clock],
       caseIndex: state.caseIndex + 1,
+      challenges: [],
     })
 
     const visit = getDueVisit(state.visits, state.clock)
@@ -307,7 +339,9 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
     }
 
     if (report.balanceAfter < 0) set({ ...closed, phase: 'game_over' })
-    else set({ ...closed, phase: getNextDay(state.day) ? 'shop' : 'finished' })
+    else if (!getNextDay(state.day)) set({ ...closed, phase: 'finished' })
+    else if (isShopOpen(state.day)) set({ ...closed, phase: 'shop' })
+    else set(openNextDay({ ...state, ...closed }))
   },
 
   buyItem: (id) => {
@@ -323,11 +357,7 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
 
   leaveShop: () => {
     const state = get()
-    const nextDay = getNextDay(state.day)
-    if (state.phase !== 'shop' || !nextDay) return
-    const clients = rememberClients(state.clients, state.cases, state.results)
-    const drawnBefore = state.drawnBefore + state.drawnCount
-    set(openDay({ ...state, day: nextDay, clients, drawnBefore }))
+    if (state.phase === 'shop') set(openNextDay(state))
   },
 
   drinkCoffee: () => {

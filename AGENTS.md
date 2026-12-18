@@ -54,5 +54,9 @@ Não adicione outra dependência de runtime sem registrar o motivo em `docs/DECI
 1. Rodar `npm run build` e garantir **0 erros**.
 2. Atualizar `docs/PROGRESS.md`.
 3. Se houve decisão técnica, registrá-la em `docs/DECISIONS.md`.
+4. Se mudou, entrou ou saiu uma **mecânica**, atualizar `docs/MECANICAS.md`.
+5. Se mudou a **história** (personagem, decisão, consequência ou final), atualizar `docs/HISTORIA.md`, inclusive o mapa, e rodar `python scripts/update_story_doc.py`.
+
+Os itens 4 e 5 são pedido do autor, que usa os dois documentos para acompanhar o jogo e pedir mudanças. `src/data/docs.test.ts` cobra parte disso.
 
 Só marque um item como concluído depois do build passar.

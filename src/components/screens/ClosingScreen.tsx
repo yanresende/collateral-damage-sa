@@ -86,9 +86,15 @@ export function ClosingScreen() {
           <ul className="mt-4 flex flex-col gap-1">
             <Line label="Saldo anterior" amount={report.balanceBefore} />
             <Line
-              label={`Casos corretos (${report.correctCount} x ${formatMoney(economy.payPerCorrectCase)})`}
+              label={`Casos corretos (${report.correctCount - report.extraCount} x ${formatMoney(economy.payPerCorrectCase)})`}
               amount={report.casePay}
             />
+            {report.extraCount > 0 && (
+              <Line
+                label={`Além da cota (${report.extraCount} x ${formatMoney(economy.payPerExtraCase)})`}
+                amount={report.extraPay}
+              />
+            )}
             {report.fraudBonus > 0 && (
               <Line label="Bônus por fraudes flagradas" amount={report.fraudBonus} />
             )}

@@ -2,28 +2,28 @@
   {
     "id": "cork-notes",
     "name": "Quadro organizado",
-    "price": 60,
+    "price": 90,
     "description": "Um lembrete por cláusula, espetado no quadro de cortiça. Dispensa abrir o manual toda hora.",
     "tagline": "Seis cores. Nenhuma delas combina."
   },
   {
     "id": "coffee",
     "name": "Café da firma",
-    "price": 75,
+    "price": 120,
     "description": "Uma xícara por dia. Por dois minutos, o relógio da parede anda na metade da velocidade.",
     "tagline": "Não recomendado por médicos, nem por quem já provou."
   },
   {
     "id": "armored-glass",
     "name": "Vidro blindado",
-    "price": 110,
+    "price": 140,
     "description": "Estrago que vilão fizer no seu guichê não entra mais nas suas contas.",
     "tagline": "Testado contra balas, raios e ex-segurados."
   },
   {
     "id": "search-terminal",
     "name": "Terminal de busca",
-    "price": 150,
+    "price": 200,
     "description": "Digite uma palavra, como teia ou laser, e veja as cláusulas e os supers ligados a ela.",
     "tagline": "Tecnologia de 1989, com garantia até 1990."
   }

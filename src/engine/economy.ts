@@ -54,8 +54,10 @@ export function buildDayReport(
   const errorCount = results.length - correct.length
   const isQuotaMet = correct.length >= getDayConfig(day).quota
 
-  const casePay = correct.length * economy.payPerCorrectCase
-  const fraudBonus = fraudsCaught * economy.fraudBonus
+  const extraCount = Math.max(0, correct.length - getDayConfig(day).quota)
+  const casePay = (correct.length - extraCount) * economy.payPerCorrectCase
+  const extraPay = extraCount * economy.payPerExtraCase
+  const fraudBonus = Math.min(fraudsCaught, economy.fraudBonusesPerDay) * economy.fraudBonus
   const settlementBonus = tightSettlements * economy.settlementBonus
   const quotaBonus = isQuotaMet ? economy.quotaBonus : 0
   const freeErrors = isAudited(day, verdicts) ? 0 : economy.freeErrorsPerDay
@@ -76,6 +78,8 @@ export function buildDayReport(
     errorCount,
     isQuotaMet,
     casePay,
+    extraCount,
+    extraPay,
     fraudBonus,
     settlementBonus,
     quotaBonus,
@@ -85,6 +89,6 @@ export function buildDayReport(
     bribe,
     balanceBefore,
     balanceAfter:
-      balanceBefore + casePay + fraudBonus + settlementBonus + quotaBonus + bribe - fines - expenseTotal,
+      balanceBefore + casePay + extraPay + fraudBonus + settlementBonus + quotaBonus + bribe - fines - expenseTotal,
   }
 }

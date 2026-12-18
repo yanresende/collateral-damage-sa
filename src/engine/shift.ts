@@ -6,7 +6,7 @@ const toMinutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.
 export const getMinutesAfterOpening = (time: string): number =>
   toMinutes(time) - toMinutes(shiftConfig.opensAt)
 
-const SHIFT_MINUTES = getMinutesAfterOpening(shiftConfig.closesAt)
+export const SHIFT_MINUTES = getMinutesAfterOpening(shiftConfig.closesAt)
 const LAST_CALL = getMinutesAfterOpening(shiftConfig.lastCallFrom)
 const MINUTES_PER_SECOND = SHIFT_MINUTES / (shiftConfig.realMinutes * 60)
 

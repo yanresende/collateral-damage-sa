@@ -102,7 +102,9 @@ export function MapDocument() {
         >
           {selectedName}
         </h3>
-        <div style={{ ...box(528, 70, 240), fontSize: px(size), lineHeight: px(size) }}>
+        <div
+          data-inspect={`map:${selectedName}`}
+          style={{ ...box(528, 70, 240), minHeight: px(120), fontSize: px(size), lineHeight: px(size) }}>
           {selectedRecords.length === 0 && <p>Nenhuma ocorrência registrada.</p>}
           <ul>
             {selectedRecords.map(({ incident, superId, note }, index) => (

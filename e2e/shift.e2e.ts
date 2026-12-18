@@ -6,18 +6,18 @@ test('the clock runs from the first call, and stops when the game is paused', as
   await page.goto('/')
   await page.getByRole('button', { name: 'COMEÇAR' }).click()
   await page.getByRole('button', { name: 'ABRIR GUICHÊ' }).click()
-  const clock = page.getByRole('definition').nth(1)
+  const clock = page.getByRole('img', { name: /^Relógio/ })
   await page.waitForTimeout(1500)
-  await expect(clock).toHaveText('09:00')
+  await expect(clock).toHaveAttribute('aria-label', 'Relógio: 09:00')
 
   await page.getByRole('button', { name: 'Próximo' }).click()
-  await expect(clock).toHaveText('09:02')
+  await expect(clock).toHaveAttribute('aria-label', 'Relógio: 09:02')
   await page.keyboard.press('Escape')
-  const paused = await clock.innerText()
+  const paused = (await clock.getAttribute('aria-label'))!
   await page.waitForTimeout(1500)
-  await expect(clock).toHaveText(paused)
+  await expect(clock).toHaveAttribute('aria-label', paused)
   await page.getByRole('button', { name: 'CONTINUAR', exact: true }).click()
-  await expect(clock).not.toHaveText(paused)
+  await expect(clock).not.toHaveAttribute('aria-label', paused)
 })
 
 test('after 17:00, serves who is at the booth and the visits that are left', async ({ page }) => {
@@ -25,10 +25,10 @@ test('after 17:00, serves who is at the booth and the visits that are left', asy
   await page.getByRole('button', { name: 'ABRIR GUICHÊ' }).click()
   // Nobody reads the memo against the clock.
   await passSeconds(page, 60)
-  await expect(page.getByText('09:00')).toBeVisible()
+  await expect(page.getByRole('img', { name: 'Relógio: 09:00' })).toBeVisible()
   await page.getByRole('button', { name: 'Próximo' }).click()
   await passSeconds(page, 600)
-  await expect(page.getByText('17:00', { exact: true })).toBeVisible()
+  await expect(page.getByRole('img', { name: 'Relógio: 17:00' })).toBeVisible()
   await expect(page.getByText('FILA: 0')).toBeVisible()
   await expect(page.locator('[data-street="queue"]')).toHaveCount(0)
 
@@ -44,7 +44,6 @@ test('after 17:00, serves who is at the booth and the visits that are left', asy
   await page.reload()
   await page.getByRole('button', { name: 'CONTINUAR DIA 1' }).click()
   await page.getByRole('button', { name: 'FECHAR O DIA' }).click()
-  await page.getByRole('button', { name: 'PRÓXIMO DIA' }).click()
 
   // Day 2: the fixed client comes at 11:00, so someone else is first.
   await openBooth(page)

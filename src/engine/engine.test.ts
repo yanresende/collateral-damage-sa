@@ -64,6 +64,20 @@ describe('rules', () => {
     expect(getExpectedVerdict(findViolatedRules(unsigned, 2))).toBe('fraud')
   })
 
+  it('denies who names the wrong super, and keeps fraud for staged damage', () => {
+    const drawn = SEEDS.slice(0, 40).flatMap((seed) => drawLine(5, seed, {}, 8))
+    const mistaken = drawn.filter(({ truth, form }) => truth.actualSuperId && truth.actualSuperId !== form.claimedSuperId)
+    const staged = drawn.filter(({ truth }) => truth.actualSuperId === null)
+    expect(mistaken.length).toBeGreaterThan(0)
+    expect(staged.length).toBeGreaterThan(0)
+    for (const { expectedVerdict, violatedRuleIds } of mistaken)
+      expect([expectedVerdict, violatedRuleIds]).toEqual(['denied', ['evidence-match']])
+    for (const { expectedVerdict, violatedRuleIds } of staged) {
+      expect(expectedVerdict).toBe('fraud')
+      expect(violatedRuleIds).toContain('evidence-forged')
+    }
+  })
+
   it('requires a denial to cite the right clause', () => {
     const cite = (citedRuleId: string) =>
       evaluateDecision(frankie, { verdict: 'denied', citedRuleId })
@@ -181,6 +195,7 @@ describe('case generator', () => {
         )
       expect(violated(1).sort()).toEqual(['coverage-limit', 'signature-required'])
       expect(violated(2)).toContain('evidence-match')
+      expect(violated(2)).toContain('evidence-forged')
       expect(violated(3)).toContain('laser-exclusion')
       expect(violated(3)).toContain('incident-on-record')
       expect(violated(4)).toContain('terrorism-exclusion')
@@ -351,7 +366,12 @@ describe('economy', () => {
 
   it('pays a perfect day 1', () => {
     const report = buildDayReport(1, Array(5).fill(result(true)), 40)
-    expect(report).toMatchObject({ casePay: 50, quotaBonus: 25, fines: 0, balanceAfter: 55 })
+    expect(report).toMatchObject({ casePay: 50, quotaBonus: 35, fines: 0, balanceAfter: 65 })
+  })
+
+  it('pays little past the quota, and only the first frauds', () => {
+    const report = buildDayReport(2, Array(18).fill(result(true, 'fraud')), 0)
+    expect(report).toMatchObject({ casePay: 50, extraCount: 13, extraPay: 13, fraudBonus: 30 })
   })
 
   it('warns on the first error and fines from the second', () => {
@@ -396,6 +416,7 @@ describe('economy', () => {
       ...Array.from({ length: 15 }, (_, turn) => drawClient(2, 77, turn, { served: 10 })),
     ]
     expect(new Set(run.map(({ dialogue }) => dialogue.greeting)).size).toBe(greetings.length)
-    expect(new Set(run.flatMap(({ dialogue }) => dialogue.statements)).size).toBe(statements.length)
+    expect(new Set(run.flatMap(({ dialogue }) => dialogue.statements)).size).toBe(run.length)
+    expect(statements.length).toBeGreaterThanOrEqual(run.length)
   })
 })

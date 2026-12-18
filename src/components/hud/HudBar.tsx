@@ -1,11 +1,13 @@
+import type { ReactNode } from 'react'
 import { bribe } from '../../data'
 import { isAudited } from '../../engine/bribe'
 import { getDayConfig } from '../../engine/economy'
-import { formatClock, getEfficiency, isLastCall } from '../../engine/shift'
+import { getEfficiency, isLastCall } from '../../engine/shift'
 import { useGameStore } from '../../store/gameStore'
 import { formatMoney } from '../format'
 import { box, getPiece, pieceBox, px } from '../office'
 import { PieceArt } from '../OfficeSprite'
+import { WallClock } from './WallClock'
 
 /** Left edge of each slot of the bar, between the dividers of the sprite. */
 const SLOTS = [24, 261, 507, 747, 987]
@@ -13,7 +15,7 @@ const SLOTS = [24, 261, 507, 747, 987]
 interface HudStatProps {
   x: number
   label: string
-  value: string
+  value: ReactNode
   color?: string
 }
 
@@ -45,8 +47,12 @@ export function HudBar({ onPause }: { onPause: () => void }) {
     { label: 'DIA', value: String(day) },
     {
       label: 'RELÓGIO',
-      value: formatClock(clock),
-      color: isLastCall(clock) ? '#ff6a55' : isSlow ? '#8fc7ff' : undefined,
+      value: (
+        <WallClock
+          clock={clock}
+          color={isLastCall(clock) ? '#e0402c' : isSlow ? '#5b9fe0' : '#f0a02c'}
+        />
+      ),
     },
     { label: 'COTA', value: `${correctCount}/${getDayConfig(day).quota}` },
     {

@@ -35,6 +35,7 @@ import moraleJson from './morale.json'
 import dossierJson from './dossier.json'
 import reporterJson from './reporter.json'
 import rulesJson from './rules.json'
+import inspectionJson from './inspection.json'
 import shiftJson from './shift.json'
 import shopJson from './shop.json'
 
@@ -55,6 +56,8 @@ export const moraleConfig = moraleJson as MoraleConfig
 export const economy = economyJson as EconomyConfig
 export const endingsData = endingsJson as EndingsData
 export const familyData = familyJson as FamilyData
+export const inspectionLines: Record<string, { question: string; replies: string[] }> =
+  inspectionJson
 export const shiftConfig = shiftJson as ShiftConfig
 export const shopItems = shopJson as ShopItem[]
 export const caseTemplates = caseTemplatesJson as CaseTemplates

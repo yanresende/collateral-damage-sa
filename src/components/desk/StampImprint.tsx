@@ -9,19 +9,23 @@ interface StampImprintProps {
   /** Center of the mark, as a percentage of the form. */
   x: number
   y: number
+  /** Where the stamp being held would land. */
+  isPreview?: boolean
 }
 
-export function StampImprint({ verdict, citedCode, x, y }: StampImprintProps) {
+export function StampImprint({ verdict, citedCode, x, y, isPreview = false }: StampImprintProps) {
   const { label, ink } = VERDICT_STYLES[verdict]
 
   return (
     <div
+      aria-hidden={isPreview}
+      data-preview={isPreview || undefined}
       className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 mix-blend-multiply"
       style={{ left: `${x}%`, top: `${y}%` }}
     >
       <motion.p
-        initial={{ scale: 1.8, opacity: 0, rotate: -8 }}
-        animate={{ scale: 1, opacity: 0.85, rotate: -8 }}
+        initial={isPreview ? false : { scale: 1.8, opacity: 0, rotate: -8 }}
+        animate={{ scale: 1, opacity: isPreview ? 0.6 : 0.85, rotate: -8 }}
         transition={{ duration: 0.12, ease: 'easeIn' }}
         className="font-display whitespace-nowrap"
         style={{

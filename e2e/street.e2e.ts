@@ -23,11 +23,15 @@ test('the police come only when a swindler is caught', async ({ page }) => {
   await closeDay(page)
   await openBooth(page)
   const arrest = page.locator('[data-street="arrest"]')
+  const face = page.getByRole('img', { name: /^Retrato de/ }).and(page.locator('[data-mood]'))
 
   let arrests = 0
   for (let client = 0; client < 5; client++) {
     const ruling = await inspectClient(page, 2)
+    await expect(face).toHaveAttribute('data-mood', 'neutral')
     await stampForm(page, ruling)
+    const mood = ruling.stamp === 'FRAUDE' ? 'angry' : ruling.stamp === 'NEGADO' ? 'sad' : 'neutral'
+    await expect(face).toHaveAttribute('data-mood', mood)
     if (ruling.stamp === 'FRAUDE') {
       await expect(arrest).toHaveCount(1)
       arrests++

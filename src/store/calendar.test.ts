@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ClaimCase, Decision } from '../types/game'
 import { getBranchLabel } from '../engine/calendar'
+import { FACT_FIELDS } from '../engine/inspection'
 import { loadCalendar, MAX_BRANCHES } from './calendar'
 import { selectCurrentCase, useGameStore } from './gameStore'
 
@@ -20,6 +21,9 @@ function playDay(choose: (claim: ClaimCase) => Decision = byTheManual) {
   game().callNextClient()
   for (let claim = selectCurrentCase(game()); claim; claim = selectCurrentCase(game())) {
     for (let second = 0; second < 100; second++) game().tick()
+    claim.dialogue.testimony?.forEach(
+      ({ isWrong, fact }, index) => isWrong && game().inspect(`line:${index}`, FACT_FIELDS[fact]),
+    )
     game().decide(choose(claim))
     game().callNextClient()
   }

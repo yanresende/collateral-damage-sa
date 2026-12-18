@@ -54,6 +54,15 @@
     @apply cursor-pointer;
   }
 
+  /* What can be pointed at during an inspection (see InspectMode). */
+  .inspecting [data-inspect] {
+    cursor: crosshair;
+  }
+
+  .inspecting [data-inspect]:hover {
+    outline: 0.1875rem dashed #e0402c;
+  }
+
   button:disabled {
     @apply cursor-not-allowed;
   }

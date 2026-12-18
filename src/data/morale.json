@@ -19,14 +19,14 @@
     "loved": {
       "label": "A favor",
       "greetings": [
-        "É você! Minha vizinha mandou um abraço.",
-        "Esperei a fila deste guichê. Os outros não olham na cara.",
-        "Boa tarde! Trouxe o formulário e um pedaço de bolo.",
-        "Disseram que aqui alguém escuta a gente. Vim conferir."
+        "É você! Mandaram um abraço.",
+        "Escolhi a fila deste guichê.",
+        "Boa tarde! Trouxe bolo.",
+        "Dizem que você escuta a gente."
       ],
       "remarks": [
-        "Falam bem de você lá no ponto de ônibus.",
-        "Se todo guichê fosse assim, eu nem reclamava do preço."
+        "Falam bem de você no ponto.",
+        "Todo guichê devia ser assim."
       ],
       "verdictOfVance": "O público manda flores para o seu guichê. A diretoria quer saber por quê."
     },
@@ -40,13 +40,13 @@
       "label": "Contra",
       "greetings": [
         "Ah, não. Logo este guichê.",
-        "Já sei que vai negar. Só quero ouvir da sua boca.",
-        "Meu nome está aí no formulário. Não que você vá ler.",
-        "Seu retrato está no mural da padaria. Com bigode desenhado."
+        "Já sei que vai negar.",
+        "Meu nome está aí. Se você ler.",
+        "Seu retrato está na padaria."
       ],
       "remarks": [
-        "Lá fora tem gente apostando qual carimbo você vai usar.",
-        "Minha vizinha saiu daqui chorando ontem."
+        "Estão apostando no seu carimbo.",
+        "Minha vizinha saiu chorando."
       ],
       "verdictOfVance": "O público atira tomates na nossa fachada. Excelente trabalho."
     }

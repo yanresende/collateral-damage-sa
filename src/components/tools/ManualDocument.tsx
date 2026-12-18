@@ -15,6 +15,8 @@ const tabTint = (code: string) =>
   `hue-rotate(${code === '6-A' ? 260 : code === '7-A' ? 200 : code === '8-A' ? 110 : code === '9-A' ? 40 : code === '10-A' ? 300 : code === '11-A' ? 180 : code === '12-A' ? 80 : code === '13-A' ? 15 : code === '14-A' ? 230 : code === '15-A' ? 330 : 150}deg) saturate(1.6)`
 /** Tabs overlap a little when there are too many for the side of the book. */
 const getTabStep = (count: number) => Math.min(87, Math.floor(435 / count / 3) * 3)
+/** Below this step the tabs cover each other, and only the top of each one shows. */
+const COVERED_STEP = 63
 
 /** Splits "... . Last sentence with the VERDICT." so the verdict can be printed large. */
 function splitRuleText(text: string) {
@@ -110,6 +112,9 @@ export function ManualDocument() {
         </>
       )}
 
+      {/* The open clause, for the inspection. */}
+      <div data-inspect={`rule:${selected.id}`} style={box(40, 64, 336, 400)} />
+
       <nav aria-label="Cláusulas">
         {pages.map(({ rule: { id, code }, status: pageStatus }, index) => {
           // A clause without art borrows the shape of the 5-A tab, tinted.
@@ -145,8 +150,12 @@ export function ManualDocument() {
                 }}
               />
               <span
-                className="relative text-outline"
-                style={{ fontSize: px(25), lineHeight: 1 }}
+                className={getTabStep(rules.length) < COVERED_STEP ? 'absolute inset-x-0 top-0' : 'relative'}
+                style={{
+                  color: '#1c150c',
+                  fontSize: px(25),
+                  lineHeight: getTabStep(rules.length) < COVERED_STEP ? px(getTabStep(rules.length) + 2) : 1,
+                }}
               >
                 {code}
               </span>

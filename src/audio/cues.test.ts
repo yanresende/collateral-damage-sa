@@ -38,7 +38,8 @@ describe('getCues', () => {
       const cues = cuesOf(() => game().callNextClient())
       expect(cues).toEqual([game().phase === 'shift' ? 'intercom' : 'cash'])
     }
-    useGameStore.setState({ balance: 200 })
+    // The evening the shop opens.
+    useGameStore.setState({ balance: 300, day: 4 })
     expect(cuesOf(() => game().closeDay())).toEqual(['paper'])
     expect(cuesOf(() => game().buyItem('cork-notes'))).toEqual(['cash'])
     expect(cuesOf(() => game().leaveShop())).toEqual(['newspaper'])

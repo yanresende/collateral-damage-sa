@@ -1,11 +1,14 @@
 {
   "startingBalance": 40,
   "payPerCorrectCase": 10,
+  "payPerExtraCase": 1,
   "fraudBonus": 15,
+  "fraudBonusesPerDay": 2,
   "settlementBonus": 5,
-  "quotaBonus": 25,
+  "quotaBonus": 35,
   "errorFine": 10,
   "freeErrorsPerDay": 1,
+  "shopOpensOnDay": 4,
   "expenses": [
     {
       "id": "rent",

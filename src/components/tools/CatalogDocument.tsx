@@ -20,6 +20,7 @@ const ENTRY_HEIGHT = 188
 function CatalogEntry({ entry, y }: { entry: Super; y: number }) {
   return (
     <section aria-label={entry.name}>
+      <div data-inspect={`catalog:${entry.id}`} style={box(30, y - 6, 588, 182)} />
       <img
         src={getSuperPortraitUrl(entry.portraitId)}
         alt={`Retrato de ${entry.name}`}

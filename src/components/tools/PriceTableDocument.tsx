@@ -9,6 +9,7 @@ export function PriceTableDocument() {
   return (
     <article
       aria-label="Tabela de Preços"
+      data-inspect="prices"
       className="border-outline bg-[#f3ead6] text-page-ink"
       style={{
         width: px(660),

@@ -15,6 +15,20 @@ describe('portraits', () => {
     expect(new Set(urls).size).toBe(new Set(claimants.map(({ name }) => name)).size)
   })
 
+  it('has a sad and an angry face for every client', () => {
+    const claimants = [
+      ...caseTemplates.claimants,
+      ...caseTemplates.villains.claimants,
+      ...fixedCases.map(({ claimant }) => claimant),
+    ]
+    for (const { portraitId } of claimants) {
+      const faces = [null, 'sad', 'angry'] as const
+      const urls = faces.map((mood) => getClaimantPortraitUrl(portraitId, mood))
+      expect(urls.every(Boolean), portraitId).toBe(true)
+      expect(new Set(urls).size, portraitId).toBe(3)
+    }
+  })
+
   it('has art for every super', () => {
     for (const { portraitId } of supers) expect(getSuperPortraitUrl(portraitId), portraitId).toBeTruthy()
   })

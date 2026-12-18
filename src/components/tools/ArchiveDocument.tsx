@@ -66,6 +66,7 @@ export function ArchiveDocument() {
         {entries.map((entry) => (
           <li
             key={entry.policyNumber}
+            data-inspect={`archive:${entry.policyNumber}`}
             className="flex items-baseline justify-between border-b border-paper-dark"
             style={{ paddingBottom: px(4), gap: px(12) }}
           >

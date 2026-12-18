@@ -29,13 +29,26 @@
   {
     "id": "evidence-match",
     "code": "2-A",
-    "title": "Compatibilidade da prova",
-    "text": "O dano na Polaroid deve corresponder à assinatura visual do super declarado, conforme o Catálogo. Prova incompatível ou forjada deve ser carimbada como FRAUDE.",
-    "howToCheck": "Passe a lupa em cada detalhe da Polaroid e compare com a página do super no Catálogo.",
-    "summary": "Foto não combina",
+    "title": "Causador trocado",
+    "text": "O dano da Polaroid deve ser do super declarado, conforme o Catálogo. Dano verdadeiro, mas de outro super: o pedido deve ser NEGADO.",
+    "howToCheck": "Passe a lupa em cada detalhe da Polaroid e compare com o Catálogo. Se a marca é de outro super, o cliente errou o nome: negue. Se é montagem, veja a 2-B.",
+    "summary": "Foto de outro super",
     "activeFromDay": 2,
     "condition": {
       "type": "evidence_must_match"
+    },
+    "verdictOnViolation": "denied"
+  },
+  {
+    "id": "evidence-forged",
+    "code": "2-B",
+    "title": "Prova fabricada",
+    "text": "Dano montado pelo próprio segurado, com tinta, cola, ferramenta ou enfeite, é golpe. Prova fabricada deve ser carimbada como FRAUDE.",
+    "howToCheck": "Passe a lupa em cada detalhe da Polaroid. Fita adesiva, esmalte e maçarico não são poder de ninguém.",
+    "summary": "Foto com prova falsa",
+    "activeFromDay": 2,
+    "condition": {
+      "type": "evidence_forged"
     },
     "verdictOnViolation": "fraud"
   },
@@ -43,8 +56,8 @@
     "id": "incident-on-record",
     "code": "3-A",
     "title": "Ocorrência registrada",
-    "text": "O super, o bairro, a data e o horário declarados devem constar juntos no Mapa de Incidentes. Se o mapa não confirmar o relato, carimbe como FRAUDE.",
-    "howToCheck": "Abra o bairro no Mapa e procure o super com a mesma data e o mesmo horário.",
+    "text": "O bairro, o endereço, a data e o horário declarados devem constar juntos no Mapa de Incidentes. Se nada aconteceu ali, carimbe como FRAUDE.",
+    "howToCheck": "Abra o bairro no Mapa e procure a mesma data e o mesmo horário. Se o registro existe, mas é de outro super, vale a 2-A: NEGADO.",
     "summary": "Fora do mapa",
     "activeFromDay": 3,
     "condition": {
@@ -100,7 +113,7 @@
     "title": "Acordo parcial",
     "text": "Seção 7-A: pedidos cobertos acima de $12.000 (até $20.000) não recebem o valor inteiro. O perito deve oferecer ACORDO.",
     "howToCheck": "Se o pedido passou em todas as outras cláusulas e passa de $12.000, use o carimbo ACORDO e escolha 30%, 40% ou 50%. $12.000 exatos recebem inteiro. 30% rende bônus.",
-    "summary": "Acima de $12.000: acordo",
+    "summary": "Acima de $12.000",
     "activeFromDay": 10,
     "condition": {
       "type": "settlement_band",
@@ -115,7 +128,7 @@
     "title": "Entidade sem registro",
     "text": "Seção 8-A: planos padrão não cobrem danos de entidades sem registro federal, como a Dama Espectral. Com prova UV verdadeira, o pedido deve ser NEGADO.",
     "howToCheck": "Ligue a Luz UV na foto. Se o ectoplasma for verdadeiro, negue pela 8-A. Se for tinta falsa ou purpurina, carimbe FRAUDE.",
-    "summary": "Dama Espectral sem cobertura",
+    "summary": "Dano da Dama Espectral",
     "activeFromDay": 12,
     "condition": {
       "type": "super_exclusion",
@@ -182,7 +195,7 @@
     "title": "Zona de guerra",
     "text": "Seção 13-A: sinistros ocorridos na Zona Portuária (declarada zona de guerra) não têm cobertura. O pedido deve ser NEGADO.",
     "howToCheck": "Leia o bairro em Local no formulário. Atenção ao Plantão da TV: o bairro em zona de guerra pode mudar no meio do turno.",
-    "summary": "Zona de guerra: Zona Portuária",
+    "summary": "Guerra: Zona Portuária",
     "activeFromDay": 21,
     "condition": {
       "type": "district_exclusion",
@@ -196,7 +209,7 @@
     "title": "Desgaste natural (Cronos)",
     "text": "Seção 14-A: danos de envelhecimento súbito causados pelo Cronos abaixo de $10.000 são considerados desgaste natural e não têm cobertura. O pedido deve ser NEGADO.",
     "howToCheck": "Veja se o causador é o Cronos e se o Valor pedido é menor que $10.000. $10.000 exatos têm cobertura.",
-    "summary": "Cronos abaixo de $10.000",
+    "summary": "Cronos < $10.000",
     "activeFromDay": 22,
     "condition": {
       "type": "damage_exclusion",

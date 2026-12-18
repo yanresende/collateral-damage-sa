@@ -1,0 +1,590 @@
+# História do jogo
+
+Roteiro do que existe no jogo **hoje**: decisões, rumos e finais. Serve para consultar e pedir mudanças.
+
+- Atualize este arquivo na mesma tarefa que mudar a história (regra em `AGENTS.md`).
+- A seção 6 é gerada dos dados. Depois de mexer neles, rode `python scripts/update_story_doc.py`.
+- As mecânicas ficam em `docs/MECANICAS.md`.
+- Última atualização: 18/12/2026.
+
+## 1. Resumo
+
+Você é perito novo na Metro Collateral Insurance, numa cidade que heróis e vilões destroem toda semana. O chefe, Sr. Vance, cria letras miúdas para não pagar. Em casa, a filha Bia, a mãe, o irmão Marquinhos e a sogra, dona Lurdes, dependem do seu salário.
+
+- **Ato 1, A Rotina (dias 1 a 10):** você aprende o trabalho, e suas primeiras negativas têm consequências.
+- **Ato 2, As Rachaduras (dias 11 a 20):** auditoria, fantasma, impostor e a repórter Vera Lins, que suspeita da empresa.
+- **Ato 3, Dano Total (dias 21 a 30):** guerra aberta e a prova do esquema: o Sr. Vance e o Mecha-Doom compram juntos, barato, os quarteirões destruídos.
+
+## 2. Mapa das decisões
+
+Só entram aqui as decisões que mudam o que vem depois. As setas grossas levam a um final.
+
+```mermaid
+flowchart TD
+    D1{"Dia 1: banca congelada do Seu Zé"}
+    D1 -->|"Aprovado"| Z4A["Dia 4: a banca nova é pisoteada"]
+    D1 -->|"Negado"| Z4B["Dia 4: só sobrou um carrinho, pisoteado"]
+
+    D2{"Dia 2: teia falsa do Valdir"}
+    D2 -->|"Aprovado ou negado"| V5A["Dia 5: Valdir volta com outro golpe"]
+    D2 -->|"Fraude"| V5B["Dia 5: Valdir preso, vem o Valter"]
+
+    D3{"Dia 3: sedan do Frankie, dilema do laser"}
+    D3 -->|"Aprovado"| F1["Dia 4: Frankie volta e entrega um golpista. Dia 5: o Piro-Maníaco queima o carro do Sr. Vance"]
+    D3 -->|"Negado ou fraude"| F2["Frankie vira O COBRADOR. Dia 4: vem a irmã, Norma. Dia 5: ele ataca o seu guichê e o carro do Sr. Vance"]
+
+    D6{"Dia 6: robô do Mecha-Doom"}
+    D6 -->|"Aprovado"| M7A["Dia 7: o robô consertado pisa na banca do Seu Zé"]
+    D6 -->|"Negado ou fraude"| M7B["Dia 7: vem o capanga dele"]
+
+    D8{"Dia 8: envelope de 120 dólares para não pagar a florista Celeste"}
+    D8 -->|"Devolveu"| E0["Nada acontece"]
+    D8 -->|"Guardou e aprovou a Celeste"| E1["Descoberto: auditoria no dia 9 e devolução de 240 dólares"]
+    D8 -->|"Guardou e não aprovou"| E2["Só é descoberto se gastar o dinheiro na loja na mesma noite"]
+
+    C8{"Dia 8: floricultura da Celeste"}
+    C8 -->|"Aprovado"| C16A["Dia 16: ela volta agradecida"]
+    C8 -->|"Negado ou fraude"| C16B["Dia 16: volta com uma barraca de rua, magoada"]
+
+    D27{"Dia 27: dossiê do Sr. Vance"}
+    OP{"Opinião da cidade no dia 30"}
+    D27 ==>|"Vazou"| FD(["FINAL: DENUNCIANTE"])
+    D27 -->|"Triturou"| Q{"Guardou o envelope do dia 8?"}
+    E1 -.-> Q
+    E2 -.-> Q
+    E0 -.-> Q
+    Q ==>|"Sim"| FC(["FINAL: CORRUPTO"])
+    Q -->|"Não"| OP
+    OP ==>|"A favor, 65 ou mais"| FA(["FINAL: ANJO DA GUARDA"])
+    OP ==>|"Dividida ou contra"| FF(["FINAL: FUNCIONÁRIO DO MÊS"])
+
+    S["Qualquer dia: saldo abaixo de zero"] ==> DE(["FINAL RUIM: DESPEJO"])
+```
+
+## 3. Os finais
+
+O jogo confere nesta ordem e fica com o primeiro que servir.
+
+| Ordem | Final | Como chegar | O que acontece |
+| --- | --- | --- | --- |
+| Antes de tudo | **DESPEJO** | Fechar qualquer dia com saldo negativo | O jogo acaba ali. |
+| 1 | **DENUNCIANTE** | Vazar o dossiê no dia 27 | A diretoria cai e o Sr. Vance é preso. Vale mesmo para quem guardou o envelope. |
+| 2 | **CORRUPTO** | Guardar o envelope no dia 8, descoberto ou não | Você some com uma passagem só de ida antes da auditoria federal. |
+| 3 | **ANJO DA GUARDA** | Terminar com a cidade a favor (65 ou mais) | Você é demitido e aplaudido na rua. |
+| 4 | **FUNCIONÁRIO DO MÊS** | Nenhum dos outros | Você é promovido e passa a escrever as letras miúdas. |
+
+O final ainda muda em três detalhes:
+
+- **Família:** não recusou nada (a Bia pendura seu crachá na geladeira), dividida (guardam seu prato no forno) ou recusou mais do que pagou (a Bia para de desenhar você).
+- **Seguro residencial:** quem deixou de pagar vira notícia, dormindo de casaco sem janela.
+- **Último dia:** a notícia do Seu Zé, conforme o carimbo do dia 30.
+
+## 4. Roteiro dia a dia
+
+"Pelo manual" é o carimbo que não gera erro. Nem sempre é o justo.
+
+### Ato 1: A Rotina
+
+| Dia | O que acontece | Quem vem | Novidade |
+| --- | --- | --- | --- |
+| 1 | Primeiro dia de trabalho. | Seu Zé, com a banca congelada pelo Zero Absoluto. | Formulário, manual, Inspecionar |
+| 2 | Chegam os golpistas. | Valdir Trambique, com teia de lã. | Foto, lupa, catálogo, FRAUDE |
+| 3 | A diretoria decide que laser barato é desgaste urbano. | Frankie Reyes, honesto, com o sedan cortado pelo Capitão Cometa. Pelo manual, é negado. | Mapa, 4-B, plantão da TV |
+| 4 | A Ponte do Cais cai e o transporte fica caro. | Frankie ou a irmã, Norma. Seu Zé, pisoteado pelo Mecha-Doom. | 5-A, loja |
+| 5 | Fim da experiência. | Valdir ou Valter, com fogo de celofane. Sr. Vance pede $38.000, acima do limite. | Piro-Maníaco, O Cobrador |
+| 6 | Um vilão pede seguro, e o manual não tem nada contra. | Mecha-Doom, pela perna do robô. Pelo manual, é aprovado. | |
+| 7 | Vilão agora precisa de apólice. | Seu Zé de novo, ou o capanga Jurandir. | 6-A |
+| 8 | Aniversário da Bia. O empresário do Cometa deixa $120 para você não pagar a florista. | Celeste Amaral, com tudo certo. | Suborno |
+| 9 | A TV apaga do mapa um ataque que o Cometa fez. | O próprio Capitão Cometa, e Osvaldo, o taxista que estava lá. Pelo manual, Osvaldo é fraude. | |
+| 10 | A empresa inventa o "acordo amigável". | Dona Lurdes, a sogra, e Seu Zé, que com metade não reabre. | ACORDO, 7-A |
+
+### Ato 2: As Rachaduras
+
+| Dia | O que acontece | Quem vem | Novidade |
+| --- | --- | --- | --- |
+| 11 | Auditoria surpresa: todo erro é multado. | Celso, auditor disfarçado, sem assinatura. | |
+| 12 | Uma heroína sem registro salva uma rua. | Helena, com a vitrine atravessada pela Dama Espectral. | Luz UV, 8-A |
+| 13 | A delegacia ganha música de espera. | Ademir, com o B.O. da cantina. | Telefone, 9-A |
+| 14 | Vera Lins deixa um bilhete: guardar ou fragmentar. | Vera Lins, com tudo certo. | Fragmentadora |
+| 15 | Um vilão imita qualquer um. | O Mímico, com o RG de outra pessoa. | RG, 10-A |
+| 16 | Conhecidos voltam. | Marquinhos, seu irmão, $2.500 acima do limite. Celeste, grata ou magoada. | |
+| 17 | Alguém cobra caro por anões de jardim. | Gilson, com valor inflado. | Tabela, 11-A |
+| 18 | Heróis na fila, sem máscara. | Pedro, que obviamente é o Aracno-Vigia. Pelo manual, é negado. | |
+| 19 | Golpe da mesma van. | Waldemar, com apólice já paga. | Arquivo, 12-A |
+| 20 | O Mecha-Doom invade o guichê e insinua que o Sr. Vance compra o que ele derruba. | Mecha-Doom, ferido em assalto. | Botão de Pânico |
+
+### Ato 3: Dano Total
+
+| Dia | O que acontece | Quem vem | Novidade |
+| --- | --- | --- | --- |
+| 21 | Guerra aberta. A Zona Portuária perde a cobertura. | Dona Marlene, da lanchonete do cais. | 13-A |
+| 22 | Um herói envelhece carros em segundos. | Otávio, com o carro zero enferrujado. | Cronos, 14-A |
+| 23 | Disputa de cota entre guichês. | Cláudio, do Guichê 2, que esqueceu de assinar. | |
+| 24 | Papéis que brilham no escuro. | Bruna, com a oficina contaminada. | Doutor Isótopo |
+| 25 | Fila de três quarteirões. | Severino, com a casa partida ao meio. | Terremoto |
+| 26 | Quem suspirou na fila é negado. | Kenji, que respirou fundo. | 15-A, só hoje |
+| 27 | As escrituras do Sr. Vance caem na sua mesa: vazar ou triturar. | Vera Lins, com tudo certo. | Decide o final |
+| 28 | A seguradora pede indenização a si mesma. | Sr. Vance, $24.500, acima do limite. | |
+| 29 | Apagão e o último ataque. | Mecha-Doom, com robô fora da apólice. | Sala escura |
+| 30 | Silêncio depois da batalha. | Seu Zé, que aceita o que você carimbar. | Final |
+
+## 5. Pontas soltas
+
+Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opinião pública ou do calendário. Bons pontos para pedir mudanças:
+
+1. **Bilhete da Vera Lins (dia 14):** guardar ou fragmentar só muda a etiqueta no calendário. O dossiê do dia 27 aparece do mesmo jeito, e a fala dela não muda.
+2. **O Cobrador:** depois do dia 5, Frankie não volta como personagem nem tem desfecho.
+3. **Botão de Pânico (dias 20 e 29):** apertar ou não dá no mesmo.
+4. **Seu Zé:** os carimbos dos dias 4, 7 e 10 não mudam a visita do dia 30.
+5. **Sr. Vance:** negar o pedido dele, nos dias 5 e 28, não traz represália.
+6. **Dias 10 a 26:** nenhuma visita depende do que você decidiu, menos a da Celeste, no dia 16.
+7. **Funcionário do Mês** é o final de quem não fez mais nada. Dá para chegar nele com a cidade contra e muitos erros.
+8. **Opinião pública:** só gera notícia própria nos dias 2 a 4 e no final.
+9. **Família:** não há pedidos depois do dia 14.
+
+## 6. Todos os personagens da história, carimbo por carimbo
+
+<!-- GERADO: não edite à mão, rode scripts/update_story_doc.py -->
+
+### Dia 1: Seu Zé da Banca, Jornaleiro
+
+`day1-ze-da-banca`
+
+- **Pedido:** $3.200, contra Zero Absoluto. O Zero Absoluto perseguia um ladrão de banco e congelou minha banca junto. A porta de aço rachou e o estoque de revistas virou um bloco de gelo.
+- **Pelo manual:** APROVADO
+- **APROVADO:** "BANCA DA PRAÇA REABRE APÓS CONGELAMENTO"
+- **NEGADO:** "FIM DE UMA ERA: BANCA DA PRAÇA FECHA AS PORTAS"
+
+### Dia 2: Valdir Trambique, Vendedor de carros usados
+
+`day2-fake-web`
+
+- **Pedido:** $12.800, contra Aracno-Vigia. O Aracno-Vigia lançou uma teia no meu carro em movimento. Perdi o controle e bati. A culpa é toda dele.
+- **Pelo manual:** FRAUDE (2-B)
+- **APROVADO:** "TEIA DE LÃ RENDE $12.800 A GOLPISTA"
+- **NEGADO:** "MOTORISTA RECLAMA DE SEGURO E PROMETE NOVO PEDIDO"
+- **FRAUDE:** "GOLPE DA TEIA FALSA TERMINA EM DELEGACIA"
+
+### Dia 3: Frankie Reyes, Motorista particular
+
+`day3-frankie-reyes`
+
+- **Pedido:** $14.500, contra Capitão Cometa. O Capitão Cometa errou o alvo durante uma perseguição. O raio cortou meu sedan ao meio, estacionado na porta de casa.
+- **Pelo manual:** NEGADO (4-B)
+- **APROVADO:** "MOTORISTA DA VILA OPERÁRIA VOLTA ÀS RUAS"
+- **NEGADO:** "LUZES ESTRANHAS ASSUSTAM A VILA OPERÁRIA"
+- **FRAUDE:** "ACUSAÇÃO DE FRAUDE REVOLTA A VILA OPERÁRIA"
+
+### Dia 4: Frankie Reyes, Motorista particular
+
+`day4-frankie-returns`
+
+- **Só aparece se:** Frankie Reyes (dia 3) recebeu APROVADO.
+- **Pedido:** $2.400, contra Titã de Ferro. O Titã de Ferro pulou em cima de um assaltante e caiu no capô do meu sedan novo.
+- **Pelo manual:** APROVADO
+- **APROVADO:** "MOTORISTA FAZ CORRIDAS DE GRAÇA NA VILA OPERÁRIA"
+- **NEGADO:** "MOTORISTA RODA COM CAPÔ PRESO POR BARBANTE"
+- **FRAUDE:** "MOTORISTA QUERIDO DA VILA É ACUSADO DE FRAUDE"
+
+### Dia 4: Norma Reyes, Enfermeira
+
+`day4-norma-reyes`
+
+- **Só aparece se:** Frankie Reyes (dia 3) recebeu NEGADO ou FRAUDE.
+- **Pedido:** $15.200, contra Capitão Cometa. O mesmo raio do Capitão Cometa que cortou o carro do meu irmão abriu o telhado da minha casa, ao lado.
+- **Pelo manual:** APROVADO
+- **APROVADO:** "TELHADO NOVO, GARAGEM TRANCADA"
+- **NEGADO:** "ENFERMEIRA COBRE TELHADO COM LONA"
+- **FRAUDE:** "SEGUNDA REYES É ACUSADA DE FRAUDE EM TRÊS DIAS"
+
+### Dia 4: Seu Zé da Banca, Jornaleiro
+
+`day4-ze-newsstand`
+
+- **Só aparece se:** Seu Zé da Banca (dia 1) recebeu APROVADO.
+- **Pedido:** $4.100, contra Mecha-Doom. O Mecha-Doom atravessou a praça e passou por cima da minha banca. A porta nova foi junto.
+- **Pelo manual:** NEGADO (5-A)
+- **APROVADO:** "BANCA DA PRAÇA REABRE PELA SEGUNDA VEZ NA SEMANA"
+- **NEGADO:** "BANCA PISOTEADA FICA SEM SEGURO"
+- **FRAUDE:** "JORNALEIRO É ACUSADO DE DERRUBAR A PRÓPRIA BANCA"
+
+### Dia 4: Seu Zé da Banca, Jornaleiro
+
+`day4-ze-cart`
+
+- **Só aparece se:** Seu Zé da Banca (dia 1) recebeu NEGADO.
+- **Pedido:** $900, contra Mecha-Doom. Sem a banca, comprei um carrinho para vender jornal na praça. O Mecha-Doom pisou nele.
+- **Pelo manual:** NEGADO (5-A)
+- **APROVADO:** "CARRINHO DE JORNAL VOLTA À PRAÇA DA MATRIZ"
+- **NEGADO:** "O HOMEM QUE VENDIA ESTE JORNAL PAROU"
+- **FRAUDE:** "JORNALEIRO É DETIDO AO LADO DE CARRINHO ESMAGADO"
+
+### Dia 5: Valdir Trambique, Vendedor de vans usadas
+
+`day5-valdir-returns`
+
+- **Só aparece se:** Valdir Trambique (dia 2) recebeu APROVADO ou NEGADO.
+- **Pedido:** $9.900, contra Piro-Maníaco. O Piro-Maníaco tacou fogo azul na minha van, estacionada e cheia de mercadoria de primeira.
+- **Pelo manual:** FRAUDE (2-B, 3-A)
+- Não sai no jornal.
+
+### Dia 5: Valter Trambique, Vendedor de vans usadas
+
+`day5-valter-trambique`
+
+- **Só aparece se:** Valdir Trambique (dia 2) recebeu FRAUDE.
+- **Pedido:** $9.900, contra Piro-Maníaco. O Piro-Maníaco tacou fogo azul na minha van, estacionada e cheia de mercadoria de primeira.
+- **Pelo manual:** FRAUDE (2-B, 3-A)
+- Não sai no jornal.
+
+### Dia 5: Sr. Vance, Diretor da Metro Collateral
+
+`day5-vance-collector`
+
+- **Só aparece se:** Frankie Reyes (dia 3) recebeu NEGADO ou FRAUDE.
+- **Pedido:** $38.000, contra O Cobrador. O tal Cobrador soldou uma palavra no capô do meu importado e foi embora sem correr.
+- **Pelo manual:** NEGADO (1-B)
+- **APROVADO:** "DIRETOR RECEBE $38.000 EM CINCO MINUTOS"
+- **NEGADO:** "SEGURADORA NEGA PEDIDO DO PRÓPRIO DIRETOR"
+- **FRAUDE:** "DIRETOR É ACUSADO DE FRAUDE PELA PRÓPRIA EMPRESA"
+
+### Dia 5: Sr. Vance, Diretor da Metro Collateral
+
+`day5-vance-pyro`
+
+- **Só aparece se:** Frankie Reyes (dia 3) recebeu APROVADO.
+- **Pedido:** $38.000, contra Piro-Maníaco. O Piro-Maníaco incendiou meu importado com fogo azul durante o jantar da diretoria.
+- **Pelo manual:** NEGADO (1-B)
+- **APROVADO:** "DIRETOR RECEBE $38.000 EM CINCO MINUTOS"
+- **NEGADO:** "SEGURADORA NEGA PEDIDO DO PRÓPRIO DIRETOR"
+- **FRAUDE:** "DIRETOR É ACUSADO DE FRAUDE PELA PRÓPRIA EMPRESA"
+
+### Dia 6: Mecha-Doom, Vilão do Sindicato da Fissura
+
+`day6-mecha-doom`
+
+- **Pedido:** $19.850, contra Capitão Cometa. O Capitão Cometa derreteu a perna do meu robô gigante enquanto eu estacionava. Ele chamou de prevenção.
+- **Pelo manual:** APROVADO
+- **APROVADO:** "SEGURADORA PAGA O ROBÔ DO MECHA-DOOM"
+- **NEGADO:** "MECHA-DOOM PERDE NO GUICHÊ E PROMETE RECURSO"
+- **FRAUDE:** "VILÃO É ACUSADO DE FRAUDE E PEDE PERÍCIA"
+
+### Dia 7: Seu Zé da Banca, Jornaleiro
+
+`day7-ze-robot`
+
+- **Só aparece se:** Mecha-Doom (dia 6) recebeu APROVADO.
+- **Pedido:** $4.300, contra Mecha-Doom. O robô do Mecha-Doom passou de perna nova e pisou na minha banca de novo. Os dois eram novos. Só um aguentou.
+- **Pelo manual:** NEGADO (5-A)
+- **APROVADO:** "SEU ZÉ REABRE A BANCA COM DINHEIRO DO SEGURO"
+- **NEGADO:** "SEU ZÉ FECHA A BANCA PELA QUARTA VEZ"
+- **FRAUDE:** "JORNALEIRO É LEVADO PELA POLÍCIA"
+
+### Dia 7: Jurandir Peixoto, Capanga do Mecha-Doom
+
+`day7-henchman`
+
+- **Só aparece se:** Mecha-Doom (dia 6) recebeu NEGADO ou FRAUDE.
+- **Pedido:** $7.400, contra Titã de Ferro. O Titã de Ferro amassou o furgão do esconderijo com um soco só. O chefe mandou eu vir, porque ele não fala mais com este guichê.
+- **Pelo manual:** NEGADO (6-A)
+- **APROVADO:** "SEGURADORA PAGA FURGÃO USADO EM ASSALTO"
+- **NEGADO:** "CAPANGA DO MECHA-DOOM SAI DO GUICHÊ A PÉ"
+- **FRAUDE:** "CAPANGA É PRESO POR UMA FRAUDE QUE NÃO COMETEU"
+
+### Dia 8: Celeste Amaral, Florista
+
+`day8-celeste-amaral`
+
+- **Pedido:** $17.600, contra Capitão Cometa. O Capitão Cometa errou o vilão e acertou a minha vitrine. Depois tirou foto com as rosas que sobraram.
+- **Pelo manual:** APROVADO
+- **APROVADO:** "FLORICULTURA DA RUA DAS ACÁCIAS REABRE"
+- **NEGADO:** "FLORISTA FECHA A LOJA DEPOIS DE 30 ANOS"
+- **FRAUDE:** "FLORISTA É LEVADA PELA POLÍCIA"
+
+### Dia 9: Capitão Cometa, Herói da Vanguarda
+
+`day9-captain-comet`
+
+- **Pedido:** $12.400, contra Mecha-Doom. O Mecha-Doom serrou meu carro conversível durante a luta. Eu estava ganhando. O carro, não.
+- **Pelo manual:** NEGADO (5-A)
+- **APROVADO:** "SEGURADORA PAGA O CONVERSÍVEL DO CAPITÃO COMETA"
+- **NEGADO:** "COMETA TEM PEDIDO NEGADO E DIZ QUE VAI "REPENSAR A CIDADE""
+- **FRAUDE:** "CAPITÃO COMETA É LEVADO À DELEGACIA E SAI EM 4 MINUTOS"
+
+### Dia 9: Osvaldo Brito, Taxista
+
+`day9-osvaldo-brito`
+
+- **Pedido:** $16.200, contra Capitão Cometa. O Capitão Cometa derreteu o meu táxi no ponto. Eu estava dentro. Saí pela janela, que não existia mais.
+- **Pelo manual:** FRAUDE (3-A)
+- **APROVADO:** "SEGURADORA PAGA ATAQUE QUE "NUNCA ACONTECEU""
+- **NEGADO:** "TAXISTA TEM PEDIDO NEGADO E VOLTA A PÉ"
+- **FRAUDE:** "TAXISTA É PRESO POR INVENTAR ATAQUE"
+
+### Dia 10: Dona Lurdes, Sua sogra (apólice desde 1961)
+
+`day10-dona-lurdes`
+
+- **Pedido:** $16.400, contra Titã de Ferro. O Titã de Ferro deu um soco no chão perto do meu muro e rachou a minha piscina inteira. Eu estava dentro tomando sol.
+- **Pelo manual:** ACORDO (7-A)
+- **APROVADO:** "SOGRA DE PERITO RECEBE INDENIZAÇÃO INTEGRAL EM TEMPO RECORDE"
+- **NEGADO:** "PERITO NEGA SEGURO DA PRÓPRIA SOGRA"
+- **FRAUDE:** "SOGRA É RETIRADA DO GUICHÊ POR SEGURANÇAS DA SEGURADORA"
+- **ACORDO:** "ACORDO PARCIAL CHEGA ATÉ À FAMÍLIA DOS PERITOS"
+
+### Dia 10: Seu Zé da Banca, Jornaleiro
+
+`day10-ze-da-banca`
+
+- **Pedido:** $14.800, contra Zero Absoluto. O Zero Absoluto congelou a banca inteira, a geladeira e o estoque do mês. Tudo virou vidro e quebrou no chão.
+- **Pelo manual:** ACORDO (7-A)
+- **APROVADO:** "BANCA DA PRAÇA REABRE INTEIRA E VIRA SÍMBOLO DO CENTRO"
+- **NEGADO:** "PRAÇA DA MATRIZ AMANHECE SEM BANCA DE JORNAL"
+- **FRAUDE:** "JORNALEIRO QUERIDO DO CENTRO É DETIDO POR FRAUDE"
+- **ACORDO:** "SEU ZÉ REABRE MEIA BANCA NA PRAÇA DA MATRIZ"
+
+### Dia 11: Celso Bastos, Auditor da Metro Collateral
+
+`day11-celso-bastos`
+
+- **Pedido:** $11.800, contra Titã de Ferro. O Titã de Ferro amassou meu sedan no estacionamento. Estou com pressa; pode aprovar logo?
+- **Pelo manual:** NEGADO (1-A)
+- **APROVADO:** "AUDITORIA FLAGRA GUICHÊ PAGANDO FORMULÁRIO SEM ASSINATURA"
+- **NEGADO:** "AUDITOR DA SEGURADORA É BARRADO NO PRÓPRIO TESTE"
+- **FRAUDE:** "AUDITOR É ESCOLTADO PARA FORA DA PRÓPRIA AUDITORIA"
+- **ACORDO:** "AUDITOR RECEBE PROPOSTA DE ACORDO EM FORMULÁRIO SEM ASSINATURA"
+
+### Dia 12: Helena Vasconcelos, Restauradora de móveis
+
+`day12-helena-vasconcelos`
+
+- **Pedido:** $8.600, contra Dama Espectral. A Dama Espectral atravessou a vitrine do meu ateliê perseguindo um assaltante. A olho nu não parece nada, mas na luz UV brilha tudo.
+- **Pelo manual:** NEGADO (8-A)
+- **APROVADO:** "SEGURADORA PAGA DANO DE "ENTIDADE SEM REGISTRO""
+- **NEGADO:** "DAMA ESPECTRAL SALVA RUA, MAS CLÁUSULA 8-A BARRA REEMBOLSO"
+- **FRAUDE:** "RESTAURADORA É ACUSADA DE INVENTAR FANTASMA"
+- **ACORDO:** "ATELIÊ FECHA ACORDO APÓS PASSAGEM DA DAMA ESPECTRAL"
+
+### Dia 13: Ademir Furtado, Corretor de imóveis
+
+`day13-ademir-furtado`
+
+- **Pedido:** $9.400, contra Zero Absoluto. O Zero Absoluto congelou o portão da minha garagem. Já trouxe até o número do B.O. VIP para agilizar.
+- **Pelo manual:** FRAUDE (9-A)
+- **APROVADO:** "CORRETOR RECEBE SEGURO COM RAMAL DA CANTINA COMO B.O."
+- **NEGADO:** "CORRETOR SAI DO GUICHÊ SEM SEGURO E SEM CONFERIR O B.O."
+- **FRAUDE:** "TELEFONE INTERNO FLAGRA "B.O. DA CANTINA" NO PRIMEIRO DIA"
+- **ACORDO:** "SEGURADORA FECHA ACORDO COM B.O. INVENTADO"
+
+### Dia 14: Vera Lins, Repórter investigativa
+
+`day14-vera-lins`
+
+- **Pedido:** $7.200, contra Titã de Ferro. O Titã de Ferro amassou meu carro enquanto eu fotografava uma reunião perto dos escombros. Tudo registrado em B.O.
+- **Pelo manual:** APROVADO
+- **APROVADO:** "VERA LINS PROMETE SÉRIE DE REPORTAGENS SOBRE A METRO COLLATERAL"
+- **NEGADO:** "SEGURADORA NEGA PEDIDO DE REPÓRTER QUE A INVESTIGA"
+- **FRAUDE:** "REPÓRTER É DETIDA NO GUICHÊ E SOLTA COM PEDIDO DE DESCULPAS"
+- **ACORDO:** "SEGURADORA TENTA ACORDO INDEVIDO COM REPÓRTER"
+
+### Dia 15: Carlos Alberto, Contador
+
+`day15-mimic-impostor`
+
+- **Pedido:** $9.800, contra Titã de Ferro. O Titã de Ferro amassou meu carro na avenida. Sou eu mesmo, o Carlos Alberto de sempre.
+- **Pelo manual:** FRAUDE (10-A)
+- **APROVADO:** "O MÍMICO RECEBE CHEQUE NO GUICHÊ COM RG DE OUTRA PESSOA"
+- **NEGADO:** "IMPOSTOR SAI DO GUICHÊ SEM SEGURO E SEM ALGEMA"
+- **FRAUDE:** "O MÍMICO É FLAGRADO NO GUICHÊ PELA NOVA CLÁUSULA DE RG"
+- **ACORDO:** "SEGURADORA FECHA ACORDO PARCIAL COM O MÍMICO DISFARÇADO"
+
+### Dia 16: Marquinhos, Seu irmão (empreendedor)
+
+`day16-marquinhos`
+
+- **Pedido:** $22.500, contra Titã de Ferro. O Titã de Ferro pisou na minha van cheia de guarda-chuvas anti-laser. É só $22.500, mano, dá um jeitinho.
+- **Pelo manual:** NEGADO (1-B)
+- **APROVADO:** "EMPÓRIO DE GUARDA-CHUVAS ANTI-LASER REABRE APÓS CHEQUE ACIMA DO LIMITE"
+- **NEGADO:** "PERITO APLICA CLÁUSULA 1-B NO PRÓPRIO IRMÃO"
+- **FRAUDE:** "IRMÃO DE PERITO PASSA A TARDE NA DELEGACIA POR EQUÍVOCO"
+- **ACORDO:** "ACORDO EM FAMÍLIA CHAMA ATENÇÃO DA DIRETORIA"
+
+### Dia 16: Celeste Amaral, Florista
+
+`day16-celeste-paid`
+
+- **Só aparece se:** Celeste Amaral (dia 8) recebeu APROVADO.
+- **Pedido:** $5.800, contra O Mímico. O Mímico derrubou minha estufa nova durante uma fuga. Trouxe o RG e tudo direitinho, como da última vez.
+- **Pelo manual:** APROVADO
+- **APROVADO:** "FLORICULTURA DA RUA DAS ACÁCIAS RESISTE AO MÍMICO"
+- **NEGADO:** "FLORISTA TEM PEDIDO COBERTO NEGADO POR ENGANO"
+- **FRAUDE:** "FLORISTA É ACUSADA DE FRAUDE COM PROVA LEGÍTIMA"
+- **ACORDO:** "ACORDO INDEVIDO REDUZ REEMBOLSO DE FLORISTA"
+
+### Dia 16: Celeste Amaral, Florista (banca de rua)
+
+`day16-celeste-denied`
+
+- **Só aparece se:** Celeste Amaral (dia 8) recebeu NEGADO ou FRAUDE.
+- **Pedido:** $5.800, contra O Mímico. Depois de fechar a loja, montei uma barraca de flores. O Mímico derrubou tudo. Vamos ver se hoje o manual vale.
+- **Pelo manual:** APROVADO
+- **APROVADO:** "EX-FLORISTA RECOMEÇA EM BARRACA APÓS FINALMENTE RECEBER SEGURO"
+- **NEGADO:** "CELESTE AMARAL É NEGADA PELA SEGUNDA VEZ EM DEZ DIAS"
+- **FRAUDE:** "FLORISTA É LEVADA À DELEGACIA NOVAMENTE POR ERRO DO GUICHÊ"
+- **ACORDO:** "BARRACA DE FLORES RECEBE ACORDO INDEVIDO"
+
+### Dia 17: Gilson Peçanha, Colecionador de anões
+
+`day17-gilson-inflated`
+
+- **Pedido:** $11.500, contra Zero Absoluto. O Zero Absoluto congelou meus três anões de jardim. Eram edição rara da Bélgica, valem cada centavo dos $11.500.
+- **Pelo manual:** FRAUDE (11-A)
+- **APROVADO:** "SEGURADORA PAGA $11.500 POR ANÕES DE JARDIM DE $40"
+- **NEGADO:** "COLECIONADOR SAI SEM REEMBOLSO POR ANÕES SUPERFATURADOS"
+- **FRAUDE:** "TABELA DE PREÇOS FLAGRA "ANÕES BELGAS" DE $11.500"
+- **ACORDO:** "ACORDO PARCIAL AINDA PAGA QUASE O DOBRO POR ANÕES DE JARDIM"
+
+### Dia 18: Pedro Soares, Estagiário de fotografia
+
+`day18-pedro-soares`
+
+- **Pedido:** $8.200, contra Mecha-Doom. O Mecha-Doom pisou na minha moto enquanto eu... digo, enquanto o Aracno-Vigia salvava um ônibus escolar ali perto.
+- **Pelo manual:** NEGADO (5-A)
+- **APROVADO:** "ARACNO-VIGIA DEIXA BILHETE DE AGRADECIMENTO NA FACHADA DA SEGURADORA"
+- **NEGADO:** "HERÓI SALVA ÔNIBUS ESCOLAR, MAS TESTEMUNHA FICA SEM MOTO"
+- **FRAUDE:** "FOTÓGRAFO É DETIDO POR ENGANO E LIBERADO APÓS ARACNO-VIGIA APARECER NA JANELA"
+- **ACORDO:** "GUICHÊ QUEBRA CLÁUSULA DE TERRORISMO PARA AJUDAR ESTAGIÁRIO"
+
+### Dia 19: Waldemar Paiva, Motorista de entregas
+
+`day19-waldemar-paiva`
+
+- **Pedido:** $8.900, contra Titã de Ferro. O Titã de Ferro amassou minha van no cais. Sim, é igualzinha à semana passada — ele tem boa pontaria!
+- **Pelo manual:** FRAUDE (12-A)
+- **APROVADO:** "MOTORISTA RECEBE EM DOBRO PELA MESMA VAN AMASSADA"
+- **NEGADO:** "PEDIDO DUPLICADO É NEGADO SEM PRISÃO"
+- **FRAUDE:** "ARQUIVO FLAGRA MOTORISTA TENTANDO RECEBER PELA MESMA FOTO"
+- **ACORDO:** "SEGURADORA FAZ ACORDO EM SINISTRO JÁ PAGO"
+
+### Dia 20: Mecha-Doom, Vilão do Sindicato da Fissura
+
+`day20-mecha-attack`
+
+- **Pedido:** $11.400, contra Titã de Ferro. O Titã de Ferro amassou meu raio da morte durante a invasão ao banco central. Pague agora ou eu entro pelo vidro.
+- **Pelo manual:** NEGADO (6-A)
+- **APROVADO:** "GUICHÊ CEDE A AMEAÇA E PAGA RAIO DA MORTE DO MECHA-DOOM"
+- **NEGADO:** "PERITO BARRA MECHA-DOOM PELA 6-A DURANTE ATAQUE AO GUICHÊ"
+- **FRAUDE:** "MECHA-DOOM É ACUSADO DE FRAUDE APÓS CONFESSAR ASSALTO NO FORMULÁRIO"
+- **ACORDO:** "SEGURADORA OFERECE ACORDO SOB AMEAÇA DO MECHA-DOOM"
+
+### Dia 21: Dona Marlene Prado, Dona de lanchonete
+
+`day21-dona-marlene-warzone`
+
+- **Pedido:** $7.400, contra Titã de Ferro. O Titã de Ferro derrubou meu quiosque no cais durante o combate. Pago seguro desde que o porto abriu.
+- **Pelo manual:** NEGADO (13-A)
+- **APROVADO:** "LANCHONETE DA ZONA PORTUÁRIA RECEBE SEGURO CONTRA A CLÁUSULA DE GUERRA"
+- **NEGADO:** "ZONA PORTUÁRIA FICA SEM SEGURO E SEM PASTEL"
+- **FRAUDE:** "DONA MARLENE É LEVADA POR ENGANO E DISTRIBUI PASTEL NA DELEGACIA"
+- **ACORDO:** "GUICHÊ QUEBRA CLÁUSULA DE GUERRA COM ACORDO PARCIAL"
+
+### Dia 22: Otávio Reis, Chef de cozinha
+
+`day22-otavio-chronos`
+
+- **Pedido:** $7.800, contra Cronos. O Cronos desviou um ataque e envelheceu meu carro zero em quarenta anos. Agora o rádio só pega valsa.
+- **Pelo manual:** NEGADO (14-A)
+- **APROVADO:** "PERITO IGNORA "DESGASTE NATURAL" E PAGA CARRO ENVELHECIDO PELO CRONOS"
+- **NEGADO:** "CARRO ZERO ENVELHECIDO EM 2 SEGUNDOS É CLASSIFICADO COMO "DESGASTE NATURAL""
+- **FRAUDE:** "CHEF É DETIDO POR APRESENTAR CARRO "VELHO DEMAIS""
+- **ACORDO:** "ACORDO TEMPORAL REJUVENESCE METADE DE SEDAN NO CENTRO"
+
+### Dia 23: Cláudio Mendes, Perito do Guichê 2
+
+`day23-claudio-rival`
+
+- **Pedido:** $9.200, contra Titã de Ferro. O Titã de Ferro amassou meu carro no estacionamento. Carimbe rápido — eu já atendi seis hoje e você está atrasado!
+- **Pelo manual:** NEGADO (1-A)
+- **APROVADO:** "PERITO DO GUICHÊ 2 VENCE DESAFIO APÓS PASSAR FORMULÁRIO SEM ASSINATURA"
+- **NEGADO:** "CAMPEÃO DE VELOCIDADE DO GUICHÊ 2 ESQUECE DE ASSINAR O PRÓPRIO FORMULÁRIO"
+- **FRAUDE:** "RIVALIDADE ENTRE GUICHÊS TERMINA COM PERITO NA DELEGACIA"
+- **ACORDO:** "GUICHÊ 1 OFERECE ACORDO INDEVIDO AO RIVAL DO GUICHÊ 2"
+
+### Dia 24: Bruna Leal, Mecânica
+
+`day24-isotope-contaminated`
+
+- **Pedido:** $8.400, contra Doutor Isótopo. O Doutor Isótopo contaminou minha oficina inteira. Desculpe, o papel veio meio verde porque estava em cima do capô.
+- **Pelo manual:** NEGADO (5-A)
+- **APROVADO:** "OFICINA DESCONTAMINADA REABRE APÓS PERITO IGNORAR CLÁUSULA 5-A"
+- **NEGADO:** "RADIAÇÃO DO DOUTOR ISÓTOPO É NEGADA COMO TERRORISMO"
+- **FRAUDE:** "FORMULÁRIO RADIOATIVO FAZ ALARME DA DELEGACIA TOCAR SOZINHO"
+- **ACORDO:** "ACORDO PARCIAL COBRE METADE DA DESCONTAMINAÇÃO NO CENTRO"
+
+### Dia 25: Severino Mota, Porteiro
+
+`day25-terremoto-mass`
+
+- **Pedido:** $11.200, contra Terremoto. O Terremoto abriu uma fenda no meio do condomínio e derrubou o telhado da portaria.
+- **Pelo manual:** NEGADO (5-A)
+- **APROVADO:** "PORTEIRO RECEBE SEGURO APÓS TERREMOTO E BAIRRO APLAUDE GUICHÊ"
+- **NEGADO:** "FILA DO TERREMOTO TERMINA EM CHUVA DE CARIMBOS 5-A"
+- **FRAUDE:** "PORTEIRO É ACUSADO DE FORJAR TERREMOTO DE MAGNITUDE 5"
+- **ACORDO:** "GUICHÊ OFERECE ACORDO EXTRAOFICIAL PARA VÍTIMA DO TERREMOTO"
+
+### Dia 26: Kenji Morita, Fotógrafo
+
+`day26-absurd-sigh`
+
+- **Pedido:** $4.500, contra Titã de Ferro. O Titã de Ferro derrubou minha estufa de revelação. Tudo dentro das regras, assinado e abaixo do limite.
+- **Pelo manual:** NEGADO (15-A)
+- **APROVADO:** "PERITO DESOBEDECE "CLÁUSULA DO SUSPIRO" E APROVA FOTÓGRAFO"
+- **NEGADO:** "FOTÓGRAFO PERDE SEGURO POR RESPIRAR ALTO NA FILA"
+- **FRAUDE:** "HOMEM É DETIDO POR "SUSPIRO FRAUDULENTO" EM SEGURADORA"
+- **ACORDO:** "SEGURADORA NEGOCIA DESCONTO POR SUSPIRO MODERADO"
+
+### Dia 27: Vera Lins, Repórter investigativa
+
+`day27-vera-dossier`
+
+- **Pedido:** $6.500, contra Titã de Ferro. O Titã de Ferro derrubou meu carro de reportagem na praça. Tudo limpo — vim buscar a última peça do quebra-cabeça.
+- **Pelo manual:** APROVADO
+- **APROVADO:** "BOMBA NA REDAÇÃO: VERA LINS FECHA EDIÇÃO ESPECIAL SOBRE A METRO COLLATERAL"
+- **NEGADO:** "SEGURADORA BARRA REPÓRTER PELA SEGUNDA VEZ E AUMENTA SUSPEITAS"
+- **FRAUDE:** "TENTATIVA DE INTIMIDAÇÃO NO GUICHÊ VIRA MANCHETE DE PRIMEIRA PÁGINA"
+- **ACORDO:** "ACORDO INDEVIDO COM REPÓRTER NÃO IMPEDE AVANÇO DA INVESTIGAÇÃO"
+
+### Dia 28: Sr. Vance, Diretor da Metro Collateral
+
+`day28-metro-collateral-claim`
+
+- **Pedido:** $24.500, contra Titã de Ferro. O Titã de Ferro rachou a fachada da própria Metro Collateral Insurance. Exigimos indenização de nós mesmos imediatamente.
+- **Pelo manual:** NEGADO (1-B)
+- **APROVADO:** "METRO COLLATERAL PAGA $24.500 A SI MESMA ACIMA DO LIMITE"
+- **NEGADO:** "PERITO NEGA PEDIDO DA PRÓPRIA SEGURADORA CITANDO A SEÇÃO 1-B"
+- **FRAUDE:** "SEGURADORA ACUSA A SI MESMA DE FRAUDE NO PRÓPRIO GUICHÊ"
+- **ACORDO:** "METRO COLLATERAL FECHA ACORDO AMIGÁVEL CONSIGO MESMA"
+
+### Dia 29: Mecha-Doom, Vilão do Sindicato da Fissura
+
+`day29-blackout-attack`
+
+- **Pedido:** $11.500, contra Titã de Ferro. Cortei a luz do quarteirão para virmos conversar no escuro. O Titã de Ferro destruiu meu robô gigante — pague agora!
+- **Pelo manual:** NEGADO (6-A)
+- **APROVADO:** "MECHA-DOOM RECEBE NO APAGÃO SEM TER O ROBÔ NA APÓLICE"
+- **NEGADO:** "PERITO BARRA MECHA-DOOM NO ESCURO E VANGUARDA PRENDE O VILÃO NA SAÍDA"
+- **FRAUDE:** "MECHA-DOOM É PRESO NO SAGUÃO DURANTE O APAGÃO"
+- **ACORDO:** "ACORDO NO APAGÃO PERMITE FUGA PARCIAL DO SINDICATO"
+
+### Dia 30: Seu Zé da Banca, Jornaleiro
+
+`day30-ze-final`
+
+- **Pedido:** $16.000, contra Titã de Ferro. Na batalha final de hoje cedo, o Titã de Ferro salvou a praça e a minha banca inteira foi junto. Último dia do mês, doutor.
+- **Pelo manual:** ACORDO (7-A)
+- **APROVADO:** "BANCA DO SEU ZÉ REABRE NOVA EM FOLHA NO FIM DA GUERRA"
+- **NEGADO:** "PRAÇA DA MATRIZ SE DESPEDE DA BANCA DO SEU ZÉ NO DIA 30"
+- **FRAUDE:** "SEU ZÉ ENCERRA O MÊS EM ENGANO POLICIAL NA PRAÇA DA MATRIZ"
+- **ACORDO:** "SEU ZÉ FECHA ACORDO NO DIA 30 E PROMETE REABRIR NA SEGUNDA"
+
+<!-- FIM -->

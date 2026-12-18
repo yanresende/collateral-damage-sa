@@ -3,6 +3,7 @@ import { playSound } from '../../audio/sounds'
 import { dossier } from '../../data'
 import { getDayConfig } from '../../engine/economy'
 import { getActiveRules } from '../../engine/rules'
+import { useConversation } from '../../store/conversation'
 import { useBulletinSlip } from '../../store/bulletinSlip'
 import {
   selectAiredBulletin,
@@ -38,6 +39,7 @@ import { ReporterNote } from './ReporterNote'
 import { SettlementPicker } from './SettlementPicker'
 import { StampDock, type Point } from './StampDock'
 import { StampImprint } from './StampImprint'
+import { TranscriptDocument } from './TranscriptDocument'
 import { ToolShelf, type ToggleToolId } from './ToolShelf'
 
 type DocumentId =
@@ -55,6 +57,7 @@ type DocumentId =
   | 'envelope'
   | 'reporter'
   | 'dossier'
+  | 'transcript'
 
 /** Where the current form was stamped. A denial or settlement waits here until picked. */
 interface StampMark {
@@ -122,6 +125,9 @@ export function Desk() {
   const [overTray, setOverTray] = useState<ClientPaperId | null>(null)
   /** The stamp being dragged. */
   const [held, setHeld] = useState<Verdict | null>(null)
+  /** Where the mark of the stamp in hand would land. */
+  const [preview, setPreview] = useState<Point | null>(null)
+  const isTranscriptOpen = useConversation((state) => state.isTranscriptOpen)
   const [lastMark, setLastMark] = useState<StampMark | null>(null)
 
   const onDesk = claimCase && taken?.caseId === claimCase.id ? taken.papers : []
@@ -186,21 +192,27 @@ export function Desk() {
     },
   })
 
+  /** The mark for a stamp at `point` (window coordinates), or null off the form. */
+  const getMarkPlace = (point: Point): Point | null => {
+    const form = formRef.current?.getBoundingClientRect()
+    if (!form) return null
+    const x = ((point.x - form.left) / form.width) * 100
+    const y = ((point.y - form.top) / form.height) * 100
+    if (x < 0 || x > 100 || y < 0 || y > 100) return null
+    return { x: clamp(x, 32, 68), y: clamp(y, 12, 88) }
+  }
+
   /** Stamps the form if `point` (window coordinates) is over it; null means its center. */
   const stampAt = (verdict: Verdict, point: Point | null) => {
     setArmed(null)
     setHeld(null)
-    const form = formRef.current?.getBoundingClientRect()
-    if (!form || !claimCase || mark) return
-
-    const x = point ? ((point.x - form.left) / form.width) * 100 : 50
-    const y = point ? ((point.y - form.top) / form.height) * 100 : 50
-    if (x < 0 || x > 100 || y < 0 || y > 100) return
+    setPreview(null)
+    const place = point ? getMarkPlace(point) : { x: 50, y: 50 }
+    if (!place || !isFormOnDesk || !claimCase || mark) return
 
     setLastMark({
       caseId: claimCase.id,
-      x: clamp(x, 32, 68),
-      y: clamp(y, 12, 88),
+      ...place,
       pending: verdict === 'denied' || verdict === 'settlement' ? verdict : undefined,
     })
     setIsDrawerOpen(false)
@@ -260,10 +272,15 @@ export function Desk() {
                   // Keyboard clicks have no position (detail is 0): stamp the center.
                   stampAt(activeStamp, event.detail > 0 ? { x: event.clientX, y: event.clientY } : null)
                 }
+                onPointerMove={(event) => setPreview(getMarkPlace({ x: event.clientX, y: event.clientY }))}
+                onPointerLeave={() => setPreview(null)}
                 className="bg-[#2f8a4c]/10 hover:bg-[#2f8a4c]/20"
                 // The paper without its shadow.
                 style={{ ...box(0, 0, 600, 600), border: `${px(5)} dashed #2f8a4c` }}
               />
+            )}
+            {activeStamp && !mark && preview && (
+              <StampImprint verdict={activeStamp} citedCode={null} {...preview} isPreview />
             )}
             {isCitingClause && (
               <ClausePicker
@@ -316,6 +333,11 @@ export function Desk() {
         {openTools.includes('archive') && (
           <DraggableDocument {...documentProps('archive', 'polaroid')} x={860} y={510}>
             <ArchiveDocument />
+          </DraggableDocument>
+        )}
+        {isTranscriptOpen && (
+          <DraggableDocument {...documentProps('transcript', 'polaroid')} x={1060} y={500}>
+            <TranscriptDocument claimCase={claimCase} verdict={result?.decision.verdict ?? null} />
           </DraggableDocument>
         )}
         {openTools.includes('terminal') && (
@@ -402,6 +424,7 @@ export function Desk() {
           >
             <ErrorNotice
               claimCase={claimCase}
+              missedSlip={result.missedSlip}
               errorCount={errorCount}
               isAudited={isUnderAudit}
               rules={activeRules}
@@ -458,6 +481,8 @@ export function Desk() {
           isDisabled={!isFormOnDesk || mark !== null}
           onArm={setArmed}
           onHold={setHeld}
+          onMove={(point) => setPreview(getMarkPlace(point))}
+          overForm={preview && held}
           onDrop={stampAt}
         />
       )}

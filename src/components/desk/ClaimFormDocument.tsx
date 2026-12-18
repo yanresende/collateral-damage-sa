@@ -9,9 +9,22 @@ const INK = '#2e261c'
 const LABEL = '#6a5a40'
 
 /** Position relative to the paper, in design pixels. */
-function Field({ x, y, label, children }: { x: number; y: number; label: string; children: ReactNode }) {
+function Field({
+  x,
+  y,
+  label,
+  inspect,
+  children,
+}: {
+  x: number
+  y: number
+  label: string
+  /** Its name in the inspection. */
+  inspect: string
+  children: ReactNode
+}) {
   return (
-    <div className="absolute whitespace-nowrap" style={{ left: px(x), top: px(y) }}>
+    <div data-inspect={inspect} className="absolute whitespace-nowrap" style={{ left: px(x), top: px(y) }}>
       <dt style={{ fontSize: px(21), lineHeight: px(22), color: LABEL }}>{label}</dt>
       <dd style={{ fontSize: px(31), lineHeight: 1 }}>{children}</dd>
     </div>
@@ -23,6 +36,7 @@ function PolicySlip({ number, items }: { number: string; items: string[] }) {
   return (
     <aside
       aria-label="Apólice grampeada"
+      data-inspect="policy"
       className="absolute bg-[#efe6c8] shadow-[0.25rem_0.25rem_0_rgba(0,0,0,0.3)]"
       style={{ left: px(548), top: px(70), width: px(250), padding: px(14), rotate: '3deg' }}
     >
@@ -51,6 +65,7 @@ function IdCardSlip({ idCard }: { idCard: IdCard }) {
   return (
     <aside
       aria-label="Carteira de Identidade"
+      data-inspect="id"
       className="absolute border-outline bg-[#cde3c8] shadow-[0.25rem_0.25rem_0_rgba(0,0,0,0.3)]"
       style={{
         left: px(548),
@@ -139,36 +154,36 @@ export function ClaimFormDocument({ claimCase }: { claimCase: ClaimCase }) {
         FORMULÁRIO DE SINISTRO
       </h2>
       <dl>
-        <Field x={24} y={82} label="Segurado">
+        <Field x={24} y={82} label="Segurado" inspect="form:name">
           {claimant.name}
         </Field>
-        <Field x={324} y={82} label="Apólice">
+        <Field x={324} y={82} label="Apólice" inspect="form:policy">
           {form.policyNumber}
         </Field>
-        <Field x={24} y={148} label="Data e hora">
+        <Field x={24} y={148} label="Data e hora" inspect="form:when">
           {formatDate(incident.date)} {incident.time}
         </Field>
-        <Field x={324} y={148} label="Valor pedido">
+        <Field x={324} y={148} label="Valor pedido" inspect="form:amount">
           {formatMoney(form.claimedAmount)}
         </Field>
-        <Field x={24} y={217} label="Local">
+        <Field x={24} y={217} label="Local" inspect="form:place">
           {incident.district}, {incident.address}
         </Field>
-        <Field x={24} y={286} label="Causador do dano">
+        <Field x={24} y={286} label="Causador do dano" inspect="form:super">
           {claimedSuper?.name}
         </Field>
         {form.villainPolicy && (
-          <Field x={324} y={286} label="Atividade na hora">
+          <Field x={324} y={286} label="Atividade na hora" inspect="form:activity">
             {form.villainPolicy.activity}
           </Field>
         )}
         {form.policeReport && (
-          <Field x={324} y={286} label="B.O. Delegacia">
+          <Field x={324} y={286} label="B.O. Delegacia" inspect="form:police">
             {form.policeReport.number}
           </Field>
         )}
         {form.absurdFlag && (
-          <Field x={324} y={286} label="Obs. fila">
+          <Field x={324} y={286} label="Obs. fila" inspect="form:absurd">
             <span className="text-page-red">{form.absurdFlag}</span>
           </Field>
         )}
@@ -181,6 +196,9 @@ export function ClaimFormDocument({ claimCase }: { claimCase: ClaimCase }) {
       <OfficeText x={24} y={380} width={556} size={29} leading={33} color={INK}>
         {form.description}
       </OfficeText>
+      {/* Areas for the inspection: the account, and the signature, written or not. */}
+      <div data-inspect="form:account" style={box(18, 354, 564, 158)} />
+      <div data-inspect="form:signature" style={box(18, 516, 330, 70)} />
       <footer>
         <OfficeText x={24} y={516} size={36} color="#2440a0">
           {form.isSigned && claimant.name}

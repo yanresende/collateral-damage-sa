@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { bribe, days, economy, shopItems } from '../data'
+import { FACT_FIELDS } from '../engine/inspection'
 import { getMemo } from '../engine/newspaper'
 import type { ClaimCase, Decision } from '../types/game'
 import {
@@ -22,12 +23,20 @@ function wait(seconds: number) {
   for (let i = 0; i < seconds; i++) game().tick()
 }
 
+/** Contests only what does not match the form. */
+function contestSlips(claim: ClaimCase) {
+  claim.dialogue.testimony?.forEach(
+    ({ isWrong, fact }, index) => isWrong && game().inspect(`line:${index}`, FACT_FIELDS[fact]),
+  )
+}
+
 /** One client per real minute, until the booth closes. */
 function playDay(choose: (claim: ClaimCase) => Decision) {
   game().startShift()
   game().callNextClient()
   for (let claim = selectCurrentCase(game()); claim; claim = selectCurrentCase(game())) {
     wait(60)
+    contestSlips(claim)
     game().decide(choose(claim))
     game().callNextClient()
   }
@@ -91,18 +100,23 @@ describe('game store', () => {
     game().buyItem('cork-notes')
     expect(game().ownedItems).toEqual([])
 
+    // No shop until the evening of day 4.
+    for (let day = 1; day <= 3; day++) {
+      playDay(byTheManual)
+      expect(game()).toMatchObject({ phase: 'briefing', day: day + 1 })
+    }
     playDay(byTheManual)
-    expect(game()).toMatchObject({ phase: 'shop', day: 1 })
+    expect(game()).toMatchObject({ phase: 'shop', day: 4 })
     useGameStore.setState({ balance: 130 })
     game().buyItem('search-terminal')
     game().buyItem('cork-notes')
     game().buyItem('cork-notes')
-    expect(game()).toMatchObject({ balance: 70, ownedItems: ['cork-notes'] })
+    expect(game()).toMatchObject({ balance: 40, ownedItems: ['cork-notes'] })
 
     game().leaveShop()
-    expect(game()).toMatchObject({ phase: 'briefing', day: 2, balance: 70 })
+    expect(game()).toMatchObject({ phase: 'briefing', day: 5, balance: 40 })
     playDay(byTheManual)
-    expect(game().reports[1].balanceBefore).toBe(70)
+    expect(game().reports[4].balanceBefore).toBe(40)
     expect(game().ownedItems).toEqual(['cork-notes'])
   })
 
@@ -212,6 +226,30 @@ describe('game store', () => {
     game().closeDay()
     game().leaveShop()
     expect(game()).toMatchObject({ day: 2, coffeeSeconds: null, clock: 0 })
+  })
+
+  it('asks about each discrepancy once, which clears the slip', () => {
+    game().startShift()
+    game().callNextClient()
+    expect(game().inspect('line:0', 'form:when')).toBe('none')
+    let claim = selectCurrentCase(game())!
+    while (!claim.dialogue.testimony?.some(({ isWrong }) => isWrong)) {
+      game().decide(byTheManual(claim))
+      game().callNextClient()
+      claim = selectCurrentCase(game())!
+    }
+    const slip = claim.dialogue.testimony.findIndex(({ isWrong }) => isWrong)
+    const { testimony } = claim.dialogue
+    const field = FACT_FIELDS[testimony[slip].fact]
+    const right = (slip + 1) % 3
+    expect(game().inspect(`line:${right}`, FACT_FIELDS[testimony[right].fact])).toBe('none')
+    expect(game().inspect(field, `line:${slip}`)).toBe('found')
+    expect(game().inspect(`line:${slip}`, field)).toBe('known')
+    expect(game().challenges).toHaveLength(1)
+    game().decide(byTheManual(claim))
+    expect(game().results.at(-1)?.isCorrect).toBe(true)
+    game().callNextClient()
+    expect(game().challenges).toEqual([])
   })
 
   it('changes the rules with the TV bulletin, from the next client on', () => {

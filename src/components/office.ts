@@ -1,5 +1,5 @@
 import officeLayout from '../data/officeLayout.json'
-import type { FamilyDrawing } from '../types/game'
+import type { ClientMood, FamilyDrawing } from '../types/game'
 
 /** One piece of the main screen, in pixels of the 1920x1080 design. */
 export interface OfficePiece {
@@ -33,11 +33,12 @@ export const getSuperPortraitUrl = (portraitId: string): string =>
   getSpriteUrl(`supers/${portraitId}.png`)
 
 /** Dona Marlene came with the art pack, under another name. */
-export const getClaimantPortraitUrl = (portraitId: string): string =>
+export const getClaimantPortraitUrl = (portraitId: string, mood: ClientMood | null = null): string =>
   getSpriteUrl(
-    portraitId === 'claimant-marlene-prado'
+    (portraitId === 'claimant-marlene-prado'
       ? getPiece('dona_marlene').file
-      : `cliente/${portraitId}.png`,
+      : `cliente/${portraitId}.png`
+    ).replace('.png', mood ? `-${mood}.png` : '.png'),
   )
 
 /** Design pixels to rem: the 1920 px wide design is 80rem wide (see D-011). */

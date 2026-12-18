@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { familyData, shiftConfig } from '../../data'
 import { getDrawing } from '../../engine/family'
 import { getDayConfig } from '../../engine/economy'
@@ -10,22 +11,30 @@ import { VERDICT_STYLES } from '../verdicts'
 
 /** The same colors as the tabs of the manual. */
 const NOTE_COLORS = ['#f1ead2', '#f0c24e', '#ee9257', '#7cc596', '#86b4e4', '#c3a0ea', '#f2b8ae']
-/** Seven notes are the most the board holds; then they touch. */
-const getNoteStep = (count: number) => (count > 6 ? 45 : 50)
+/** The most notes the board holds. With more clauses, the last place turns the page. */
+const MAX_NOTES = 7
 
 /** One reminder for each clause in force. */
 function ClauseNotes() {
   const day = useGameStore((state) => state.day)
   const bulletin = useGameStore(selectCaseBulletin)
   const rules = getActiveRules(day, bulletin)
+  const [turned, setTurned] = useState(0)
+  const hasPages = rules.length > MAX_NOTES
+  const perPage = hasPages ? MAX_NOTES - 1 : MAX_NOTES
+  const pageCount = Math.ceil(rules.length / perPage)
+  const page = turned % pageCount
+  const notes = rules.slice(page * perPage, (page + 1) * perPage)
+  const step = rules.length >= MAX_NOTES ? 45 : 50
   return (
+    <>
     <ul aria-label="Lembretes das cláusulas">
-      {rules.map(({ id, code, summary, verdictOnViolation }, index) => (
+      {notes.map(({ id, code, summary, verdictOnViolation }, index) => (
         <li
           key={id}
           className="whitespace-nowrap text-[#2a2018]"
           style={{
-            ...box(1507, 105 + index * getNoteStep(rules.length), 224, 45),
+            ...box(1507, 105 + index * step, 224, 45),
             backgroundColor: NOTE_COLORS[index],
             boxShadow: `${px(3)} ${px(3)} 0 #00000059`,
             padding: `${px(2)} ${px(8)}`,
@@ -44,6 +53,18 @@ function ClauseNotes() {
         </li>
       ))}
     </ul>
+    {hasPages && (
+      <button
+        type="button"
+        data-sound="page"
+        onClick={() => setTurned(page + 1)}
+        className="border-outline bg-[#6b4226] font-display text-[#f3ead6] hover:brightness-125"
+        style={{ ...box(1507, 381, 224, 36), borderWidth: px(3), fontSize: px(24), lineHeight: 1 }}
+      >
+        Mais cláusulas {page + 1}/{pageCount} ▸
+      </button>
+    )}
+    </>
   )
 }
 

@@ -1,6 +1,9 @@
-import { shopItems } from '../data'
+import { economy, shopItems } from '../data'
 import type { GameDay, ShopItem, ShopItemId } from '../types/game'
 import { getDueExpenses } from './economy'
+
+/** The first days are played with nothing, so that the first purchase is felt. */
+export const isShopOpen = (day: GameDay): boolean => day >= economy.shopOpensOnDay
 
 export function canBuy(item: ShopItem, balance: number, ownedItems: ShopItemId[]): boolean {
   return !ownedItems.includes(item.id) && item.price <= balance

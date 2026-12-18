@@ -83,7 +83,7 @@ async function ensureClosed(page: Page, tool: string) {
   if ((await button.getAttribute('aria-pressed')) === 'true') await button.click()
 }
 
-const getForm = (page: Page): Locator =>
+export const getForm = (page: Page): Locator =>
   page.getByRole('article').filter({ hasText: 'FORMULÁRIO DE SINISTRO' })
 
 async function readForm(page: Page) {
@@ -165,7 +165,6 @@ async function isOnMap(page: Page, form: Awaited<ReturnType<typeof readForm>>) {
   const record = map
     .getByRole('listitem')
     .filter({ hasText: form.when })
-    .filter({ hasText: form.superName })
     .filter({ hasText: address })
   const isRecorded = (await record.count()) > 0
   await ensureClosed(page, 'Mapa')
@@ -226,11 +225,14 @@ export async function inspectClient(
   const form = await readForm(page)
 
   let caption = ''
+  let isOtherSuper = false
   if (day >= 2) {
     const genuine = getGenuineDetails(form.superName)
     const photo = await readPhoto(page, day)
     caption = photo.caption
-    if (photo.details.some((detail) => !genuine.includes(detail))) return { stamp: 'FRAUDE' }
+    const others = heroes.flatMap(({ name }) => getGenuineDetails(name))
+    if (photo.details.some((detail) => !others.includes(detail))) return { stamp: 'FRAUDE' }
+    isOtherSuper = photo.details.some((detail) => !genuine.includes(detail))
   }
   if (day >= 3 && !(await isOnMap(page, form))) return { stamp: 'FRAUDE' }
   if (day >= 13 && form.policeReport && !(await isPoliceReportValid(page))) return { stamp: 'FRAUDE' }
@@ -240,6 +242,7 @@ export async function inspectClient(
     if (maxPrice !== null && form.amount > maxPrice) return { stamp: 'FRAUDE' }
   }
   if (day >= 19 && (await isInArchive(page, form.policyNumber))) return { stamp: 'FRAUDE' }
+  if (isOtherSuper) return { stamp: 'NEGADO', clause: '2-A' }
   if (form.signature === '') return { stamp: 'NEGADO', clause: '1-A' }
   if (form.amount > (bulletin?.limit ?? 20_000)) return { stamp: 'NEGADO', clause: '1-B' }
   const isLaserExcluded = day >= 3 && !bulletin?.isLaserCovered
@@ -267,6 +270,49 @@ export async function inspectClient(
   if (day === 26 && form.absurdFlag) return { stamp: 'NEGADO', clause: '15-A' }
   if (day >= 10 && form.amount > 12_000) return { stamp: 'ACORDO', rate: '40%' }
   return { stamp: 'APROVADO' }
+}
+
+/** The field of the form a line of the client disagrees with, if any. */
+export function findSlip(text: string, form: Awaited<ReturnType<typeof readForm>>): string | null {
+  const money = text.match(/\$([\d.]+\d)/)
+  if (money) return Number(money[1].replace(/\D/g, '')) === form.amount ? null : 'form:amount'
+  const when = text.match(/\d\d[:/]\d\d/)
+  if (when) return form.when.includes(when[0]) ? null : 'form:when'
+  const named = (names: string[]) => names.find((name) => text.includes(name.replace(/^O /, '')))
+  const place =
+    named(caseTemplates.locations.map(({ address }) => address)) ??
+    named(caseTemplates.locations.map(({ district }) => district))
+  if (place) return form.place.includes(place) ? null : 'form:place'
+  const superName = named(heroes.map(({ name }) => name))
+  if (!superName) throw new Error(`Unknown statement: ${text}`)
+  return superName === form.superName ? null : 'form:super'
+}
+
+/** Points at two things with the inspection. They may be under other papers. */
+export async function pointAt(page: Page, first: Locator, second: string) {
+  await page.getByRole('button', { name: 'INSPECIONAR' }).click()
+  await first.dispatchEvent('pointerdown')
+  await page.locator(`[data-inspect="${second}"]`).first().dispatchEvent('pointerdown')
+}
+
+/** Listens to the client to the end, and points out what does not match the form. */
+export async function contestSlips(page: Page) {
+  const form = await readForm(page)
+  await ensureOpen(page, 'FALAS')
+  const transcript = page.getByRole('article', { name: 'Transcrição das falas' })
+  const bubble = page.getByRole('region', { name: 'Diálogo' }).locator('button:enabled')
+  while ((await transcript.getAttribute('aria-busy')) === 'true') {
+    await bubble.last().dispatchEvent('click')
+  }
+  for (const line of await transcript.locator('[data-inspect]').all()) {
+    const field = findSlip(await line.innerText(), form)
+    if (!field) continue
+    await pointAt(page, line, field)
+    await expect(page.getByText('DISCREPÂNCIA!')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'INSPECIONAR' })).toBeVisible()
+    break
+  }
+  await ensureClosed(page, 'FALAS')
 }
 
 export async function openStamps(page: Page) {
@@ -371,6 +417,7 @@ export async function playDay(page: Page, { day, override, keepsEnvelope = false
     await expect(getForm(page)).toContainText(claimant)
 
     const ruling = await inspectClient(page, day, bulletin)
+    await contestSlips(page)
     await stampForm(page, override?.(claimant, ruling) ?? ruling)
     if (await page.getByRole('alert').isVisible()) errors++
     await passSeconds(page, SECONDS_PER_CLIENT)
@@ -392,6 +439,8 @@ export async function closeDay(page: Page) {
   await payBills(page)
   const shop = page.getByRole('heading', { name: 'MATERIAL DE ESCRITÓRIO' })
   const ending = page.getByRole('heading', { name: /FINAL:|ORDEM DE DESPEJO/ })
-  await expect(shop.or(ending)).toBeVisible()
+  // The first days have no shop.
+  const newspaper = page.getByRole('button', { name: 'ABRIR GUICHÊ' })
+  await expect(shop.or(ending).or(newspaper).first()).toBeVisible()
   if (await shop.isVisible()) await page.getByRole('button', { name: 'PRÓXIMO DIA' }).click()
 }

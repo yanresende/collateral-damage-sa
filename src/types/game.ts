@@ -99,9 +99,11 @@ export type RuleCondition =
   | { type: 'signature_required' }
   /** Violated when the claimed amount is strictly above `limit`. */
   | { type: 'max_amount'; limit: number }
-  /** Violated when the photo contradicts the claimed super's signatures. */
+  /** Violated when the photo has the real mark of another super. */
   | { type: 'evidence_must_match' }
-  /** Violated when the incident map does not show the claimed super at that place and time. */
+  /** Violated when the damage on the photo was staged. */
+  | { type: 'evidence_forged' }
+  /** Violated when the incident map has nothing at that place and time. */
   | { type: 'incident_must_match' }
   /** Violated by this damage type when the amount is strictly below `belowAmount`. */
   | { type: 'damage_exclusion'; damageType: DamageType; belowAmount: number }
@@ -308,8 +310,33 @@ export interface MapRecord {
   note?: string
 }
 
+/** What a client may state about the form. */
+export type TestimonyFact = 'date' | 'time' | 'district' | 'address' | 'super' | 'amount'
+
+/** A statement the player can check against the form, and contest. */
+export interface TestimonyLine {
+  fact: TestimonyFact
+  text: string
+  /** Hidden from the player: the line disagrees with the form. */
+  isWrong: boolean
+  /** What the player says when contesting it. */
+  challenge: string
+  /** The correction. */
+  reply: string
+}
+
+/** Something the inspector asked about after pointing at two things that do not match. */
+export interface Challenge {
+  /** `line:` and the place in the testimony, or the id of the violated clause. */
+  id: string
+  question: string
+  reply: string
+}
+
 export interface CaseDialogue {
   greeting: string
+  /** Only in drawn clients. */
+  testimony?: TestimonyLine[]
   /**
    * Extra lines the claimant says while waiting. In fixed cases, `{swindler}` becomes the
    * name of a drawn client further down the line who is committing fraud.
@@ -480,6 +507,9 @@ export interface Briefings {
 // --- Public morale (morale.json) ---
 
 /** How the city sees the inspector. */
+/** Face of the client after a bad ruling: sad when denied, angry when accused of fraud. */
+export type ClientMood = 'sad' | 'angry'
+
 export type PublicMood = 'loved' | 'neutral' | 'hated'
 
 // --- Small print of the newspaper (press.json) ---
@@ -645,8 +675,15 @@ export interface ShopItem {
 
 export interface EconomyConfig {
   startingBalance: number
+  /** For each correct decision up to the quota. */
   payPerCorrectCase: number
+  /** For each one past the quota, so that speed helps without making anyone rich. */
+  payPerExtraCase: number
   fraudBonus: number
+  /** Only the first frauds of the day are rewarded. */
+  fraudBonusesPerDay: number
+  /** The office shop opens in the evening of this day. */
+  shopOpensOnDay: GameDay
   /** Extra bonus for squeezing a partial settlement down to 30%. */
   settlementBonus: number
   quotaBonus: number
@@ -662,6 +699,9 @@ export interface DayReport {
   errorCount: number
   isQuotaMet: boolean
   casePay: number
+  /** Correct decisions past the quota, and what they paid. */
+  extraCount: number
+  extraPay: number
   fraudBonus: number
   settlementBonus: number
   quotaBonus: number
@@ -763,6 +803,12 @@ export interface CaseTemplates {
     releasedGreetings: string[]
     /** Said while the player checks the papers. Shared by honest clients and swindlers. */
     statements: string[]
+    testimony: {
+      /** With `{value}`, as all the lines below. */
+      lines: Record<TestimonyFact, string[]>
+      challenge: string
+      corrections: string[]
+    }
     honestReactions: Record<Verdict, string[]>
     dishonestReactions: Record<Verdict, string[]>
   }
@@ -811,6 +857,8 @@ export interface CaseResult {
   caseId: string
   decision: Decision
   isCorrect: boolean
+  /** Paid without contesting something the client said wrong, which is an error by itself. */
+  missedSlip?: TestimonyLine
   /** Story consequence, only for fixed cases. */
   outcome: CaseOutcome | null
 }

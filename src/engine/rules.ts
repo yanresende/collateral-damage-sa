@@ -1,4 +1,5 @@
 import { caseTemplates, rules, supers } from '../data'
+import { getMissedSlip } from './testimony'
 import type { Bulletin, CaseResult, ClaimCase, Decision, GameDay, Rule, Verdict } from '../types/game'
 
 /** The parts of a case the manual looks at. */
@@ -42,12 +43,14 @@ export function isRuleViolated(rule: Rule, { claimant, form, polaroid, mapRecord
     case 'evidence_must_match':
       return (polaroid?.hotspots ?? []).some(
         ({ matchesSignatureId }) =>
+          matchesSignatureId !== null &&
           !claimedSuper?.visualSignatures.some(({ id }) => id === matchesSignatureId),
       )
+    case 'evidence_forged':
+      return (polaroid?.hotspots ?? []).some(({ matchesSignatureId }) => matchesSignatureId === null)
     case 'incident_must_match':
       return (
-        mapRecord?.superId !== form.claimedSuperId ||
-        mapRecord.incident.district !== form.incident.district ||
+        mapRecord?.incident.district !== form.incident.district ||
         mapRecord.incident.address !== form.incident.address ||
         mapRecord.incident.date !== form.incident.date ||
         mapRecord.incident.time !== form.incident.time
@@ -117,16 +120,26 @@ export function getExpectedVerdict(violatedRules: Rule[]): Verdict {
   return 'approved'
 }
 
-/** Correct means "by the manual", which may not be the fair decision. */
-export function evaluateDecision(claimCase: ClaimCase, decision: Decision): CaseResult {
-  const isCorrect =
+/**
+ * Correct means "by the manual", which may not be the fair decision. `contested` are the places
+ * in the testimony the player contested.
+ */
+export function evaluateDecision(
+  claimCase: ClaimCase,
+  decision: Decision,
+  contested: number[] = [],
+): CaseResult {
+  const isByTheManual =
     decision.verdict === claimCase.expectedVerdict &&
     (decision.verdict !== 'denied' || claimCase.violatedRuleIds.includes(decision.citedRuleId))
+
+  const missedSlip = getMissedSlip(claimCase, decision, contested)
 
   return {
     caseId: claimCase.id,
     decision,
-    isCorrect,
+    isCorrect: isByTheManual && !missedSlip,
+    ...(isByTheManual && missedSlip && { missedSlip }),
     outcome: claimCase.outcomes[decision.verdict] ?? null,
   }
 }

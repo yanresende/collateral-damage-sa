@@ -30,7 +30,7 @@ test('replays day 3 from the calendar, and keeps both ways of the story', async 
   await page.getByRole('button', { name: 'CALENDÁRIO' }).click()
   await expect(calendar.getByRole('row', { name: /Frankie negado/ }).getByRole('button')).toHaveCount(4)
   await expect(calendar.getByRole('row', { name: /Frankie aprovado \(atual\)/ })).toBeVisible()
-  await expect(calendar.getByText('???')).toHaveCount(4)
+  await expect(calendar.getByText('???')).toHaveCount(5)
 })
 
 test('opens the calendar after an eviction, with the ending marked', async ({ page }) => {

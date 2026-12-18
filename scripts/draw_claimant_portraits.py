@@ -22,10 +22,17 @@ DARK = ("#7c4c32", "#5f3723", "#351c11", "#976242")
 
 WHITE = "#f3ead6"
 INK = "#1d1412"
+
+# The faces after the stamp: sad when denied, angry when accused of fraud. None is the greeting.
+MOODS = (None, "sad", "angry")
 GOLD = "#e0b23a"
 
 
 class Portrait:
+    """`mood` is set by `draw_moods` and replaces the brows and the mouth of the recipe."""
+
+    mood = None
+
     def __init__(self, skin):
         self.image = Image.new("RGBA", SIZE)
         self.draw = ImageDraw.Draw(self.image)
@@ -131,6 +138,8 @@ class Portrait:
 
     def brows(self, color, tilt=0, thick=1, y=41):
         """Positive tilt worries; negative tilt frowns."""
+        if self.mood:
+            tilt, thick = (2 if self.mood == "sad" else -2), max(thick, 2)
         for step in range(thick):
             self.path([(40, y + tilt + step), (49, y - tilt + step)], color)
             self.path([(59, y - tilt + step), (68, y + tilt + step)], color)
@@ -143,7 +152,13 @@ class Portrait:
         self.rect(56 + wide, 59 + long, 58 + wide, 59 + long, self.line)
 
     def mouth(self, kind="calm", color="#8a3a34"):
-        if kind == "grin":
+        kind = self.mood or kind
+        if kind == "angry":
+            self.poly([(45, 68), (48, 63), (60, 63), (63, 68)], INK)
+            self.rect(49, 64, 59, 65, "#fbf6e8")
+            self.path([(44, 69), (45, 68)], self.line)
+            self.path([(63, 68), (64, 69)], self.line)
+        elif kind == "grin":
             self.poly([(44, 63), (64, 62), (61, 68), (48, 68)], INK)
             self.rect(47, 63, 61, 65, "#fbf6e8")
             self.path([(43, 62), (44, 63)], self.line)
@@ -198,7 +213,16 @@ class Portrait:
     def save(self, name):
         self.draw.rectangle((0, BOTTOM + 1, SIZE[0], SIZE[1]), fill=(0, 0, 0, 0))
         self.light()
-        self.image.save(OUTPUT / f"claimant-{name}.png")
+        suffix = f"-{self.mood}" if self.mood else ""
+        self.image.save(OUTPUT / f"claimant-{name}{suffix}.png")
+
+
+def draw_moods(draw_all):
+    """Runs `draw_all` once for each mood."""
+    for mood in MOODS:
+        Portrait.mood = mood
+        draw_all()
+    Portrait.mood = None
 
 
 # --- The fixed cases ---
@@ -252,11 +276,15 @@ def draw_trambique(name, jacket, check, shirt, hair, is_cousin=False):
     p.ears()
     p.head(22, 29, 73, 12)
     p.eyes(lid=1)
-    p.path([(40, 41), (49, 42)], hair, 2)
-    p.path([(59, 39), (64, 36), (68, 38)], hair, 2)
+    if p.mood:
+        p.brows(hair, 0, 2, 40)
+    else:
+        p.path([(40, 41), (49, 42)], hair, 2)
+        p.path([(59, 39), (64, 36), (68, 38)], hair, 2)
     p.nose(0, 1)
     p.mouth("grin")
-    p.rect(57, 63, 58, 65, "#ffcf3d")
+    if p.mood != "sad":
+        p.rect(57, 63, 58, 65, "#ffcf3d")
     p.path([(45, 61), (53, 60)], hair)
     p.path([(55, 60), (64, 59)], hair)
     p.path([(40, 58), (42, 62)], p.shadow)
@@ -563,7 +591,10 @@ def nelson_brito():
     # The beard wraps the jaw; the mouth opens in it.
     p.poly([(30, 50), (34, 54), (40, 60), (48, 59), (54, 61), (60, 59), (68, 60), (74, 54), (78, 50), (77, 64), (70, 76), (60, 84), (54, 86), (48, 84), (38, 76), (31, 64)], beard)
     p.paths([[(34, 58), (38, 70)], [(40, 64), (43, 76)], [(48, 70), (49, 81)], [(56, 71), (56, 82)], [(64, 66), (62, 77)], [(72, 60), (69, 70)]], beard_light)
-    p.rect(48, 65, 60, 67, "#7a3b30")
+    if p.mood:
+        p.mouth()
+    else:
+        p.rect(48, 65, 60, 67, "#7a3b30")
     p.path([(45, 63), (54, 61), (63, 63)], beard_light, 2)
     p.nose(1)
     p.dots([(38, 55), (40, 56), (67, 55)], "#d8794e")
@@ -628,7 +659,10 @@ def heitor_salles():
     p.brows(beard, -1, 3, 40)
     p.poly([(28, 46), (32, 52), (40, 61), (54, 59), (68, 61), (76, 52), (80, 46), (79, 64), (72, 75), (62, 81), (46, 81), (36, 75), (29, 64)], beard)
     p.paths([[(33, 58), (36, 68)], [(40, 66), (42, 75)], [(50, 73), (51, 79)], [(60, 72), (60, 79)], [(70, 62), (68, 72)]], beard_light)
-    p.rect(47, 65, 61, 67, "#9a4a3e")
+    if p.mood:
+        p.mouth()
+    else:
+        p.rect(47, 65, 61, 67, "#9a4a3e")
     p.nose(3)
     p.save("heitor-salles")
 
@@ -742,8 +776,11 @@ def mr_vance():
     p.eyes("#6f93a8", lid=1)
     p.brows("#5c5d64", -2, 2, 41)
     p.nose(-1, 1)
-    p.path([(45, 65), (58, 65), (63, 62)], p.line)
-    p.rect(48, 66, 58, 66, p.shadow)
+    if p.mood:
+        p.mouth()
+    else:
+        p.path([(45, 65), (58, 65), (63, 62)], p.line)
+        p.rect(48, 66, 58, 66, p.shadow)
     p.path([(41, 57), (43, 63)], p.shadow)
     p.path([(67, 57), (66, 61)], p.shadow)
     p.path([(53, 38), (53, 42)], p.shadow)
@@ -895,8 +932,26 @@ def padre_anselmo():
     p.save("padre-anselmo")
 
 
+def marlene_moods():
+    """Dona Marlene came drawn in the art pack: only her brows and mouth are redrawn."""
+    art = Image.open(OUTPUT / "dona_marlene.png").convert("RGBA")
+    for mood in MOODS[1:]:
+        Portrait.mood = mood
+        image = art.copy()
+        # Skin from right above covers the old brows and lips.
+        for x0, x1 in ((44, 49), (60, 65)):
+            image.paste(art.crop((x0, 38, x1, 40)), (x0, 40))
+        image.paste(art.crop((46, 60, 62, 64)), (46, 64))
+        face = Portrait(BROWN)
+        face.brows("#633422", 0, 2, 38)
+        face.mouth("calm", "#9e403d")
+        face.light()
+        image.alpha_composite(face.image)
+        image.save(OUTPUT / f"dona_marlene-{mood}.png")
+    Portrait.mood = None
 
-if __name__ == "__main__":
+
+def draw_all():
     for draw_client in (
         ze_da_banca,
         valdir_trambique,
@@ -924,3 +979,8 @@ if __name__ == "__main__":
         padre_anselmo,
     ):
         draw_client()
+
+
+if __name__ == "__main__":
+    draw_moods(draw_all)
+    marlene_moods()

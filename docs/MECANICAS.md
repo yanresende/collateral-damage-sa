@@ -1,0 +1,161 @@
+# Mecânicas do jogo
+
+Lista de tudo o que existe no jogo **hoje**, para consultar e pedir mudanças. Para pedir, cite o número: "mude a 3.2".
+
+- Atualize este arquivo na mesma tarefa que mudar, criar ou tirar uma mecânica (regra em `AGENTS.md`).
+- A história fica em `docs/HISTORIA.md`. O design original, com o que ainda não foi feito, em `docs/GDD.md`.
+- Última atualização: 18/12/2026.
+
+## 1. Ciclo do dia
+
+| Nº | Mecânica | Como funciona |
+| --- | --- | --- |
+| 1.1 | Manhã | Jornal da Cidade (efeitos de ontem), memorando do Sr. Vance com as cláusulas novas e, em alguns dias, um bilhete de casa. |
+| 1.2 | Turno | Das 09:00 às 17:00, em **8 minutos reais**. O relógio começa quando o primeiro cliente é chamado. |
+| 1.3 | Fim do turno | Às 17:00 ninguém novo entra. Quem está no guichê ainda é atendido. |
+| 1.4 | Fechamento | Soma os ganhos, desconta multas e contas. Contas opcionais podem ser desmarcadas. |
+| 1.5 | Loja | Abre à noite, a partir do dia 4. |
+| 1.6 | Campanha | 30 dias, de 14/03/1994 a 12/04/1994. |
+
+## 2. Atendimento
+
+| Nº | Mecânica | Como funciona |
+| --- | --- | --- |
+| 2.1 | Fila sem fim | Atenda quantos conseguir. Clientes sorteados entram entre os da história, que têm hora marcada. |
+| 2.2 | Clientes que voltam | Rostos novos vêm primeiro. Depois os antigos voltam e lembram de você, inclusive quem foi preso. |
+| 2.3 | Falas automáticas | O cliente fala sozinho, em balões curtos, e a fala anterior some. Clicar no balão apressa. |
+| 2.4 | Transcrição | O botão FALAS, no guichê, abre tudo o que foi dito. |
+| 2.5 | Depoimento | Cada cliente sorteado afirma 3 fatos do formulário: data, hora, bairro, endereço, causador ou valor. **Um em cada três clientes erra um deles.** Honesto e golpista erram igual. |
+| 2.6 | Contestar a fala | Pagar (APROVADO ou ACORDO) sem apontar a fala errada conta como erro. Apontada, o cliente corrige e o caso segue normal. Para negar ou acusar de fraude não é preciso contestar. |
+| 2.7 | Modo Inspecionar | O botão INSPECIONAR, no canto da mesa, deixa apontar duas coisas que não batem. O perito pergunta e o cliente responde. Vale para falas, formulário, foto, manual, catálogo, mapa, telefone, RG, rosto, apólice, tabela e arquivo. Errar não custa nada, só tempo. Esc cancela. |
+| 2.8 | Feições | NEGADO deixa o cliente triste e FRAUDE, zangado. APROVADO e ACORDO mantêm o rosto de chegada. |
+| 2.9 | Papéis na mesa | Arraste e empilhe os documentos. Os do cliente voltam para ele antes do próximo. |
+
+## 3. Carimbos
+
+| Nº | Carimbo | Desde | Quando usar |
+| --- | --- | --- | --- |
+| 3.1 | APROVADO | Dia 1 | Nenhuma cláusula violada. |
+| 3.2 | NEGADO | Dia 1 | Alguma cláusula de negação violada. É preciso escolher a cláusula certa. |
+| 3.3 | FRAUDE | Dia 2 | Má-fé: prova fabricada, documento falso, valor inflado, pedido repetido, ocorrência inventada. |
+| 3.4 | ACORDO | Dia 10 | Pedido coberto acima de $12.000. Oferece 30%, 40% ou 50%. |
+| 3.5 | Prioridade | | Se houver mais de um problema: FRAUDE vence NEGADO, que vence ACORDO. |
+| 3.6 | Prévia | Dia 1 | Com o carimbo na mão, a marca aparece clara no lugar em que vai ficar. |
+
+## 4. Cláusulas do manual
+
+| Cláusula | Desde | Regra | Carimbo |
+| --- | --- | --- | --- |
+| 1-A | Dia 1 | Formulário sem assinatura | NEGADO |
+| 1-B | Dia 1 | Valor acima de $20.000 | NEGADO |
+| 2-A | Dia 2 | Dano verdadeiro, mas de outro super | NEGADO |
+| 2-B | Dia 2 | Prova fabricada na foto | FRAUDE |
+| 3-A | Dia 3 | Local, data ou horário fora do Mapa de Incidentes | FRAUDE |
+| 4-B | Dia 3 | Raio laser abaixo de $15.000 | NEGADO |
+| 5-A | Dia 4 | Ataque do Sindicato da Fissura (terrorismo) | NEGADO |
+| 6-A | Dia 7 | Vilão com bem não declarado, ou ferido durante um crime | NEGADO |
+| 7-A | Dia 10 | Pedido coberto acima de $12.000 e até $20.000 | ACORDO |
+| 8-A | Dia 12 | Dano da Dama Espectral, que não tem registro | NEGADO |
+| 9-A | Dia 13 | B.O. que a delegacia não confirma | FRAUDE |
+| 10-A | Dia 15 | RG de outra pessoa | FRAUDE |
+| 11-A | Dia 17 | Valor acima do teto da Tabela de Preços | FRAUDE |
+| 12-A | Dia 19 | Apólice que já foi paga | FRAUDE |
+| 13-A | Dia 21 | Bairro em zona de guerra | NEGADO |
+| 14-A | Dia 22 | Envelhecimento do Cronos abaixo de $10.000 | NEGADO |
+| 15-A | Só dia 26 | Cliente que suspirou na fila | NEGADO |
+| P-1 | Plantão da TV | Herói com a licença suspensa no dia | NEGADO |
+
+## 5. Ferramentas da mesa
+
+| Nº | Ferramenta | Desde | Para que serve |
+| --- | --- | --- | --- |
+| 5.1 | Formulário | Dia 1 | Segurado, apólice, data, valor, local, causador, relato e assinatura. |
+| 5.2 | Manual | Dia 1 | Uma página por cláusula, com abas. |
+| 5.3 | Interfone | Dia 1 | Chama o próximo cliente. |
+| 5.4 | Foto (Polaroid) e Lupa | Dia 2 | A lupa descreve cada detalhe do dano. |
+| 5.5 | Catálogo de supers | Dia 2 | Marcas, equipe e tipo de dano de cada super. |
+| 5.6 | Mapa de Incidentes | Dia 3 | O que aconteceu em cada bairro, com data, hora e super. |
+| 5.7 | Apólice de vilão | Dia 7 | Bens declarados e atividade na hora, grampeados no formulário. |
+| 5.8 | Luz UV | Dia 12 | Mostra marcas invisíveis, como ectoplasma e radiação. |
+| 5.9 | Telefone Interno | Dia 13 | Confirma o B.O. com a delegacia. |
+| 5.10 | Carteira de Identidade (RG) | Dia 15 | Nome e foto para comparar com quem está no guichê. |
+| 5.11 | Tabela de Preços | Dia 17 | Teto de valor de cada bem. |
+| 5.12 | Arquivo de Sinistros | Dia 19 | Apólices que já foram pagas. |
+| 5.13 | Botão de Pânico | Dias 20 e 29 | Baixa a persiana de aço durante o ataque do Mecha-Doom. Hoje é só cena: não muda dinheiro nem história. |
+
+## 6. Sala e clima
+
+| Nº | Mecânica | Como funciona |
+| --- | --- | --- |
+| 6.1 | Relógio de ponteiros | O anel mostra o tempo que falta. Laranja no normal, azul com café, vermelho a partir das 16:30. |
+| 6.2 | Anoitecer | A rua escurece a partir das 13:00 e as janelas dos prédios acendem. |
+| 6.3 | Janela | Fila na calçada, viatura quando um golpista é flagrado e um herói que passa uma vez por dia. Só cenário. |
+| 6.4 | Plantão da TV | Do dia 3 em diante, um por dia entre 11:00 e 14:00. Muda uma regra até o fim do turno, a partir do cliente seguinte. |
+| 6.5 | Apagão | No dia 29 a sala fica escura e a luz segue o cursor. |
+| 6.6 | Mural | Calendário, recado do chefe e o desenho da Bia, que muda conforme a família. |
+
+Tipos de plantão: licença de um herói suspensa (P-1), 4-B suspensa, limite da 1-B reduzido para $12.000 (dia 5), ataque novo no mapa, ataque do Cometa apagado do mapa (dia 9) e zona de guerra que muda de bairro (dia 22 em diante).
+
+## 7. Dinheiro
+
+| Nº | Item | Valor |
+| --- | --- | --- |
+| 7.1 | Saldo inicial | $40 |
+| 7.2 | Acerto até a cota | $10 |
+| 7.3 | Acerto além da cota | $1 |
+| 7.4 | Bônus por cumprir a cota | $35 |
+| 7.5 | Bônus por fraude flagrada | $15, só nas 2 primeiras do dia |
+| 7.6 | Bônus por acordo de 30% | $5 |
+| 7.7 | Multa por erro | $10. O primeiro erro do dia é só aviso. |
+| 7.8 | Dia de auditoria | Todo erro é multado, inclusive o primeiro. Dia 11 sempre, e dia 9 se o suborno for descoberto. |
+| 7.9 | Cota | 5 acertos nos dias 1 a 3, e 6 do dia 4 em diante |
+| 7.10 | Aluguel e comida | $40 e $20 por dia |
+| 7.11 | Transporte | $20 por dia, do dia 4 em diante |
+| 7.12 | Seguro residencial | $35 a cada 3 dias, opcional. Muda só uma notícia no final. |
+| 7.13 | Saldo negativo | Despejo e fim de jogo |
+
+## 8. Loja (a partir da noite do dia 4)
+
+| Nº | Item | Preço | Efeito |
+| --- | --- | --- | --- |
+| 8.1 | Quadro organizado | $90 | Um lembrete por cláusula no mural. Com mais de 7 cláusulas, um botão vira a página. |
+| 8.2 | Café da firma | $120 | Uma xícara por dia. Por 2 minutos, o relógio anda na metade da velocidade. |
+| 8.3 | Vidro blindado | $140 | Evita a conta do estrago que vilão faz no guichê. |
+| 8.4 | Terminal de busca | $200 | Procura uma palavra nas cláusulas e nos supers. |
+
+## 9. Opinião pública
+
+Vai de 0 a 100 e começa em 50. A cidade julga se foi **justo**, não se seguiu o manual. Toda noite ela esquece 35% do que pensava.
+
+| Nº | Decisão com cliente honesto | Efeito |
+| --- | --- | --- |
+| 9.1 | Pagar o que o manual mandava negar | +10 |
+| 9.2 | Aprovar o que era devido | +3 |
+| 9.3 | Negar pelo manual | -4 |
+| 9.4 | Negar o que era devido | -8 |
+| 9.5 | Acusar de fraude | -12 |
+| 9.6 | Acordo certo de 30%, 40% ou 50% | -2, 0 ou +2 |
+| 9.7 | Acordo quando o certo era aprovar, ou negar | -4, ou +4 |
+
+Golpista não mexe na opinião. Vilões, o Sr. Vance e alguns personagens têm valores próprios. Com 65 ou mais a cidade está **a favor**; com 30 ou menos, **contra**. Isso muda cumprimentos, notícias dos dias 2 a 4 e o final.
+
+## 10. Família
+
+| Nº | Mecânica | Como funciona |
+| --- | --- | --- |
+| 10.1 | Pedidos de casa | 11 pedidos entre os dias 2 e 14, de $5 a $30. Pagar ou não é escolha sua. |
+| 10.2 | Resposta | Na manhã seguinte chega um bilhete contando o que aconteceu. |
+| 10.3 | Humor | Não recusou nada: carinhosa. Recusou mais do que pagou: distante. No meio: dividida. Muda o desenho da Bia e a última frase do final. |
+
+## 11. Partida
+
+| Nº | Mecânica | Como funciona |
+| --- | --- | --- |
+| 11.1 | Salvamento | Automático, no navegador. Mudança grande no jogo descarta a partida antiga. |
+| 11.2 | Calendário | Volta para a manhã de qualquer dia já jogado e cria um ramo novo, até 6. Marca os finais já vistos. |
+| 11.3 | Pausa | Esc ou PAUSA. Trocar de aba também pausa. |
+| 11.4 | Som | Volume de música e de efeitos, e mudo. |
+
+## 12. No GDD, mas ainda não feito
+
+Voltagem, Fênix Urbana, Mestra das Sombras e Ácido Vivo; estresse e terapia; carimbo rápido, fundo falso na gaveta e lupa com UV na loja; demissão por excesso de multas; final por ataque ao escritório; medidor de conspiração.

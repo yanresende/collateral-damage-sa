@@ -5,6 +5,7 @@ import { getQueue, HERO_VISIT_CLIENT, isArrest } from '../../engine/street'
 import { selectWaitingClients, useGameStore } from '../../store/gameStore'
 import { box, getPiece, getSpriteUrl, px, type OfficePieceId } from '../office'
 import { OfficeSprite } from '../OfficeSprite'
+import { getDaylight, getWindowLights } from './daylight'
 
 const STREET = getPiece('rua_fundo')
 /** The office door, on the left of the street, relative to it. */
@@ -220,6 +221,36 @@ function HeroVisit() {
   )
 }
 
+/** The afternoon goes by over everything on the street, and the windows light up. */
+function Daylight() {
+  const clock = useGameStore((state) => state.clock)
+  return (
+    <>
+      <div
+        data-street="daylight"
+        className="absolute inset-0 mix-blend-multiply"
+        style={{
+          zIndex: 100,
+          backgroundColor: `rgb(${getDaylight(clock).join(' ')})`,
+          transition: 'background-color 1s linear',
+        }}
+      />
+      <img
+        src={getSpriteUrl('rua/janelas_acesas.png')}
+        alt=""
+        draggable={false}
+        className="max-w-none"
+        style={{
+          ...box(0, 0, STREET.width, STREET.height),
+          zIndex: 101,
+          opacity: getWindowLights(clock),
+          transition: 'opacity 1s linear',
+        }}
+      />
+    </>
+  )
+}
+
 /** The street behind the booth. Everything in it is scenery: no event changes the game. */
 export function StreetWindow() {
   return (
@@ -232,6 +263,7 @@ export function StreetWindow() {
         <Queue />
         <HeroVisit />
         <Arrest />
+        <Daylight />
       </div>
       <OfficeSprite id="janela_vidro_e_caixilho" />
     </MotionConfig>

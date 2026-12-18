@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from draw_claimant_portraits import BOTTOM, GOLD, INK, OLIVE, PALE, TAN, WHITE, Portrait  # noqa: E402
+from draw_claimant_portraits import BOTTOM, GOLD, INK, OLIVE, PALE, TAN, WHITE, Portrait, draw_moods  # noqa: E402
 from draw_varied_claimants import Person, draw as draw_person  # noqa: E402
 
 # Brushed steel in place of skin: base, shadow, line, highlight.
@@ -46,6 +46,11 @@ def mecha_doom():
     p.rect(37, 45, 71, 49, "#c8322b")
     p.rect(39, 46, 50, 47, "#ff8a6a")
     p.rect(58, 46, 69, 47, "#ff8a6a")
+    # Steel lids over the visor are all the expression he has.
+    if p.mood == "sad":
+        p.both([(35, 43), (54, 43), (35, 49)], p.shadow)
+    elif p.mood == "angry":
+        p.both([(35, 43), (54, 43), (54, 49)], p.shadow)
     # A grille for a mouth.
     p.rect(44, 58, 64, 67, "#2c3036")
     for x in range(46, 64, 3):
@@ -137,9 +142,13 @@ def henchmen():
         draw_person(person)
 
 
-if __name__ == "__main__":
+def draw_all():
     mecha_doom()
     pyro_maniac()
     henchmen()
     story_people()
     captain_comet()
+
+
+if __name__ == "__main__":
+    draw_moods(draw_all)

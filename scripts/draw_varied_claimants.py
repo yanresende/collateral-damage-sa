@@ -21,6 +21,7 @@ from draw_claimant_portraits import (  # noqa: E402
     TAN,
     WHITE,
     Portrait,
+    draw_moods,
 )
 
 HAIR = {
@@ -216,6 +217,11 @@ def extras(p, person):
         for x in (41, 60):
             p.rect(x, 46, x + 7, 49, WHITE)
             p.rect(x + 3, 46, x + 5, 49, person.iris)
+        # With the eyebrows hidden, the mask itself droops or frowns.
+        if p.mood == "sad":
+            p.both([(40, 45), (49, 45), (40, 48)], INK)
+        elif p.mood == "angry":
+            p.both([(40, 45), (49, 45), (49, 48)], INK)
     if "glasses" in person.extras:
         p.glasses("#2b2523")
     if "round-glasses" in person.extras:
@@ -291,7 +297,11 @@ PEOPLE = [
     Person("jussara-prado", TAN, "bun", "brown", "sweater", "#3a6ea5", "#f3ead6", "adult", "#3a2418", "calm", ["glasses", "worried"]),
 ]
 
-if __name__ == "__main__":
+def draw_all():
     for person in PEOPLE:
         draw(person)
+
+
+if __name__ == "__main__":
+    draw_moods(draw_all)
     print(len(PEOPLE), "clients")

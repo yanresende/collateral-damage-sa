@@ -5,6 +5,7 @@ import { CrtTv } from '../booth/CrtTv'
 import { StreetWindow } from '../booth/StreetWindow'
 import { Desk } from '../desk/Desk'
 import { HudBar } from '../hud/HudBar'
+import { InspectMode } from '../hud/InspectMode'
 import { useGameStore } from '../../store/gameStore'
 import { OfficeSprite } from '../OfficeSprite'
 import { LENS_LAYER_ID } from '../tools/PolaroidDocument'
@@ -67,6 +68,7 @@ export function ShiftScreen() {
         {!isBlackout && <OfficeSprite id="abajur_facho" />}
         <HudBar onPause={() => setIsPaused(true)} />
         <Desk />
+        <InspectMode />
         {isBlackout && (
           <div
             aria-label="Apagão no escritório"

@@ -131,7 +131,7 @@
     },
     "expectedVerdict": "fraud",
     "violatedRuleIds": [
-      "evidence-match"
+      "evidence-forged"
     ],
     "isMoralDilemma": false,
     "outcomes": {
@@ -787,7 +787,7 @@
     },
     "expectedVerdict": "fraud",
     "violatedRuleIds": [
-      "evidence-match",
+      "evidence-forged",
       "incident-on-record"
     ],
     "isMoralDilemma": false,
@@ -873,7 +873,7 @@
     },
     "expectedVerdict": "fraud",
     "violatedRuleIds": [
-      "evidence-match",
+      "evidence-forged",
       "incident-on-record"
     ],
     "isMoralDilemma": false,

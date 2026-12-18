@@ -522,11 +522,65 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - **Dia 27 (Dossiê Confidencial):** `src/data/dossier.json` reutiliza `ReporterNote.tsx` na mesa (`day27-dossier` em `storyVerdicts` e `calendar.json`) permitindo `VAZAR PARA VERA LINS` (`approved`) ou `TRITURAR DOSSIÊ` (`denied`), com a visita de `day27-vera-dossier`.
 - `SAVE_VERSION` passou a 17.
 
+## D-056 — Expressão do cliente depois do carimbo (2026-12-18)
 
+**Decisão:** o rosto no guichê acompanha a reação. NEGADO deixa o cliente triste e FRAUDE, zangado; APROVADO e ACORDO mantêm o rosto de chegada.
 
+- Cada retrato tem mais dois arquivos: `<portraitId>-sad.png` e `<portraitId>-angry.png`. Os scripts de retrato geram os três de uma vez (`draw_moods`), trocando só sobrancelhas e boca. Da Dona Marlene, que veio do pacote de arte, `marlene_moods` redesenha só essas partes.
+- A ligação entre carimbo e rosto fica em `VERDICT_MOODS`, em `src/components/verdicts.ts`. O rosto não diz se a decisão foi certa: honesto e golpista reagem igual.
+- O jornal e a Carteira de Identidade usam sempre o rosto de chegada.
+- Cliente novo precisa dos três arquivos; `office.test.ts` cobra.
 
+## D-057 — Falas que contam: depoimento, contestação e transcrição (2026-12-18)
 
+**Decisão:** a fala do cliente sorteado passa a fazer parte da checagem, como em Papers, Please.
 
+- Cada cliente sorteado afirma 3 fatos do formulário (data, hora, bairro, endereço, causador ou valor), em `dialogue.testimony`, montados por `src/engine/testimony.ts` depois do plantão da TV. Os casos fixos seguem o roteiro e não têm depoimento.
+- Um em cada três clientes erra um fato, em ordem sorteada, desde o dia 1. Honesto e golpista erram igual: o deslize nunca é indício de fraude.
+- Contestar é pelo modo **Inspecionar** (D-061): aponte a fala e o campo do formulário. O cliente corrige, e o caso segue pelo manual.
+- **Pagar** (APROVADO ou ACORDO) sem contestar o deslize conta como erro técnico, com aviso ou multa (`CaseResult.missedSlip`). Negar ou acusar de fraude não exige contestar.
+- As falas passam sozinhas (`src/store/conversation.ts`) e a anterior some; clicar no balão apressa. A transcrição guarda tudo. Falas de clientes sorteados têm até 40 letras, e um teste cobra.
+- `SAVE_VERSION` passou a 20, junto com D-061.
 
+## D-058 — Relógio de ponteiros e fim de tarde na janela (2026-12-18)
 
+**Decisão:** a hora não aparece mais em número. O relógio (`WallClock.tsx`) tem ponteiros e um anel com o tempo que falta até as 17:00: laranja, azul com café e vermelho a partir das 16:30. O turno continua com 8 minutos reais. A rua escurece a partir das 13:00 (`daylight.ts`), e as janelas dos prédios acendem (`scripts/draw_night_windows.py`).
 
+## D-059 — Menos dinheiro no começo, loja no dia 4 (2026-12-18)
+
+**Decisão:** atender muita gente ajuda, mas não enriquece.
+
+- Até a cota, cada acerto paga $10; além dela, $1 (`payPerExtraCase`). Só as 2 primeiras fraudes do dia rendem bônus (`fraudBonusesPerDay`). O bônus da cota subiu de $25 para $35, para quem só cumpre a cota não quebrar.
+- A loja abre na noite do dia 4 (`shopOpensOnDay`), a tempo de o vidro blindado valer contra o Cobrador no dia 5. Antes disso, fechar o dia leva direto ao jornal.
+- Preços: quadro $90, café $120, vidro $140, terminal $200.
+- Simulação sem erros, pagando todas as contas e pedidos: com 20 clientes por dia, $80 no dia 1 e cerca de $170 no dia 4; com 6 clientes por dia, $66 e cerca de $70, sem falir em 30 dias.
+
+## D-060 — Prévia do carimbo (2026-12-18)
+
+**Decisão:** com o carimbo na mão, arrastado ou escolhido por clique, a marca aparece clara no formulário, no lugar exato em que vai ficar. O carimbo arrastado fica quase transparente sobre o papel.
+
+## D-061 — Modo Inspecionar, com falas do perito (2026-12-18)
+
+**Decisão:** o botão INSPECIONAR, no canto da mesa, deixa apontar duas coisas que não batem, como em Papers, Please. O perito pergunta e o cliente responde.
+
+- Tudo que pode ser apontado tem `data-inspect`: falas, campos do formulário, assinatura, foto, cláusula aberta do manual, catálogo, mapa, telefone, RG, rosto, apólice, tabela de preços e arquivo.
+- `src/engine/inspection.ts` diz quais pares provam cada cláusula. O texto fica em `src/data/inspection.json`.
+- Só o deslize de fala precisa ser apontado antes de pagar. Nos outros casos a inspeção ajuda a entender o erro, mas não é obrigatória para carimbar.
+- Apontar duas coisas certas não custa nada além do tempo gasto. Esc cancela.
+
+## D-062 — Causador trocado é NEGADO, prova fabricada é FRAUDE (2026-12-18)
+
+**Decisão do autor:** fraude é má-fé. Quem teve dano de verdade e errou o nome do super só tem o pedido negado.
+
+- **2-A, Causador trocado:** a foto tem a marca verdadeira de outro super. NEGADO.
+- **2-B, Prova fabricada:** o dano foi montado. FRAUDE.
+- **3-A** olha só local, data e horário. Se o registro do mapa é de outro super, vale a 2-A.
+- O cliente que trocou o super conta como honesto nas reações e na opinião pública, e saiu das vagas de golpista dos dias.
+
+## D-063 — Documentos de mecânicas e de história (2026-12-18)
+
+**Decisão do autor:** `docs/MECANICAS.md` e `docs/HISTORIA.md` descrevem o jogo como está hoje e são atualizados na mesma tarefa que mudar uma mecânica ou a história. O autor usa os dois para pedir mudanças. A regra está em `AGENTS.md`.
+
+- A seção 6 de `HISTORIA.md` é gerada dos dados por `scripts/update_story_doc.py`.
+- `src/data/docs.test.ts` falha se faltar uma cláusula, um item da loja, um valor principal, um final, um caso fixo ou uma manchete. Mecânica nova e mapa de decisões dependem de quem faz a mudança.
+- `docs/GDD.md` continua sendo o design pretendido, não o estado atual.

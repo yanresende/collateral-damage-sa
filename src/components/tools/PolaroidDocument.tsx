@@ -75,7 +75,7 @@ export function PolaroidDocument({
     px(LENS_SIZE / 2 - (percent / 100) * PHOTO_SIZE * ZOOM)
 
   return (
-    <article className="relative text-page-ink" style={{ width: px(width), height: px(height) }}>
+    <article data-inspect="photo" className="relative text-page-ink" style={{ width: px(width), height: px(height) }}>
       <PieceArt file={file} />
       <h2 className="sr-only">Polaroid</h2>
       <div
