@@ -39,6 +39,7 @@
 - [x] **14. Ato 3 — Doutor Isótopo, Terremoto, cláusula absurda (15-A) e Dossiê Confidencial (dias 24 a 27)** (aguarda teste do autor)
 - [x] **15. Ajustes do teste do autor**: feições depois do carimbo, falas que contam, modo Inspecionar, relógio e fim de tarde, prévia do carimbo, economia mais apertada, loja no dia 4 e causador trocado como NEGADO (D-056 a D-062; aguarda teste do autor)
 - [x] **16. Documentos do autor**: `docs/MECANICAS.md` (tudo que o jogo tem) e `docs/HISTORIA.md` (roteiro, mapa de decisões, finais e pontas soltas), a manter atualizados (D-063)
+- [ ] **17. Ícones viram objetos da sala**: balcão com papéis, mapa, microfone e manual pronto (D-064; aguarda teste do autor). Falta: luminária UV, telefone, arquivo, tabela, fichário e botão de inspecionar
 
 ## Pendências conhecidas
 
@@ -110,3 +111,4 @@
 - **2026-12-18 (Gemini):** dias 24 a 27 (Ato 3): novos vilões do Sindicato Doutor Isótopo (`dr-isotope`, dano `radiation` só na Luz UV + aviso `☢ CONTAMINADO`) e Terremoto (`earthquake`, dano `seismic`), Seção 15-A de um dia só (`activeToDay: 26`, "Suspirou na fila") com `absurdFlag` no formulário, Dossiê Confidencial das escrituras (`dossier.json`, vazar para Vera Lins ou triturar) no dia 27 e visitas fixas de Bruna Leal, Severino Mota, Kenji Morita e Vera Lins. 96 testes de unidade, E2E de 27 dias e `npm run build` sem erros.
 - **2026-12-18 (Claude Code):** expressões no guichê: o cliente fica triste com NEGADO e zangado com FRAUDE, em todos os 63 retratos (antes o rosto não mudava). Teste E2E do calendário corrigido: são 5 finais desde os dias 24 a 27. 101 testes de unidade, 26 E2E e `npm run build` sem erros.
 - **2026-12-18 (Claude Code):** ajustes do teste do autor (item 15), documentos de mecânicas e história (item 16), mural com páginas e abas do manual legíveis quando há mais de 7 cláusulas. 114 testes de unidade, 30 E2E e `npm run build` sem erros.
+- **2026-12-18 (Claude Code):** relógio de volta em número; balcão no lugar da bandeja e da grade de ícones. 114 testes de unidade, 31 E2E e `npm run build` sem erros.

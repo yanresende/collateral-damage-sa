@@ -47,7 +47,7 @@ test('the inspector asks about what does not match, and the client corrects it',
   }
   const slip = findWrong()!
   await page.getByRole('button', { name: 'Formulário do cliente', exact: true }).click()
-  await page.getByRole('button', { name: 'FALAS' }).click()
+  await page.getByRole('button', { name: 'Falas', exact: true }).click()
   const transcript = page.getByRole('article', { name: 'Transcrição das falas' })
   await expect(transcript).toHaveAttribute('aria-busy', 'false', { timeout: 25_000 })
   const line = transcript.locator('[data-inspect]').filter({ hasText: slip.text })
@@ -60,11 +60,11 @@ test('the inspector asks about what does not match, and the client corrects it',
   await expect(page.getByRole('button', { name: 'INSPECIONAR' })).toBeVisible()
   await expect(page.getByText('APONTE DUAS COISAS')).toHaveCount(0)
 
-  await page.getByRole('button', { name: 'FALAS' }).click()
+  await page.getByRole('button', { name: 'Falas', exact: true }).click()
   await contestSlips(page)
   const booth = page.getByRole('region', { name: 'Diálogo' })
   await expect(booth).toContainText(slip.reply, { timeout: 10_000 })
-  await page.getByRole('button', { name: 'FALAS' }).click()
+  await page.getByRole('button', { name: 'Falas', exact: true }).click()
   await expect(transcript).toContainText(`Você: ${slip.challenge}`)
   await expect(transcript).toContainText(slip.reply)
 })

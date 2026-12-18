@@ -298,7 +298,7 @@ export async function pointAt(page: Page, first: Locator, second: string) {
 /** Listens to the client to the end, and points out what does not match the form. */
 export async function contestSlips(page: Page) {
   const form = await readForm(page)
-  await ensureOpen(page, 'FALAS')
+  await ensureOpen(page, 'Falas')
   const transcript = page.getByRole('article', { name: 'Transcrição das falas' })
   const bubble = page.getByRole('region', { name: 'Diálogo' }).locator('button:enabled')
   while ((await transcript.getAttribute('aria-busy')) === 'true') {
@@ -312,7 +312,7 @@ export async function contestSlips(page: Page) {
     await expect(page.getByRole('button', { name: 'INSPECIONAR' })).toBeVisible()
     break
   }
-  await ensureClosed(page, 'FALAS')
+  await ensureClosed(page, 'Falas')
 }
 
 export async function openStamps(page: Page) {

@@ -40,7 +40,7 @@ import { SettlementPicker } from './SettlementPicker'
 import { StampDock, type Point } from './StampDock'
 import { StampImprint } from './StampImprint'
 import { TranscriptDocument } from './TranscriptDocument'
-import { ToolShelf, type ToggleToolId } from './ToolShelf'
+import { ToolShelf, type StoredId, type ToggleToolId } from './ToolShelf'
 
 type DocumentId =
   | ClientPaperId
@@ -67,8 +67,18 @@ interface StampMark {
   pending?: 'denied' | 'settlement'
 }
 
-/** Size of each paper in the tray, over its size on the desk. */
-const TRAY_SCALES: Record<ClientPaperId, number> = { form: 0.235, polaroid: 1 / 3 }
+/** Papers kept on the counter, which can be dropped back there. */
+type CounterPaperId = ClientPaperId | StoredId
+
+/** Size of each paper on the counter, over its size on the desk. */
+const COUNTER_SCALES: Record<CounterPaperId, number> = {
+  form: 0.235,
+  polaroid: 1 / 3,
+  map: 0.13,
+  manual: 0.12,
+  catalog: 0.15,
+  transcript: 0.2,
+}
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 
@@ -111,7 +121,7 @@ export function Desk() {
   const triggerPanicShutter = useGameStore((state) => state.triggerPanicShutter)
 
   const boundsRef = useRef<HTMLDivElement>(null)
-  const clientBoundsRef = useRef<HTMLDivElement>(null)
+  const counterBoundsRef = useRef<HTMLDivElement>(null)
   const formRef = useRef<HTMLDivElement>(null)
   /** Back to front. Papers add themselves when they land on the desk. */
   const [stack, setStack] = useState<DocumentId[]>([])
@@ -120,14 +130,15 @@ export function Desk() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false)
   /** Papers taken from the tray. Each client's own start there. */
   const [taken, setTaken] = useState<{ caseId: string; papers: ClientPaperId[] } | null>(null)
-  const [pull, setPull] = useState<{ paper: ClientPaperId; event: PointerEvent } | null>(null)
-  /** The paper held over the tray. */
-  const [overTray, setOverTray] = useState<ClientPaperId | null>(null)
+  const [pull, setPull] = useState<{ paper: CounterPaperId; event: PointerEvent } | null>(null)
+  /** The paper held over the counter. */
+  const [overCounter, setOverCounter] = useState<CounterPaperId | null>(null)
   /** The stamp being dragged. */
   const [held, setHeld] = useState<Verdict | null>(null)
   /** Where the mark of the stamp in hand would land. */
   const [preview, setPreview] = useState<Point | null>(null)
   const isTranscriptOpen = useConversation((state) => state.isTranscriptOpen)
+  const toggleTranscript = useConversation((state) => state.toggleTranscript)
   const [lastMark, setLastMark] = useState<StampMark | null>(null)
 
   const onDesk = claimCase && taken?.caseId === claimCase.id ? taken.papers : []
@@ -157,10 +168,15 @@ export function Desk() {
     onGrab: () => setStack((current) => [...current.filter((other) => other !== id), id]),
   })
 
-  const toggleTool = (tool: ToggleToolId) =>
-    setOpenTools((current) =>
-      current.includes(tool) ? current.filter((other) => other !== tool) : [...current, tool],
-    )
+  /** With `event`, the paper of the tool appears already in the hand. */
+  const toggleTool = (tool: ToggleToolId | 'transcript', event: PointerEvent | null = null) => {
+    setPull(event && { paper: tool as StoredId, event })
+    if (tool === 'transcript') toggleTranscript()
+    else
+      setOpenTools((current) =>
+        current.includes(tool) ? current.filter((other) => other !== tool) : [...current, tool],
+      )
+  }
 
   const takePaper = (paper: ClientPaperId, event: PointerEvent | null = null) => {
     if (!claimCase) return
@@ -170,27 +186,33 @@ export function Desk() {
 
   const putBack = (paper: ClientPaperId) => {
     if (!claimCase) return
-    setOverTray(null)
     setTaken({ caseId: claimCase.id, papers: onDesk.filter((other) => other !== paper) })
     playSound('paper')
   }
 
-  /** Left edge of the desk in window pixels; the tray and the tools are before it. */
+  /** Left edge of the desk in window pixels; the counter is before it. */
   const getDeskLeft = () => boundsRef.current?.getBoundingClientRect().left ?? 0
 
-  /** A client's paper, which can also be dropped back in the tray. */
-  const clientPaperProps = (id: ClientPaperId, piece: OfficePieceId) => ({
+  /** A paper that can also be dropped back on the counter. */
+  const counterPaperProps = (id: CounterPaperId, piece: OfficePieceId, onPutBack: () => void) => ({
     ...documentProps(id, piece),
-    boundsRef: clientBoundsRef,
+    boundsRef: counterBoundsRef,
     grabbedBy: pull?.paper === id ? pull.event : null,
-    scale: overTray === id ? TRAY_SCALES[id] : 1,
-    onMove: (pointerX: number) => setOverTray(pointerX < getDeskLeft() ? id : null),
+    scale: overCounter === id ? COUNTER_SCALES[id] : 1,
+    onMove: (pointerX: number) => setOverCounter(pointerX < getDeskLeft() ? id : null),
     onRelease: (pointerX: number, paper: DOMRect) => {
       if (pointerX >= getDeskLeft()) return Math.max(0, getDeskLeft() - paper.left)
-      putBack(id)
+      setOverCounter(null)
+      onPutBack()
       return 0
     },
   })
+
+  const clientPaperProps = (id: ClientPaperId, piece: OfficePieceId) =>
+    counterPaperProps(id, piece, () => putBack(id))
+
+  const storedProps = (id: StoredId, piece: OfficePieceId) =>
+    counterPaperProps(id, piece, () => toggleTool(id))
 
   /** The mark for a stamp at `point` (window coordinates), or null off the form. */
   const getMarkPlace = (point: Point): Point | null => {
@@ -224,7 +246,11 @@ export function Desk() {
     <>
       <ToolShelf
         openTools={openTools}
-        onToggle={toggleTool}
+        isTranscriptOpen={isTranscriptOpen}
+        onToggle={(tool) => toggleTool(tool)}
+        onPull={toggleTool}
+        isListening={claimCase !== null && result === null}
+        awaited={overCounter}
         canCallNext={claimCase === null || isReturned}
       />
       <DocumentTray
@@ -232,7 +258,7 @@ export function Desk() {
         verdict={result?.decision.verdict ?? null}
         onDesk={onDesk}
         isReturned={isReturned}
-        isLit={overTray !== null}
+        isLit={overCounter === 'form' || overCounter === 'polaroid'}
         onToggle={(paper) => (onDesk.includes(paper) ? putBack(paper) : takePaper(paper))}
         onPull={takePaper}
       />
@@ -245,8 +271,8 @@ export function Desk() {
       >
         {/* Papers may hang off the desk edges, but never far enough to get lost. */}
         <div ref={boundsRef} style={box(408, 447, 1800, 1020)} />
-        {/* The client's papers also reach the tray, held by any corner. */}
-        <div ref={clientBoundsRef} style={box(-600, 447, 2808, 1020)} />
+        {/* What is kept on the counter also reaches it, held by any corner. */}
+        <div ref={counterBoundsRef} style={box(-600, 447, 2808, 1020)} />
 
         {claimCase && isFormOnDesk && (
           <DraggableDocument
@@ -306,17 +332,17 @@ export function Desk() {
         )}
 
         {openTools.includes('manual') && (
-          <DraggableDocument {...documentProps('manual', 'manual_livro')}>
+          <DraggableDocument {...storedProps('manual', 'manual_livro')}>
             <ManualDocument />
           </DraggableDocument>
         )}
         {openTools.includes('catalog') && (
-          <DraggableDocument {...documentProps('catalog', 'catalogo_supers')}>
+          <DraggableDocument {...storedProps('catalog', 'catalogo_supers')}>
             <CatalogDocument />
           </DraggableDocument>
         )}
         {openTools.includes('map') && (
-          <DraggableDocument {...documentProps('map', 'mapa_ocorrencias')}>
+          <DraggableDocument {...storedProps('map', 'mapa_ocorrencias')}>
             <MapDocument />
           </DraggableDocument>
         )}
@@ -336,7 +362,7 @@ export function Desk() {
           </DraggableDocument>
         )}
         {isTranscriptOpen && (
-          <DraggableDocument {...documentProps('transcript', 'polaroid')} x={1060} y={500}>
+          <DraggableDocument {...storedProps('transcript', 'polaroid')} x={1060} y={500}>
             <TranscriptDocument claimCase={claimCase} verdict={result?.decision.verdict ?? null} />
           </DraggableDocument>
         )}

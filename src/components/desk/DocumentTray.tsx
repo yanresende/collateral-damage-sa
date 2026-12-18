@@ -1,22 +1,20 @@
 import { motion } from 'framer-motion'
-import { useEffect, useRef, type PointerEvent, type ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { playSound } from '../../audio/sounds'
 import type { ClaimCase, Verdict } from '../../types/game'
 import { box, getPiece, getSpriteUrl, px } from '../office'
 import { OfficeSprite, OfficeText, PieceArt } from '../OfficeSprite'
 import { PhotoScene } from '../tools/PhotoScene'
 import { VERDICT_STYLES } from '../verdicts'
+import { usePull } from './usePull'
 
 /** What a client brings. It all goes back to them in the end. */
 export type ClientPaperId = 'form' | 'polaroid'
 
-/** The dark bottom of the tray. Papers come and go through its top, under the slot. */
-const FLOOR = { x: 24, y: 476, width: 366, height: 230 }
-const FORM = { x: 52, y: 517, size: 144 }
-const PHOTO = { x: 224, y: 510 }
-
-/** Window pixels the pointer moves before a press becomes a pull. */
-const PULL_DISTANCE = 4
+/** The top of the counter. Papers come and go through the slot at its far end. */
+const FLOOR = { x: 6, y: 474, width: 390, height: 252 }
+const FORM = { x: 45, y: 540, size: 144, turn: -8 }
+const PHOTO = { x: 228, y: 528, turn: 4 }
 
 interface TrayPaperProps {
   label: string
@@ -24,6 +22,8 @@ interface TrayPaperProps {
   y: number
   width: number
   height: number
+  /** Left askew on the counter, in degrees. */
+  turn: number
   isOnDesk: boolean
   onToggle: () => void
   onPull: (event: globalThis.PointerEvent) => void
@@ -32,12 +32,8 @@ interface TrayPaperProps {
 
 /** A small paper. Pull it out, or click to take it and to put it back. */
 function TrayPaper(props: TrayPaperProps) {
-  const { label, x, y, width, height, isOnDesk, onToggle, onPull, children } = props
-  /** Where the paper was pressed, until it is pulled or released. */
-  const press = useRef<{ x: number; y: number } | null>(null)
-  const forgetPress = () => {
-    press.current = null
-  }
+  const { label, x, y, width, height, turn, isOnDesk, onToggle, onPull, children } = props
+  const pull = usePull(isOnDesk ? null : onPull)
 
   return (
     <button
@@ -46,24 +42,9 @@ function TrayPaper(props: TrayPaperProps) {
       aria-pressed={isOnDesk}
       data-sound="none"
       onClick={onToggle}
-      onPointerDown={({ clientX, clientY, button, pointerId, currentTarget }: PointerEvent) => {
-        if (button !== 0 || isOnDesk) return
-        press.current = { x: clientX, y: clientY }
-        // A quick pull leaves the small paper before the first move event.
-        currentTarget.setPointerCapture(pointerId)
-      }}
-      onPointerMove={({ clientX, clientY, pointerId, currentTarget, nativeEvent }: PointerEvent) => {
-        const start = press.current
-        if (!start || Math.hypot(clientX - start.x, clientY - start.y) < PULL_DISTANCE) return
-        forgetPress()
-        // Otherwise the release would count as a click on the tray.
-        currentTarget.releasePointerCapture(pointerId)
-        onPull(nativeEvent)
-      }}
-      onPointerUp={forgetPress}
-      onPointerCancel={forgetPress}
+      {...pull}
       className="touch-none hover:brightness-110"
-      style={box(x - FLOOR.x, y - FLOOR.y, width, height)}
+      style={{ ...box(x - FLOOR.x, y - FLOOR.y, width, height), rotate: `${turn}deg` }}
     >
       {/* While the paper is on the desk, its empty place takes it back. */}
       {!isOnDesk && children}
@@ -138,6 +119,7 @@ function ClientPapers({ claimCase, ...tray }: DocumentTrayProps & { claimCase: C
         y={FORM.y}
         width={FORM.size}
         height={FORM.size}
+        turn={FORM.turn}
         {...paperProps('form')}
       >
         <FormThumbnail verdict={verdict} />
@@ -149,6 +131,7 @@ function ClientPapers({ claimCase, ...tray }: DocumentTrayProps & { claimCase: C
           y={PHOTO.y}
           width={photo.width}
           height={photo.height}
+          turn={PHOTO.turn}
           {...paperProps('polaroid')}
         >
           <PhotoThumbnail claimCase={claimCase} />
@@ -179,16 +162,13 @@ export function DocumentTray(props: DocumentTrayProps) {
 
   const hasForm = claimCase !== null && !isReturned && !onDesk.includes('form')
   const hasPhoto = Boolean(claimCase?.polaroid) && !isReturned && !onDesk.includes('polaroid')
-  /** The label moves to whatever part of the tray is free. */
-  const labelX = hasForm ? 212 : hasPhoto ? 48 : 132
-  const [title, subtitle] = isAwaitingReturn
-    ? ['DEVOLVA', 'ao cliente']
-    : ['DOCUMENTOS', 'do cliente']
+  /** The request moves to whatever part of the counter is free. */
+  const requestX = hasForm ? 212 : hasPhoto ? 48 : 126
   const glow = getPiece('brilho_balcao')
 
   return (
     <>
-      <OfficeSprite id="balcao_documentos" />
+      <OfficeSprite id="balcao" />
       {(isLit || isAwaitingReturn) && (
         <img
           src={getSpriteUrl(glow.file)}
@@ -198,16 +178,21 @@ export function DocumentTray(props: DocumentTrayProps) {
           style={{ ...box(glow.x, glow.y, glow.width, glow.height), zIndex: glow.z }}
         />
       )}
-      {!(hasForm && hasPhoto) && (
-        <div className="absolute z-[31] text-center">
-          <OfficeText x={labelX} y={552} width={150} size={28} font="display" color="#e8dcb8">
-            {title}
-          </OfficeText>
-          <OfficeText x={labelX} y={582} width={150} size={24} color="#c8bc98">
-            {subtitle}
-          </OfficeText>
-        </div>
-      )}
+      <div className="absolute z-[31] text-center">
+        <OfficeText x={72} y={483} width={258} size={22} font="display" color="#3a4030">
+          DOCUMENTOS
+        </OfficeText>
+        {isAwaitingReturn && (
+          <>
+            <OfficeText x={requestX} y={588} width={156} size={30} font="display" color="#ffe9a8">
+              DEVOLVA
+            </OfficeText>
+            <OfficeText x={requestX} y={621} width={156} size={26} color="#f1e4c4">
+              ao cliente
+            </OfficeText>
+          </>
+        )}
+      </div>
       <div
         className="overflow-clip"
         style={{ ...box(FLOOR.x, FLOOR.y, FLOOR.width, FLOOR.height), zIndex: 35 }}

@@ -542,9 +542,9 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - As falas passam sozinhas (`src/store/conversation.ts`) e a anterior some; clicar no balão apressa. A transcrição guarda tudo. Falas de clientes sorteados têm até 40 letras, e um teste cobra.
 - `SAVE_VERSION` passou a 20, junto com D-061.
 
-## D-058 — Relógio de ponteiros e fim de tarde na janela (2026-12-18)
+## D-058 — Fim de tarde na janela (2026-12-18)
 
-**Decisão:** a hora não aparece mais em número. O relógio (`WallClock.tsx`) tem ponteiros e um anel com o tempo que falta até as 17:00: laranja, azul com café e vermelho a partir das 16:30. O turno continua com 8 minutos reais. A rua escurece a partir das 13:00 (`daylight.ts`), e as janelas dos prédios acendem (`scripts/draw_night_windows.py`).
+**Decisão:** o relógio de ponteiros foi testado e o autor preferiu a hora em número, na barra do topo, como em D-039. O turno continua com 8 minutos reais. A rua escurece a partir das 13:00 (`daylight.ts`), e as janelas dos prédios acendem (`scripts/draw_night_windows.py`).
 
 ## D-059 — Menos dinheiro no começo, loja no dia 4 (2026-12-18)
 
@@ -584,3 +584,14 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - A seção 6 de `HISTORIA.md` é gerada dos dados por `scripts/update_story_doc.py`.
 - `src/data/docs.test.ts` falha se faltar uma cláusula, um item da loja, um valor principal, um final, um caso fixo ou uma manchete. Mecânica nova e mapa de decisões dependem de quem faz a mudança.
 - `docs/GDD.md` continua sendo o design pretendido, não o estado atual.
+
+## D-064 — Balcão com objetos no lugar dos ícones (2026-12-18)
+
+**Decisão do autor:** as ferramentas são coisas do escritório, como em Papers, Please, e não ícones em quadradinhos.
+
+- A coluna da esquerda é um balcão só: tampo com os papéis do cliente, três vãos (mapa, microfone, manual) e uma prateleira (interfone, café, lupa, catálogo). O microfone substitui o botão FALAS.
+- Mapa, manual, catálogo e transcrição podem ser puxados e soltos de volta, como os papéis do cliente (`usePull.ts`, `counterPaperProps` em `Desk.tsx`).
+- A arte sai de `scripts/draw_counter.py`, que recorta os objetos do pacote do autor e desenha o balcão e o microfone. Os lugares clicáveis ficam em `counterPlaces.ts`.
+- As posições novas foram escritas à mão em `officeLayout.json`: rodar `prepare_office_sprites.py` as apaga.
+- O nome só aparece ao passar o mouse ou com o foco do teclado. O que é novo no dia pisca com o nome até o primeiro uso, sem gravar nada na partida.
+- Segunda etapa, depois do teste do autor: luminária UV, telefone, arquivo, tabela, fichário e botão de inspecionar.

@@ -35,15 +35,39 @@ test('a paper carries its text, and never leaves the desk', async ({ page }) => 
   expect(titleAfter.x - formAfter.x).toBeCloseTo(titleBefore.x - formBefore.x, 0)
   expect(titleAfter.y - formAfter.y).toBeCloseTo(titleBefore.y - formBefore.y, 0)
 
-  // Out of the way of the manual.
+  // Out of the way of the note from home, which has no place on the counter.
   await page.getByRole('button', { name: 'Formulário do cliente' }).click()
-  const manual = paper(page, 'Manual de Cláusulas')
-  await drag(page, manual, { x: 5, y: 5 }, 0.3)
+  const note = paper(page, 'BILHETE DE CASA')
+  await drag(page, note, { x: 5, y: 5 }, 0.3)
   await page.mouse.up()
-  // 408 and 447 of the 1920x1080 design.
-  const corner = await boxOf(manual)
-  expect(corner.x).toBeCloseTo(272, 0)
-  expect(corner.y).toBeCloseTo(298, 0)
+  // 408 and 447 of the 1920x1080 design; the note is askew, so its corners stick out a little.
+  const corner = await boxOf(note)
+  expect(Math.abs(corner.x - 272)).toBeLessThan(5)
+  expect(Math.abs(corner.y - 298)).toBeLessThan(5)
+})
+
+test('the manual is dropped back in its place, and pulled out again', async ({ page }) => {
+  await startGame(page, 0.42)
+  await openBooth(page)
+  const place = page.getByRole('button', { name: 'Manual', exact: true })
+  const manual = paper(page, 'Manual de Cláusulas')
+  await expect(place).toHaveAttribute('aria-pressed', 'true')
+
+  // Waits for it to land on the desk.
+  await manual.click({ trial: true })
+  await drag(page, manual, { x: 225, y: 560 }, 0.2)
+  await page.mouse.up()
+  await expect(manual).toBeHidden()
+  await expect(place).toHaveAttribute('aria-pressed', 'false')
+
+  await drag(page, place, { x: 800, y: 480 })
+  await expect(manual).toBeVisible()
+  await page.mouse.up()
+  await expect(place).toHaveAttribute('aria-pressed', 'true')
+
+  // A click on the empty place puts it away too.
+  await place.click()
+  await expect(manual).toBeHidden()
 })
 
 test('the photo is pulled from the tray and put back', async ({ page }) => {

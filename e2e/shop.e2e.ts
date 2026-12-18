@@ -53,13 +53,13 @@ test('the coffee slows the clock, and the terminal searches the manual', async (
   await page.getByRole('button', { name: 'PRÓXIMO DIA' }).click()
   await openBooth(page)
 
-  const clock = page.getByRole('img', { name: /^Relógio/ })
+  const clock = page.getByRole('definition').nth(1)
   await page.getByRole('button', { name: 'Café' }).click()
   await expect(page.getByRole('button', { name: 'Devagar' })).toBeDisabled()
   await passSeconds(page, 60)
-  await expect(clock).toHaveAttribute('aria-label', 'Relógio: 09:30')
+  await expect(clock).toHaveText('09:30')
   await passSeconds(page, 120)
-  await expect(clock).toHaveAttribute('aria-label', 'Relógio: 11:00')
+  await expect(clock).toHaveText('11:00')
   await expect(page.getByRole('button', { name: 'Acabou' })).toBeDisabled()
 
   await page.getByRole('button', { name: 'Terminal' }).click()

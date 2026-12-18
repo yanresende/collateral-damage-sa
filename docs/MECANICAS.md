@@ -24,12 +24,13 @@ Lista de tudo o que existe no jogo **hoje**, para consultar e pedir mudanças. P
 | 2.1 | Fila sem fim | Atenda quantos conseguir. Clientes sorteados entram entre os da história, que têm hora marcada. |
 | 2.2 | Clientes que voltam | Rostos novos vêm primeiro. Depois os antigos voltam e lembram de você, inclusive quem foi preso. |
 | 2.3 | Falas automáticas | O cliente fala sozinho, em balões curtos, e a fala anterior some. Clicar no balão apressa. |
-| 2.4 | Transcrição | O botão FALAS, no guichê, abre tudo o que foi dito. |
+| 2.4 | Transcrição | O microfone do balcão mostra tudo o que foi dito. As luzes dele acendem enquanto há cliente para julgar. |
 | 2.5 | Depoimento | Cada cliente sorteado afirma 3 fatos do formulário: data, hora, bairro, endereço, causador ou valor. **Um em cada três clientes erra um deles.** Honesto e golpista erram igual. |
 | 2.6 | Contestar a fala | Pagar (APROVADO ou ACORDO) sem apontar a fala errada conta como erro. Apontada, o cliente corrige e o caso segue normal. Para negar ou acusar de fraude não é preciso contestar. |
 | 2.7 | Modo Inspecionar | O botão INSPECIONAR, no canto da mesa, deixa apontar duas coisas que não batem. O perito pergunta e o cliente responde. Vale para falas, formulário, foto, manual, catálogo, mapa, telefone, RG, rosto, apólice, tabela e arquivo. Errar não custa nada, só tempo. Esc cancela. |
 | 2.8 | Feições | NEGADO deixa o cliente triste e FRAUDE, zangado. APROVADO e ACORDO mantêm o rosto de chegada. |
 | 2.9 | Papéis na mesa | Arraste e empilhe os documentos. Os do cliente voltam para ele antes do próximo. |
+| 2.10 | Balcão | À esquerda da mesa. Em cima, os papéis que o cliente deixou. Nos vãos, mapa, microfone e manual. Na prateleira, interfone, café, lupa e catálogo. Clique ou puxe para usar; solte sobre o balcão, ou clique no lugar vazio, para guardar. O nome aparece ao passar o mouse, e o que é novo no dia pisca até o primeiro uso. |
 
 ## 3. Carimbos
 
@@ -87,7 +88,7 @@ Lista de tudo o que existe no jogo **hoje**, para consultar e pedir mudanças. P
 
 | Nº | Mecânica | Como funciona |
 | --- | --- | --- |
-| 6.1 | Relógio de ponteiros | O anel mostra o tempo que falta. Laranja no normal, azul com café, vermelho a partir das 16:30. |
+| 6.1 | Relógio | A hora em número, na barra do topo. Amarelo no normal, azul com café, vermelho a partir das 16:30. |
 | 6.2 | Anoitecer | A rua escurece a partir das 13:00 e as janelas dos prédios acendem. |
 | 6.3 | Janela | Fila na calçada, viatura quando um golpista é flagrado e um herói que passa uma vez por dia. Só cenário. |
 | 6.4 | Plantão da TV | Do dia 3 em diante, um por dia entre 11:00 e 14:00. Muda uma regra até o fim do turno, a partir do cliente seguinte. |

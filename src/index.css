@@ -82,6 +82,12 @@
   }
 }
 
+/* A light line around a sprite, one pixel of the art thick. */
+@utility office-outline {
+  filter: drop-shadow(0.125rem 0 0 #ffe9a8) drop-shadow(-0.125rem 0 0 #ffe9a8)
+    drop-shadow(0 0.125rem 0 #ffe9a8) drop-shadow(0 -0.125rem 0 #ffe9a8);
+}
+
 /* Warning lights: on and off every 500 ms, with no fade. Steady for who asks for less motion. */
 @utility office-blink {
   @media (prefers-reduced-motion: no-preference) {
