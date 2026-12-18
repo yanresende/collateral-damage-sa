@@ -21,6 +21,7 @@ const DAMAGE_WORDS: Record<Super['damageType'], string> = {
   impact: 'soco impacto',
   fire: 'fogo chama',
   branding: 'solda',
+  ectoplasm: 'ectoplasma uv',
 }
 
 /** Lower case and no accents, so that "titã" and "TITA" are the same. */

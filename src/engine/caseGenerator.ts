@@ -35,8 +35,8 @@ const MAX_OVER_LIMIT_STEPS = 160
 const FRAUD_KINDS: ProceduralKind[] = ['forged_evidence', 'wrong_super', 'map_mismatch']
 const VILLAIN_KINDS: ProceduralKind[] = ['villain_covered', 'villain_undeclared', 'villain_crime']
 const POLICY_ITEMS = 3
-/** Paying a villain annoys the city a little; turning one away changes nothing. */
-const VILLAIN_OPINION: Record<Verdict, number> = { approved: -2, denied: 2, fraud: 2 }
+/** Paying a villain annoys the city a little; turning one away helps a little. */
+const VILLAIN_OPINION: Record<Verdict, number> = { approved: -2, denied: 2, fraud: 2, settlement: 0 }
 
 export const isVillainKind = (kind: ProceduralKind): boolean => VILLAIN_KINDS.includes(kind)
 
@@ -76,12 +76,14 @@ function isExclusionKind(kind: ProceduralKind): boolean {
 function pickClaimedSuper(rng: Rng, kind: ProceduralKind, day: GameDay, supers: Super[]): Super {
   const excludedType = findCondition(day, 'damage_exclusion')?.damageType
   const excludedTeam = findCondition(day, 'affiliation_exclusion')?.affiliation
+  const excludedSuper = findCondition(day, 'super_exclusion')?.superId
   return pick(
     rng,
     supers.filter(
-      ({ damageType, affiliation }) =>
+      ({ id, damageType, affiliation }) =>
         (damageType === excludedType) === isExclusionKind(kind) &&
-        (affiliation === excludedTeam) === (kind === 'terrorism'),
+        (affiliation === excludedTeam) === (kind === 'terrorism') &&
+        (id === excludedSuper) === (kind === 'unregistered_entity'),
     ),
   )
 }
@@ -100,22 +102,33 @@ function generateAmount(
   day: GameDay,
 ): number {
   const { limit } = requireCondition(day, 'max_amount')
+  const settlement = findCondition(day, 'settlement_band')
+  // Keep non-settlement kinds below the settlement band so each case violates one verdict only.
+  const regularCap = settlement ? Math.min(limit, settlement.aboveAmount) : limit
 
   switch (kind) {
     case 'over_limit':
       return limit + randomInt(rng, 1, MAX_OVER_LIMIT_STEPS) * AMOUNT_STEP
+    case 'settlement': {
+      const band = requireCondition(day, 'settlement_band')
+      return randomAmount(
+        rng,
+        Math.max(subject.minAmount, band.aboveAmount + AMOUNT_STEP),
+        Math.min(subject.maxAmount, band.maxAmount),
+      )
+    }
     case 'excluded_damage': {
       const { belowAmount } = requireCondition(day, 'damage_exclusion')
       return randomAmount(
         rng,
         subject.minAmount,
-        Math.min(subject.maxAmount, belowAmount - AMOUNT_STEP),
+        Math.min(subject.maxAmount, belowAmount - AMOUNT_STEP, regularCap),
       )
     }
     case 'excluded_type_covered':
       return randomAmount(rng, requireCondition(day, 'damage_exclusion').belowAmount, limit)
     default:
-      return randomAmount(rng, subject.minAmount, Math.min(subject.maxAmount, limit))
+      return randomAmount(rng, subject.minAmount, Math.min(subject.maxAmount, regularCap))
   }
 }
 
@@ -316,7 +329,8 @@ export function drawClient(
   const rng = createRng(daySeed * 1009 + turn)
   const affected = aired?.bulletin.affected
   const kind = affected?.kind ?? pick(rng, dealSlot(config, seed, turn))
-  const minAmount = affected?.minAmount ?? 0
+  const settlementMin = kind === 'settlement' ? (findCondition(day, 'settlement_band')?.aboveAmount ?? 0) : 0
+  const minAmount = Math.max(affected?.minAmount ?? 0, settlementMin)
   const subjects = caseTemplates.subjects.filter(({ maxAmount }) => maxAmount > minAmount)
   const known = getKnownSupers(day, verdicts)
   const { villains } = caseTemplates
@@ -349,7 +363,7 @@ export function drawClient(
   return applyMood(greet(greetings), turn, mood, daySeed)
 }
 
-const VERDICTS: Verdict[] = ['approved', 'denied', 'fraud']
+const VERDICTS: Verdict[] = ['approved', 'denied', 'fraud', 'settlement']
 
 /**
  * The account and the lines of the client in this place of the run. Each list is gone through

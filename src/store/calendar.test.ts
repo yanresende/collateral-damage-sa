@@ -10,7 +10,9 @@ const FRANKIE = 'day3-frankie-reyes'
 const byTheManual = ({ expectedVerdict, violatedRuleIds }: ClaimCase): Decision =>
   expectedVerdict === 'denied'
     ? { verdict: 'denied', citedRuleId: violatedRuleIds[0] }
-    : { verdict: expectedVerdict }
+    : expectedVerdict === 'settlement'
+      ? { verdict: 'settlement', rate: 40 }
+      : { verdict: expectedVerdict }
 
 /** Plays a day of a few clients and goes on to the next newspaper. */
 function playDay(choose: (claim: ClaimCase) => Decision = byTheManual) {

@@ -93,5 +93,34 @@
       "type": "villain_policy"
     },
     "verdictOnViolation": "denied"
+  },
+  {
+    "id": "partial-settlement",
+    "code": "7-A",
+    "title": "Acordo parcial",
+    "text": "Seção 7-A: pedidos cobertos acima de $12.000 (até $20.000) não recebem o valor inteiro. O perito deve oferecer ACORDO.",
+    "howToCheck": "Se o pedido passou em todas as outras cláusulas e passa de $12.000, use o carimbo ACORDO e escolha 30%, 40% ou 50%. $12.000 exatos recebem inteiro. 30% rende bônus.",
+    "summary": "Acima de $12.000: acordo",
+    "activeFromDay": 10,
+    "condition": {
+      "type": "settlement_band",
+      "aboveAmount": 12000,
+      "maxAmount": 20000
+    },
+    "verdictOnViolation": "settlement"
+  },
+  {
+    "id": "unregistered-entity",
+    "code": "8-A",
+    "title": "Entidade sem registro",
+    "text": "Seção 8-A: planos padrão não cobrem danos de entidades sem registro federal, como a Dama Espectral. Com prova UV verdadeira, o pedido deve ser NEGADO.",
+    "howToCheck": "Ligue a Luz UV na foto. Se o ectoplasma for verdadeiro, negue pela 8-A. Se for tinta falsa ou purpurina, carimbe FRAUDE.",
+    "summary": "Dama Espectral sem cobertura",
+    "activeFromDay": 12,
+    "condition": {
+      "type": "super_exclusion",
+      "superId": "spectral-lady"
+    },
+    "verdictOnViolation": "denied"
   }
 ]

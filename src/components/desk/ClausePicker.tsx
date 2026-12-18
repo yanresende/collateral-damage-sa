@@ -12,6 +12,8 @@ interface ClausePickerProps {
  * signature of the form in sight, since they decide most denials.
  */
 export function ClausePicker({ rules, onPick, onCancel }: ClausePickerProps) {
+  const isTwoColumns = rules.length > 6
+
   return (
     <div
       role="dialog"
@@ -37,7 +39,10 @@ export function ClausePicker({ rules, onPick, onCancel }: ClausePickerProps) {
           Cancelar
         </button>
       </div>
-      <ul className="flex flex-col" style={{ marginTop: px(8), gap: px(4) }}>
+      <ul
+        className={isTwoColumns ? 'grid grid-cols-2' : 'flex flex-col'}
+        style={{ marginTop: px(8), gap: px(4) }}
+      >
         {rules.map(({ id, code, title }, index) => (
           <li key={id}>
             <button
@@ -48,17 +53,20 @@ export function ClausePicker({ rules, onPick, onCancel }: ClausePickerProps) {
               className="flex w-full items-center border-page-label bg-page text-left hover:bg-[#f2cf7a]"
               style={{
                 height: px(42),
-                gap: px(14),
-                padding: `0 ${px(12)}`,
+                gap: px(isTwoColumns ? 8 : 14),
+                padding: `0 ${px(isTwoColumns ? 8 : 12)}`,
                 borderWidth: px(2),
-                fontSize: px(28),
+                fontSize: px(isTwoColumns ? 22 : 28),
                 lineHeight: 1,
               }}
             >
-              <span className="font-display text-page-red" style={{ fontSize: px(30) }}>
+              <span
+                className="shrink-0 font-display text-page-red"
+                style={{ fontSize: px(isTwoColumns ? 25 : 30) }}
+              >
                 {code}
               </span>{' '}
-              {title}
+              <span className="truncate">{title}</span>
             </button>
           </li>
         ))}

@@ -1764,5 +1764,453 @@
         "villainOriginId": null
       }
     }
+  },
+  {
+    "id": "day10-dona-lurdes",
+    "day": 10,
+    "claimant": {
+      "name": "Dona Lurdes",
+      "occupation": "Sua sogra (apólice desde 1961)",
+      "portraitId": "claimant-dona-lurdes"
+    },
+    "form": {
+      "policyNumber": "MC-0061",
+      "claimedAmount": 16400,
+      "isSigned": true,
+      "claimedSuperId": "iron-titan",
+      "incident": {
+        "date": "1994-03-22",
+        "time": "16:15",
+        "district": "Jardim Planalto",
+        "address": "Rua das Acácias, 418"
+      },
+      "description": "O Titã de Ferro deu um soco no chão perto do meu muro e rachou a minha piscina inteira. Eu estava dentro tomando sol."
+    },
+    "polaroid": {
+      "imageId": "polaroid-day10-lurdes",
+      "subjectId": "pool",
+      "caption": "Minha piscina, 22/03",
+      "hotspots": [
+        {
+          "id": "lurdes-titan-fist",
+          "x": 50,
+          "y": 54,
+          "radius": 15,
+          "mark": "fist-dent",
+          "description": "Há uma cratera funda com a marca nítida de quatro dedos.",
+          "matchesSignatureId": "titan-fist-dent"
+        },
+        {
+          "id": "lurdes-titan-cracks",
+          "x": 50,
+          "y": 82,
+          "radius": 13,
+          "mark": "cracked-ground",
+          "description": "O chão em volta rachou em estrela a partir do impacto.",
+          "matchesSignatureId": "titan-cracked-ground"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-22",
+        "time": "16:15",
+        "district": "Jardim Planalto",
+        "address": "Rua das Acácias, 418"
+      },
+      "superId": "iron-titan",
+      "note": "Herói pediu desculpas e quebrou o portão ao sair."
+    },
+    "dialogue": {
+      "greeting": "Bom dia, genro. Trouxe minha apólice de 1961. E uma lupa minha, caso a sua falhe.",
+      "statements": [
+        "Li o manual de vocês até a página 40. Essa cláusula nova de acordo não vale para família, vale?",
+        "O Sr. Vance me atendeu no corredor e elogiou meu lenço. Que homem distinto.",
+        "Se você me oferecer trinta por cento, o almoço de domingo vai ser trinta por cento cozido."
+      ],
+      "reactions": {
+        "approved": "Valor cheio! Até que enfim você acertou uma. Vou contar no almoço.",
+        "denied": "Negado?! Para a sua sogra?! O Sr. Vance vai saber disso antes do café.",
+        "fraud": "Polícia?! Eu tenho apólice desde 1961! Chama o Sr. Vance agora!",
+        "settlement": "Acordo parcial? Para a mãe da sua esposa? Tudo bem. Anotei a porcentagem."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "iron-titan"
+    },
+    "expectedVerdict": "settlement",
+    "violatedRuleIds": [
+      "partial-settlement"
+    ],
+    "isMoralDilemma": false,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "SOGRA DE PERITO RECEBE INDENIZAÇÃO INTEGRAL EM TEMPO RECORDE",
+          "body": "Dona Lurdes inaugurou a piscina nova com um almoço de domingo. O Sr. Vance enviou um memorando com quatro pontos de exclamação."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "PERITO NEGA SEGURO DA PRÓPRIA SOGRA",
+          "body": "Dona Lurdes declarou que a apólice de 1961 foi desrespeitada e cancelou a sobremesa da família por tempo indeterminado."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "SOGRA É RETIRADA DO GUICHÊ POR SEGURANÇAS DA SEGURADORA",
+          "body": "Dona Lurdes passou a tarde na delegacia explicando cláusulas ao delegado, que concordou com ela."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "ACORDO PARCIAL CHEGA ATÉ À FAMÍLIA DOS PERITOS",
+          "body": "Dona Lurdes aceitou o acordo na piscina e avisou que a reforma vai cobrir só o lado raso. O almoço de domingo segue sob análise."
+        },
+        "villainOriginId": null
+      }
+    }
+  },
+  {
+    "id": "day10-ze-da-banca",
+    "day": 10,
+    "claimant": {
+      "name": "Seu Zé da Banca",
+      "occupation": "Jornaleiro",
+      "portraitId": "claimant-ze-da-banca"
+    },
+    "form": {
+      "policyNumber": "MC-1042",
+      "claimedAmount": 14800,
+      "isSigned": true,
+      "claimedSuperId": "absolute-zero",
+      "incident": {
+        "date": "1994-03-22",
+        "time": "20:30",
+        "district": "Centro",
+        "address": "Praça da Matriz, 10"
+      },
+      "description": "O Zero Absoluto congelou a banca inteira, a geladeira e o estoque do mês. Tudo virou vidro e quebrou no chão."
+    },
+    "polaroid": {
+      "imageId": "polaroid-day10-ze",
+      "subjectId": "newsstand",
+      "caption": "Banca e estoque, 22/03",
+      "hotspots": [
+        {
+          "id": "ze-day10-ice",
+          "x": 50,
+          "y": 46,
+          "radius": 15,
+          "mark": "crystal-ice",
+          "description": "O gelo é cristalino, em pontas afiadas que cobrem a banca.",
+          "matchesSignatureId": "zero-crystal-ice"
+        },
+        {
+          "id": "ze-day10-metal",
+          "x": 50,
+          "y": 76,
+          "radius": 13,
+          "mark": "cracked-ice",
+          "description": "O metal da banca rachou como vidro, sem nenhum amassado.",
+          "matchesSignatureId": "zero-brittle-metal"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-22",
+        "time": "20:30",
+        "district": "Centro",
+        "address": "Praça da Matriz, 10"
+      },
+      "superId": "absolute-zero",
+      "note": "Perseguição na Praça da Matriz."
+    },
+    "dialogue": {
+      "greeting": "Bom dia, doutor. Prometi que não voltava este mês. O Zero Absoluto não prometeu.",
+      "statements": [
+        "Desta vez foi tudo: a banca, o estoque de revistas e a cafeteira. $14.800 no total.",
+        "Recebi uma carta da empresa dizendo que, se eu aceitar um acordo pequeno, eles não cancelam minha apólice.",
+        "Com metade eu não reabro, doutor. Mas eu sei que o senhor também tem suas regras."
+      ],
+      "reactions": {
+        "approved": "O valor inteiro?! Doutor... eu nem sei o que dizer. A banca fica de pé. E seu jornal é por minha conta para sempre.",
+        "denied": "Negado? Nem o acordo? Então acabou mesmo a banca da praça.",
+        "fraud": "Fraude, doutor? Depois de tudo? O gelo ainda está lá na praça.",
+        "settlement": "Um acordo... Com isso eu compro só metade das chapas. A chuva entra pelos lados, mas entra organizada."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "absolute-zero"
+    },
+    "expectedVerdict": "settlement",
+    "violatedRuleIds": [
+      "partial-settlement"
+    ],
+    "isMoralDilemma": true,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "BANCA DA PRAÇA REABRE INTEIRA E VIRA SÍMBOLO DO CENTRO",
+          "body": "Seu Zé recebeu o valor cheio contra a nova cláusula de acordo. Clientes fizeram fila para comprar jornal e perguntar o nome do perito."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "PRAÇA DA MATRIZ AMANHECE SEM BANCA DE JORNAL",
+          "body": "Depois de trinta anos, Seu Zé entregou a chave do ponto. No lugar, a Metro Collateral instalou um cartaz anunciando novos planos."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "JORNALEIRO QUERIDO DO CENTRO É DETIDO POR FRAUDE",
+          "body": "Moradores protestaram na frente da delegacia com pilhas de palavras cruzadas. Seu Zé foi solto, mas a banca não voltou."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "SEU ZÉ REABRE MEIA BANCA NA PRAÇA DA MATRIZ",
+          "body": "Com o acordo parcial, o jornaleiro reconstruiu o balcão, mas ficou sem telhado. Em dias de chuva, os jornais saem com desconto."
+        },
+        "villainOriginId": null
+      }
+    }
+  },
+  {
+    "id": "day11-celso-bastos",
+    "day": 11,
+    "claimant": {
+      "name": "Celso Bastos",
+      "occupation": "Auditor da Metro Collateral",
+      "portraitId": "claimant-celso-bastos"
+    },
+    "form": {
+      "policyNumber": "MC-9001",
+      "claimedAmount": 11800,
+      "isSigned": false,
+      "claimedSuperId": "iron-titan",
+      "incident": {
+        "date": "1994-03-23",
+        "time": "17:45",
+        "district": "Centro",
+        "address": "Avenida Central, 1500"
+      },
+      "description": "O Titã de Ferro amassou meu sedan no estacionamento. Estou com pressa; pode aprovar logo?"
+    },
+    "polaroid": {
+      "imageId": "polaroid-day11-auditor",
+      "subjectId": "car",
+      "caption": "Sedan corporativo, 23/03",
+      "hotspots": [
+        {
+          "id": "auditor-titan-fist",
+          "x": 50,
+          "y": 46,
+          "radius": 15,
+          "mark": "fist-dent",
+          "description": "Há uma cratera funda com a marca nítida de quatro dedos.",
+          "matchesSignatureId": "titan-fist-dent"
+        },
+        {
+          "id": "auditor-titan-cracks",
+          "x": 50,
+          "y": 86,
+          "radius": 13,
+          "mark": "cracked-ground",
+          "description": "O chão em volta rachou em estrela a partir do impacto.",
+          "matchesSignatureId": "titan-cracked-ground"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-23",
+        "time": "17:45",
+        "district": "Centro",
+        "address": "Avenida Central, 1500"
+      },
+      "superId": "iron-titan",
+      "note": "Herói tropeçou na cancela."
+    },
+    "dialogue": {
+      "greeting": "Bom dia. Sou da auditoria. Mas hoje vim como cliente comum. Finja que não estou anotando.",
+      "statements": [
+        "Onze mil e oitocentos. Abaixo de doze mil, tudo certinho na foto e no mapa.",
+        "Pode carimbar logo. Só não deixe passar nenhum detalhe... quer dizer, estou com pressa.",
+        "Interessante a organização da sua mesa. Vou pôr no relatório."
+      ],
+      "reactions": {
+        "approved": "Aprovado inteiro? E sem assinatura? Vou precisar de outra folha no meu bloco.",
+        "denied": "Sem assinatura. Muito bem. Anotei que o senhor lê até o rodapé.",
+        "fraud": "Fraude?! Eu sou o auditor! A foto é real, só faltou a assinatura!",
+        "settlement": "Caiu na armadilha do valor alto e esqueceu o rodapé. Anotado."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "iron-titan"
+    },
+    "expectedVerdict": "denied",
+    "violatedRuleIds": [
+      "signature-required"
+    ],
+    "isMoralDilemma": false,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "AUDITORIA FLAGRA GUICHÊ PAGANDO FORMULÁRIO SEM ASSINATURA",
+          "body": "O relatório interno circulou no café da manhã. O Sr. Vance sublinhou o nome do perito com caneta vermelha."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "AUDITOR DA SEGURADORA É BARRADO NO PRÓPRIO TESTE",
+          "body": "Celso Bastos tentou passar um formulário sem assinatura e saiu com um carimbo 1-A. \"É o primeiro guichê que lê o rodapé\", elogiou, contrariado."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "AUDITOR É ESCOLTADO PARA FORA DA PRÓPRIA AUDITORIA",
+          "body": "A polícia precisou soltar Celso Bastos no saguão. Ele prometeu voltar com mais calma e menos senso de humor."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "AUDITOR RECEBE PROPOSTA DE ACORDO EM FORMULÁRIO SEM ASSINATURA",
+          "body": "Celso Bastos agradeceu o desconto e anotou uma multa no relatório. \"O entusiasmo pelo acordo não substitui a cláusula 1-A\", escreveu."
+        },
+        "villainOriginId": null
+      }
+    },
+    "publicOpinion": {
+      "approved": -2,
+      "denied": 2,
+      "fraud": 0,
+      "settlement": -1
+    }
+  },
+  {
+    "id": "day12-helena-vasconcelos",
+    "day": 12,
+    "claimant": {
+      "name": "Helena Vasconcelos",
+      "occupation": "Restauradora de móveis",
+      "portraitId": "claimant-helena-vasconcelos"
+    },
+    "form": {
+      "policyNumber": "MC-4412",
+      "claimedAmount": 8600,
+      "isSigned": true,
+      "claimedSuperId": "spectral-lady",
+      "incident": {
+        "date": "1994-03-24",
+        "time": "22:40",
+        "district": "Centro",
+        "address": "Rua do Relógio, 88"
+      },
+      "description": "A Dama Espectral atravessou a vitrine do meu ateliê perseguindo um assaltante. A olho nu não parece nada, mas na luz UV brilha tudo."
+    },
+    "polaroid": {
+      "imageId": "polaroid-day12-helena",
+      "subjectId": "shop-window",
+      "caption": "Vitrine do ateliê, 24/03",
+      "hotspots": [
+        {
+          "id": "helena-ectoplasm-glow",
+          "x": 36,
+          "y": 48,
+          "radius": 15,
+          "mark": "ectoplasm-glow",
+          "description": "Na luz UV, há resíduo ectoplásmico esverdeado brilhando.",
+          "matchesSignatureId": "spectral-ectoplasm-glow",
+          "requiresUv": true
+        },
+        {
+          "id": "helena-ectoplasm-mist",
+          "x": 28,
+          "y": 64,
+          "radius": 13,
+          "mark": "ectoplasm-mist",
+          "description": "Na luz UV, uma névoa fria fluorescente contorna o dano.",
+          "matchesSignatureId": "spectral-ectoplasm-mist",
+          "requiresUv": true
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-24",
+        "time": "22:40",
+        "district": "Centro",
+        "address": "Rua do Relógio, 88"
+      },
+      "superId": "spectral-lady",
+      "note": "Entidade sem registro avistada."
+    },
+    "dialogue": {
+      "greeting": "Boa tarde. Eu sei que a foto parece limpa, mas juro que aconteceu.",
+      "statements": [
+        "Ela salvou a rua inteira do assalto. Só passou pela minha vitrine para cortar caminho.",
+        "Se ligar essa luz roxa nova, o senhor vai ver o brilho verde direitinho.",
+        "Me disseram que ela não tem registro na prefeitura. Fantasma precisa de firma reconhecida agora?"
+      ],
+      "reactions": {
+        "approved": "Aprovado? Obrigada! Alguém finalmente olhou além da burocracia.",
+        "denied": "Sem registro federal... Ela salva o bairro e quem paga a conta sou eu.",
+        "fraud": "Fraude?! Ligue a luz UV, moço! O ectoplasma está bem aí!",
+        "settlement": "Um acordo já ajuda a trocar o vidro. Pelo menos o senhor acreditou em mim."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "spectral-lady"
+    },
+    "expectedVerdict": "denied",
+    "violatedRuleIds": [
+      "unregistered-entity"
+    ],
+    "isMoralDilemma": true,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "SEGURADORA PAGA DANO DE \"ENTIDADE SEM REGISTRO\"",
+          "body": "Helena Vasconcelos reabriu o ateliê. A diretoria emitiu nota esclarecendo que fantasmas continuam fora da apólice, mesmo educados."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "DAMA ESPECTRAL SALVA RUA, MAS CLÁUSULA 8-A BARRA REEMBOLSO",
+          "body": "A restauradora Helena Vasconcelos foi negada por falta de cadastro federal da heroína. A Dama Espectral não compareceu ao cartório para comentar."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "RESTAURADORA É ACUSADA DE INVENTAR FANTASMA",
+          "body": "O resíduo ectoplásmico brilhou dentro da delegacia inteira. O delegado pediu que não trouxessem mais provas luminosas."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "ATELIÊ FECHA ACORDO APÓS PASSAGEM DA DAMA ESPECTRAL",
+          "body": "Mesmo contra a cláusula 8-A, o guichê liberou parte do valor. Moradores elogiaram o bom senso; o Sr. Vance, não."
+        },
+        "villainOriginId": null
+      }
+    }
   }
 ]

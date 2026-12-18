@@ -28,7 +28,7 @@ async function expectPhotoInFrame(page: Page) {
   expect(face.bottom).toBeLessThanOrEqual(photo.bottom + 1)
 }
 
-const DAYS = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+const DAYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 
 /** "Decisões corretas" on the final evaluation: how many were right, of how many. */
 async function readCorrect(page: Page): Promise<[number, number]> {
@@ -38,7 +38,7 @@ async function readCorrect(page: Page): Promise<[number, number]> {
 }
 
 for (const random of [0.1, 0.42, 0.87]) {
-  test(`plays the 9 days by the manual without errors (random ${random})`, async ({ page }) => {
+  test(`plays the 12 days by the manual without errors (random ${random})`, async ({ page }) => {
     test.setTimeout(300_000)
     const pageErrors: Error[] = []
     page.on('pageerror', (error) => pageErrors.push(error))
@@ -54,6 +54,10 @@ for (const random of [0.1, 0.42, 0.87]) {
       if (day === 6) await expect(page.getByText('SEGURADORA PAGA O ROBÔ DO MECHA-DOOM')).toBeVisible()
       if (day === 7) await expect(page.getByText('SEU ZÉ FECHA A BANCA PELA QUARTA VEZ')).toBeVisible()
       if (day === 8) await expect(page.getByText('FLORICULTURA DA RUA DAS ACÁCIAS REABRE')).toBeVisible()
+      // The bulletin of day 9 erased the attack from the map: by the manual, a fraud.
+      if (day === 9) await expect(page.getByText('TAXISTA É PRESO POR INVENTAR ATAQUE')).toBeVisible()
+      if (day === 10) await expect(page.getByText('SEU ZÉ REABRE MEIA BANCA NA PRAÇA DA MATRIZ')).toBeVisible()
+      if (day === 11) await expect(page.getByText('AUDITOR DA SEGURADORA É BARRADO NO PRÓPRIO TESTE')).toBeVisible()
       await expectPhotoInFrame(page)
       // Denying Frankie is correct, and makes a villain.
       if (day === 3) {
@@ -67,8 +71,9 @@ for (const random of [0.1, 0.42, 0.87]) {
     await expect(page.getByText(`${DAYS.length} de ${DAYS.length}`)).toBeVisible()
     // The manual alone never wins the city, nor loses it.
     await expect(page.getByText('Dividida')).toBeVisible()
-    // The bulletin of day 9 erased the attack from the map: by the manual, a fraud.
-    await expect(page.getByText('TAXISTA É PRESO POR INVENTAR ATAQUE')).toBeVisible()
+    // On day 12, Dama Espectral's genuine UV ectoplasm is denied under 8-A.
+    await expect(page.getByText('DAMA ESPECTRAL SALVA RUA, MAS CLÁUSULA 8-A BARRA REEMBOLSO')).toBeVisible()
+    await expect(page.getByText('Ato 2 em andamento')).toBeVisible()
     expect(pageErrors).toEqual([])
   })
 }
@@ -94,7 +99,7 @@ test('sparing Frankie costs one error, and he comes back with a tip', async ({ p
     if (day === 5) await expect(page.getByText('DIRETOR RECEBE $38.000')).toBeVisible()
   }
 
-  expect(errors).toEqual([0, 0, 1, 0, 1, 0, 0, 0, 0])
+  expect(errors).toEqual([0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0])
   const [right, total] = await readCorrect(page)
   expect(total - right).toBe(2)
   await expect(page.getByText('dormiu de casaco')).toBeVisible()

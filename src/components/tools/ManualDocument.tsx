@@ -10,8 +10,9 @@ const INK = '#2e261c'
 const LABEL = '#6a5a40'
 const TAB_WIDTH = 63
 const hasTab = (code: string) => `aba_manual_${code}` in officeLayout
-/** Clauses without art borrow the 5-A tab, tinted: red for a bulletin's, green for 6-A. */
-const tabTint = (code: string) => `hue-rotate(${code === '6-A' ? 260 : 150}deg) saturate(1.6)`
+/** Clauses without art borrow the 5-A tab, tinted: green 6-A, amber 7-A, violet 8-A, red bulletins. */
+const tabTint = (code: string) =>
+  `hue-rotate(${code === '6-A' ? 260 : code === '7-A' ? 200 : code === '8-A' ? 110 : 150}deg) saturate(1.6)`
 /** Tabs overlap a little when there are too many for the side of the book. */
 const getTabStep = (count: number) => Math.min(87, Math.floor(435 / count / 3) * 3)
 

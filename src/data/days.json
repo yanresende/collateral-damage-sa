@@ -387,5 +387,151 @@
         "over_limit"
       ]
     ]
+  },
+  {
+    "day": 10,
+    "date": "1994-03-23",
+    "quota": 6,
+    "tools": [
+      "form",
+      "manual",
+      "polaroid",
+      "magnifier",
+      "catalog",
+      "map"
+    ],
+    "stamps": [
+      "approved",
+      "denied",
+      "fraud",
+      "settlement"
+    ],
+    "visitTimes": [
+      "10:30",
+      "14:30"
+    ],
+    "proceduralSlots": [
+      [
+        "settlement"
+      ],
+      [
+        "valid"
+      ],
+      [
+        "settlement",
+        "villain_covered"
+      ],
+      [
+        "forged_evidence",
+        "wrong_super",
+        "map_mismatch"
+      ],
+      [
+        "villain_undeclared",
+        "villain_crime"
+      ],
+      [
+        "terrorism",
+        "excluded_damage",
+        "over_limit"
+      ]
+    ]
+  },
+  {
+    "day": 11,
+    "date": "1994-03-24",
+    "quota": 6,
+    "tools": [
+      "form",
+      "manual",
+      "polaroid",
+      "magnifier",
+      "catalog",
+      "map"
+    ],
+    "stamps": [
+      "approved",
+      "denied",
+      "fraud",
+      "settlement"
+    ],
+    "visitTimes": [
+      "11:30"
+    ],
+    "proceduralSlots": [
+      [
+        "valid"
+      ],
+      [
+        "settlement"
+      ],
+      [
+        "villain_covered",
+        "villain_undeclared",
+        "villain_crime"
+      ],
+      [
+        "forged_evidence",
+        "wrong_super",
+        "map_mismatch"
+      ],
+      [
+        "missing_signature",
+        "over_limit"
+      ],
+      [
+        "terrorism",
+        "excluded_damage"
+      ]
+    ]
+  },
+  {
+    "day": 12,
+    "date": "1994-03-25",
+    "quota": 6,
+    "tools": [
+      "form",
+      "manual",
+      "polaroid",
+      "magnifier",
+      "catalog",
+      "map",
+      "uv"
+    ],
+    "stamps": [
+      "approved",
+      "denied",
+      "fraud",
+      "settlement"
+    ],
+    "visitTimes": [
+      "10:30"
+    ],
+    "proceduralSlots": [
+      [
+        "unregistered_entity"
+      ],
+      [
+        "valid"
+      ],
+      [
+        "settlement"
+      ],
+      [
+        "forged_evidence",
+        "wrong_super",
+        "map_mismatch"
+      ],
+      [
+        "villain_covered",
+        "villain_undeclared",
+        "villain_crime"
+      ],
+      [
+        "terrorism",
+        "excluded_damage",
+        "over_limit"
+      ]
+    ]
   }
 ]

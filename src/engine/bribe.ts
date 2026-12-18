@@ -29,6 +29,9 @@ export function isFoundAtShop(
 
 export const markFound = (verdicts: StoryVerdicts): StoryVerdicts => ({ ...verdicts, [bribe.caseId]: 'fraud' })
 
-/** On the day after the company finds out, even the first error is fined. */
+/** Day 11 is a surprise company-wide audit; day 9 is audited if the bribe was found out. */
+export const SURPRISE_AUDIT_DAY: GameDay = 11
+
+/** Under audit, even the first error is fined. */
 export const isAudited = (day: GameDay, verdicts: StoryVerdicts): boolean =>
-  day === bribe.auditDay && verdicts[bribe.caseId] === 'fraud'
+  day === SURPRISE_AUDIT_DAY || (day === bribe.auditDay && verdicts[bribe.caseId] === 'fraud')

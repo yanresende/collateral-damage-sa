@@ -20,6 +20,8 @@ const currentCase = () => game().cases[game().caseIndex]
 function decide(verdict: Verdict) {
   if (verdict === 'denied') {
     game().decide({ verdict, citedRuleId: currentCase().violatedRuleIds[0] })
+  } else if (verdict === 'settlement') {
+    game().decide({ verdict, rate: 40 })
   } else game().decide({ verdict })
 }
 

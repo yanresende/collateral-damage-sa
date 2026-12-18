@@ -29,6 +29,18 @@
         "from": "Bia",
         "text": "HOJE É MEU ANIVERSÁRIO!!! Pai, se você encontrar o Capitão Cometa no trabalho, pede um autógrafo. Pede dois. Um é pro boneco."
       }
+    ],
+    "10": [
+      {
+        "from": "Mãe",
+        "text": "A dona Lurdes ligou cedinho. Disse que vai passar no seu guichê hoje e levou a apólice de 1961 numa pasta de couro. Boa sorte, filho."
+      }
+    ],
+    "11": [
+      {
+        "from": "Mãe",
+        "text": "A dona Lurdes ligou de novo para comentar o seu atendimento. Ficou quarenta minutos no telefone. Não vou repetir tudo, porque você ainda precisa trabalhar."
+      }
     ]
   },
   "requests": [
@@ -138,6 +150,18 @@
       "replies": {
         "paid": "O boneco voou quatro segundos e caiu de cara no bolo. A Bia disse que foi o melhor aniversário da vida dela.",
         "refused": "A Bia ganhou um boneco de meia com capa de pano de prato. Batizou de Capitão Pai. Ele não voa, mas ela disse que tudo bem."
+      }
+    },
+    {
+      "id": "uv-flashlight",
+      "day": 12,
+      "label": "Lanterna UV para a feira de ciências (Bia)",
+      "amount": 15,
+      "from": "Bia",
+      "ask": "Pai, na feira de ciências eu vou mostrar como achar rastro da Dama Espectral. Preciso de $15 para uma lanterna roxa de verdade.",
+      "replies": {
+        "paid": "A Bia passou a lanterna UV na cozinha inteira. Descobriu coisas que sua mãe preferia não saber.",
+        "refused": "A Bia colou papel celofane roxo numa lanterna velha. Disse que agora é perita de baixo orçamento."
       }
     }
   ],

@@ -74,9 +74,9 @@ Meta para o nosso: nunca mais de 2 dias seguidos sem novidade de mecânica.
 | 7 | **Apólice** do cliente (o que foi declarado) e cláusula 6-A | Documento | Planejado |
 | 8 | Suborno; aniversário da Bia | Escolha | Planejado |
 | 9 | Registro apagado do mapa | História | Planejado |
-| 10 | **Acordo parcial:** pagar de 30% a 50%; fim do Ato 1 | Carimbo novo | GDD |
-| 11 | **Auditoria surpresa** | Evento | GDD |
-| 12 | **Scanner UV** e Dama Espectral | Ferramenta | GDD |
+| 10 | **Acordo parcial:** pagar de 30% a 50%; fim do Ato 1 | Carimbo novo | **Feito (D-048)** |
+| 11 | **Auditoria surpresa** | Evento | **Feito (D-049)** |
+| 12 | **Scanner UV** e Dama Espectral | Ferramenta | **Feito (D-049)** |
 | 13 | **Telefone interno:** confirmar história na delegacia, com fila de espera e musiquinha | Investigação | GDD |
 | 14 | Primeiro bilhete da Repórter; **fragmentadora** | Escolha | GDD |
 | 15 | **Identidade:** quem está no guichê é mesmo o segurado? Entra o Mímico | Documento | Ideia nova |
@@ -229,6 +229,8 @@ Proposta:
 4. ~~Família~~ (feito).
 5. ~~Etapa 2: vilões com seguro (dias 6 e 7)~~ (feito).
 6. ~~Etapa 3: herói corrupto (dias 8 e 9)~~ (feito).
+7. ~~Dia 10: acordo parcial e fim do Ato 1~~ (feito, D-048).
+8. ~~Dias 11 e 12: auditoria surpresa, Scanner UV e Dama Espectral~~ (feito, D-049). Próximo passo no Ato 2: **Dia 13 (Telefone interno)** e **Dia 14 (Bilhete da Repórter + Fragmentadora)**.
 
 ## Para depois
 

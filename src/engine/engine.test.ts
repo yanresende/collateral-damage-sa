@@ -21,7 +21,10 @@ const ZE_DENIED: StoryVerdicts = { ...BY_THE_MANUAL, [ze.id]: 'denied', [mechaDo
 const STORIES = [ALL_APPROVED, BY_THE_MANUAL, ZE_DENIED]
 const SEEDS = Array.from({ length: 300 }, (_, i) => i * 7919)
 
-const result = (isCorrect: boolean, verdict: Exclude<Verdict, 'denied'> = 'approved'): CaseResult => ({
+const result = (
+  isCorrect: boolean,
+  verdict: Exclude<Verdict, 'denied' | 'settlement'> = 'approved',
+): CaseResult => ({
   caseId: 'x',
   decision: { verdict },
   isCorrect,
@@ -68,6 +71,19 @@ describe('rules', () => {
     expect(cite('laser-exclusion').outcome?.villainOriginId).toBe('frankie-reyes')
     expect(evaluateDecision(ze, { verdict: 'approved' }).isCorrect).toBe(true)
   })
+
+  it('requires a partial settlement for covered claims strictly above $12.000 on day 10', () => {
+    const lurdes = fixedCases.find(({ id }) => id === 'day10-dona-lurdes')!
+    const verdictAt = (claimedAmount: number) =>
+      getExpectedVerdict(findViolatedRules({ ...lurdes, form: { ...lurdes.form, claimedAmount } }, 10))
+    expect(verdictAt(12000)).toBe('approved')
+    expect(verdictAt(12050)).toBe('settlement')
+    expect(verdictAt(20000)).toBe('settlement')
+    expect(verdictAt(20050)).toBe('denied')
+    expect(evaluateDecision(lurdes, { verdict: 'settlement', rate: 30 }).isCorrect).toBe(true)
+    expect(evaluateDecision(lurdes, { verdict: 'settlement', rate: 50 }).isCorrect).toBe(true)
+    expect(evaluateDecision(lurdes, { verdict: 'approved' }).isCorrect).toBe(false)
+  })
 })
 
 describe('case generator', () => {
@@ -89,7 +105,12 @@ describe('case generator', () => {
       const results = yesterday.map(({ id, expectedVerdict }) => ({
         ...result(true),
         caseId: id,
-        decision: expectedVerdict === 'denied' ? { verdict: expectedVerdict, citedRuleId: 'x' } : { verdict: expectedVerdict },
+        decision:
+          expectedVerdict === 'denied'
+            ? { verdict: expectedVerdict, citedRuleId: 'x' }
+            : expectedVerdict === 'settlement'
+              ? { verdict: expectedVerdict, rate: 40 as const }
+              : { verdict: expectedVerdict },
       }))
       const clients = rememberClients({}, yesterday, results)
       expect(Object.keys(clients)).toHaveLength(10)
@@ -163,6 +184,8 @@ describe('case generator', () => {
       expect(violated(3)).toContain('incident-on-record')
       expect(violated(4)).toContain('terrorism-exclusion')
       expect(violated(7)).toContain('villain-policy')
+      expect(violated(10)).toContain('partial-settlement')
+      expect(violated(12)).toContain('unregistered-entity')
     }
   })
 
@@ -251,7 +274,7 @@ describe('content data', () => {
 
   it('only uses known ids and union values', () => {
     for (const { verdictOnViolation } of rules)
-      expect(['denied', 'fraud']).toContain(verdictOnViolation)
+      expect(['denied', 'fraud', 'settlement']).toContain(verdictOnViolation)
     for (const { form, outcomes, day } of fixedCases) {
       expect(supers.map(({ id }) => id)).toContain(form.claimedSuperId)
       // Only the cases that make the news have outcomes, and then for every stamp.
@@ -328,9 +351,28 @@ describe('economy', () => {
     expect([wrong(1), wrong(2), wrong(3)]).toEqual([0, 10, 20])
   })
 
+  it('fines even the first error during the day 11 surprise audit', () => {
+    expect(buildDayReport(11, [result(false)], 100).fines).toBe(10)
+  })
+
   it('pays the fraud bonus only when fraud was the right call', () => {
     const report = buildDayReport(2, [result(true, 'fraud'), result(false, 'fraud')], 0)
     expect(report.fraudBonus).toBe(15)
+  })
+
+  it('pays the settlement bonus only for correct 30% settlements', () => {
+    const settlement = (isCorrect: boolean, rate: 30 | 40 | 50): CaseResult => ({
+      caseId: 's',
+      decision: { verdict: 'settlement', rate },
+      isCorrect,
+      outcome: null,
+    })
+    const report = buildDayReport(
+      10,
+      [settlement(true, 30), settlement(true, 50), settlement(false, 30)],
+      100,
+    )
+    expect(report.settlementBonus).toBe(5)
   })
 
   it('lets the player skip insurance but not rent', () => {

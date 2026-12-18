@@ -302,6 +302,34 @@ def draw_collector():
 
 
 
+def draw_spectral_lady():
+    """Dama Espectral: hooded phantom with glowing cyan-green ectoplasm eyes and veil."""
+    image, draw = new_portrait("#1f1636", "#2a1f47")
+    hood, hood_dark, hood_light = "#2c2246", "#18102b", "#4c3b73"
+    glow, glow_bright, mist = "#38e8b0", "#b8ffea", "#209978"
+
+    # Cloak and hood silhouette.
+    draw.polygon([(1, 37), (3, 28), (10, 24), (25, 24), (32, 28), (34, 37)], fill=hood)
+    draw.polygon([(25, 24), (32, 28), (34, 37), (26, 37)], fill=hood_dark)
+    draw.polygon([(7, 26), (6, 13), (11, 4), (24, 4), (29, 13), (28, 26)], fill=hood)
+    draw.line((11, 4, 24, 4), fill=hood_light)
+    draw.line((7, 13, 10, 5), fill=hood_light)
+    # Hollow shadowed face inside the hood.
+    draw.polygon([(10, 24), (10, 11), (14, 7), (21, 7), (25, 11), (25, 24), (18, 27)], fill="#100a1e")
+    # Spectral mist wisps around the collar.
+    for x, y in ((8, 31), (13, 29), (18, 31), (23, 29), (27, 32)):
+        draw.rectangle((x, y, x + 2, y + 2), fill=mist)
+        draw.point((x + 1, y), fill=glow)
+    # Glowing ectoplasmic eyes.
+    for x in (12, 20):
+        draw.rectangle((x, 14, x + 3, 16), fill=glow)
+        draw.rectangle((x + 1, 14, x + 2, 15), fill=glow_bright)
+    # Faint translucent veil shimmer.
+    draw.line((14, 21, 21, 21), fill=mist)
+    draw.line((15, 23, 20, 23), fill=glow)
+    save(image, "spectral-lady")
+
+
 def crop_arachno_vigil():
     sheet = Image.open(OFFICE / "papeis" / "catalogo_supers.png").convert("RGB")
     save(sheet.crop((12, 24, 12 + SIZE[0], 24 + SIZE[1])), "arachno-vigil")
@@ -315,4 +343,5 @@ if __name__ == "__main__":
     draw_iron_titan()
     draw_pyro_maniac()
     draw_collector()
+    draw_spectral_lady()
     crop_arachno_vigil()

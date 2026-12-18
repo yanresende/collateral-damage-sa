@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { playSound } from '../../audio/sounds'
+import { getDayConfig } from '../../engine/economy'
 import { getActiveRules } from '../../engine/rules'
 import { useBulletinSlip } from '../../store/bulletinSlip'
 import {
@@ -27,6 +28,7 @@ import { HomeNote } from '../screens/HomeNote'
 import { BribeEnvelope } from './BribeEnvelope'
 import { BulletinNote } from './BulletinNote'
 import { ErrorNotice } from './ErrorNotice'
+import { SettlementPicker } from './SettlementPicker'
 import { StampDock, type Point } from './StampDock'
 import { StampImprint } from './StampImprint'
 import { ToolShelf, type ToggleToolId } from './ToolShelf'
@@ -42,11 +44,12 @@ type DocumentId =
   | 'home'
   | 'envelope'
 
-/** Where the current form was stamped. A denial waits here until a clause is cited. */
+/** Where the current form was stamped. A denial or settlement waits here until picked. */
 interface StampMark {
   caseId: string
   x: number
   y: number
+  pending?: 'denied' | 'settlement'
 }
 
 /** Size of each paper in the tray, over its size on the desk. */
@@ -102,9 +105,18 @@ export function Desk() {
   const isReturned = result !== null && onDesk.length === 0
   const mark = lastMark?.caseId === claimCase?.id ? lastMark : null
   const activeStamp = held ?? armed
-  const isCitingClause = mark !== null && result === null
+  const isCitingClause = mark !== null && mark.pending === 'denied' && result === null
+  const isPickingSettlement = mark !== null && mark.pending === 'settlement' && result === null
   const activeRules = getActiveRules(day, caseBulletin)
   const citedRuleId = result?.decision.verdict === 'denied' ? result.decision.citedRuleId : null
+  const stampDetail =
+    result?.decision.verdict === 'denied'
+      ? (activeRules.find(({ id }) => id === citedRuleId)?.code ?? null)
+      : result?.decision.verdict === 'settlement'
+        ? `${result.decision.rate}%`
+        : null
+  const drawerPiece: OfficePieceId =
+    getDayConfig(day).stamps.length > 3 ? 'gaveta_aberta_4' : 'gaveta_aberta'
 
   /** Places a paper where the design puts `piece`. */
   const documentProps = (id: DocumentId, piece: OfficePieceId) => ({
@@ -161,9 +173,14 @@ export function Desk() {
     const y = point ? ((point.y - form.top) / form.height) * 100 : 50
     if (x < 0 || x > 100 || y < 0 || y > 100) return
 
-    setLastMark({ caseId: claimCase.id, x: clamp(x, 32, 68), y: clamp(y, 12, 88) })
+    setLastMark({
+      caseId: claimCase.id,
+      x: clamp(x, 32, 68),
+      y: clamp(y, 12, 88),
+      pending: verdict === 'denied' || verdict === 'settlement' ? verdict : undefined,
+    })
     setIsDrawerOpen(false)
-    if (verdict === 'denied') playSound('stamp-grab')
+    if (verdict === 'denied' || verdict === 'settlement') playSound('stamp-grab')
     else decide({ verdict })
   }
 
@@ -205,7 +222,7 @@ export function Desk() {
             {mark && result && (
               <StampImprint
                 verdict={result.decision.verdict}
-                citedCode={activeRules.find(({ id }) => id === citedRuleId)?.code ?? null}
+                citedCode={stampDetail}
                 x={mark.x}
                 y={mark.y}
               />
@@ -228,6 +245,16 @@ export function Desk() {
               <ClausePicker
                 rules={activeRules}
                 onPick={(citedRuleId) => decide({ verdict: 'denied', citedRuleId })}
+                onCancel={() => {
+                  setLastMark(null)
+                  setIsDrawerOpen(true)
+                }}
+              />
+            )}
+            {isPickingSettlement && (
+              <SettlementPicker
+                claimedAmount={claimCase.form.claimedAmount}
+                onPick={(rate) => decide({ verdict: 'settlement', rate })}
                 onCancel={() => {
                   setLastMark(null)
                   setIsDrawerOpen(true)
@@ -265,6 +292,7 @@ export function Desk() {
             <PolaroidDocument
               polaroid={claimCase.polaroid}
               isMagnifierOn={openTools.includes('magnifier')}
+              isUvOn={openTools.includes('uv')}
             />
           </DraggableDocument>
         )}
@@ -327,9 +355,9 @@ export function Desk() {
           setIsDrawerOpen(!isDrawerOpen)
         }}
         className="text-[#f1e4c4] hover:text-[#ffb13a]"
-        style={pieceBox(isDrawerOpen ? 'gaveta_aberta' : 'aba_carimbos')}
+        style={pieceBox(isDrawerOpen ? drawerPiece : 'aba_carimbos')}
       >
-        <PieceArt file={getPiece(isDrawerOpen ? 'gaveta_aberta' : 'aba_carimbos').file} />
+        <PieceArt file={getPiece(isDrawerOpen ? drawerPiece : 'aba_carimbos').file} />
         {!isDrawerOpen && (
           <span className="relative font-display" style={{ fontSize: px(24), lineHeight: 1 }}>
             CARIMBOS ▾

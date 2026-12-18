@@ -92,6 +92,9 @@ export function ClosingScreen() {
             {report.fraudBonus > 0 && (
               <Line label="Bônus por fraudes flagradas" amount={report.fraudBonus} />
             )}
+            {report.settlementBonus > 0 && (
+              <Line label="Bônus por acordos econômicos (30%)" amount={report.settlementBonus} />
+            )}
             <Line
               label={report.isQuotaMet ? 'Bônus da cota' : 'Bônus da cota (não atingida)'}
               amount={report.quotaBonus}

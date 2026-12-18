@@ -548,6 +548,50 @@ export const DAMAGE_MARKS: Record<DamageMarkId, Sprite> = {
     ],
     palette: { K: '#2b2624' },
   },
+  'ectoplasm-glow': {
+    rows: [
+      '....GGGGGG....',
+      '..GGCCCCCCGG..',
+      '.GCCCWWWWCCCG.',
+      '.GCCWWWWWWCCG.',
+      '..GGCCCCCCGG..',
+      '...G.GGGG.G...',
+      '....G....G....',
+      '.....G..G.....',
+    ],
+    palette: { G: '#20c997', C: '#63f5c8', W: '#d8fff2' },
+  },
+  'ectoplasm-mist': {
+    rows: [
+      '..GG....GG..',
+      '.GTTG..GTTG.',
+      '..GGTTTTGG..',
+      '....GTTG....',
+      '..GG....GG..',
+    ],
+    palette: { G: '#20c997', T: '#9efae0' },
+  },
+  'glow-paint': {
+    rows: [
+      '..YYYYYYYY..',
+      '.YYYYYYYYYY.',
+      'YYY..YY..YYY',
+      '.YYYYYYYYYY.',
+      '..YY....YY..',
+      '..Y......Y..',
+    ],
+    palette: { Y: '#d9ff3b' },
+  },
+  'glitter-dust': {
+    rows: [
+      '.P..C..P.',
+      '...P..C..',
+      'C..P.P..C',
+      '..C...P..',
+      'P...C..P.',
+    ],
+    palette: { P: '#ff6ad5', C: '#72f0ff' },
+  },
 }
 
 /** The real marks of each kind of damage, as printed in the catalog. */
@@ -559,4 +603,5 @@ export const CATALOG_MARKS: Record<DamageType, DamageMarkId[]> = {
   impact: ['fist-dent', 'cracked-ground'],
   fire: ['blue-flame', 'blue-soot'],
   branding: ['welded-denial', 'tire-marks'],
+  ectoplasm: ['ectoplasm-glow', 'ectoplasm-mist'],
 }

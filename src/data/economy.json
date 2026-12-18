@@ -2,6 +2,7 @@
   "startingBalance": 40,
   "payPerCorrectCase": 10,
   "fraudBonus": 15,
+  "settlementBonus": 5,
   "quotaBonus": 25,
   "errorFine": 10,
   "freeErrorsPerDay": 1,
@@ -40,6 +41,8 @@
       "label": "Seu guichê, soldado pelo Cobrador",
       "amount": 30,
       "everyDays": 5,
+      "fromDay": 5,
+      "toDay": 5,
       "isOptional": false,
       "preventedBy": "armored-glass",
       "requires": {

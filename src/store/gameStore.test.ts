@@ -14,7 +14,9 @@ const game = () => useGameStore.getState()
 const byTheManual = ({ expectedVerdict, violatedRuleIds }: ClaimCase): Decision =>
   expectedVerdict === 'denied'
     ? { verdict: 'denied', citedRuleId: violatedRuleIds[0] }
-    : { verdict: expectedVerdict }
+    : expectedVerdict === 'settlement'
+      ? { verdict: 'settlement', rate: 40 }
+      : { verdict: expectedVerdict }
 
 function wait(seconds: number) {
   for (let i = 0; i < seconds; i++) game().tick()
@@ -154,6 +156,10 @@ describe('game store', () => {
         'day8-celeste-amaral',
         'day9-captain-comet',
         'day9-osvaldo-brito',
+        'day10-dona-lurdes',
+        'day10-ze-da-banca',
+        'day11-celso-bastos',
+        'day12-helena-vasconcelos',
       ])
     }
   })

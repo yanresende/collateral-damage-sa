@@ -1,6 +1,8 @@
-export type GameDay = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
+export type GameDay = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
 
-export type Verdict = 'approved' | 'denied' | 'fraud'
+export type Verdict = 'approved' | 'denied' | 'fraud' | 'settlement'
+
+export type SettlementRate = 30 | 40 | 50
 
 export type DamageType =
   | 'laser'
@@ -11,6 +13,8 @@ export type DamageType =
   | 'fire'
   /** What a denied client turned villain leaves behind. */
   | 'branding'
+  /** Invisible to the naked eye; only visible under UV light. */
+  | 'ectoplasm'
 
 // --- Story ---
 
@@ -69,6 +73,8 @@ export type RuleCondition =
   | { type: 'super_exclusion'; superId: string }
   /** Violated by a villain whose item is not declared, or who was hurt during a crime. */
   | { type: 'villain_policy' }
+  /** Violated by a covered claim whose amount is strictly above `aboveAmount` and up to `maxAmount`. */
+  | { type: 'settlement_band'; aboveAmount: number; maxAmount: number }
 
 export interface Rule {
   id: string
@@ -165,6 +171,10 @@ export type DamageMarkId =
   | 'lipstick-denial'
   | 'letter-stencil'
   | 'barrow-track'
+  | 'ectoplasm-glow'
+  | 'ectoplasm-mist'
+  | 'glow-paint'
+  | 'glitter-dust'
 
 /** A spot on the Polaroid revealed by the magnifier. */
 export interface PhotoHotspot {
@@ -180,6 +190,8 @@ export interface PhotoHotspot {
    * A signature of a super other than the claimed one also contradicts the claim.
    */
   matchesSignatureId: string | null
+  /** Only visible and inspectable when the UV scanner is on. */
+  requiresUv?: boolean
 }
 
 export interface Polaroid {
@@ -246,12 +258,12 @@ export interface ClaimCase {
   isMoralDilemma: boolean
   outcomes: Partial<Record<Verdict, CaseOutcome>>
   /** Replaces the usual effect on public morale (see morale.ts). */
-  publicOpinion?: Record<Verdict, number>
+  publicOpinion?: Partial<Record<Verdict, number>>
 }
 
 // --- Days (days.json) ---
 
-export type ToolId = 'form' | 'manual' | 'polaroid' | 'magnifier' | 'catalog' | 'map'
+export type ToolId = 'form' | 'manual' | 'polaroid' | 'magnifier' | 'catalog' | 'map' | 'uv'
 
 /** What a generated case is meant to test. */
 export type ProceduralKind =
@@ -276,6 +288,10 @@ export type ProceduralKind =
   | 'villain_undeclared'
   /** A villain hurt while committing a crime. */
   | 'villain_crime'
+  /** Covered claim in the partial-settlement band (above 7-A threshold, up to 1-B limit). */
+  | 'settlement'
+  /** Excluded by a permanent `super_exclusion` rule (e.g., Dama Espectral, 8-A). */
+  | 'unregistered_entity'
 
 export interface DayConfig {
   day: GameDay
@@ -439,6 +455,14 @@ export interface MoraleConfig {
     wronged: number
     /** Stamped as fraud. */
     accused: number
+    /** Settled at 30%, 40%, or 50% when the manual asks for a settlement. */
+    settled30: number
+    settled40: number
+    settled50: number
+    /** Settled when the manual says to pay in full. */
+    shortchanged: number
+    /** Settled when the manual says to deny. */
+    sparedPartial: number
   }
   moods: Record<PublicMood, MoodContent>
   /** A neutral city makes no headlines. */
@@ -482,6 +506,8 @@ export interface EconomyConfig {
   startingBalance: number
   payPerCorrectCase: number
   fraudBonus: number
+  /** Extra bonus for squeezing a partial settlement down to 30%. */
+  settlementBonus: number
   quotaBonus: number
   errorFine: number
   /** Errors per day that only yield a warning. */
@@ -496,6 +522,7 @@ export interface DayReport {
   isQuotaMet: boolean
   casePay: number
   fraudBonus: number
+  settlementBonus: number
   quotaBonus: number
   fines: number
   paidExpenses: Expense[]
@@ -540,7 +567,7 @@ export interface BribeData {
 export type DamageSpot = 'main' | 'side' | 'below'
 
 /** A photo detail, before it is placed on a subject. */
-export interface PhotoClue extends Pick<PhotoHotspot, 'description' | 'mark' | 'radius'> {
+export interface PhotoClue extends Pick<PhotoHotspot, 'description' | 'mark' | 'radius' | 'requiresUv'> {
   spot: DamageSpot
 }
 
@@ -618,11 +645,12 @@ export interface District {
 
 // --- Decisions ---
 
-/** A denial must cite the violated clause. */
+/** A denial must cite the violated clause; a settlement picks a percentage (30%, 40%, or 50%). */
 export type Decision =
   | { verdict: 'approved' }
   | { verdict: 'denied'; citedRuleId: string }
   | { verdict: 'fraud' }
+  | { verdict: 'settlement'; rate: SettlementRate }
 
 export interface CaseResult {
   caseId: string

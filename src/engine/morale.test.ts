@@ -36,6 +36,15 @@ describe('public morale', () => {
     expect(VERDICTS.map((verdict) => getMoraleChange(fakeWeb, verdict))).toEqual([0, 0, 0])
   })
 
+  it('distinguishes stingy (30%), standard (40%), and generous (50%) partial settlements', () => {
+    const lurdes = fixedCases.find(({ id }) => id === 'day10-dona-lurdes')!
+    const at30 = getMoraleChange(lurdes, { verdict: 'settlement', rate: 30 })
+    const at40 = getMoraleChange(lurdes, { verdict: 'settlement', rate: 40 })
+    const at50 = getMoraleChange(lurdes, { verdict: 'settlement', rate: 50 })
+    expect(at30).toBeLessThan(at40)
+    expect(at40).toBeLessThan(at50)
+  })
+
   it('stays between 0 and 100, and starts neutral', () => {
     expect(applyMorale(98, 10)).toBe(100)
     expect(applyMorale(5, -12)).toBe(0)

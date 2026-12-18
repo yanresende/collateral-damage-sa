@@ -437,3 +437,27 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - Retratos de Celeste, Osvaldo e do Cometa em `scripts/draw_villain_claimants.py`.
 - `SAVE_VERSION` passou a 9.
 
+## D-048 — Dia 10: Acordo parcial e fim do Ato 1 (2026-12-17)
+
+**Decisão:** fecha o Ato 1 (dias 1 a 10) introduzindo o 4º carimbo (`ACORDO`, veredito `settlement`) e a **Seção 7-A** (`partial-settlement`).
+
+- **Regra (condição `settlement_band`):** pedidos cobertos com valor estritamente acima de `$12.000` até `$20.000` devem receber `ACORDO` (30%, 40% ou 50%). `$12.000` exatos ainda recebem inteiro. Precedência: `fraud` > `denied` > `settlement` > `approved`.
+- **Escolha da faixa (`SettlementPicker.tsx`):** ao carimbar `ACORDO`, um bilhete deixa escolher `30%`, `40%` ou `50%` (mostrando o valor pago) ou cancelar. Todas as faixas contam como acerto pelo manual: `30%` rende bônus de `+$5` (`settlementBonus` em `economy.json`) e custa `-2` de moral; `40%` é neutra; `50%` rende `+2` de moral.
+- **Arte e gaveta:** `scripts/draw_settlement_stamp.py` gera `carimbo_acordo.png` (âmbar) e `gaveta_aberta_4.png` (+177 px, mantendo as posições dos 3 carimbos existentes intactas). A aba `7-A` no manual usa a forma da `5-A` em âmbar.
+- **História do dia 10:** jornal combina o anúncio do "Acordo Amigável" com o gancho da repórter Vera Lins para o Ato 2. Visitas fixas: Dona Lurdes (a sogra da apólice de 1961, `$16.400`, retrato em `scripts/draw_villain_claimants.py`) e Seu Zé da Banca (`$14.800`, dilema moral entre o acordo do manual e o valor cheio). A tela final agora marca "Fim do Ato 1. Continua no dia 11."
+- **Layout com 9+ cláusulas:** `ClausePicker.tsx` passa a usar grade de 2 colunas quando há mais de 6 cláusulas ativas, evitando que a `P-1` do plantão saia pela borda inferior da tela 16:9.
+- **Economia:** `collector-visit` (`economy.json`) foi limitada a `fromDay: 5, toDay: 5` para não cobrar de novo silenciosamente no dia 10 sem ataque na história.
+- `SAVE_VERSION` passou a 10.
+
+## D-049 — Dias 11 e 12: Auditoria surpresa, Scanner UV e Dama Espectral (2026-12-18)
+
+**Decisão:** inicia o Ato 2 (*As Rachaduras*) com a auditoria surpresa no dia 11 e o Scanner UV + Dama Espectral no dia 12.
+
+- **Dia 11 (Auditoria surpresa):** `isAudited` em `src/engine/bribe.ts` ativa automaticamente no dia 11 (`SURPRISE_AUDIT_DAY`), multando inclusive o 1º erro e exibindo `AUDITORIA` no HUD. Visita fixa: Celso Bastos, auditor da empresa, com um formulário aparentemente normal ($11.800, abaixo da faixa de acordo) mas **sem assinatura** (`1-A`).
+- **Dia 12 (Scanner UV e Dama Espectral):** nova ferramenta `uv` (`ToolId`) desbloqueada no dia 12 com botão `LUZ UV` no topo da mesa (`ToolShelf.tsx`). Pistas com `requiresUv: true` ficam invisíveis na Polaroid comum e na lupa comum; ligar `LUZ UV` ativa a lente ultravioleta em `PolaroidDocument.tsx` e `PhotoScene.tsx`, revelando o resíduo ectoplásmico esverdeado (verdadeiro) ou tinta neon/purpurina (fraude).
+- **Dama Espectral (`spectral-lady`) e Seção 8-A (`unregistered-entity`):** nova heroína independente em `heroes.json` (retrato em `scripts/draw_super_portraits.py`), tipo de dano `ectoplasm` com 4 marcas UV em `damageMarks.ts` e pontos em todos os objetos de `caseTemplates.json`. A Seção 8-A (`super_exclusion`) manda negar danos verdadeiros da Dama Espectral por falta de registro federal; forjados continuam sendo `FRAUDE` (`2-A`).
+- **Visita fixa do dia 12:** Helena Vasconcelos (dilema moral entre negar pela 8-A ou pagar/acordar fora do manual). Família ganha bilhete sobre dona Lurdes no dia 11 e pedido da lanterna UV da Bia ($15) no dia 12.
+- `SAVE_VERSION` passou a 11.
+
+
+

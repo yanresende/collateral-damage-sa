@@ -9,7 +9,7 @@ import { ToolGlow, ToolLabel } from './ToolParts'
 
 /** Tools the player opens and closes. The other ones arrive with the client. */
 type ShelfToolId = Extract<ToolId, 'magnifier' | 'manual' | 'catalog' | 'map'>
-export type ToggleToolId = ShelfToolId | 'terminal'
+export type ToggleToolId = ShelfToolId | 'terminal' | 'uv'
 
 const TOGGLE_TOOLS: { id: ShelfToolId; label: string; piece: OfficePieceId }[] = [
   { id: 'magnifier', label: 'Lupa', piece: 'ferramenta_lupa' },
@@ -20,6 +20,8 @@ const TOGGLE_TOOLS: { id: ShelfToolId; label: string; piece: OfficePieceId }[] =
 
 /** On the right end of the desk, over the papers like the stamp drawer. */
 const TERMINAL_BOX = { ...box(1674, 436, 210, 105), zIndex: 44 }
+/** UV scanner toggle on the top edge of the desk, left of the stamp drawer tab. */
+const UV_BOX = { ...box(960, 435, 210, 48), zIndex: 44 }
 
 /** Calls the first client, and each next one once the current has their papers back. */
 function IntercomButton({ isReady }: { isReady: boolean }) {
@@ -79,6 +81,27 @@ export function ToolShelf({ openTools, onToggle, canCallNext }: ToolShelfProps) 
           </button>
         )
       })}
+      {tools.includes('uv') && (
+        <button
+          type="button"
+          aria-pressed={openTools.includes('uv')}
+          data-sound="toggle"
+          onClick={() => onToggle('uv')}
+          className={`flex items-center justify-center border-outline font-display transition-colors ${
+            openTools.includes('uv')
+              ? 'bg-[#6b2fa0] text-[#e7fff5] shadow-[0_0_0.75rem_#a45ee5]'
+              : 'bg-[#2c1a40] text-[#d4b8f0] hover:bg-[#422563]'
+          }`}
+          style={{
+            ...UV_BOX,
+            borderWidth: '0.125rem',
+            fontSize: '1rem',
+            lineHeight: 1,
+          }}
+        >
+          {openTools.includes('uv') ? 'LUZ UV: LIGADA' : 'LUZ UV'}
+        </button>
+      )}
       {hasTerminal && (
         <button
           type="button"

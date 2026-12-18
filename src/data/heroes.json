@@ -156,5 +156,26 @@
         "fraud"
       ]
     }
+  },
+  {
+    "id": "spectral-lady",
+    "name": "Dama Espectral",
+    "alignment": "hero",
+    "affiliation": "independent",
+    "tagline": "Atravessa paredes. Não paga o reboco.",
+    "damageType": "ectoplasm",
+    "visualSignatures": [
+      {
+        "id": "spectral-ectoplasm-glow",
+        "description": "Resíduo ectoplásmico esverdeado (só aparece na luz UV)."
+      },
+      {
+        "id": "spectral-ectoplasm-mist",
+        "description": "Névoa fria fluorescente ao redor do dano (só na luz UV)."
+      }
+    ],
+    "catalogNote": "Invisível a olho nu. Ligue a Luz UV para conferir. Tinta fluorescente ou purpurina é fraude.",
+    "portraitId": "super-spectral-lady",
+    "unlockDay": 12
   }
 ]

@@ -5,9 +5,11 @@ import heroes from '../src/data/heroes.json' with { type: 'json' }
 import type { ClaimCase, SuperTemplate } from '../src/types/game.ts'
 
 export interface Ruling {
-  stamp: 'APROVADO' | 'NEGADO' | 'FRAUDE'
+  stamp: 'APROVADO' | 'NEGADO' | 'FRAUDE' | 'ACORDO'
   /** Clause to cite when denying. */
   clause?: string
+  /** Percentage to pick when offering a partial settlement. */
+  rate?: '30%' | '40%' | '50%'
 }
 
 declare global {
@@ -119,8 +121,12 @@ function isCrime(activity: string): boolean {
 }
 
 /** The caption of the photo, and what the lens says about each detail. */
-async function readPhoto(page: Page): Promise<{ caption: string; details: string[] }> {
+async function readPhoto(page: Page, day: number): Promise<{ caption: string; details: string[] }> {
   await ensureOpen(page, 'Lupa')
+  if (day >= 12) {
+    const uv = page.getByRole('button', { name: /^LUZ UV/ })
+    if ((await uv.getAttribute('aria-pressed')) === 'false') await uv.click()
+  }
   await ensureOpen(page, 'Foto do cliente')
   const photo = page.getByRole('article').filter({ hasText: 'Polaroid' })
   const caption = (await photo.locator('p').innerText()).trim()
@@ -186,7 +192,7 @@ export async function inspectClient(
   let caption = ''
   if (day >= 2) {
     const genuine = getGenuineDetails(form.superName)
-    const photo = await readPhoto(page)
+    const photo = await readPhoto(page, day)
     caption = photo.caption
     if (photo.details.some((detail) => !genuine.includes(detail))) return { stamp: 'FRAUDE' }
   }
@@ -207,6 +213,8 @@ export async function inspectClient(
     const isDeclared = form.declared.some((item) => item.replace(/^•\s*/, '') === caption)
     if (isCrime(form.activity) || !isDeclared) return { stamp: 'NEGADO', clause: '6-A' }
   }
+  if (day >= 12 && form.superName === 'Dama Espectral') return { stamp: 'NEGADO', clause: '8-A' }
+  if (day >= 10 && form.amount > 12_000) return { stamp: 'ACORDO', rate: '40%' }
   return { stamp: 'APROVADO' }
 }
 
@@ -216,7 +224,7 @@ export async function openStamps(page: Page) {
 }
 
 /** Drags the stamp onto the form, as a player would with the mouse. */
-export async function stampForm(page: Page, { stamp, clause }: Ruling) {
+export async function stampForm(page: Page, { stamp, clause, rate }: Ruling) {
   const form = getForm(page)
   await openStamps(page)
   const stampButton = page.getByRole('button', { name: stamp, exact: true })
@@ -238,7 +246,14 @@ export async function stampForm(page: Page, { stamp, clause }: Ruling) {
       .getByRole('button', { name: clause })
       .click()
   }
-  const imprint = clause ? `${stamp} ${clause}` : stamp
+  if (stamp === 'ACORDO') {
+    await page
+      .getByRole('dialog', { name: 'Escolher porcentagem do acordo' })
+      .getByRole('button', { name: rate ?? '40%' })
+      .click()
+  }
+  const detail = clause ?? rate
+  const imprint = detail ? `${stamp} ${detail}` : stamp
   await expect(page.getByRole('paragraph').filter({ hasText: imprint }).last()).toBeVisible()
 }
 

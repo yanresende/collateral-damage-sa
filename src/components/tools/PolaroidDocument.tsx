@@ -28,23 +28,27 @@ interface Lens {
 interface PolaroidDocumentProps {
   polaroid: Polaroid
   isMagnifierOn: boolean
+  isUvOn?: boolean
 }
 
 export function PolaroidDocument({
   polaroid,
   isMagnifierOn,
+  isUvOn = false,
 }: PolaroidDocumentProps) {
   const { file, width, height } = getPiece('polaroid')
   const ring = getPiece('lupa_aro')
   const photoRef = useRef<HTMLDivElement>(null)
   const [lens, setLens] = useState<Lens | null>(null)
-  const lensLayer = isMagnifierOn && lens ? document.getElementById(LENS_LAYER_ID) : null
+  const isLensEnabled = isMagnifierOn || isUvOn
+  const lensLayer = isLensEnabled && lens ? document.getElementById(LENS_LAYER_ID) : null
 
-  const activeLens = isMagnifierOn ? lens : null
+  const activeLens = isLensEnabled ? lens : null
+  const visibleHotspots = polaroid.hotspots.filter(({ requiresUv }) => !requiresUv || isUvOn)
   // Neighbouring details may overlap: the closest one wins.
   const detail =
     activeLens &&
-    polaroid.hotspots
+    visibleHotspots
       .map((hotspot) => ({
         ...hotspot,
         distance: Math.hypot(hotspot.x - activeLens.x, hotspot.y - activeLens.y),
@@ -76,7 +80,7 @@ export function PolaroidDocument({
       <h2 className="sr-only">Polaroid</h2>
       <div
         ref={photoRef}
-        className={isMagnifierOn ? 'cursor-none' : ''}
+        className={isLensEnabled ? 'cursor-none' : ''}
         style={box(24, 24, PHOTO_SIZE, PHOTO_SIZE)}
         onPointerMove={({ clientX, clientY }: PointerEvent) => moveLens(clientX, clientY)}
         onPointerLeave={() => setLens(null)}
@@ -84,8 +88,8 @@ export function PolaroidDocument({
         <PhotoScene polaroid={polaroid} className="size-full" />
 
         {/* Keyboard access: tabbing through the details moves the lens to each one. */}
-        {isMagnifierOn &&
-          polaroid.hotspots.map(({ id, x, y }, index) => (
+        {isLensEnabled &&
+          visibleHotspots.map(({ id, x, y }, index) => (
             <button
               key={id}
               type="button"
@@ -113,7 +117,7 @@ export function PolaroidDocument({
             style={{ left: `${activeLens.stageX}%`, top: `${activeLens.stageY}%` }}
           >
             <div
-              className="overflow-hidden rounded-full bg-[#ebe6d8]"
+              className={`overflow-hidden rounded-full ${isUvOn ? 'bg-[#22103c]' : 'bg-[#ebe6d8]'}`}
               style={box(-LENS_SIZE / 2, -LENS_SIZE / 2, LENS_SIZE, LENS_SIZE)}
             >
               <div
@@ -123,20 +127,31 @@ export function PolaroidDocument({
                   top: sceneOffset(activeLens.y),
                   width: px(PHOTO_SIZE * ZOOM),
                   height: px(PHOTO_SIZE * ZOOM),
+                  filter: isUvOn ? 'brightness(0.85) contrast(1.15)' : undefined,
                 }}
               >
                 <PhotoScene
                   polaroid={polaroid}
+                  isUvOn={isUvOn}
                   className="size-full"
                 />
               </div>
+              {isUvOn && (
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{ backgroundColor: 'rgb(122 53 168 / 0.24)' }}
+                />
+              )}
             </div>
             <img
               src={getSpriteUrl(ring.file)}
               alt=""
               draggable={false}
               className="max-w-none"
-              style={box(-LENS_CENTER, -LENS_CENTER, ring.width, ring.height)}
+              style={{
+                ...box(-LENS_CENTER, -LENS_CENTER, ring.width, ring.height),
+                filter: isUvOn ? 'hue-rotate(250deg) saturate(1.8)' : undefined,
+              }}
             />
             {detail && activeLens.y > COVERS_CAPTION_FROM && (
               <p

@@ -1,5 +1,5 @@
 import { moraleConfig } from '../data'
-import type { ClaimCase, PublicMood, Verdict } from '../types/game'
+import type { ClaimCase, Decision, PublicMood, SettlementRate, Verdict } from '../types/game'
 import { createRng, shuffle } from './rng'
 
 /**
@@ -12,12 +12,31 @@ export function getMoraleChange(
     expectedVerdict,
     publicOpinion,
   }: Pick<ClaimCase, 'truth' | 'expectedVerdict' | 'publicOpinion'>,
-  verdict: Verdict,
+  decision: Verdict | Decision,
 ): number {
-  const { approved, spared, denied, wronged, accused } = moraleConfig.changes
-  if (publicOpinion) return publicOpinion[verdict]
+  const verdict = typeof decision === 'string' ? decision : decision.verdict
+  const rate: SettlementRate =
+    typeof decision === 'string' || decision.verdict !== 'settlement' ? 40 : decision.rate
+  const {
+    approved,
+    spared,
+    denied,
+    wronged,
+    accused,
+    settled30,
+    settled40,
+    settled50,
+    shortchanged,
+    sparedPartial,
+  } = moraleConfig.changes
+  if (publicOpinion && publicOpinion[verdict] !== undefined) return publicOpinion[verdict]
   if (!truth.isLegitimate) return 0
   if (verdict === 'fraud') return accused
+  if (verdict === 'settlement') {
+    if (expectedVerdict === 'approved') return shortchanged
+    if (expectedVerdict === 'denied') return sparedPartial
+    return rate === 30 ? settled30 : rate === 50 ? settled50 : settled40
+  }
   const isOwed = expectedVerdict === 'approved'
   if (verdict === 'denied') return isOwed ? wronged : denied
   return isOwed ? approved : spared

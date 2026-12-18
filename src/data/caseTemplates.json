@@ -379,6 +379,20 @@
             "x": 50,
             "y": 86
           }
+        },
+        "ectoplasm": {
+          "main": {
+            "x": 46,
+            "y": 38
+          },
+          "side": {
+            "x": 68,
+            "y": 30
+          },
+          "below": {
+            "x": 46,
+            "y": 60
+          }
         }
       }
     },
@@ -481,6 +495,20 @@
           "below": {
             "x": 50,
             "y": 86
+          }
+        },
+        "ectoplasm": {
+          "main": {
+            "x": 42,
+            "y": 44
+          },
+          "side": {
+            "x": 64,
+            "y": 34
+          },
+          "below": {
+            "x": 42,
+            "y": 66
           }
         }
       }
@@ -585,6 +613,20 @@
             "x": 50,
             "y": 86
           }
+        },
+        "ectoplasm": {
+          "main": {
+            "x": 46,
+            "y": 24
+          },
+          "side": {
+            "x": 68,
+            "y": 34
+          },
+          "below": {
+            "x": 46,
+            "y": 46
+          }
         }
       }
     },
@@ -687,6 +729,20 @@
           "below": {
             "x": 50,
             "y": 86
+          }
+        },
+        "ectoplasm": {
+          "main": {
+            "x": 40,
+            "y": 40
+          },
+          "side": {
+            "x": 62,
+            "y": 30
+          },
+          "below": {
+            "x": 40,
+            "y": 62
           }
         }
       }
@@ -791,6 +847,20 @@
             "x": 50,
             "y": 86
           }
+        },
+        "ectoplasm": {
+          "main": {
+            "x": 64,
+            "y": 44
+          },
+          "side": {
+            "x": 86,
+            "y": 34
+          },
+          "below": {
+            "x": 64,
+            "y": 66
+          }
         }
       }
     },
@@ -893,6 +963,20 @@
           "below": {
             "x": 50,
             "y": 86
+          }
+        },
+        "ectoplasm": {
+          "main": {
+            "x": 58,
+            "y": 42
+          },
+          "side": {
+            "x": 80,
+            "y": 32
+          },
+          "below": {
+            "x": 58,
+            "y": 64
           }
         }
       }
@@ -1001,6 +1085,20 @@
             "x": 50,
             "y": 88
           }
+        },
+        "ectoplasm": {
+          "main": {
+            "x": 46,
+            "y": 46
+          },
+          "side": {
+            "x": 72,
+            "y": 40
+          },
+          "below": {
+            "x": 48,
+            "y": 56
+          }
         }
       }
     },
@@ -1107,6 +1205,20 @@
           "below": {
             "x": 50,
             "y": 88
+          }
+        },
+        "ectoplasm": {
+          "main": {
+            "x": 50,
+            "y": 40
+          },
+          "side": {
+            "x": 76,
+            "y": 28
+          },
+          "below": {
+            "x": 52,
+            "y": 50
           }
         }
       }
@@ -1215,6 +1327,20 @@
             "x": 50,
             "y": 92
           }
+        },
+        "ectoplasm": {
+          "main": {
+            "x": 50,
+            "y": 80
+          },
+          "side": {
+            "x": 78,
+            "y": 50
+          },
+          "below": {
+            "x": 52,
+            "y": 82
+          }
         }
       }
     },
@@ -1321,6 +1447,20 @@
           "below": {
             "x": 50,
             "y": 88
+          }
+        },
+        "ectoplasm": {
+          "main": {
+            "x": 50,
+            "y": 26
+          },
+          "side": {
+            "x": 74,
+            "y": 18
+          },
+          "below": {
+            "x": 50,
+            "y": 34
           }
         }
       }
@@ -1429,6 +1569,20 @@
             "x": 50,
             "y": 88
           }
+        },
+        "ectoplasm": {
+          "main": {
+            "x": 50,
+            "y": 30
+          },
+          "side": {
+            "x": 66,
+            "y": 18
+          },
+          "below": {
+            "x": 50,
+            "y": 62
+          }
         }
       }
     },
@@ -1535,6 +1689,20 @@
           "below": {
             "x": 50,
             "y": 90
+          }
+        },
+        "ectoplasm": {
+          "main": {
+            "x": 50,
+            "y": 58
+          },
+          "side": {
+            "x": 70,
+            "y": 30
+          },
+          "below": {
+            "x": 50,
+            "y": 60
           }
         }
       }
@@ -1643,6 +1811,20 @@
             "x": 48,
             "y": 88
           }
+        },
+        "ectoplasm": {
+          "main": {
+            "x": 46,
+            "y": 46
+          },
+          "side": {
+            "x": 66,
+            "y": 40
+          },
+          "below": {
+            "x": 46,
+            "y": 52
+          }
         }
       }
     },
@@ -1749,6 +1931,20 @@
           "below": {
             "x": 50,
             "y": 88
+          }
+        },
+        "ectoplasm": {
+          "main": {
+            "x": 50,
+            "y": 54
+          },
+          "side": {
+            "x": 78,
+            "y": 58
+          },
+          "below": {
+            "x": 50,
+            "y": 60
           }
         }
       }
@@ -2082,6 +2278,57 @@
           "radius": 12
         }
       ]
+    },
+    "spectral-lady": {
+      "descriptions": [
+        "A Dama Espectral atravessou {subject} no meio da noite. A olho nu não parece nada, mas tudo gelou e parou de funcionar.",
+        "A Dama Espectral passou por dentro de {subject} fugindo de um vilão. Ficou um cheiro de ozônio e um frio estranho.",
+        "Foi a Dama Espectral. Ela nem abriu a porta: atravessou {subject} e deixou tudo com aquele brilho que só aparece na luz roxa.",
+        "Eu nem vi a Dama Espectral chegar, só vi {subject} piscar e apagar quando ela passou.",
+        "A Dama Espectral usou {subject} de atalho. Meu cunhado jurou que não viu nada, mas o gato arrepiou inteiro.",
+        "A Dama Espectral atravessou {subject} de ponta a ponta. Na foto comum não aparece, só na luz UV.",
+        "Estava tudo quieto quando a Dama Espectral passou por {subject}. Os vizinhos disseram que parecia assombração.",
+        "A Dama Espectral salvou a rua, mas deixou {subject} impregnado de ectoplasma."
+      ],
+      "signatureEvidence": {
+        "spectral-ectoplasm-glow": {
+          "description": "Na luz UV, há resíduo ectoplásmico esverdeado brilhando.",
+          "mark": "ectoplasm-glow",
+          "radius": 15,
+          "spot": "main",
+          "requiresUv": true
+        },
+        "spectral-ectoplasm-mist": {
+          "description": "Na luz UV, uma névoa fria fluorescente contorna o dano.",
+          "mark": "ectoplasm-mist",
+          "radius": 13,
+          "spot": "side",
+          "requiresUv": true
+        }
+      },
+      "forgedEvidence": [
+        {
+          "description": "Na luz UV, isso é tinta fluorescente de marca-texto passada com pincel.",
+          "mark": "glow-paint",
+          "radius": 15,
+          "spot": "main",
+          "requiresUv": true
+        },
+        {
+          "description": "Na luz UV, há purpurina escolar colada com cola branca.",
+          "mark": "glitter-dust",
+          "radius": 12,
+          "spot": "below",
+          "requiresUv": true
+        },
+        {
+          "description": "A mancha brilha em rosa neon de festa, não o verde do ectoplasma.",
+          "mark": "glitter-dust",
+          "radius": 12,
+          "spot": "side",
+          "requiresUv": true
+        }
+      ]
     }
   },
   "dialogue": {
@@ -2162,6 +2409,18 @@
         "Está bem, eu vou. Mas vou sem algema, que eu sou honesto.",
         "Algema? Nem o herói me tratou assim.",
         "Eu vou provar! Só não sei como!"
+      ],
+      "settlement": [
+        "Só uma parte? Melhor que nada, mas bem pior que tudo.",
+        "Acordo? Eu não lembro de ter concordado.",
+        "Com isso eu conserto só a metade da frente. A de trás vai no empurrão.",
+        "O herói quebrou inteiro e vocês pagam em fatia.",
+        "Tudo bem. Vou aceitar antes que inventem a cláusula do desconto.",
+        "Metade de um conserto é um conserto pela metade. Faz sentido, né?",
+        "Meu cunhado disse que acordo é bom. Meu cunhado também vende terreno na lua.",
+        "Assino onde? Posso assinar só metade do meu nome?",
+        "Pelo menos dá para pagar a entrada do funileiro.",
+        "Chamar isso de acordo é muita gentileza com o dicionário."
       ]
     },
     "dishonestReactions": {
@@ -2200,6 +2459,18 @@
         "O delegado é meu conhecido. Bom, vai ser.",
         "Pelo menos o café daqui é bom. Ah, não tem café.",
         "Tá bom, tá bom. Mas a ideia foi boa, admite."
+      ],
+      "settlement": [
+        "Dinheiro de graça com desconto ainda é dinheiro de graça!",
+        "Fechado! Nem vou reclamar, vai que você muda de ideia.",
+        "Acordo? Perfeito! Na semana que vem eu peço o dobro para empatar.",
+        "Trato feito! Meu cunhado vai achar ótimo.",
+        "Menos do que eu pedi, muito mais do que eu merecia. Obrigado!",
+        "Ótimo! Onde eu recebo antes que alguém olhe a foto de novo?",
+        "Aceito! Eu também adoro um acordo amigável.",
+        "Maravilha! Já paga o papel celofane e sobra.",
+        "Fechou! Você é um negociador e tanto.",
+        "Acordo assinado. Até o próximo sinistro!"
       ]
     },
     "statements": [
@@ -2363,6 +2634,20 @@
               "x": 18,
               "y": 24
             }
+          },
+          "ectoplasm": {
+            "main": {
+              "x": 50,
+              "y": 24
+            },
+            "below": {
+              "x": 36,
+              "y": 56
+            },
+            "side": {
+              "x": 18,
+              "y": 24
+            }
           }
         }
       },
@@ -2470,6 +2755,20 @@
               "x": 86,
               "y": 32
             }
+          },
+          "ectoplasm": {
+            "main": {
+              "x": 34,
+              "y": 30
+            },
+            "below": {
+              "x": 46,
+              "y": 52
+            },
+            "side": {
+              "x": 86,
+              "y": 32
+            }
           }
         }
       },
@@ -2572,6 +2871,20 @@
             "below": {
               "x": 50,
               "y": 90
+            },
+            "side": {
+              "x": 80,
+              "y": 30
+            }
+          },
+          "ectoplasm": {
+            "main": {
+              "x": 50,
+              "y": 42
+            },
+            "below": {
+              "x": 50,
+              "y": 58
             },
             "side": {
               "x": 80,
@@ -2689,6 +3002,13 @@
         "Isso vai para a minha ficha. A ficha já não fecha.",
         "Levem-me. Mas cuidado com a capa, é alugada.",
         "Que ofensa. Eu nunca falsificaria um formulário. Eu explodiria."
+      ],
+      "settlement": [
+        "Acordo parcial? Vou destruir a cidade parcialmente, então.",
+        "O Sindicato vai adorar saber que vocês pechincham até com vilão.",
+        "Aceito. Com isso eu conserto só o braço esquerdo do robô.",
+        "Desconto no seguro do mal. Que século é este?",
+        "Está bem. Vou considerar o resto como crédito moral."
       ]
     }
   }

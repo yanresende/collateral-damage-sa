@@ -8,7 +8,12 @@
     "spared": 10,
     "denied": -4,
     "wronged": -8,
-    "accused": -12
+    "accused": -12,
+    "settled30": -2,
+    "settled40": 0,
+    "settled50": 2,
+    "shortchanged": -4,
+    "sparedPartial": 4
   },
   "moods": {
     "loved": {

@@ -48,11 +48,15 @@ export function buildDayReport(
 ): DayReport {
   const correct = results.filter((result) => result.isCorrect)
   const fraudsCaught = correct.filter(({ decision }) => decision.verdict === 'fraud').length
+  const tightSettlements = correct.filter(
+    ({ decision }) => decision.verdict === 'settlement' && decision.rate === 30,
+  ).length
   const errorCount = results.length - correct.length
   const isQuotaMet = correct.length >= getDayConfig(day).quota
 
   const casePay = correct.length * economy.payPerCorrectCase
   const fraudBonus = fraudsCaught * economy.fraudBonus
+  const settlementBonus = tightSettlements * economy.settlementBonus
   const quotaBonus = isQuotaMet ? economy.quotaBonus : 0
   const freeErrors = isAudited(day, verdicts) ? 0 : economy.freeErrorsPerDay
   const fines = Math.max(0, errorCount - freeErrors) * economy.errorFine
@@ -73,12 +77,14 @@ export function buildDayReport(
     isQuotaMet,
     casePay,
     fraudBonus,
+    settlementBonus,
     quotaBonus,
     fines,
     paidExpenses,
     preventedExpenses: dueExpenses.filter(isPrevented),
     bribe,
     balanceBefore,
-    balanceAfter: balanceBefore + casePay + fraudBonus + quotaBonus + bribe - fines - expenseTotal,
+    balanceAfter:
+      balanceBefore + casePay + fraudBonus + settlementBonus + quotaBonus + bribe - fines - expenseTotal,
   }
 }

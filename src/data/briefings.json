@@ -200,6 +200,45 @@
         },
         "Hoje o Capitão Cometa vem pessoalmente. Trate como qualquer segurado. Mas sorria."
       ]
+    },
+    {
+      "day": 10,
+      "stories": [
+        {
+          "headline": "METRO COLLATERAL ANUNCIA \"ACORDO AMIGÁVEL\" E VERA LINS FAZ PERGUNTAS",
+          "body": "Segurados não foram consultados sobre a amizade. Enquanto a seguradora corta pagamentos pela metade, Vera Lins apura quem compra os terrenos após cada batalha no Centro. Na semana que vem, ela promete visitar o guichê."
+        }
+      ],
+      "memo": [
+        "Fechamento da quinzena. A diretoria está satisfeita com os custos, mas quer ver o caixa ainda mais magro.",
+        "Entrou o carimbo ACORDO na sua gaveta. Para pedidos cobertos acima de $12.000, ninguém recebe inteiro: ofereça 30%, 40% ou 50%. Fechar em 30% rende bônus no bolso. A cidade que se acostume."
+      ]
+    },
+    {
+      "day": 11,
+      "stories": [
+        {
+          "headline": "AUDITORIA SURPRESA NA METRO COLLATERAL",
+          "body": "O Sr. Vance garantiu que \"não há nada para esconder\", enquanto trancava o arquivo do terceiro andar. Auditores já estão nos guichês."
+        }
+      ],
+      "memo": [
+        "Auditoria surpresa hoje. Sei que deixa de ser surpresa quando eu aviso no memorando, mas o auditor já está no corredor.",
+        "Hoje todo erro técnico é multado imediatamente, inclusive o primeiro. Leia até o rodapé de cada formulário."
+      ]
+    },
+    {
+      "day": 12,
+      "stories": [
+        {
+          "headline": "DAMA ESPECTRAL ATRAVESSA QUARTEIRÃO E ESGOTA TINTA NEON NO CENTRO",
+          "body": "Moradores juram que não viram nada, mas as torradeiras congelaram por dentro. A Vanguarda lembra que ela não tem registro federal; papelarias esgotaram o estoque de marca-texto verde."
+        }
+      ],
+      "memo": [
+        "Instalamos uma Luz UV na sua mesa. Sem ela, o rastro da Dama Espectral nem aparece na Polaroid.",
+        "Confira a Seção 8-A: danos reais da Dama Espectral são NEGADOS por falta de registro. Mas se alguém tentar passar marca-texto por ectoplasma, é FRAUDE."
+      ]
     }
   ],
   "epilogue": {

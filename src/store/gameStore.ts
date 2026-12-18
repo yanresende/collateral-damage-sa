@@ -243,7 +243,7 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
       storyVerdicts: fixedCases.some(({ id }) => id === claimCase.id)
         ? { ...state.storyVerdicts, [claimCase.id]: decision.verdict }
         : state.storyVerdicts,
-      publicMorale: applyMorale(state.publicMorale, getMoraleChange(claimCase, decision.verdict)),
+      publicMorale: applyMorale(state.publicMorale, getMoraleChange(claimCase, decision)),
     })
   },
 

@@ -62,6 +62,8 @@ export function isRuleViolated(rule: Rule, { form, polaroid, mapRecord }: Inspec
       const policy = form.villainPolicy
       return Boolean(policy && (policy.isCrime || !policy.declaredItems.includes(policy.item)))
     }
+    case 'settlement_band':
+      return form.claimedAmount > condition.aboveAmount && form.claimedAmount <= condition.maxAmount
   }
 }
 
@@ -84,10 +86,12 @@ export function reviewCase(claimCase: ClaimCase, bulletin: Bulletin | null): Cla
   }
 }
 
-/** Fraud outranks denial; with no violation the claim must be approved. */
+/** Fraud outranks denial, which outranks settlement; with no violation the claim must be approved. */
 export function getExpectedVerdict(violatedRules: Rule[]): Verdict {
   if (violatedRules.some((rule) => rule.verdictOnViolation === 'fraud')) return 'fraud'
-  return violatedRules.length > 0 ? 'denied' : 'approved'
+  if (violatedRules.some((rule) => rule.verdictOnViolation === 'denied')) return 'denied'
+  if (violatedRules.some((rule) => rule.verdictOnViolation === 'settlement')) return 'settlement'
+  return 'approved'
 }
 
 /** Correct means "by the manual", which may not be the fair decision. */

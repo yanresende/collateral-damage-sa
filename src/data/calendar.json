@@ -24,6 +24,11 @@
       "approved": "Envelope aceito",
       "denied": "Envelope recusado",
       "fraud": "Envelope descoberto"
+    },
+    "day10-ze-da-banca": {
+      "approved": "Seu Zé pago inteiro",
+      "settlement": "Acordo com Seu Zé",
+      "denied": "Seu Zé negado"
     }
   },
   "untitled": "Partida",
