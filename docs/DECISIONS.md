@@ -482,6 +482,17 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - Retratos do impostor e do Marquinhos em `scripts/draw_villain_claimants.py`.
 - `SAVE_VERSION` passou a 13.
 
+## D-052 — Dias 17 e 18: Tabela de Preços (Seção 11-A) e super com identidade secreta (2026-12-18)
+
+**Decisão:** continua o Ato 2 com conferência de superfaturamento por bem (dia 17) e um herói civil no guichê (dia 18).
+
+- **Dia 17 (Tabela de Preços e Seção 11-A):** nova ferramenta `price_table` (`ToolId`) com botão `TABELA` no topo da mesa (`ToolShelf.tsx`) abrindo `PriceTableDocument.tsx`, que lista automaticamente o teto de cada bem a partir de `caseTemplates.json`. A condição `price_table_limit` (`11-A`) exige `FRAUDE` para valores acima do teto do bem fotografado até `$20.000` (acima de `$20.000` continua sendo `NEGADO 1-B`, sem colisão de vereditos). Novo slot procedural `inflated_price` em `caseGenerator.ts`.
+- **Visita fixa do dia 17:** `day17-gilson-inflated`, Gilson Peçanha cobrando `$11.500` por anões de jardim (teto `$4.000`, `FRAUDE 11-A`).
+- **Dia 18 (Super com identidade secreta):** `day18-pedro-soares`, o Aracno-Vigia sem máscara pedindo `$8.200` pela moto destruída pelo Mecha-Doom ao salvar um ônibus escolar (`NEGADO 5-A` pelo manual; dilema moral com manchete dedicada se aprovado).
+- Retratos de Gilson Peçanha e Pedro Soares em `scripts/draw_villain_claimants.py`.
+- `SAVE_VERSION` passou a 14.
+
+
 
 
 

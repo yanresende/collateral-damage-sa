@@ -19,6 +19,7 @@ import { ManualDocument } from '../tools/ManualDocument'
 import { MapDocument } from '../tools/MapDocument'
 import { PhoneDocument } from '../tools/PhoneDocument'
 import { PolaroidDocument } from '../tools/PolaroidDocument'
+import { PriceTableDocument } from '../tools/PriceTableDocument'
 import { TerminalDocument } from '../tools/TerminalDocument'
 import { ClaimFormDocument } from './ClaimFormDocument'
 import { ClausePicker } from './ClausePicker'
@@ -42,6 +43,7 @@ type DocumentId =
   | 'catalog'
   | 'map'
   | 'phone'
+  | 'price_table'
   | 'terminal'
   | 'notice'
   | 'bulletin'
@@ -292,6 +294,11 @@ export function Desk() {
         {openTools.includes('phone') && (
           <DraggableDocument {...documentProps('phone', 'polaroid')} x={1060} y={520}>
             <PhoneDocument claimCase={claimCase} />
+          </DraggableDocument>
+        )}
+        {openTools.includes('price_table') && (
+          <DraggableDocument {...documentProps('price_table', 'polaroid')} x={880} y={490}>
+            <PriceTableDocument />
           </DraggableDocument>
         )}
         {openTools.includes('terminal') && (

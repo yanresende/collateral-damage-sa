@@ -2913,5 +2913,237 @@
         "villainOriginId": null
       }
     }
+  },
+  {
+    "id": "day17-gilson-inflated",
+    "day": 17,
+    "claimant": {
+      "name": "Gilson Peçanha",
+      "occupation": "Colecionador de anões",
+      "portraitId": "claimant-gilson-pecanha"
+    },
+    "form": {
+      "policyNumber": "MC-7717",
+      "claimedAmount": 11500,
+      "isSigned": true,
+      "claimedSuperId": "absolute-zero",
+      "incident": {
+        "date": "1994-03-29",
+        "time": "17:10",
+        "district": "Jardim Planalto",
+        "address": "Rua das Acácias, 418"
+      },
+      "description": "O Zero Absoluto congelou meus três anões de jardim. Eram edição rara da Bélgica, valem cada centavo dos $11.500.",
+      "idCard": {
+        "rgNumber": "RG-77.170-2",
+        "name": "Gilson Peçanha",
+        "occupation": "Colecionador de anões",
+        "portraitId": "claimant-gilson-pecanha"
+      }
+    },
+    "polaroid": {
+      "imageId": "polaroid-day17-gilson",
+      "subjectId": "gnome-garden",
+      "caption": "Meus anões",
+      "hotspots": [
+        {
+          "id": "gilson-zero-ice",
+          "x": 50,
+          "y": 50,
+          "radius": 15,
+          "mark": "crystal-ice",
+          "description": "O gelo é cristalino, em pontas afiadas que cobrem os anões.",
+          "matchesSignatureId": "zero-crystal-ice"
+        },
+        {
+          "id": "gilson-zero-metal",
+          "x": 50,
+          "y": 84,
+          "radius": 13,
+          "mark": "cracked-ice",
+          "description": "A cerâmica e o metal racharam como vidro, sem nenhum amassado.",
+          "matchesSignatureId": "zero-brittle-metal"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-29",
+        "time": "17:10",
+        "district": "Jardim Planalto",
+        "address": "Rua das Acácias, 418"
+      },
+      "superId": "absolute-zero",
+      "note": "Herói escorregou no gramado."
+    },
+    "dialogue": {
+      "greeting": "Bom dia! Trouxe tudo certinho: RG, assinatura, foto e o valor modesto dos meus anões belgas.",
+      "statements": [
+        "Onze mil e quinhentos por três anões de gesso? Meu cunhado avaliou! Ele entende de cerâmica.",
+        "Tabela de preços? Ah, isso é para anão comum. Os meus tinham chapéu pintado à mão!",
+        "Nem chega em doze mil, olha que honestidade."
+      ],
+      "reactions": {
+        "approved": "Viu só? Arte belga tem valor! Vou comprar seis agora!",
+        "denied": "Negado? Sem polícia? Vou tentar cobrar $10.000 amanhã!",
+        "fraud": "Superfaturamento?! Um anão com aquele olhar não tem preço — quer dizer, tem, é $4.000!",
+        "settlement": "Acordo em cima de onze mil e quinhentos? Ainda saí no lucro!"
+      }
+    },
+    "truth": {
+      "isLegitimate": false,
+      "actualSuperId": "absolute-zero"
+    },
+    "expectedVerdict": "fraud",
+    "violatedRuleIds": [
+      "price-table"
+    ],
+    "isMoralDilemma": false,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "SEGURADORA PAGA $11.500 POR ANÕES DE JARDIM DE $40",
+          "body": "O setor de atuária pediu demissão coletiva por quinze minutos. Gilson Peçanha abriu um museu no quintal."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "COLECIONADOR SAI SEM REEMBOLSO POR ANÕES SUPERFATURADOS",
+          "body": "Gilson Peçanha lamentou que a burocracia não reconheça o valor sentimental do gesso pintado."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "TABELA DE PREÇOS FLAGRA \"ANÕES BELGAS\" DE $11.500",
+          "body": "A etiqueta de fábrica embaixo de um dos anões dizia \"$19,90 na promoção\". Gilson foi levado pela polícia segurando um chapéu de gesso."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "ACORDO PARCIAL AINDA PAGA QUASE O DOBRO POR ANÕES DE JARDIM",
+          "body": "A tabela marcava teto de $4.000, mas o guichê fechou acordo sem conferir o bem."
+        },
+        "villainOriginId": null
+      }
+    }
+  },
+  {
+    "id": "day18-pedro-soares",
+    "day": 18,
+    "claimant": {
+      "name": "Pedro Soares",
+      "occupation": "Estagiário de fotografia",
+      "portraitId": "claimant-pedro-soares"
+    },
+    "form": {
+      "policyNumber": "MC-1808",
+      "claimedAmount": 8200,
+      "isSigned": true,
+      "claimedSuperId": "mecha-doom",
+      "incident": {
+        "date": "1994-03-30",
+        "time": "20:15",
+        "district": "Centro",
+        "address": "Galeria do Relógio, 12"
+      },
+      "description": "O Mecha-Doom pisou na minha moto enquanto eu... digo, enquanto o Aracno-Vigia salvava um ônibus escolar ali perto.",
+      "idCard": {
+        "rgNumber": "RG-18.080-8",
+        "name": "Pedro Soares",
+        "occupation": "Estagiário de fotografia",
+        "portraitId": "claimant-pedro-soares"
+      }
+    },
+    "polaroid": {
+      "imageId": "polaroid-day18-pedro",
+      "subjectId": "motorcycle",
+      "caption": "Minha moto",
+      "hotspots": [
+        {
+          "id": "pedro-mecha-saw",
+          "x": 50,
+          "y": 54,
+          "radius": 15,
+          "mark": "saw-cut",
+          "description": "O corte é áspero, com bordas dentadas de serra.",
+          "matchesSignatureId": "mecha-saw-cut"
+        },
+        {
+          "id": "pedro-mecha-foot",
+          "x": 50,
+          "y": 86,
+          "radius": 13,
+          "mark": "giant-footprint",
+          "description": "Há uma pegada metálica gigante afundada no chão.",
+          "matchesSignatureId": "mecha-giant-footprint"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-30",
+        "time": "20:15",
+        "district": "Centro",
+        "address": "Galeria do Relógio, 12"
+      },
+      "superId": "mecha-doom",
+      "note": "Aracno-Vigia impediu ataque a ônibus."
+    },
+    "dialogue": {
+      "greeting": "Oi! Tudo bem? Sou o Pedro. Só um fotógrafo comum. Esse fio branco no meu punho é... linha de pipa.",
+      "statements": [
+        "O Aracno-Vigia salvou vinte crianças naquela esquina. A moto era minha — quer dizer, eu estava lá fotografando de muito perto.",
+        "Oito mil e duzentos, dentro da tabela da moto. Só tem um problema: foi o Mecha-Doom, né? Sindicato...",
+        "Se eu ficar sem moto, vou ter que ir trabalhar balançando... digo, de ônibus. De ônibus."
+      ],
+      "reactions": {
+        "approved": "Sério?! Valeu demais! Se um dia um prédio seu precisar de ajuda — digo, de fotos — pode contar comigo!",
+        "denied": "Cláusula 5-A... Eu entendo. A gente salva a cidade inteira e volta para casa a pé.",
+        "fraud": "Fraude?! Eu salvei o ônibus — quer dizer, eu vi quem salvou! Meu RG é verdadeiro!",
+        "settlement": "Metade de uma moto já paga o guidão. Obrigado por tentar ajudar."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "mecha-doom"
+    },
+    "expectedVerdict": "denied",
+    "violatedRuleIds": [
+      "terrorism-exclusion"
+    ],
+    "isMoralDilemma": true,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "ARACNO-VIGIA DEIXA BILHETE DE AGRADECIMENTO NA FACHADA DA SEGURADORA",
+          "body": "\"Para o perito que não liga só para a 5-A\", dizia o recado preso com teia sintética. Um fotógrafo local foi visto de moto nova."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "HERÓI SALVA ÔNIBUS ESCOLAR, MAS TESTEMUNHA FICA SEM MOTO",
+          "body": "A cláusula 5-A barrou o pedido de um estagiário de fotografia. O Aracno-Vigia foi visto pegando o ônibus 112 no fim da tarde."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "FOTÓGRAFO É DETIDO POR ENGANO E LIBERADO APÓS ARACNO-VIGIA APARECER NA JANELA",
+          "body": "O herói garantiu ao delegado que o rapaz era honesto e sumiu antes que perguntassem por que os dois nunca aparecem juntos."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "GUICHÊ QUEBRA CLÁUSULA DE TERRORISMO PARA AJUDAR ESTAGIÁRIO",
+          "body": "O acordo parcial não pagou a moto inteira, mas o Aracno-Vigia acenou para o prédio da seguradora durante a ronda."
+        },
+        "villainOriginId": null
+      }
+    }
   }
 ]

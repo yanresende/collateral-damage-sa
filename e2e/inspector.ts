@@ -112,6 +112,14 @@ async function readForm(page: Page) {
   }
 }
 
+/** Market price ceiling for a photographed subject caption (Seção 11-A). */
+function getPriceLimit(caption: string): number | null {
+  const subject = [...caseTemplates.subjects, ...caseTemplates.villains.subjects].find(
+    (entry) => entry.caption === caption,
+  )
+  return subject?.maxAmount ?? null
+}
+
 /** Whether an activity is a crime: like the photo details, the meaning comes from the content files. */
 function isCrime(activity: string): boolean {
   const known = [
@@ -214,6 +222,10 @@ export async function inspectClient(
   if (day >= 3 && !(await isOnMap(page, form))) return { stamp: 'FRAUDE' }
   if (day >= 13 && form.policeReport && !(await isPoliceReportValid(page))) return { stamp: 'FRAUDE' }
   if (day >= 15 && form.idCardName && form.idCardName !== form.claimant) return { stamp: 'FRAUDE' }
+  if (day >= 17 && form.amount <= 20_000) {
+    const maxPrice = getPriceLimit(caption)
+    if (maxPrice !== null && form.amount > maxPrice) return { stamp: 'FRAUDE' }
+  }
   if (form.signature === '') return { stamp: 'NEGADO', clause: '1-A' }
   if (form.amount > (bulletin?.limit ?? 20_000)) return { stamp: 'NEGADO', clause: '1-B' }
   const isLaserExcluded = day >= 3 && !bulletin?.isLaserCovered

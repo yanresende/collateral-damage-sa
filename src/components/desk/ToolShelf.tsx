@@ -9,7 +9,7 @@ import { ToolGlow, ToolLabel } from './ToolParts'
 
 /** Tools the player opens and closes. The other ones arrive with the client. */
 type ShelfToolId = Extract<ToolId, 'magnifier' | 'manual' | 'catalog' | 'map'>
-export type ToggleToolId = ShelfToolId | 'terminal' | 'uv' | 'phone'
+export type ToggleToolId = ShelfToolId | 'terminal' | 'uv' | 'phone' | 'price_table'
 
 const TOGGLE_TOOLS: { id: ShelfToolId; label: string; piece: OfficePieceId }[] = [
   { id: 'magnifier', label: 'Lupa', piece: 'ferramenta_lupa' },
@@ -24,6 +24,8 @@ const TERMINAL_BOX = { ...box(1674, 436, 210, 105), zIndex: 44 }
 const UV_BOX = { ...box(960, 435, 210, 48), zIndex: 44 }
 /** Internal phone toggle on the top edge of the desk, left of UV. */
 const PHONE_BOX = { ...box(730, 435, 210, 48), zIndex: 44 }
+/** Price table toggle on the top edge of the desk, left of the phone. */
+const PRICE_TABLE_BOX = { ...box(500, 435, 210, 48), zIndex: 44 }
 
 /** Calls the first client, and each next one once the current has their papers back. */
 function IntercomButton({ isReady }: { isReady: boolean }) {
@@ -83,6 +85,27 @@ export function ToolShelf({ openTools, onToggle, canCallNext }: ToolShelfProps) 
           </button>
         )
       })}
+      {tools.includes('price_table') && (
+        <button
+          type="button"
+          aria-pressed={openTools.includes('price_table')}
+          data-sound="toggle"
+          onClick={() => onToggle('price_table')}
+          className={`flex items-center justify-center border-outline font-display transition-colors ${
+            openTools.includes('price_table')
+              ? 'bg-[#8f5e1c] text-[#f3ead6]'
+              : 'bg-[#3c3830] text-[#e6dec8] hover:bg-[#524c41]'
+          }`}
+          style={{
+            ...PRICE_TABLE_BOX,
+            borderWidth: '0.125rem',
+            fontSize: '1rem',
+            lineHeight: 1,
+          }}
+        >
+          TABELA
+        </button>
+      )}
       {tools.includes('phone') && (
         <button
           type="button"

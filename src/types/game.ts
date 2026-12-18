@@ -1,4 +1,4 @@
-export type GameDay = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16
+export type GameDay = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18
 
 export type Verdict = 'approved' | 'denied' | 'fraud' | 'settlement'
 
@@ -81,6 +81,8 @@ export type RuleCondition =
   | { type: 'police_report_must_match' }
   /** Violated when the attached ID card does not match the claimant at the booth. */
   | { type: 'identity_must_match' }
+  /** Violated when the claimed amount exceeds the market ceiling for the photographed subject (up to `maxLimit`). */
+  | { type: 'price_table_limit'; maxLimit: number }
 
 export interface Rule {
   id: string
@@ -304,6 +306,7 @@ export type ToolId =
   | 'uv'
   | 'phone'
   | 'id_card'
+  | 'price_table'
 
 /** What a generated case is meant to test. */
 export type ProceduralKind =
@@ -336,6 +339,8 @@ export type ProceduralKind =
   | 'fake_police_report'
   /** Attached ID card belongs to someone else (10-A). */
   | 'fake_id'
+  /** Claimed amount exceeds the subject's market ceiling in the price table (11-A). */
+  | 'inflated_price'
 
 export interface DayConfig {
   day: GameDay

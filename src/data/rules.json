@@ -148,5 +148,19 @@
       "type": "identity_must_match"
     },
     "verdictOnViolation": "fraud"
+  },
+  {
+    "id": "price-table",
+    "code": "11-A",
+    "title": "Tabela de preços",
+    "text": "Seção 11-A: o valor pedido não pode ultrapassar o teto da Tabela de Preços para o bem fotografado. Valor inflado acima da tabela (até $20.000) deve ser carimbado como FRAUDE.",
+    "howToCheck": "Abra a Tabela de Preços e compare o bem da foto com o Valor pedido. Acima de $20.000 continua sendo NEGADO (1-B).",
+    "summary": "Valor acima da tabela",
+    "activeFromDay": 17,
+    "condition": {
+      "type": "price_table_limit",
+      "maxLimit": 20000
+    },
+    "verdictOnViolation": "fraud"
   }
 ]

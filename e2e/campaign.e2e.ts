@@ -28,7 +28,7 @@ async function expectPhotoInFrame(page: Page) {
   expect(face.bottom).toBeLessThanOrEqual(photo.bottom + 1)
 }
 
-const DAYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+const DAYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
 
 /** "Decisões corretas" on the final evaluation: how many were right, of how many. */
 async function readCorrect(page: Page): Promise<[number, number]> {
@@ -38,8 +38,8 @@ async function readCorrect(page: Page): Promise<[number, number]> {
 }
 
 for (const random of [0.1, 0.42, 0.87]) {
-  test(`plays the 16 days by the manual without errors (random ${random})`, async ({ page }) => {
-    test.setTimeout(300_000)
+  test(`plays the 18 days by the manual without errors (random ${random})`, async ({ page }) => {
+    test.setTimeout(420_000)
     const pageErrors: Error[] = []
     page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -62,6 +62,8 @@ for (const random of [0.1, 0.42, 0.87]) {
       if (day === 13) await expect(page.getByText('TELEFONE INTERNO FLAGRA "B.O. DA CANTINA" NO PRIMEIRO DIA')).toBeVisible()
       if (day === 14) await expect(page.getByText('VERA LINS PROMETE SÉRIE DE REPORTAGENS SOBRE A METRO COLLATERAL')).toBeVisible()
       if (day === 15) await expect(page.getByText('O MÍMICO É FLAGRADO NO GUICHÊ PELA NOVA CLÁUSULA DE RG')).toBeVisible()
+      if (day === 16) await expect(page.getByText('FLORICULTURA DA RUA DAS ACÁCIAS RESISTE AO MÍMICO')).toBeVisible()
+      if (day === 17) await expect(page.getByText('TABELA DE PREÇOS FLAGRA "ANÕES BELGAS" DE $11.500')).toBeVisible()
       await expectPhotoInFrame(page)
       // Denying Frankie is correct, and makes a villain.
       if (day === 3) {
@@ -75,15 +77,15 @@ for (const random of [0.1, 0.42, 0.87]) {
     await expect(page.getByText(`${DAYS.length} de ${DAYS.length}`)).toBeVisible()
     // The manual alone never wins the city, nor loses it.
     await expect(page.getByText('Dividida')).toBeVisible()
-    // On day 16, Celeste Amaral returns and is covered against the independent Mímico.
-    await expect(page.getByText('FLORICULTURA DA RUA DAS ACÁCIAS RESISTE AO MÍMICO')).toBeVisible()
+    // On day 18, Pedro Soares (secret-identity Aracno-Vigia) is denied under 5-A.
+    await expect(page.getByText('HERÓI SALVA ÔNIBUS ESCOLAR, MAS TESTEMUNHA FICA SEM MOTO')).toBeVisible()
     await expect(page.getByText('Ato 2 em andamento')).toBeVisible()
     expect(pageErrors).toEqual([])
   })
 }
 
 test('sparing Frankie costs one error, and he comes back with a tip', async ({ page }) => {
-  test.setTimeout(300_000)
+  test.setTimeout(420_000)
   await startGame(page, 0.42)
   // And pay the boss, who is far above the limit.
   const spare = (claimant: string, ruling: Ruling): Ruling =>
@@ -103,7 +105,7 @@ test('sparing Frankie costs one error, and he comes back with a tip', async ({ p
     if (day === 5) await expect(page.getByText('DIRETOR RECEBE $38.000')).toBeVisible()
   }
 
-  expect(errors).toEqual([0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+  expect(errors).toEqual([0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
   const [right, total] = await readCorrect(page)
   expect(total - right).toBe(2)
   await expect(page.getByText('dormiu de casaco')).toBeVisible()

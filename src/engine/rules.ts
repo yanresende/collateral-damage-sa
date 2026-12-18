@@ -1,4 +1,4 @@
-import { rules, supers } from '../data'
+import { caseTemplates, rules, supers } from '../data'
 import type { Bulletin, CaseResult, ClaimCase, Decision, GameDay, Rule, Verdict } from '../types/game'
 
 /** The parts of a case the manual looks at. */
@@ -71,6 +71,13 @@ export function isRuleViolated(rule: Rule, { claimant, form, polaroid, mapRecord
         form.idCard &&
           (form.idCard.name !== claimant.name || form.idCard.portraitId !== claimant.portraitId),
       )
+    case 'price_table_limit': {
+      if (form.claimedAmount > condition.maxLimit) return false
+      const subject = [...caseTemplates.subjects, ...caseTemplates.villains.subjects].find(
+        ({ id }) => id === polaroid?.subjectId,
+      )
+      return Boolean(subject && form.claimedAmount > subject.maxAmount)
+    }
   }
 }
 

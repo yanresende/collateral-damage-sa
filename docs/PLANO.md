@@ -81,8 +81,8 @@ Meta para o nosso: nunca mais de 2 dias seguidos sem novidade de mecânica.
 | 14 | Primeiro bilhete da Repórter; **fragmentadora** | Escolha | **Feito (D-050)** |
 | 15 | **Identidade:** quem está no guichê é mesmo o segurado? Entra o Mímico | Documento | **Feito (D-051)** |
 | 16 | Clientela fixa volta cobrando decisões antigas | História | **Feito (D-051)** |
-| 17 | **Tabela de preços:** valor inflado ("capô: $9.000") | Documento | Ideia nova |
-| 18 | Super com **identidade secreta** pede seguro como civil | Escolha | Ideia nova |
+| 17 | **Tabela de preços:** valor inflado ("capô: $9.000") | Documento | **Feito (D-052)** |
+| 18 | Super com **identidade secreta** pede seguro como civil | Escolha | **Feito (D-052)** |
 | 19 | **Arquivo:** o mesmo dano cobrado duas vezes | Investigação | Ideia nova |
 | 20 | **Ataque ao guichê:** botão de pânico e persiana; segundo vilão criado pelo jogador; fim do Ato 2 | Ação | Ideia nova |
 | 21 | Zona de guerra: bairros inteiros sem cobertura, mudando durante o dia | Regra | Ideia nova |
@@ -232,7 +232,8 @@ Proposta:
 7. ~~Dia 10: acordo parcial e fim do Ato 1~~ (feito, D-048).
 8. ~~Dias 11 e 12: auditoria surpresa, Scanner UV e Dama Espectral~~ (feito, D-049).
 9. ~~Dias 13 e 14: Telefone interno, Seção 9-A, bilhete da Repórter e fragmentadora~~ (feito, D-050).
-10. ~~Dias 15 e 16: Carteira de Identidade (RG), Seção 10-A, O Mímico e retorno da clientela fixa~~ (feito, D-051). Próximo passo no Ato 2: **Dia 17 (Tabela de preços: valor inflado)** e **Dia 18 (Super com identidade secreta pedindo seguro como civil)**.
+10. ~~Dias 15 e 16: Carteira de Identidade (RG), Seção 10-A, O Mímico e retorno da clientela fixa~~ (feito, D-051).
+11. ~~Dias 17 e 18: Tabela de Preços (Seção 11-A) e super com identidade secreta~~ (feito, D-052). Próximo passo para fechar o Ato 2: **Dia 19 (Arquivo: mesmo dano cobrado duas vezes)** e **Dia 20 (Ataque ao guichê: botão de pânico + fim do Ato 2)**.
 
 ## Para depois
 

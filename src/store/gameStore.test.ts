@@ -165,6 +165,8 @@ describe('game store', () => {
         'day15-mimic-impostor',
         'day16-marquinhos',
         'day16-celeste-paid',
+        'day17-gilson-inflated',
+        'day18-pedro-soares',
       ])
     }
   })

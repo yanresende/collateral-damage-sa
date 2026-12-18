@@ -38,6 +38,7 @@ const FRAUD_KINDS: ProceduralKind[] = [
   'map_mismatch',
   'fake_police_report',
   'fake_id',
+  'inflated_price',
 ]
 const FAKE_BO_NOTES = [
   'Esse número de B.O. não existe no livro da delegacia. Só temos até a página 12.',
@@ -121,6 +122,8 @@ function generateAmount(
   switch (kind) {
     case 'over_limit':
       return limit + randomInt(rng, 1, MAX_OVER_LIMIT_STEPS) * AMOUNT_STEP
+    case 'inflated_price':
+      return randomAmount(rng, subject.maxAmount + 500, regularCap)
     case 'settlement': {
       const band = requireCondition(day, 'settlement_band')
       return randomAmount(
@@ -250,7 +253,8 @@ export function generateProceduralCase(
     actualSuper?.id === claimedSuper.id &&
     kind !== 'map_mismatch' &&
     kind !== 'fake_police_report' &&
-    kind !== 'fake_id'
+    kind !== 'fake_id' &&
+    kind !== 'inflated_price'
 
   const { superTemplates, dialogue } = caseTemplates
   const incident = generateIncident(rng, date)
@@ -373,7 +377,9 @@ export function drawClient(
   const kind = affected?.kind ?? pick(rng, dealSlot(config, seed, turn))
   const settlementMin = kind === 'settlement' ? (findCondition(day, 'settlement_band')?.aboveAmount ?? 0) : 0
   const minAmount = Math.max(affected?.minAmount ?? 0, settlementMin)
-  const subjects = caseTemplates.subjects.filter(({ maxAmount }) => maxAmount > minAmount)
+  const subjects = caseTemplates.subjects.filter(({ maxAmount }) =>
+    kind === 'inflated_price' ? maxAmount <= 9000 : maxAmount > minAmount,
+  )
   const known = getKnownSupers(day, verdicts)
   const { villains } = caseTemplates
   const isVillain = isVillainKind(kind)
