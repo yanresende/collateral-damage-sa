@@ -1,0 +1,16 @@
+{
+  "caseId": "day14-reporter",
+  "day": 14,
+  "note": {
+    "title": "BILHETE DOBRADO NO FORMULÁRIO",
+    "lines": [
+      "Perito — sou Vera Lins, da redação.",
+      "A Metro Collateral compra os terrenos destruídos pelo Mecha-Doom por metade do preço, antes mesmo de os escombros esfriarem.",
+      "Preciso de alguém lá dentro. Guarde este bilhete como sinal de que posso contar com você — ou passe na fragmentadora antes que o Sr. Vance veja."
+    ],
+    "keep": "GUARDAR PROVA",
+    "shred": "FRAGMENTAR",
+    "kept": "Você dobrou o bilhete no fundo da gaveta. Vera Lins vai saber quando aparecer no guichê.",
+    "shredded": "TSSSSSH! O bilhete virou confete na fragmentadora. O Sr. Vance nunca vai saber que ele esteve aqui."
+  }
+}

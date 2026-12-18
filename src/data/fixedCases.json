@@ -2212,5 +2212,233 @@
         "villainOriginId": null
       }
     }
+  },
+  {
+    "id": "day13-ademir-furtado",
+    "day": 13,
+    "claimant": {
+      "name": "Ademir Furtado",
+      "occupation": "Corretor de imóveis",
+      "portraitId": "claimant-ademir-furtado"
+    },
+    "form": {
+      "policyNumber": "MC-5519",
+      "claimedAmount": 9400,
+      "isSigned": true,
+      "claimedSuperId": "absolute-zero",
+      "incident": {
+        "date": "1994-03-25",
+        "time": "19:20",
+        "district": "Jardim Planalto",
+        "address": "Rua das Acácias, 418"
+      },
+      "description": "O Zero Absoluto congelou o portão da minha garagem. Já trouxe até o número do B.O. VIP para agilizar.",
+      "policeReport": {
+        "number": "BO-94-0007",
+        "clerkNote": "BO-94-0007? Isso não existe. 0007 é o ramal da cantina da delegacia. Alguém pediu coxinha no formulário?",
+        "isValid": false
+      }
+    },
+    "polaroid": {
+      "imageId": "polaroid-day13-ademir",
+      "subjectId": "garage-door",
+      "caption": "Portão da garagem, 25/03",
+      "hotspots": [
+        {
+          "id": "ademir-zero-ice",
+          "x": 50,
+          "y": 46,
+          "radius": 15,
+          "mark": "crystal-ice",
+          "description": "O gelo é cristalino, em pontas afiadas que cobrem o portão.",
+          "matchesSignatureId": "zero-crystal-ice"
+        },
+        {
+          "id": "ademir-zero-metal",
+          "x": 50,
+          "y": 78,
+          "radius": 13,
+          "mark": "cracked-ice",
+          "description": "O metal rachou como vidro, sem nenhum amassado.",
+          "matchesSignatureId": "zero-brittle-metal"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-25",
+        "time": "19:20",
+        "district": "Jardim Planalto",
+        "address": "Rua das Acácias, 418"
+      },
+      "superId": "absolute-zero",
+      "note": "Herói perseguiu suspeito no quarteirão."
+    },
+    "dialogue": {
+      "greeting": "Bom dia, campeão! Trouxe tudo certinho, até o número do B.O. na delegacia. Nem precisa ligar.",
+      "statements": [
+        "Sério, a linha da delegacia vive ocupada. Só toca musiquinha chata. Confia no corretor.",
+        "BO-94-0007. Número fácil de guardar, né? O delegado é quase meu primo.",
+        "Nove mil e quatrocentos. Abaixo do acordo, assinado, foto linda. É só carimbar."
+      ],
+      "reactions": {
+        "approved": "Aí sim! Quem precisa de telefone quando existe confiança mútua?",
+        "denied": "Negado? Mas o portão está congelado! Pelo menos não ligou pra delegacia...",
+        "fraud": "Você ligou mesmo?! Quem coloca o ramal da cantina no sistema?!",
+        "settlement": "Acordo em menos de dez mil? Estranho, mas aceito antes que você pegue o telefone."
+      }
+    },
+    "truth": {
+      "isLegitimate": false,
+      "actualSuperId": "absolute-zero"
+    },
+    "expectedVerdict": "fraud",
+    "violatedRuleIds": [
+      "police-report"
+    ],
+    "isMoralDilemma": false,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "CORRETOR RECEBE SEGURO COM RAMAL DA CANTINA COMO B.O.",
+          "body": "A delegacia só descobriu o erro quando recebeu uma cobrança de portão no lugar de dois salgados."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "CORRETOR SAI DO GUICHÊ SEM SEGURO E SEM CONFERIR O B.O.",
+          "body": "Ademir Furtado disse que vai tentar em outra agência, com um número mais convincente."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "TELEFONE INTERNO FLAGRA \"B.O. DA CANTINA\" NO PRIMEIRO DIA",
+          "body": "Ademir Furtado foi detido após tentar passar o ramal dos salgados como boletim de ocorrência. O escrivão recomendou a coxinha."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "SEGURADORA FECHA ACORDO COM B.O. INVENTADO",
+          "body": "O corretor recebeu parte do valor antes de alguém conferir o número na delegacia."
+        },
+        "villainOriginId": null
+      }
+    }
+  },
+  {
+    "id": "day14-vera-lins",
+    "day": 14,
+    "claimant": {
+      "name": "Vera Lins",
+      "occupation": "Repórter investigativa",
+      "portraitId": "claimant-vera-lins"
+    },
+    "form": {
+      "policyNumber": "MC-7140",
+      "claimedAmount": 7200,
+      "isSigned": true,
+      "claimedSuperId": "iron-titan",
+      "incident": {
+        "date": "1994-03-26",
+        "time": "21:05",
+        "district": "Centro",
+        "address": "Praça da Matriz, 10"
+      },
+      "description": "O Titã de Ferro amassou meu carro enquanto eu fotografava uma reunião perto dos escombros. Tudo registrado em B.O.",
+      "policeReport": {
+        "number": "BO-94-1414",
+        "clerkNote": "Confirmado! BO-94-1414 registrado em nome de Vera Lins. Ela entregou três cópias e ainda corrigiu a ortografia do escrivão.",
+        "isValid": true
+      }
+    },
+    "polaroid": {
+      "imageId": "polaroid-day14-vera",
+      "subjectId": "car",
+      "caption": "Meu carro da redação, 26/03",
+      "hotspots": [
+        {
+          "id": "vera-titan-fist",
+          "x": 50,
+          "y": 46,
+          "radius": 15,
+          "mark": "fist-dent",
+          "description": "Há uma cratera funda com a marca nítida de quatro dedos.",
+          "matchesSignatureId": "titan-fist-dent"
+        },
+        {
+          "id": "vera-titan-cracks",
+          "x": 50,
+          "y": 86,
+          "radius": 13,
+          "mark": "cracked-ground",
+          "description": "O chão em volta rachou em estrela a partir do impacto.",
+          "matchesSignatureId": "titan-cracked-ground"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-26",
+        "time": "21:05",
+        "district": "Centro",
+        "address": "Praça da Matriz, 10"
+      },
+      "superId": "iron-titan",
+      "note": "Herói tropeçou no meio-fio."
+    },
+    "dialogue": {
+      "greeting": "Boa tarde. Vera Lins. Vim pelo meu carro — e para saber se o meu recado chegou.",
+      "statements": [
+        "Pode ligar na delegacia e conferir o BO-94-1414. Eu não trabalho com suposições.",
+        "A corretora que comprou os terrenos do Centro tem o mesmo contador que o Sr. Vance. Só falta a assinatura.",
+        "Faça o seu trabalho no meu formulário. O resto a gente conversa quando a cidade dormir."
+      ],
+      "reactions": {
+        "approved": "Obrigada. Tudo dentro da regra. Volto a falar com você em breve.",
+        "denied": "Negado sem violar cláusula nenhuma? O Sr. Vance vai gostar do seu empenho.",
+        "fraud": "Fraude? Ligue para a delegacia antes de chamar a polícia, perito.",
+        "settlement": "Sete mil e duzentos não entra no acordo. Mas entendi o recado."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "iron-titan"
+    },
+    "expectedVerdict": "approved",
+    "violatedRuleIds": [],
+    "isMoralDilemma": false,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "VERA LINS PROMETE SÉRIE DE REPORTAGENS SOBRE A METRO COLLATERAL",
+          "body": "\"O carro está consertado e a apuração está apenas começando\", escreveu a repórter. A diretoria reforçou a tranca do arquivo."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "SEGURADORA NEGA PEDIDO DE REPÓRTER QUE A INVESTIGA",
+          "body": "Vera Lins publicou a foto do carimbo na primeira página. O Sr. Vance classificou o episódio como \"coincidência administrativa\"."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "REPÓRTER É DETIDA NO GUICHÊ E SOLTA COM PEDIDO DE DESCULPAS",
+          "body": "O boletim de ocorrência era legítimo. Vera Lins agradeceu pelo material extra para a coluna de domingo."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "SEGURADORA TENTA ACORDO INDEVIDO COM REPÓRTER",
+          "body": "Vera Lins recusou o desconto fora da faixa e anotou o episódio no caderno de apuração."
+        },
+        "villainOriginId": null
+      }
+    }
   }
 ]

@@ -239,6 +239,32 @@
         "Instalamos uma Luz UV na sua mesa. Sem ela, o rastro da Dama Espectral nem aparece na Polaroid.",
         "Confira a Seção 8-A: danos reais da Dama Espectral são NEGADOS por falta de registro. Mas se alguém tentar passar marca-texto por ectoplasma, é FRAUDE."
       ]
+    },
+    {
+      "day": 13,
+      "stories": [
+        {
+          "headline": "DELEGACIA INSTALA MÚSICA DE ESPERA PARA PEDIDOS DE SEGURO",
+          "body": "O escrivão explica que a fila telefônica dura poucos segundos, mas o repertório de elevador desencoraja fraudadores impacientes."
+        }
+      ],
+      "memo": [
+        "Instalamos o Telefone Interno na sua mesa, ligado direto à delegacia.",
+        "Confira a Seção 9-A: sempre que um formulário declarar número de B.O., ligue para confirmar se ele existe e pertence ao segurado. B.O. inventado é FRAUDE."
+      ]
+    },
+    {
+      "day": 14,
+      "stories": [
+        {
+          "headline": "IMOBILIÁRIA MISTERIOSA COMPRA TERCEIRO QUARTEIRÃO APÓS ATAQUE",
+          "body": "Por Vera Lins. Os contratos foram assinados horas depois do último combate. O Sr. Vance disse não conhecer a corretora, embora use o mesmo estacionamento."
+        }
+      ],
+      "memo": [
+        "Colocamos uma fragmentadora nova no corredor. Se aparecer qualquer papel estranho, bilhete anônimo ou recado de imprensa no seu guichê, triture imediatamente.",
+        "Lembre-se: curiosidade não consta na sua descrição de cargo."
+      ]
     }
   ],
   "epilogue": {

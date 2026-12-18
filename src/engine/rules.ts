@@ -64,6 +64,8 @@ export function isRuleViolated(rule: Rule, { form, polaroid, mapRecord }: Inspec
     }
     case 'settlement_band':
       return form.claimedAmount > condition.aboveAmount && form.claimedAmount <= condition.maxAmount
+    case 'police_report_must_match':
+      return Boolean(form.policeReport && !form.policeReport.isValid)
   }
 }
 

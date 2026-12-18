@@ -29,6 +29,10 @@
       "approved": "Seu Zé pago inteiro",
       "settlement": "Acordo com Seu Zé",
       "denied": "Seu Zé negado"
+    },
+    "day14-reporter": {
+      "approved": "Com a Repórter",
+      "denied": "Bilhete fragmentado"
     }
   },
   "untitled": "Partida",

@@ -104,6 +104,7 @@ async function readForm(page: Page) {
     superName: await read('Causador do dano'),
     signature: (await form.locator('footer p').first().innerText()).trim(),
     activity: (await form.getByText('Atividade na hora', { exact: true }).count()) ? await read('Atividade na hora') : null,
+    policeReport: (await form.getByText('B.O. Delegacia', { exact: true }).count()) ? await read('B.O. Delegacia') : null,
     declared: await form.getByRole('complementary', { name: 'Apólice grampeada' }).getByRole('listitem').allInnerTexts(),
   }
 }
@@ -158,6 +159,17 @@ async function isOnMap(page: Page, form: Awaited<ReturnType<typeof readForm>>) {
   return isRecorded
 }
 
+async function isPoliceReportValid(page: Page): Promise<boolean> {
+  await ensureOpen(page, 'TELEFONE')
+  const phone = page.getByRole('article', { name: 'Telefone Interno' })
+  await phone.getByRole('button', { name: 'LIGAR PARA A DELEGACIA' }).click()
+  const status = phone.getByRole('status')
+  await expect(status).toBeVisible({ timeout: 5_000 })
+  const isConfirmed = (await status.innerText()).includes('B.O. CONFIRMADO')
+  await ensureClosed(page, 'TELEFONE')
+  return isConfirmed
+}
+
 /** What the TV bulletin of the day changed, read from the boss's note. */
 export interface BulletinChange {
   suspendedSuper?: string
@@ -197,6 +209,7 @@ export async function inspectClient(
     if (photo.details.some((detail) => !genuine.includes(detail))) return { stamp: 'FRAUDE' }
   }
   if (day >= 3 && !(await isOnMap(page, form))) return { stamp: 'FRAUDE' }
+  if (day >= 13 && form.policeReport && !(await isPoliceReportValid(page))) return { stamp: 'FRAUDE' }
   if (form.signature === '') return { stamp: 'NEGADO', clause: '1-A' }
   if (form.amount > (bulletin?.limit ?? 20_000)) return { stamp: 'NEGADO', clause: '1-B' }
   const isLaserExcluded = day >= 3 && !bulletin?.isLaserCovered
@@ -292,6 +305,11 @@ export async function playDay(page: Page, { day, override, keepsEnvelope = false
   if (await envelope.isVisible()) {
     await envelope.getByRole('button', { name: keepsEnvelope ? 'GUARDAR NO BOLSO' : 'DEVOLVER' }).click()
     await envelope.getByRole('button', { name: 'Guardar o envelope' }).click()
+  }
+  const reporterNote = page.getByRole('article', { name: 'BILHETE DOBRADO NO FORMULÁRIO' })
+  if (await reporterNote.isVisible()) {
+    await reporterNote.getByRole('button', { name: 'GUARDAR PROVA' }).click()
+    await reporterNote.getByRole('button', { name: 'Guardar o bilhete da repórter' }).click()
   }
 
   let errors = 0

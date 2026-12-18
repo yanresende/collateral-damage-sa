@@ -32,7 +32,18 @@ import { isArrest } from './street'
 
 const AMOUNT_STEP = 50
 const MAX_OVER_LIMIT_STEPS = 160
-const FRAUD_KINDS: ProceduralKind[] = ['forged_evidence', 'wrong_super', 'map_mismatch']
+const FRAUD_KINDS: ProceduralKind[] = [
+  'forged_evidence',
+  'wrong_super',
+  'map_mismatch',
+  'fake_police_report',
+]
+const FAKE_BO_NOTES = [
+  'Esse número de B.O. não existe no livro da delegacia. Só temos até a página 12.',
+  'Esse B.O. pertence a outra pessoa, sobre uma bicicleta roubada em 1989.',
+  'Não consta nada com esse número. O último registro aqui é de um papagaio que xingou o prefeito.',
+  'Número inexistente. O escrivão conferiu duas vezes e até olhou debaixo da caneca de café.',
+]
 const VILLAIN_KINDS: ProceduralKind[] = ['villain_covered', 'villain_undeclared', 'villain_crime']
 const POLICY_ITEMS = 3
 /** Paying a villain annoys the city a little; turning one away helps a little. */
@@ -234,7 +245,8 @@ export function generateProceduralCase(
       supers.filter((candidate) => candidate.id !== claimedSuper.id),
     )
   }
-  const isLegitimate = actualSuper?.id === claimedSuper.id && kind !== 'map_mismatch'
+  const isLegitimate =
+    actualSuper?.id === claimedSuper.id && kind !== 'map_mismatch' && kind !== 'fake_police_report'
 
   const { superTemplates, dialogue } = caseTemplates
   const incident = generateIncident(rng, date)
@@ -250,6 +262,17 @@ export function generateProceduralCase(
     ),
   }
   if (isVillainKind(kind)) form.villainPolicy = generateVillainPolicy(rng, kind, subject)
+  if (tools.includes('phone') && (kind === 'fake_police_report' || (kind === 'valid' && rng() < 0.5))) {
+    const number = `BO-94-${randomInt(rng, 1000, 9999)}`
+    const isValid = kind !== 'fake_police_report'
+    form.policeReport = {
+      number,
+      isValid,
+      clerkNote: isValid
+        ? `Confirmado! ${number} registrado em nome de ${claimant.name}. Tudo certo por aqui.`
+        : pick(rng, FAKE_BO_NOTES),
+    }
+  }
   const polaroid = tools.includes('polaroid')
     ? generatePolaroid(rng, claimedSuper, actualSuper, subject)
     : null

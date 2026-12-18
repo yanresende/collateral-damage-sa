@@ -10,6 +10,7 @@ import type {
   District,
   EconomyConfig,
   MoraleConfig,
+  ReporterData,
   Rule,
   ShiftConfig,
   ShopItem,
@@ -29,6 +30,7 @@ import familyJson from './family.json'
 import fixedCasesJson from './fixedCases.json'
 import heroesJson from './heroes.json'
 import moraleJson from './morale.json'
+import reporterJson from './reporter.json'
 import rulesJson from './rules.json'
 import shiftJson from './shift.json'
 import shopJson from './shop.json'
@@ -42,6 +44,7 @@ export const rules = rulesJson as Rule[]
 export const fixedCases = fixedCasesJson as ClaimCase[]
 export const days = daysJson as DayConfig[]
 export const bribe = bribeJson as BribeData
+export const reporter = reporterJson as ReporterData
 export const briefings = briefingsJson as Briefings
 export const districts = districtsJson as District[]
 export const moraleConfig = moraleJson as MoraleConfig

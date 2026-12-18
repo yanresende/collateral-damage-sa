@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { bribe, bulletinsData, days, economy, fixedCases, moraleConfig } from '../data'
+import { bribe, bulletinsData, days, economy, fixedCases, moraleConfig, reporter } from '../data'
 import { isFoundAtClosing, isFoundAtShop, markFound } from '../engine/bribe'
 import {
   drawClient,
@@ -112,6 +112,8 @@ export interface GameActions {
   drinkCoffee: () => void
   /** Keeps or returns the envelope of the bribe, once, on its day. */
   answerBribe: (isKept: boolean) => void
+  /** Keeps or shreds the investigative reporter's note on day 14. */
+  answerReporter: (isKept: boolean) => void
 }
 
 function createInitialState(seed: number): GameState {
@@ -275,7 +277,7 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
     const state = get()
     if (state.phase !== 'closing') return
 
-    const storyVerdicts = settleBribe(state.day, state.storyVerdicts)
+    const storyVerdicts = settleReporter(state.day, settleBribe(state.day, state.storyVerdicts))
     const report = buildDayReport(
       state.day,
       state.results,
@@ -326,6 +328,14 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
     if (!selectIsBribePending(state)) return
     set({ storyVerdicts: { ...state.storyVerdicts, [bribe.caseId]: isKept ? 'approved' : 'denied' } })
   },
+
+  answerReporter: (isKept) => {
+    const state = get()
+    if (!selectIsReporterPending(state)) return
+    set({
+      storyVerdicts: { ...state.storyVerdicts, [reporter.caseId]: isKept ? 'approved' : 'denied' },
+    })
+  },
 }))
 
 /** An envelope left unanswered goes back at the end of the day; then the agent may complain. */
@@ -335,9 +345,19 @@ function settleBribe(day: GameDay, verdicts: StoryVerdicts): StoryVerdicts {
   return isFoundAtClosing(answered) ? markFound(answered) : answered
 }
 
+/** A reporter note left unanswered is shredded at closing. */
+function settleReporter(day: GameDay, verdicts: StoryVerdicts): StoryVerdicts {
+  if (day !== reporter.day || verdicts[reporter.caseId]) return verdicts
+  return { ...verdicts, [reporter.caseId]: 'denied' as const }
+}
+
 /** The envelope waits on the desk, during its day, until the player answers it. */
 export const selectIsBribePending = (state: GameState): boolean =>
   state.phase === 'shift' && state.day === bribe.day && !state.storyVerdicts[bribe.caseId]
+
+/** The reporter's note waits on the desk on day 14 until kept or shredded. */
+export const selectIsReporterPending = (state: GameState): boolean =>
+  state.phase === 'shift' && state.day === reporter.day && !state.storyVerdicts[reporter.caseId]
 
 useGameStore.subscribe(saveGame)
 useGameStore.subscribe(trackCalendar)

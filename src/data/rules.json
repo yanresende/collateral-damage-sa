@@ -122,5 +122,18 @@
       "superId": "spectral-lady"
     },
     "verdictOnViolation": "denied"
+  },
+  {
+    "id": "police-report",
+    "code": "9-A",
+    "title": "Boletim de Ocorrência",
+    "text": "Seção 9-A: sinistros com número de B.O. declarado devem ser confirmados na delegacia pelo Telefone Interno. B.O. inexistente ou de outro segurado deve ser carimbado como FRAUDE.",
+    "howToCheck": "Se o formulário trouxer um número de B.O., abra o Telefone Interno e ligue para a delegacia. Sem número de B.O., a cláusula não se aplica.",
+    "summary": "B.O. não confirmado",
+    "activeFromDay": 13,
+    "condition": {
+      "type": "police_report_must_match"
+    },
+    "verdictOnViolation": "fraud"
   }
 ]

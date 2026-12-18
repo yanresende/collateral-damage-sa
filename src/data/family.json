@@ -163,6 +163,18 @@
         "paid": "A Bia passou a lanterna UV na cozinha inteira. Descobriu coisas que sua mãe preferia não saber.",
         "refused": "A Bia colou papel celofane roxo numa lanterna velha. Disse que agora é perita de baixo orçamento."
       }
+    },
+    {
+      "id": "bia-soccer-kit",
+      "day": 14,
+      "label": "Uniforme do time da escola (Bia)",
+      "amount": 20,
+      "from": "Mãe",
+      "ask": "A Bia entrou no time de futebol da escola. O uniforme custa $20. Ela disse que vai jogar de zagueira para \"negar todos os gols\".",
+      "replies": {
+        "paid": "A Bia estreou de zagueira. Não passou ninguém. O juiz pediu para ela parar de gritar \"cláusula 1-A\" na área.",
+        "refused": "A Bia jogou com uma camiseta branca pintada à mão. Escreveu \"NEGADO\" nas costas e virou capitã do time."
+      }
     }
   ],
   "endings": {

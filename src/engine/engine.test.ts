@@ -186,6 +186,7 @@ describe('case generator', () => {
       expect(violated(7)).toContain('villain-policy')
       expect(violated(10)).toContain('partial-settlement')
       expect(violated(12)).toContain('unregistered-entity')
+      expect(violated(13)).toContain('police-report')
     }
   })
 

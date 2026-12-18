@@ -88,6 +88,11 @@ export function ClaimFormDocument({ claimCase }: { claimCase: ClaimCase }) {
             {form.villainPolicy.activity}
           </Field>
         )}
+        {form.policeReport && (
+          <Field x={324} y={286} label="B.O. Delegacia">
+            {form.policeReport.number}
+          </Field>
+        )}
       </dl>
       {form.villainPolicy && <PolicySlip number={form.policyNumber} items={form.villainPolicy.declaredItems} />}
       <OfficeText x={24} y={356} size={21} color={LABEL}>

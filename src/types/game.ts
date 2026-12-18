@@ -1,4 +1,4 @@
-export type GameDay = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
+export type GameDay = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14
 
 export type Verdict = 'approved' | 'denied' | 'fraud' | 'settlement'
 
@@ -75,6 +75,8 @@ export type RuleCondition =
   | { type: 'villain_policy' }
   /** Violated by a covered claim whose amount is strictly above `aboveAmount` and up to `maxAmount`. */
   | { type: 'settlement_band'; aboveAmount: number; maxAmount: number }
+  /** Violated when a form lists a police report number that the precinct does not confirm. */
+  | { type: 'police_report_must_match' }
 
 export interface Rule {
   id: string
@@ -121,6 +123,15 @@ export interface VillainPolicy {
   isCrime: boolean
 }
 
+/** A police report (B.O.) cited on the form, checked by calling the precinct on the internal phone. */
+export interface PoliceReport {
+  number: string
+  /** What the precinct clerk says when called. */
+  clerkNote: string
+  /** Hidden from the player: whether the precinct confirms this claimant's report. */
+  isValid: boolean
+}
+
 export interface ClaimForm {
   policyNumber: string
   claimedAmount: number
@@ -130,6 +141,8 @@ export interface ClaimForm {
   description: string
   /** Only for villains, from the day the policy is checked. */
   villainPolicy?: VillainPolicy
+  /** Police report number, from day 13 on when the internal phone unlocks. */
+  policeReport?: PoliceReport
 }
 
 /** How a clue is drawn (see `DAMAGE_MARKS`). */
@@ -263,7 +276,7 @@ export interface ClaimCase {
 
 // --- Days (days.json) ---
 
-export type ToolId = 'form' | 'manual' | 'polaroid' | 'magnifier' | 'catalog' | 'map' | 'uv'
+export type ToolId = 'form' | 'manual' | 'polaroid' | 'magnifier' | 'catalog' | 'map' | 'uv' | 'phone'
 
 /** What a generated case is meant to test. */
 export type ProceduralKind =
@@ -292,6 +305,8 @@ export type ProceduralKind =
   | 'settlement'
   /** Excluded by a permanent `super_exclusion` rule (e.g., Dama Espectral, 8-A). */
   | 'unregistered_entity'
+  /** Lists a fake police report number, only caught via the internal phone (9-A). */
+  | 'fake_police_report'
 
 export interface DayConfig {
   day: GameDay
@@ -559,6 +574,20 @@ export interface BribeData {
     refused: string
   }
   auditLabel: string
+}
+
+export interface ReporterData {
+  /** Kept in `StoryVerdicts`: approved = kept note (ally), denied = shredded. */
+  caseId: string
+  day: GameDay
+  note: {
+    title: string
+    lines: string[]
+    keep: string
+    shred: string
+    kept: string
+    shredded: string
+  }
 }
 
 // --- Procedural templates (caseTemplates.json) ---

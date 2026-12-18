@@ -533,5 +533,103 @@
         "over_limit"
       ]
     ]
+  },
+  {
+    "day": 13,
+    "date": "1994-03-26",
+    "quota": 6,
+    "tools": [
+      "form",
+      "manual",
+      "polaroid",
+      "magnifier",
+      "catalog",
+      "map",
+      "uv",
+      "phone"
+    ],
+    "stamps": [
+      "approved",
+      "denied",
+      "fraud",
+      "settlement"
+    ],
+    "visitTimes": [
+      "11:00"
+    ],
+    "proceduralSlots": [
+      [
+        "fake_police_report"
+      ],
+      [
+        "valid"
+      ],
+      [
+        "settlement"
+      ],
+      [
+        "unregistered_entity",
+        "terrorism"
+      ],
+      [
+        "forged_evidence",
+        "wrong_super",
+        "map_mismatch"
+      ],
+      [
+        "villain_covered",
+        "villain_undeclared",
+        "villain_crime"
+      ]
+    ]
+  },
+  {
+    "day": 14,
+    "date": "1994-03-27",
+    "quota": 6,
+    "tools": [
+      "form",
+      "manual",
+      "polaroid",
+      "magnifier",
+      "catalog",
+      "map",
+      "uv",
+      "phone"
+    ],
+    "stamps": [
+      "approved",
+      "denied",
+      "fraud",
+      "settlement"
+    ],
+    "visitTimes": [
+      "13:30"
+    ],
+    "proceduralSlots": [
+      [
+        "fake_police_report"
+      ],
+      [
+        "valid"
+      ],
+      [
+        "settlement"
+      ],
+      [
+        "unregistered_entity",
+        "excluded_damage"
+      ],
+      [
+        "forged_evidence",
+        "wrong_super",
+        "map_mismatch"
+      ],
+      [
+        "villain_covered",
+        "villain_undeclared",
+        "villain_crime"
+      ]
+    ]
   }
 ]

@@ -7,6 +7,7 @@ import {
   selectAiredBulletin,
   selectCaseBulletin,
   selectIsBribePending,
+  selectIsReporterPending,
   selectCurrentCase,
   useGameStore,
 } from '../../store/gameStore'
@@ -16,6 +17,7 @@ import { PieceArt } from '../OfficeSprite'
 import { CatalogDocument } from '../tools/CatalogDocument'
 import { ManualDocument } from '../tools/ManualDocument'
 import { MapDocument } from '../tools/MapDocument'
+import { PhoneDocument } from '../tools/PhoneDocument'
 import { PolaroidDocument } from '../tools/PolaroidDocument'
 import { TerminalDocument } from '../tools/TerminalDocument'
 import { ClaimFormDocument } from './ClaimFormDocument'
@@ -28,6 +30,7 @@ import { HomeNote } from '../screens/HomeNote'
 import { BribeEnvelope } from './BribeEnvelope'
 import { BulletinNote } from './BulletinNote'
 import { ErrorNotice } from './ErrorNotice'
+import { ReporterNote } from './ReporterNote'
 import { SettlementPicker } from './SettlementPicker'
 import { StampDock, type Point } from './StampDock'
 import { StampImprint } from './StampImprint'
@@ -38,11 +41,13 @@ type DocumentId =
   | 'manual'
   | 'catalog'
   | 'map'
+  | 'phone'
   | 'terminal'
   | 'notice'
   | 'bulletin'
   | 'home'
   | 'envelope'
+  | 'reporter'
 
 /** Where the current form was stamped. A denial or settlement waits here until picked. */
 interface StampMark {
@@ -80,6 +85,11 @@ export function Desk() {
   const answerBribe = useGameStore((state) => state.answerBribe)
   const [bribeAnswer, setBribeAnswer] = useState<boolean | null>(null)
   const [isEnvelopeOpen, setIsEnvelopeOpen] = useState(true)
+  // The reporter's note waits on the desk on day 14 until kept or shredded.
+  const isReporterPending = useGameStore(selectIsReporterPending)
+  const answerReporter = useGameStore((state) => state.answerReporter)
+  const [reporterAnswer, setReporterAnswer] = useState<boolean | null>(null)
+  const [isReporterOpen, setIsReporterOpen] = useState(true)
   const decide = useGameStore((state) => state.decide)
   const isUnderAudit = useGameStore((state) => isAudited(state.day, state.storyVerdicts))
 
@@ -279,6 +289,11 @@ export function Desk() {
             <MapDocument />
           </DraggableDocument>
         )}
+        {openTools.includes('phone') && (
+          <DraggableDocument {...documentProps('phone', 'polaroid')} x={1060} y={520}>
+            <PhoneDocument claimCase={claimCase} />
+          </DraggableDocument>
+        )}
         {openTools.includes('terminal') && (
           <DraggableDocument {...documentProps('terminal', 'catalogo_supers')} x={1110} y={560}>
             <TerminalDocument />
@@ -313,6 +328,18 @@ export function Desk() {
                 setBribeAnswer(isKept)
               }}
               onClose={() => setIsEnvelopeOpen(false)}
+            />
+          </DraggableDocument>
+        )}
+        {isReporterOpen && (isReporterPending || reporterAnswer !== null) && (
+          <DraggableDocument {...documentProps('reporter', 'polaroid')} x={720} y={520}>
+            <ReporterNote
+              answer={reporterAnswer}
+              onAnswer={(isKept) => {
+                answerReporter(isKept)
+                setReporterAnswer(isKept)
+              }}
+              onClose={() => setIsReporterOpen(false)}
             />
           </DraggableDocument>
         )}

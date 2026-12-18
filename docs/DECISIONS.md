@@ -459,5 +459,18 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - **Visita fixa do dia 12:** Helena Vasconcelos (dilema moral entre negar pela 8-A ou pagar/acordar fora do manual). Família ganha bilhete sobre dona Lurdes no dia 11 e pedido da lanterna UV da Bia ($15) no dia 12.
 - `SAVE_VERSION` passou a 11.
 
+## D-050 — Dias 13 e 14: Telefone interno, Seção 9-A, bilhete da Repórter e fragmentadora (2026-12-18)
+
+**Decisão:** continua o Ato 2 com investigação por telefone (dia 13) e o início da rota da Repórter / fragmentadora (dia 14).
+
+- **Dia 13 (Telefone Interno e Seção 9-A):** nova ferramenta `phone` (`ToolId`) com botão `TELEFONE` no topo da mesa (`ToolShelf.tsx`) que abre `PhoneDocument.tsx`. Formulários podem trazer `policeReport` (`B.O. Delegacia` em `ClaimFormDocument.tsx`); ligar para a delegacia aguarda 800 ms na fila de espera com musiquinha e retorna a confirmação ou recusa do escrivão. A condição `police_report_must_match` (`9-A`) exige `FRAUDE` para B.O. inexistente.
+- **Geração procedural (`fake_police_report`):** do dia 13 em diante, `fake_police_report` traz foto e mapa válidos com B.O. falso (só descoberto pelo telefone), enquanto metade dos casos `valid` traz B.O. verdadeiro para impedir carimbo automático.
+- **Visita fixa do dia 13:** Ademir Furtado tenta passar o ramal da cantina (`BO-94-0007`) como B.O. VIP (`FRAUDE`).
+- **Dia 14 (Bilhete da Repórter e fragmentadora):** `src/data/reporter.json` e `ReporterNote.tsx` colocam o bilhete dobrado de Vera Lins na mesa ao abrir o guichê. O jogador escolhe `GUARDAR PROVA` (`approved`) ou `FRAGMENTAR` (`denied`, registrado em `storyVerdicts['day14-reporter']` e etiquetado no calendário). Sem resposta até o fechamento, é fragmentado automaticamente.
+- **Visita fixa do dia 14:** Vera Lins em pessoa no guichê com carro amassado pelo Titã de Ferro e `BO-94-1414` legítimo (`approved`). Pedido da família no dia 14: uniforme de futebol da Bia ($20).
+- Retratos de Ademir Furtado e Vera Lins em `scripts/draw_villain_claimants.py`.
+- `SAVE_VERSION` passou a 12.
+
+
 
 
