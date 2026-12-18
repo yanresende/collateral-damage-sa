@@ -592,6 +592,48 @@ export const DAMAGE_MARKS: Record<DamageMarkId, Sprite> = {
     ],
     palette: { P: '#ff6ad5', C: '#72f0ff' },
   },
+  'mimic-shift': {
+    rows: [
+      '....TTTTGG....',
+      '..TTPPPPGGGG..',
+      '.TPPKKKKPPGGG.',
+      '.TTPKWWKPGGGG.',
+      '..TTPPPPGGGG..',
+      '....TTTTGG....',
+    ],
+    palette: { T: '#2eb8a6', G: '#e8b83a', P: '#7a4ca8', K: '#1e1629', W: '#ffffff' },
+  },
+  'mimic-prism': {
+    rows: [
+      '...T...',
+      '..TGG..',
+      '.TPGGG.',
+      'TTPPGGG',
+      '.TPGGG.',
+      '..TGG..',
+      '...T...',
+    ],
+    palette: { T: '#2eb8a6', G: '#e8b83a', P: '#9c66d4' },
+  },
+  'paper-mask': {
+    rows: [
+      '..WWWWWW..',
+      '.WWKWWKWW.',
+      '.WWWWWWWW.',
+      '..WWKKWW..',
+      '...WWWW...',
+    ],
+    palette: { W: '#f0ead8', K: '#2a2420' },
+  },
+  'stage-paint': {
+    rows: [
+      '.BBBB..RR.',
+      'BBBBBB.RRR',
+      '.BBBB.RRR.',
+      '..BB..RR..',
+    ],
+    palette: { B: '#3b73c4', R: '#d43d3d' },
+  },
 }
 
 /** The real marks of each kind of damage, as printed in the catalog. */
@@ -604,4 +646,5 @@ export const CATALOG_MARKS: Record<DamageType, DamageMarkId[]> = {
   fire: ['blue-flame', 'blue-soot'],
   branding: ['welded-denial', 'tire-marks'],
   ectoplasm: ['ectoplasm-glow', 'ectoplasm-mist'],
+  mimic: ['mimic-shift', 'mimic-prism'],
 }

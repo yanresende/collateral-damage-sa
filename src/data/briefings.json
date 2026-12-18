@@ -265,6 +265,32 @@
         "Colocamos uma fragmentadora nova no corredor. Se aparecer qualquer papel estranho, bilhete anônimo ou recado de imprensa no seu guichê, triture imediatamente.",
         "Lembre-se: curiosidade não consta na sua descrição de cargo."
       ]
+    },
+    {
+      "day": 15,
+      "stories": [
+        {
+          "headline": "O MÍMICO ATUA NA CIDADE E CONFUNDE FILA DE BANCO",
+          "body": "O vilão independente assumiu a aparência do gerente, aprovou o próprio empréstimo e saiu aplaudido. Especialistas recomendam conferir o RG até de conhecidos."
+        }
+      ],
+      "memo": [
+        "A partir de hoje, todo segurado traz a Carteira de Identidade (RG) presa ao formulário.",
+        "Confira a Seção 10-A: se o nome ou a foto do RG não baterem com o segurado no formulário e no guichê, carimbe FRAUDE. O Mímico entrou no catálogo — lembre que ele é independente, não do Sindicato."
+      ]
+    },
+    {
+      "day": 16,
+      "stories": [
+        {
+          "headline": "MORADORES VOLTAM AOS GUICHÊS PARA COBRAR PROMESSAS ANTIGAS",
+          "body": "A fila amanheceu cheia de rostos conhecidos. A diretoria reforça que simpatia retroativa não gera cobertura."
+        }
+      ],
+      "memo": [
+        "Parentes, conhecidos e ex-clientes continuam sujeitos ao mesmo manual que qualquer estranho.",
+        "Não existe cláusula de almoço de domingo. Cumpra a cota."
+      ]
     }
   ],
   "epilogue": {

@@ -135,5 +135,18 @@
       "type": "police_report_must_match"
     },
     "verdictOnViolation": "fraud"
+  },
+  {
+    "id": "identity-match",
+    "code": "10-A",
+    "title": "Identidade do segurado",
+    "text": "Seção 10-A: o nome e a foto da Carteira de Identidade (RG) presa ao formulário devem bater com o segurado. Documento de outra pessoa deve ser carimbado como FRAUDE.",
+    "howToCheck": "Compare o nome e o rosto no RG preso ao formulário com o campo Segurado e quem está no guichê.",
+    "summary": "RG não bate",
+    "activeFromDay": 15,
+    "condition": {
+      "type": "identity_must_match"
+    },
+    "verdictOnViolation": "fraud"
   }
 ]

@@ -330,6 +330,32 @@ def draw_spectral_lady():
     save(image, "spectral-lady")
 
 
+def draw_mimic():
+    """O Mímico: theatrical split-mask chameleon villain in teal, gold, and purple."""
+    image, draw = new_portrait("#1d3538", "#26464a")
+    cloak, cloak_dark = "#3b2854", "#231636"
+    gold, teal, pale = "#e8b83a", "#2eb8a6", "#f0e6d2"
+
+    draw.polygon([(1, 37), (4, 28), (11, 25), (24, 25), (31, 28), (34, 37)], fill=cloak)
+    draw.polygon([(24, 25), (31, 28), (34, 37), (25, 37)], fill=cloak_dark)
+    # High theatrical collar.
+    draw.polygon([(7, 27), (10, 20), (14, 26)], fill=gold)
+    draw.polygon([(28, 27), (25, 20), (21, 26)], fill=gold)
+    # Split mask: left pale comedy, right teal tragedy.
+    draw.polygon([(10, 24), (10, 9), (18, 6), (18, 26)], fill=pale)
+    draw.polygon([(18, 6), (25, 9), (25, 24), (18, 26)], fill=teal)
+    draw.line((18, 6, 18, 26), fill=OUTLINE)
+    # Eyes.
+    draw.rectangle((12, 13, 15, 15), fill=OUTLINE)
+    draw.point((13, 14), fill=gold)
+    draw.rectangle((20, 13, 23, 15), fill=OUTLINE)
+    draw.point((21, 14), fill="#ff6a6a")
+    # Split smile / frown.
+    draw.line((12, 20, 16, 21), fill=OUTLINE)
+    draw.line((19, 21, 23, 19), fill=OUTLINE)
+    save(image, "mimic")
+
+
 def crop_arachno_vigil():
     sheet = Image.open(OFFICE / "papeis" / "catalogo_supers.png").convert("RGB")
     save(sheet.crop((12, 24, 12 + SIZE[0], 24 + SIZE[1])), "arachno-vigil")
@@ -344,4 +370,5 @@ if __name__ == "__main__":
     draw_pyro_maniac()
     draw_collector()
     draw_spectral_lady()
+    draw_mimic()
     crop_arachno_vigil()

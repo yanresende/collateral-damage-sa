@@ -1,6 +1,6 @@
 # Progresso — MVP (3 dias)
 
-**Dias 1 a 14 jogáveis (Ato 1 completo + Dias 11 a 14 do Ato 2), com arte, sons, músicas, turno por tempo, calendário, plantão da TV, acordo parcial, auditoria surpresa, Scanner UV, Telefone Interno e bilhete da Repórter.** O autor testa e aprova cada etapa antes da próxima. O caminho daqui em diante está em `docs/PLANO.md`.
+**Dias 1 a 16 jogáveis (Ato 1 completo + Dias 11 a 16 do Ato 2), com arte, sons, músicas, turno por tempo, calendário, plantão da TV, acordo parcial, auditoria surpresa, Scanner UV, Telefone Interno, bilhete da Repórter, Carteira de Identidade (RG) e O Mímico.** O autor testa e aprova cada etapa antes da próxima. O caminho daqui em diante está em `docs/PLANO.md`.
 
 - [x] **1. Setup Vite/deps**
 - [x] **2. Schemas e JSONs em `src/data/`**
@@ -32,6 +32,7 @@
 - [x] **7. Acordo parcial e fim do Ato 1 (dia 10)** (aguarda teste do autor)
 - [x] **8. Ato 2 — Auditoria surpresa, Scanner UV e Dama Espectral (dias 11 e 12)** (aguarda teste do autor)
 - [x] **9. Ato 2 — Telefone interno, B.O. (9-A), bilhete da Repórter e fragmentadora (dias 13 e 14)** (aguarda teste do autor)
+- [x] **10. Ato 2 — Carteira de Identidade (10-A), O Mímico e retorno da clientela fixa (dias 15 e 16)** (aguarda teste do autor)
 
 ## Pendências conhecidas
 
@@ -96,3 +97,4 @@
 - **2026-12-17 (Gemini):** dia 10 (fim do Ato 1): carimbo ACORDO (30%, 40% ou 50%), Seção 7-A para pedidos cobertos acima de $12.000, gaveta de 4 carimbos, Dona Lurdes e Seu Zé da Banca no guichê, grade em 2 colunas no seletor de cláusulas para 7+ regras e restrição da conta do Cobrador ao dia 5. 95 testes de unidade, 26 E2E e `npm run build` sem erros.
 - **2026-12-18 (Gemini):** dias 11 e 12 (início do Ato 2): auditoria surpresa no dia 11 (Celso Bastos testando a 1-A e multa desde o 1º erro), Scanner UV (`LUZ UV`) na mesa com lente ultravioleta revelando pistas `requiresUv`, Dama Espectral (`spectral-lady`) no catálogo com ectoplasma invisível a olho nu, Seção 8-A e pedido da lanterna UV da Bia. 96 testes de unidade, 26 E2E (campanha completa de 12 dias) e `npm run build` sem erros.
 - **2026-12-18 (Gemini):** dias 13 e 14 (Ato 2): Telefone Interno (`TELEFONE`, `PhoneDocument.tsx`) com fila de espera na delegacia, Seção 9-A para confirmar número de B.O. (`policeReport` no formulário), Ademir Furtado ("B.O. da cantina"), bilhete dobrado da Repórter Vera Lins (`ReporterNote.tsx`) com escolha entre guardar prova ou fragmentar, visita da Vera Lins com B.O. legítimo e pedido do uniforme de futebol da Bia. 96 testes de unidade, 26 E2E (campanha completa de 14 dias) e `npm run build` sem erros.
+- **2026-12-18 (Gemini):** dias 15 e 16 (Ato 2): Carteira de Identidade (`IdCardSlip` em `ClaimFormDocument.tsx`) presa ao formulário com foto e nome, Seção 10-A (`identity_must_match`), novo vilão independente O Mímico (`mimic`) no catálogo com marcas prismáticas, caso fixo do Mímico disfarçado no dia 15 e retorno de Marquinhos (dilema familiar na 1-B) e Celeste Amaral (com variantes conforme o dia 8) no dia 16. 96 testes de unidade, 26 E2E (campanha completa de 16 dias) e `npm run build` sem erros.

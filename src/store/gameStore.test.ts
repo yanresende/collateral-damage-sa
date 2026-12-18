@@ -162,6 +162,9 @@ describe('game store', () => {
         'day12-helena-vasconcelos',
         'day13-ademir-furtado',
         'day14-vera-lins',
+        'day15-mimic-impostor',
+        'day16-marquinhos',
+        'day16-celeste-paid',
       ])
     }
   })

@@ -79,8 +79,8 @@ Meta para o nosso: nunca mais de 2 dias seguidos sem novidade de mecânica.
 | 12 | **Scanner UV** e Dama Espectral | Ferramenta | **Feito (D-049)** |
 | 13 | **Telefone interno:** confirmar história na delegacia, com fila de espera e musiquinha | Investigação | **Feito (D-050)** |
 | 14 | Primeiro bilhete da Repórter; **fragmentadora** | Escolha | **Feito (D-050)** |
-| 15 | **Identidade:** quem está no guichê é mesmo o segurado? Entra o Mímico | Documento | Ideia nova |
-| 16 | Clientela fixa volta cobrando decisões antigas | História | Ideia nova |
+| 15 | **Identidade:** quem está no guichê é mesmo o segurado? Entra o Mímico | Documento | **Feito (D-051)** |
+| 16 | Clientela fixa volta cobrando decisões antigas | História | **Feito (D-051)** |
 | 17 | **Tabela de preços:** valor inflado ("capô: $9.000") | Documento | Ideia nova |
 | 18 | Super com **identidade secreta** pede seguro como civil | Escolha | Ideia nova |
 | 19 | **Arquivo:** o mesmo dano cobrado duas vezes | Investigação | Ideia nova |
@@ -231,7 +231,8 @@ Proposta:
 6. ~~Etapa 3: herói corrupto (dias 8 e 9)~~ (feito).
 7. ~~Dia 10: acordo parcial e fim do Ato 1~~ (feito, D-048).
 8. ~~Dias 11 e 12: auditoria surpresa, Scanner UV e Dama Espectral~~ (feito, D-049).
-9. ~~Dias 13 e 14: Telefone interno, Seção 9-A, bilhete da Repórter e fragmentadora~~ (feito, D-050). Próximo passo no Ato 2: **Dia 15 (Identidade + Mímico)** e **Dia 16 (Clientela fixa cobrando decisões antigas)**.
+9. ~~Dias 13 e 14: Telefone interno, Seção 9-A, bilhete da Repórter e fragmentadora~~ (feito, D-050).
+10. ~~Dias 15 e 16: Carteira de Identidade (RG), Seção 10-A, O Mímico e retorno da clientela fixa~~ (feito, D-051). Próximo passo no Ato 2: **Dia 17 (Tabela de preços: valor inflado)** e **Dia 18 (Super com identidade secreta pedindo seguro como civil)**.
 
 ## Para depois
 

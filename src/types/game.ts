@@ -1,4 +1,4 @@
-export type GameDay = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14
+export type GameDay = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16
 
 export type Verdict = 'approved' | 'denied' | 'fraud' | 'settlement'
 
@@ -15,6 +15,8 @@ export type DamageType =
   | 'branding'
   /** Invisible to the naked eye; only visible under UV light. */
   | 'ectoplasm'
+  /** O Mímico's shifting prismatic residue. */
+  | 'mimic'
 
 // --- Story ---
 
@@ -77,6 +79,8 @@ export type RuleCondition =
   | { type: 'settlement_band'; aboveAmount: number; maxAmount: number }
   /** Violated when a form lists a police report number that the precinct does not confirm. */
   | { type: 'police_report_must_match' }
+  /** Violated when the attached ID card does not match the claimant at the booth. */
+  | { type: 'identity_must_match' }
 
 export interface Rule {
   id: string
@@ -132,6 +136,14 @@ export interface PoliceReport {
   isValid: boolean
 }
 
+/** ID card (RG) clipped to the form from day 15 on to verify the claimant's identity. */
+export interface IdCard {
+  rgNumber: string
+  name: string
+  occupation: string
+  portraitId: string
+}
+
 export interface ClaimForm {
   policyNumber: string
   claimedAmount: number
@@ -143,6 +155,8 @@ export interface ClaimForm {
   villainPolicy?: VillainPolicy
   /** Police report number, from day 13 on when the internal phone unlocks. */
   policeReport?: PoliceReport
+  /** Claimant's ID card, from day 15 on. */
+  idCard?: IdCard
 }
 
 /** How a clue is drawn (see `DAMAGE_MARKS`). */
@@ -188,6 +202,10 @@ export type DamageMarkId =
   | 'ectoplasm-mist'
   | 'glow-paint'
   | 'glitter-dust'
+  | 'mimic-shift'
+  | 'mimic-prism'
+  | 'paper-mask'
+  | 'stage-paint'
 
 /** A spot on the Polaroid revealed by the magnifier. */
 export interface PhotoHotspot {
@@ -276,7 +294,16 @@ export interface ClaimCase {
 
 // --- Days (days.json) ---
 
-export type ToolId = 'form' | 'manual' | 'polaroid' | 'magnifier' | 'catalog' | 'map' | 'uv' | 'phone'
+export type ToolId =
+  | 'form'
+  | 'manual'
+  | 'polaroid'
+  | 'magnifier'
+  | 'catalog'
+  | 'map'
+  | 'uv'
+  | 'phone'
+  | 'id_card'
 
 /** What a generated case is meant to test. */
 export type ProceduralKind =
@@ -307,6 +334,8 @@ export type ProceduralKind =
   | 'unregistered_entity'
   /** Lists a fake police report number, only caught via the internal phone (9-A). */
   | 'fake_police_report'
+  /** Attached ID card belongs to someone else (10-A). */
+  | 'fake_id'
 
 export interface DayConfig {
   day: GameDay

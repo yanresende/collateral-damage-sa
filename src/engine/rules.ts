@@ -2,7 +2,7 @@ import { rules, supers } from '../data'
 import type { Bulletin, CaseResult, ClaimCase, Decision, GameDay, Rule, Verdict } from '../types/game'
 
 /** The parts of a case the manual looks at. */
-export type InspectedCase = Pick<ClaimCase, 'form' | 'polaroid' | 'mapRecord'>
+export type InspectedCase = Pick<ClaimCase, 'claimant' | 'form' | 'polaroid' | 'mapRecord'>
 
 /** The rules after a TV bulletin. */
 export function applyBulletin(active: Rule[], bulletin: Bulletin | null): Rule[] {
@@ -27,7 +27,7 @@ export function getActiveRules(day: GameDay, bulletin: Bulletin | null = null): 
   )
 }
 
-export function isRuleViolated(rule: Rule, { form, polaroid, mapRecord }: InspectedCase): boolean {
+export function isRuleViolated(rule: Rule, { claimant, form, polaroid, mapRecord }: InspectedCase): boolean {
   const { condition } = rule
   const claimedSuper = supers.find(({ id }) => id === form.claimedSuperId)
 
@@ -66,6 +66,11 @@ export function isRuleViolated(rule: Rule, { form, polaroid, mapRecord }: Inspec
       return form.claimedAmount > condition.aboveAmount && form.claimedAmount <= condition.maxAmount
     case 'police_report_must_match':
       return Boolean(form.policeReport && !form.policeReport.isValid)
+    case 'identity_must_match':
+      return Boolean(
+        form.idCard &&
+          (form.idCard.name !== claimant.name || form.idCard.portraitId !== claimant.portraitId),
+      )
   }
 }
 

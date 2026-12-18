@@ -177,5 +177,26 @@
     "catalogNote": "Invisível a olho nu. Ligue a Luz UV para conferir. Tinta fluorescente ou purpurina é fraude.",
     "portraitId": "super-spectral-lady",
     "unlockDay": 12
+  },
+  {
+    "id": "mimic",
+    "name": "O Mímico",
+    "alignment": "villain",
+    "affiliation": "independent",
+    "tagline": "Qualquer poder serve. O importante é o drama.",
+    "damageType": "mimic",
+    "visualSignatures": [
+      {
+        "id": "mimic-shift-mark",
+        "description": "Resíduo prismático que muda de cor entre verde-água e dourado."
+      },
+      {
+        "id": "mimic-prism-shards",
+        "description": "Estilhaços iridescentes de energia teatral no chão."
+      }
+    ],
+    "catalogNote": "Independente (não é do Sindicato). Costuma se disfarçar de segurado: confira o RG no guichê.",
+    "portraitId": "super-mimic",
+    "unlockDay": 15
   }
 ]

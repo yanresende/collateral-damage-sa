@@ -37,6 +37,7 @@ const FRAUD_KINDS: ProceduralKind[] = [
   'wrong_super',
   'map_mismatch',
   'fake_police_report',
+  'fake_id',
 ]
 const FAKE_BO_NOTES = [
   'Esse número de B.O. não existe no livro da delegacia. Só temos até a página 12.',
@@ -246,7 +247,10 @@ export function generateProceduralCase(
     )
   }
   const isLegitimate =
-    actualSuper?.id === claimedSuper.id && kind !== 'map_mismatch' && kind !== 'fake_police_report'
+    actualSuper?.id === claimedSuper.id &&
+    kind !== 'map_mismatch' &&
+    kind !== 'fake_police_report' &&
+    kind !== 'fake_id'
 
   const { superTemplates, dialogue } = caseTemplates
   const incident = generateIncident(rng, date)
@@ -273,13 +277,28 @@ export function generateProceduralCase(
         : pick(rng, FAKE_BO_NOTES),
     }
   }
+  if (tools.includes('id_card') && !isVillainKind(kind)) {
+    const holder =
+      kind === 'fake_id'
+        ? pick(
+            rng,
+            caseTemplates.claimants.filter(({ portraitId }) => portraitId !== claimant.portraitId),
+          )
+        : claimant
+    form.idCard = {
+      rgNumber: `RG-${randomInt(rng, 10, 99)}.${randomInt(rng, 100, 999)}-${randomInt(rng, 0, 9)}`,
+      name: holder.name,
+      occupation: holder.occupation,
+      portraitId: holder.portraitId,
+    }
+  }
   const polaroid = tools.includes('polaroid')
     ? generatePolaroid(rng, claimedSuper, actualSuper, subject)
     : null
   const mapRecord = tools.includes('map')
     ? generateMapRecord(rng, kind, incident, actualSuper)
     : null
-  const violatedRules = findViolatedRules({ form, polaroid, mapRecord }, day)
+  const violatedRules = findViolatedRules({ claimant, form, polaroid, mapRecord }, day)
 
   return {
     id,

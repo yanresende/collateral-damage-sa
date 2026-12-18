@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import { supers } from '../../data'
-import type { ClaimCase } from '../../types/game'
+import type { ClaimCase, IdCard } from '../../types/game'
 import { formatDate, formatMoney } from '../format'
-import { box, getPiece, px } from '../office'
+import { box, getClaimantPortraitUrl, getPiece, px } from '../office'
 import { OfficeText, PieceArt } from '../OfficeSprite'
 
 const INK = '#2e261c'
@@ -42,6 +42,64 @@ function PolicySlip({ number, items }: { number: string; items: string[] }) {
           </li>
         ))}
       </ul>
+    </aside>
+  )
+}
+
+/** Retro Brazilian-style green ID card (RG) clipped to the right edge of the form from day 15. */
+function IdCardSlip({ idCard }: { idCard: IdCard }) {
+  return (
+    <aside
+      aria-label="Carteira de Identidade"
+      className="absolute border-outline bg-[#cde3c8] shadow-[0.25rem_0.25rem_0_rgba(0,0,0,0.3)]"
+      style={{
+        left: px(548),
+        top: px(110),
+        width: px(276),
+        padding: px(12),
+        borderWidth: px(3),
+        rotate: '2deg',
+      }}
+    >
+      <span
+        aria-hidden
+        className="absolute bg-[#9aa2ab]"
+        style={{ left: px(10), top: px(8), width: px(34), height: px(5) }}
+      />
+      <h3
+        className="font-display text-[#1c4b2a]"
+        style={{ fontSize: px(22), lineHeight: 1, marginTop: px(6) }}
+      >
+        CARTEIRA DE IDENTIDADE
+      </h3>
+      <p style={{ fontSize: px(18), lineHeight: 1.1, color: '#3b5c44', marginTop: px(2) }}>
+        {idCard.rgNumber}
+      </p>
+      <div className="flex items-start" style={{ marginTop: px(8), gap: px(10) }}>
+        <div
+          className="shrink-0 overflow-hidden border-outline bg-[#e6dec8]"
+          style={{ width: px(74), height: px(84), borderWidth: px(2) }}
+        >
+          <img
+            src={getClaimantPortraitUrl(idCard.portraitId)}
+            alt={`Foto do RG de ${idCard.name}`}
+            draggable={false}
+            className="size-full object-cover"
+          />
+        </div>
+        <div className="min-w-0" style={{ color: INK }}>
+          <p style={{ fontSize: px(17), lineHeight: 1, color: '#3b5c44' }}>Nome</p>
+          <p className="font-display" style={{ fontSize: px(23), lineHeight: 1.05, marginTop: px(2) }}>
+            {idCard.name}
+          </p>
+          <p style={{ fontSize: px(17), lineHeight: 1, color: '#3b5c44', marginTop: px(6) }}>
+            Profissão
+          </p>
+          <p style={{ fontSize: px(20), lineHeight: 1.05, marginTop: px(2) }}>
+            {idCard.occupation}
+          </p>
+        </div>
+      </div>
     </aside>
   )
 }
@@ -95,6 +153,7 @@ export function ClaimFormDocument({ claimCase }: { claimCase: ClaimCase }) {
         )}
       </dl>
       {form.villainPolicy && <PolicySlip number={form.policyNumber} items={form.villainPolicy.declaredItems} />}
+      {form.idCard && <IdCardSlip idCard={form.idCard} />}
       <OfficeText x={24} y={356} size={21} color={LABEL}>
         Relato
       </OfficeText>

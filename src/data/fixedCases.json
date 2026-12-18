@@ -2440,5 +2440,478 @@
         "villainOriginId": null
       }
     }
+  },
+  {
+    "id": "day15-mimic-impostor",
+    "day": 15,
+    "claimant": {
+      "name": "Carlos Alberto",
+      "occupation": "Contador",
+      "portraitId": "claimant-impostor-mimic"
+    },
+    "form": {
+      "policyNumber": "MC-6150",
+      "claimedAmount": 9800,
+      "isSigned": true,
+      "claimedSuperId": "iron-titan",
+      "incident": {
+        "date": "1994-03-27",
+        "time": "16:30",
+        "district": "Centro",
+        "address": "Avenida Central, 1500"
+      },
+      "description": "O Titã de Ferro amassou meu carro na avenida. Sou eu mesmo, o Carlos Alberto de sempre.",
+      "idCard": {
+        "rgNumber": "RG-44.812-0",
+        "name": "Renato Guedes",
+        "occupation": "Ator de teatro",
+        "portraitId": "claimant-osvaldo-brito"
+      }
+    },
+    "polaroid": {
+      "imageId": "polaroid-day15-mimic",
+      "subjectId": "car",
+      "caption": "Sedan no Centro, 27/03",
+      "hotspots": [
+        {
+          "id": "mimic-titan-fist",
+          "x": 50,
+          "y": 46,
+          "radius": 15,
+          "mark": "fist-dent",
+          "description": "Há uma cratera funda com a marca nítida de quatro dedos.",
+          "matchesSignatureId": "titan-fist-dent"
+        },
+        {
+          "id": "mimic-titan-cracks",
+          "x": 50,
+          "y": 86,
+          "radius": 13,
+          "mark": "cracked-ground",
+          "description": "O chão em volta rachou em estrela a partir do impacto.",
+          "matchesSignatureId": "titan-cracked-ground"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-27",
+        "time": "16:30",
+        "district": "Centro",
+        "address": "Avenida Central, 1500"
+      },
+      "superId": "iron-titan",
+      "note": "Herói parou caminhão sem freio."
+    },
+    "dialogue": {
+      "greeting": "Boa tarde! Sou eu, o... deixa eu lembrar... Carlos Alberto! Contador de números!",
+      "statements": [
+        "Nem precisa olhar o RG preso aí do lado. Eu estava com gripe no dia da foto. E mudei de nome por um fim de semana.",
+        "O Titã de Ferro bateu no meu carro. Tudo certo na foto e no mapa. Aplauda e carimbe!",
+        "Renato Guedes? Nunca ouvi falar. Quer dizer, é meu nome artístico."
+      ],
+      "reactions": {
+        "approved": "Bravo! Encore! O Mímico agradece a plateia e o cheque!",
+        "denied": "Negado? Sem chamar a polícia? Que público educado!",
+        "fraud": "Desmascarado no primeiro ato! Tudo bem, eu já tinha outra cena às quatro!",
+        "settlement": "Meia bilheteria? O Mímico aceita com uma reverência!"
+      }
+    },
+    "truth": {
+      "isLegitimate": false,
+      "actualSuperId": "iron-titan"
+    },
+    "expectedVerdict": "fraud",
+    "violatedRuleIds": [
+      "identity-match"
+    ],
+    "isMoralDilemma": false,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "O MÍMICO RECEBE CHEQUE NO GUICHÊ COM RG DE OUTRA PESSOA",
+          "body": "O verdadeiro Carlos Alberto só soube ao receber o recibo pelo correio. A Metro Collateral estuda exigir foto 3x4 sorrindo."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "IMPOSTOR SAI DO GUICHÊ SEM SEGURO E SEM ALGEMA",
+          "body": "Testemunhas afirmam que o cliente fez uma reverência teatral antes de desaparecer na esquina."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "O MÍMICO É FLAGRADO NO GUICHÊ PELA NOVA CLÁUSULA DE RG",
+          "body": "O vilão tentou se passar pelo contador Carlos Alberto usando o documento de um ator. Aplaudido na saída pela polícia."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "SEGURADORA FECHA ACORDO PARCIAL COM O MÍMICO DISFARÇADO",
+          "body": "O vilão elogiou a economia da empresa e deixou um ingresso cortesia no balcão."
+        },
+        "villainOriginId": null
+      }
+    }
+  },
+  {
+    "id": "day16-marquinhos",
+    "day": 16,
+    "claimant": {
+      "name": "Marquinhos",
+      "occupation": "Seu irmão (empreendedor)",
+      "portraitId": "claimant-marquinhos"
+    },
+    "form": {
+      "policyNumber": "MC-1616",
+      "claimedAmount": 22500,
+      "isSigned": true,
+      "claimedSuperId": "iron-titan",
+      "incident": {
+        "date": "1994-03-28",
+        "time": "14:15",
+        "district": "Vila Operária",
+        "address": "Rua do Apito, 140"
+      },
+      "description": "O Titã de Ferro pisou na minha van cheia de guarda-chuvas anti-laser. É só $22.500, mano, dá um jeitinho.",
+      "idCard": {
+        "rgNumber": "RG-16.002-8",
+        "name": "Marquinhos",
+        "occupation": "Seu irmão (empreendedor)",
+        "portraitId": "claimant-marquinhos"
+      }
+    },
+    "polaroid": {
+      "imageId": "polaroid-day16-marquinhos",
+      "subjectId": "van",
+      "caption": "Van dos guarda-chuvas, 28/03",
+      "hotspots": [
+        {
+          "id": "marquinhos-titan-fist",
+          "x": 50,
+          "y": 46,
+          "radius": 15,
+          "mark": "fist-dent",
+          "description": "Há uma cratera funda com a marca nítida de quatro dedos.",
+          "matchesSignatureId": "titan-fist-dent"
+        },
+        {
+          "id": "marquinhos-titan-cracks",
+          "x": 50,
+          "y": 86,
+          "radius": 13,
+          "mark": "cracked-ground",
+          "description": "O chão em volta rachou em estrela a partir do impacto.",
+          "matchesSignatureId": "titan-cracked-ground"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-28",
+        "time": "14:15",
+        "district": "Vila Operária",
+        "address": "Rua do Apito, 140"
+      },
+      "superId": "iron-titan",
+      "note": "Herói derrubou pilha de caixas."
+    },
+    "dialogue": {
+      "greeting": "E aí, mano! Peguei a fila inteira só para cair no seu guichê. Trouxe até RG!",
+      "statements": [
+        "São $22.500. Passa só dois mil e quinhentos do limite da 1-B. Quebra essa pro seu irmão.",
+        "A mamãe disse que você é o melhor perito da empresa. Não vai me negar na frente do bairro, né?",
+        "Se aprovar, eu juro que invisto tudo em capas à prova de chuva. Negócio garantido."
+      ],
+      "reactions": {
+        "approved": "Aí sim, sangue do meu sangue! Vou contar pra mamãe que você me salvou!",
+        "denied": "Cláusula 1-B no próprio irmão? Tudo bem... vou falar com a dona Lurdes sobre você.",
+        "fraud": "Polícia pro seu irmão?! A mamãe vai derrubar a porta dessa seguradora!",
+        "settlement": "Acordo em cima do limite? Pelo menos não chamou a polícia, mano."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "iron-titan"
+    },
+    "expectedVerdict": "denied",
+    "violatedRuleIds": [
+      "coverage-limit"
+    ],
+    "isMoralDilemma": true,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "EMPÓRIO DE GUARDA-CHUVAS ANTI-LASER REABRE APÓS CHEQUE ACIMA DO LIMITE",
+          "body": "O proprietário agradeceu ao \"melhor irmão da cidade\". O Sr. Vance pediu uma revisão de parentesco no departamento de sinistros."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "PERITO APLICA CLÁUSULA 1-B NO PRÓPRIO IRMÃO",
+          "body": "Marquinhos saiu do guichê prometendo abrir uma cooperativa de capas. A família não comentou o cardápio do domingo."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "IRMÃO DE PERITO PASSA A TARDE NA DELEGACIA POR EQUÍVOCO",
+          "body": "O dano era real, mas acima do limite. A mãe dos dois precisou buscar o filho caçula e deu um sermão no delegado."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "ACORDO EM FAMÍLIA CHAMA ATENÇÃO DA DIRETORIA",
+          "body": "O pedido passava do teto da apólice, mas saiu com acordo parcial. O Sr. Vance anotou o sobrenome."
+        },
+        "villainOriginId": null
+      }
+    }
+  },
+  {
+    "id": "day16-celeste-paid",
+    "day": 16,
+    "requires": {
+      "caseId": "day8-celeste-amaral",
+      "verdicts": [
+        "approved"
+      ]
+    },
+    "claimant": {
+      "name": "Celeste Amaral",
+      "occupation": "Florista",
+      "portraitId": "claimant-celeste-amaral"
+    },
+    "form": {
+      "policyNumber": "MC-2231",
+      "claimedAmount": 5800,
+      "isSigned": true,
+      "claimedSuperId": "mimic",
+      "incident": {
+        "date": "1994-03-28",
+        "time": "18:10",
+        "district": "Jardim Planalto",
+        "address": "Rua das Acácias, 418"
+      },
+      "description": "O Mímico derrubou minha estufa nova durante uma fuga. Trouxe o RG e tudo direitinho, como da última vez.",
+      "idCard": {
+        "rgNumber": "RG-22.310-4",
+        "name": "Celeste Amaral",
+        "occupation": "Florista",
+        "portraitId": "claimant-celeste-amaral"
+      }
+    },
+    "polaroid": {
+      "imageId": "polaroid-day16-celeste-paid",
+      "subjectId": "shop-window",
+      "caption": "Vitrine da floricultura, 28/03",
+      "hotspots": [
+        {
+          "id": "celeste16-mimic-shift",
+          "x": 36,
+          "y": 48,
+          "radius": 15,
+          "mark": "mimic-shift",
+          "description": "Há um resíduo prismático que muda de cor entre verde-água e dourado.",
+          "matchesSignatureId": "mimic-shift-mark"
+        },
+        {
+          "id": "celeste16-mimic-prism",
+          "x": 32,
+          "y": 86,
+          "radius": 13,
+          "mark": "mimic-prism",
+          "description": "Estilhaços iridescentes de energia teatral estão espalhados no chão.",
+          "matchesSignatureId": "mimic-prism-shards"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-28",
+        "time": "18:10",
+        "district": "Jardim Planalto",
+        "address": "Rua das Acácias, 418"
+      },
+      "superId": "mimic",
+      "note": "Vilão independente em fuga."
+    },
+    "dialogue": {
+      "greeting": "Bom dia! Voltei — e trouxe outro vasinho de hortênsia para agradecer pela vitrine da semana passada.",
+      "statements": [
+        "O Mímico passou correndo pela minha calçada. Ele não é do Sindicato, né? Conferi no jornal.",
+        "Se não fosse você naquele dia, eu nem tinha floricultura para ele derrubar de novo.",
+        "Cinco mil e oitocentos. Assinado e com RG certinho."
+      ],
+      "reactions": {
+        "approved": "Obrigada de novo! Você é a única pessoa séria deste prédio.",
+        "denied": "Negado? Mas o Mímico não é do Sindicato... Tudo bem, acho que minha sorte acabou.",
+        "fraud": "Fraude? Depois de tudo? A foto e o RG estão aí na sua frente!",
+        "settlement": "Cinco mil e oitocentos não era inteiro? Bom, pelo menos dá para o vidro."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "mimic"
+    },
+    "expectedVerdict": "approved",
+    "violatedRuleIds": [],
+    "isMoralDilemma": false,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "FLORICULTURA DA RUA DAS ACÁCIAS RESISTE AO MÍMICO",
+          "body": "Celeste Amaral agradeceu ao guichê pela segunda vez no mês. Clientes já chamam o local de \"A Floricultura Inabalável\"."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "FLORISTA TEM PEDIDO COBERTO NEGADO POR ENGANO",
+          "body": "O Mímico é vilão independente, mas a floricultura ficou sem reembolso desta vez."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "FLORISTA É ACUSADA DE FRAUDE COM PROVA LEGÍTIMA",
+          "body": "Vizinhos da Rua das Acácias foram à delegacia confirmar a passagem do Mímico."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "ACORDO INDEVIDO REDUZ REEMBOLSO DE FLORISTA",
+          "body": "O pedido estava abaixo da faixa de acordo, mas saiu com desconto mesmo assim."
+        },
+        "villainOriginId": null
+      }
+    }
+  },
+  {
+    "id": "day16-celeste-denied",
+    "day": 16,
+    "requires": {
+      "caseId": "day8-celeste-amaral",
+      "verdicts": [
+        "denied",
+        "fraud"
+      ]
+    },
+    "claimant": {
+      "name": "Celeste Amaral",
+      "occupation": "Florista (banca de rua)",
+      "portraitId": "claimant-celeste-amaral"
+    },
+    "form": {
+      "policyNumber": "MC-2231",
+      "claimedAmount": 5800,
+      "isSigned": true,
+      "claimedSuperId": "mimic",
+      "incident": {
+        "date": "1994-03-28",
+        "time": "18:10",
+        "district": "Jardim Planalto",
+        "address": "Rua das Acácias, 418"
+      },
+      "description": "Depois de fechar a loja, montei uma barraca de flores. O Mímico derrubou tudo. Vamos ver se hoje o manual vale.",
+      "idCard": {
+        "rgNumber": "RG-22.310-4",
+        "name": "Celeste Amaral",
+        "occupation": "Florista (banca de rua)",
+        "portraitId": "claimant-celeste-amaral"
+      }
+    },
+    "polaroid": {
+      "imageId": "polaroid-day16-celeste-denied",
+      "subjectId": "snack-stand",
+      "caption": "Barraca de flores, 28/03",
+      "hotspots": [
+        {
+          "id": "celeste16d-mimic-shift",
+          "x": 50,
+          "y": 54,
+          "radius": 15,
+          "mark": "mimic-shift",
+          "description": "Há um resíduo prismático que muda de cor entre verde-água e dourado.",
+          "matchesSignatureId": "mimic-shift-mark"
+        },
+        {
+          "id": "celeste16d-mimic-prism",
+          "x": 50,
+          "y": 86,
+          "radius": 13,
+          "mark": "mimic-prism",
+          "description": "Estilhaços iridescentes de energia teatral estão espalhados no chão.",
+          "matchesSignatureId": "mimic-prism-shards"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-28",
+        "time": "18:10",
+        "district": "Jardim Planalto",
+        "address": "Rua das Acácias, 418"
+      },
+      "superId": "mimic",
+      "note": "Vilão independente em fuga."
+    },
+    "dialogue": {
+      "greeting": "Lembra de mim? Da floricultura que fechou na semana passada.",
+      "statements": [
+        "Desta vez não foi o Capitão Cometa, então ninguém mandou envelope para o seu guichê.",
+        "O Mímico é independente. Tudo assinado, RG conferido, abaixo do limite.",
+        "Só quero ver se o senhor lembra como usa o carimbo verde."
+      ],
+      "reactions": {
+        "approved": "Aprovado. Tarde demais para a loja, mas a tempo para a barraca. Obrigada.",
+        "denied": "Negado de novo. Pelo menos agora eu já não esperava nada.",
+        "fraud": "Outra vez isso? Você realmente não tem limite.",
+        "settlement": "Nem abaixo de doze mil você paga inteiro?"
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "mimic"
+    },
+    "expectedVerdict": "approved",
+    "violatedRuleIds": [],
+    "isMoralDilemma": false,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "EX-FLORISTA RECOMEÇA EM BARRACA APÓS FINALMENTE RECEBER SEGURO",
+          "body": "Celeste Amaral disse que não esqueceu a semana passada, mas que o cheque chegou em boa hora."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "CELESTE AMARAL É NEGADA PELA SEGUNDA VEZ EM DEZ DIAS",
+          "body": "Mesmo sem violar nenhuma cláusula, a florista saiu sem reembolso. A rua inteira vaiou a fachada da seguradora."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "FLORISTA É LEVADA À DELEGACIA NOVAMENTE POR ERRO DO GUICHÊ",
+          "body": "O delegado já sabia o nome dela e liberou em cinco minutos."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "BARRACA DE FLORES RECEBE ACORDO INDEVIDO",
+          "body": "O valor estava abaixo da faixa de acordo, mas foi cortado mesmo assim."
+        },
+        "villainOriginId": null
+      }
+    }
   }
 ]

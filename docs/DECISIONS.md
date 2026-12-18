@@ -471,6 +471,18 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - Retratos de Ademir Furtado e Vera Lins em `scripts/draw_villain_claimants.py`.
 - `SAVE_VERSION` passou a 12.
 
+## D-051 — Dias 15 e 16: Carteira de Identidade (RG), Seção 10-A, O Mímico e clientela fixa (2026-12-18)
+
+**Decisão:** avança no Ato 2 introduzindo verificação de identidade no guichê (dia 15) e o retorno de personagens afetados por escolhas antigas (dia 16).
+
+- **Dia 15 (RG e Seção 10-A):** nova ferramenta `id_card` (`ToolId`) e campo `idCard` em `ClaimForm`, exibido como cartão verde (`IdCardSlip` em `ClaimFormDocument.tsx`) preso ao formulário com número de RG, foto, nome e profissão. A condição `identity_must_match` (`10-A`) exige `FRAUDE` quando nome ou retrato do RG não batem com o segurado. Novo slot procedural `fake_id` em `caseGenerator.ts`.
+- **O Mímico (`mimic`):** novo vilão independente em `heroes.json` (retrato em `scripts/draw_super_portraits.py`), tipo de dano `mimic` com 4 marcas prismáticas/teatrais em `damageMarks.ts` e pontos em todos os objetos de `caseTemplates.json`. Por ser independente, não cai na 5-A.
+- **Visita fixa do dia 15:** `day15-mimic-impostor`, O Mímico disfarçado de Carlos Alberto com o RG de Renato Guedes (`FRAUDE 10-A`).
+- **Dia 16 (Clientela fixa):** `day16-marquinhos` (irmão do perito pedindo $22.500 acima do teto da `1-B`, dilema familiar com bilhete da mãe pela manhã) e o retorno de Celeste Amaral em duas variantes (`day16-celeste-paid` / `day16-celeste-denied`, conforme `day8-celeste-amaral`), cobrindo ataque do Mímico (`approved`).
+- Retratos do impostor e do Marquinhos em `scripts/draw_villain_claimants.py`.
+- `SAVE_VERSION` passou a 13.
+
+
 
 
 

@@ -105,6 +105,9 @@ async function readForm(page: Page) {
     signature: (await form.locator('footer p').first().innerText()).trim(),
     activity: (await form.getByText('Atividade na hora', { exact: true }).count()) ? await read('Atividade na hora') : null,
     policeReport: (await form.getByText('B.O. Delegacia', { exact: true }).count()) ? await read('B.O. Delegacia') : null,
+    idCardName: (await form.getByRole('complementary', { name: 'Carteira de Identidade' }).count())
+      ? (await form.getByRole('complementary', { name: 'Carteira de Identidade' }).locator('p').nth(2).innerText()).trim()
+      : null,
     declared: await form.getByRole('complementary', { name: 'Apólice grampeada' }).getByRole('listitem').allInnerTexts(),
   }
 }
@@ -210,6 +213,7 @@ export async function inspectClient(
   }
   if (day >= 3 && !(await isOnMap(page, form))) return { stamp: 'FRAUDE' }
   if (day >= 13 && form.policeReport && !(await isPoliceReportValid(page))) return { stamp: 'FRAUDE' }
+  if (day >= 15 && form.idCardName && form.idCardName !== form.claimant) return { stamp: 'FRAUDE' }
   if (form.signature === '') return { stamp: 'NEGADO', clause: '1-A' }
   if (form.amount > (bulletin?.limit ?? 20_000)) return { stamp: 'NEGADO', clause: '1-B' }
   const isLaserExcluded = day >= 3 && !bulletin?.isLaserCovered

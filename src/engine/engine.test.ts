@@ -11,7 +11,8 @@ import { evaluateDecision, findViolatedRules, getExpectedVerdict } from './rules
 
 const [ze, fakeWeb, frankie] = fixedCases
 const mechaDoom = fixedCases.find(({ id }) => id === 'day6-mecha-doom')!
-const BRANCHING = [ze, fakeWeb, frankie, mechaDoom]
+const celeste = fixedCases.find(({ id }) => id === 'day8-celeste-amaral')!
+const BRANCHING = [ze, fakeWeb, frankie, mechaDoom, celeste]
 /** The ways the story can branch after each of the cases that branch it. */
 const ALL_APPROVED: StoryVerdicts = Object.fromEntries(BRANCHING.map(({ id }) => [id, 'approved']))
 const BY_THE_MANUAL: StoryVerdicts = {
@@ -187,6 +188,7 @@ describe('case generator', () => {
       expect(violated(10)).toContain('partial-settlement')
       expect(violated(12)).toContain('unregistered-entity')
       expect(violated(13)).toContain('police-report')
+      expect(violated(15)).toContain('identity-match')
     }
   })
 
