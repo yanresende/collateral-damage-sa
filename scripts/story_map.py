@@ -28,6 +28,14 @@ TITLES = {
     'day8-celeste-amaral': 'A floricultura',
     COLLECTOR: 'O mesmo formulário',
     REPORTER: 'O carro da repórter',
+    'day4-ze-newsstand': 'A banca nova, pisoteada',
+    'day4-ze-cart': 'O carrinho, pisoteado',
+    'day7-ze-robot': 'A banca, outra vez',
+    'day10-ze-da-banca': 'Metade de uma banca',
+    'day12-helena-vasconcelos': 'A vitrine atravessada',
+    'day18-pedro-soares': 'A moto do herói sem máscara',
+    'day21-dona-marlene-warzone': 'A lanchonete do cais',
+    'day25-terremoto-mass': 'A casa partida ao meio',
     'day5-valdir-fire': 'O fogo de celofane',
     'day11-valdir-ice': 'O gelo de isopor',
     'day18-valdir-ghost': 'A gosma de marca-texto',
@@ -141,6 +149,25 @@ def effects(case_id, verdict, data):
         for variant in story.get('variants', [])
         if follows(variant, case_id, verdict)
     ]
+    last_day = data['last_day']
+    if case_id in last_day['ze']['visits']:
+        worth = {1: 'Conta como ajuda.', 0.5: 'Conta como meia ajuda.', 0: 'Conta como recusa.'}
+        found.append(
+            {'kind': 'sign', 'day': 30, 'title': 'O Seu Zé se lembra disto', 'text': worth[last_day['ze']['worth'][verdict]]}
+        )
+    found += [
+        {'kind': 'sign', 'day': 30, 'title': f"{person['name']} na rua, na última noite", 'text': 'Vem se você pagou alguma vez e a última não foi FRAUDE.'}
+        for person in last_day['street']['people']
+        if case_id in person['visits'] and last_day['ze']['worth'][verdict] > 0
+    ]
+    found += [
+        {'kind': 'case', 'day': case['day'], 'caseId': case['id'], 'text': f"Não vem. No guichê: “{case['absence']['text']}”"}
+        for case in data['cases']
+        if 'absence' in case and follows(case['absence'], case_id, verdict)
+    ]
+    closed = data['briefings']['epilogue']['newsstandClosed']
+    if follows(closed, case_id, verdict):
+        found.append({'kind': 'news', 'day': 31, 'title': closed['headline'], 'text': closed['body']})
     found += [
         {
             'kind': 'sign',
@@ -192,6 +219,31 @@ def trust_thread(data):
         'branches': [
             {'verdicts': ['approved'], 'label': 'ELA CONFIA', 'cards': effects(trust['caseId'], 'approved', data)},
             {'verdicts': ['denied'], 'label': 'ELA NÃO CONFIA', 'cards': effects(trust['caseId'], 'denied', data)},
+        ],
+    }
+
+
+def ze_thread(data):
+    """Not a choice: the average of his visits."""
+    ze = data['last_day']['ze']
+    branch = lambda verdict, label, hint: {
+        'verdicts': [verdict],
+        'label': label,
+        'hint': hint,
+        'cards': effects(ze['caseId'], verdict, data),
+    }
+    usual = branch('settlement', 'MEIO A MEIO', 'Tudo o que fica no meio.')
+    usual['cards'].append({'kind': 'case', 'day': 30, 'caseId': 'day30-ze-final'})
+    return {
+        'caseId': ze['caseId'],
+        'day': 30,
+        'title': 'O mês do Seu Zé',
+        'text': 'Ninguém pergunta: o jogo faz a média das visitas dos dias 1, 4, 7 e 10. APROVADO vale 1, ACORDO vale meio, e o resto, zero.',
+        'isDerived': True,
+        'branches': [
+            branch('approved', 'AJUDOU', f"Média de {ze['helpedFrom'] * 100:.0f}% ou mais."),
+            usual,
+            branch('denied', 'NEGOU QUASE SEMPRE', f"Média de até {ze['goneUpTo'] * 100:.0f}%."),
         ],
     }
 
@@ -281,6 +333,7 @@ def build():
         'bribe': load('bribe.json'),
         'notes': load('deskNotes.json'),
         'trust': load('trust.json'),
+        'last_day': load('lastDay.json'),
     }
     data['cases_by_id'] = {case['id']: case for case in data['cases']}
     codes = {rule['id']: rule['code'] for rule in load('rules.json')}
@@ -291,9 +344,11 @@ def build():
         for entry in [case, *case.get('variants', [])]
         for condition in conditions(entry)
     }
-    threads = [case_thread(case, data) for case in data['cases'] if case['id'] in asked or case['id'] in (COLLECTOR, REPORTER)]
+    people = data['last_day']['street']['people']
+    remembered = {COLLECTOR, REPORTER, *data['last_day']['ze']['visits'], *(visit for person in people for visit in person['visits'])}
+    threads = [case_thread(case, data) for case in data['cases'] if case['id'] in asked or case['id'] in remembered]
     threads.append(bribe_thread(data))
-    threads.append(trust_thread(data))
+    threads += [trust_thread(data), ze_thread(data)]
     # The dossier has its own place, next to the endings.
     threads += [note_thread(note, data) for note in data['notes'] if 'choice' in note and note['caseId'] != DOSSIER]
     # The envelope comes before the florist it is about.
@@ -311,6 +366,7 @@ def build():
             if 'choice' in note
         },
         'trust': data['trust'],
+        'ze': data['last_day']['ze'],
         'bribe': {'caseId': data['bribe']['caseId'], 'targetCaseId': data['bribe']['targetCaseId']},
         'endings': load('endings.json'),
         'lovedFrom': load('morale.json')['lovedFrom'],

@@ -136,6 +136,7 @@
   <section>
     <h2>Como sai o final</h2>
     <p>No dia 30 o jogo faz três perguntas, nesta ordem, e para no primeiro "sim".</p>
+    <p>Antes disso, com o guichê fechado, a janela mostra na rua quem você ajudou. Quem não ajudou ninguém vê a rua vazia.</p>
     <div class="finals" id="finals"></div>
     <p class="evicted"><b>DESPEJO:</b> fechar qualquer dia com saldo negativo acaba o jogo ali mesmo, antes de todas as perguntas.</p>
   </section>
@@ -183,9 +184,27 @@ function trustSoFar() {
   if (signs.filter((sign) => sign !== false).length < data.trust.needed) return 'denied'
 }
 
+/** Same rule as src/engine/lastDay.ts, but undefined until every visit that happens has a stamp. */
+function zeSoFar() {
+  const { visits, worth, helpedFrom, goneUpTo } = data.ze
+  const follows = ({ requires }) => [requires ?? []].flat().every(({ caseId, verdicts }) => verdicts.includes(verdictOf(caseId)))
+  const isOpen = ({ requires }) => [requires ?? []].flat().some(({ caseId }) => !verdictOf(caseId))
+  if (visits.some((id) => isOpen(data.cases[id]))) return
+  const stamps = visits.filter((id) => follows(data.cases[id])).map(verdictOf)
+  if (stamps.includes(undefined)) return
+  const help = stamps.reduce((total, verdict) => total + worth[verdict], 0) / stamps.length
+  return help >= helpedFrom ? 'approved' : help <= goneUpTo ? 'denied' : 'settlement'
+}
+const ZE_MONTH = {
+  approved: 'você ajudou o Seu Zé na maior parte do mês',
+  settlement: 'você ajudou o Seu Zé pela metade',
+  denied: 'você negou o Seu Zé quase sempre',
+}
+
 /** Paying the florist always gives the envelope away. */
 function verdictOf(id) {
   if (id === data.trust.caseId) return trustSoFar()
+  if (id === data.ze.caseId) return zeSoFar()
   const isGivenAway =
     id === BRIBE && choices[BRIBE] === 'approved' && choices[data.bribe.targetCaseId] === 'approved'
   return isGivenAway ? 'fraud' : choices[id]
@@ -235,6 +254,8 @@ function openCase(id) {
   const conditionOf = ({ caseId, verdicts }) =>
     caseId === data.trust.caseId
       ? `a Vera Lins ${verdicts.includes('approved') ? 'confia' : 'não confia'} em você`
+      : caseId === data.ze.caseId
+      ? verdicts.map((verdict) => ZE_MONTH[verdict]).join(' ou ')
       : caseId === BRIBE
       ? `você ${verdicts.includes('denied') ? 'devolveu' : 'guardou'} o envelope do dia 8`
       : data.notes[caseId]
@@ -280,7 +301,7 @@ function openCase(id) {
 }
 
 function effectCard(effect) {
-  const day = h('span', { className: 'day' }, `Dia ${effect.day}`)
+  const day = h('span', { className: 'day' }, effect.day > 30 ? 'Depois do fim' : `Dia ${effect.day}`)
   if (effect.kind === 'case') {
     const item = data.cases[effect.caseId]
     return h('button', { className: 'card effect', onclick: () => openCase(effect.caseId) },

@@ -13,6 +13,12 @@ DOC = Path('docs/HISTORIA.md')
 START = '<!-- GERADO: não edite à mão, rode scripts/update_story_doc.py -->'
 END = '<!-- FIM -->'
 TRUST = 'vera-trust'
+ZE = 'ze-month'
+ZE_MONTH = {
+    'approved': 'você ajudou o Seu Zé na maior parte do mês',
+    'settlement': 'você ajudou o Seu Zé pela metade',
+    'denied': 'você negou o Seu Zé quase sempre',
+}
 BRIBE = 'day8-bribe'
 SHUTTER = 'day29-shutter'
 STAMPS = {'approved': 'APROVADO', 'denied': 'NEGADO', 'fraud': 'FRAUDE', 'settlement': 'ACORDO'}
@@ -33,6 +39,8 @@ def explain(asked, cases, notes):
         case_id, verdicts = condition['caseId'], condition['verdicts']
         if case_id == TRUST:
             reasons.append('a Vera Lins confia em você' if 'approved' in verdicts else 'a Vera Lins não confia em você')
+        elif case_id == ZE:
+            reasons.append(' ou '.join(ZE_MONTH[verdict] for verdict in verdicts))
         elif case_id in notes:
             labels = ' ou '.join(notes[case_id]['choice'][verdict]['label'] for verdict in verdicts)
             reasons.append(f"no dia {notes[case_id]['day']} você escolheu {labels}")
@@ -62,6 +70,8 @@ def describe(case, cases, notes, codes, supers):
         f"- **Pedido:** {money(form['claimedAmount'])}, contra {supers[form['claimedSuperId']]}. {form['description']}",
         f'- **Pelo manual:** {verdict}',
     ]
+    if 'absence' in case:
+        lines.append(f"- **Não vem se {explain(case['absence']['requires'], cases, notes)}.** No guichê: \"{case['absence']['text']}\"")
     for line in case.get('extraStatements', []):
         lines.append(f"- **Fala a mais, se {explain(line['requires'], cases, notes)}:** \"{line['text']}\"")
     if 'panic' in case:

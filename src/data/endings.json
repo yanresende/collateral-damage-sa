@@ -27,6 +27,11 @@
     "newspaper": {
       "headline": "CIDADE HOMENAGEIA PERITO DEMITIDO POR \"EXCESSO DE HUMANIDADE\"",
       "body": "Moradores fizeram vaquinha e montaram uma banca de café em frente à seguradora. \"Foi o único que leu a nossa história, não só a cláusula\", disse Seu Zé."
+    },
+    "variant": {
+      "requires": { "caseId": "ze-month", "verdicts": ["denied"] },
+      "epilogue": "Você ignorou letras miúdas cruéis para salvar quase todo mundo. O Sr. Vance o demitiu com uma pilha de avisos vermelhos, mas na saída a rua inteira esperava para aplaudir. Só a esquina da banca estava vazia. Você nunca usou capa, e sabe o nome de quem faltou.",
+      "body": "Moradores fizeram vaquinha e montaram um café em frente à seguradora. \"Foi o único que leu a nossa história, não só a cláusula\", disse uma segurada. A praça segue sem jornaleiro."
     }
   },
   "employee": {

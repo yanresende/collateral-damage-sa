@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { briefings, caseTemplates, days, districts, fixedCases, rules, supers } from '../data'
-import type { CaseResult, GameDay, StoryVerdicts, Verdict } from '../types/game'
+import { briefings, caseTemplates, days, districts, fixedCases, lastDay, rules, supers } from '../data'
+import type { CaseResult, ClaimCase, GameDay, StoryVerdicts, Verdict } from '../types/game'
 import { drawClient, getVisits, LINE_LENGTH, nameSwindler, rememberClients, type RunHistory } from './caseGenerator'
 import { buildDayReport, getDueExpenses } from './economy'
 import { getLandedNotes, settleNotes } from './deskNotes'
 import { getIncidentLog } from './incidents'
+import { getCampaignEnding } from './endings'
+import { getLastNight, getZeMonth } from './lastDay'
 import { getDayEdition, getFinalEdition } from './newspaper'
 import { getCasesOnMap, isClosingTime } from './shift'
 import { getKnownSupers, isMet, isTrusted } from './story'
@@ -20,6 +22,7 @@ const BY_THE_MANUAL: StoryVerdicts = {
   ...Object.fromEntries(BRANCHING.map(({ id, expectedVerdict }) => [id, expectedVerdict])),
 }
 const ZE_DENIED: StoryVerdicts = { ...BY_THE_MANUAL, [ze.id]: 'denied', [mechaDoom.id]: 'denied' }
+const ALL_DENIED: StoryVerdicts = Object.fromEntries(fixedCases.map(({ id }) => [id, 'denied' as const]))
 const STORIES = [ALL_APPROVED, BY_THE_MANUAL, ZE_DENIED]
 const SEEDS = Array.from({ length: 300 }, (_, i) => i * 7919)
 
@@ -291,6 +294,62 @@ describe('case generator', () => {
     expect(times).toHaveLength(onMap.filter(({ mapRecord }) => mapRecord).length)
     // Every district has room for all the pins.
     for (const { pins } of districts) expect(pins.length).toBeGreaterThanOrEqual(onMap.length)
+  })
+})
+
+describe('the last day', () => {
+  const HELPED: StoryVerdicts = { [ze.id]: 'approved', 'day4-ze-newsstand': 'approved', 'day10-ze-da-banca': 'settlement' }
+  const REFUSED: StoryVerdicts = { [ze.id]: 'denied', 'day4-ze-cart': 'denied', 'day10-ze-da-banca': 'settlement' }
+  const last = (verdicts: StoryVerdicts) => getVisits(30, verdicts)[0].claimCase
+  const notes = (verdicts: StoryVerdicts, clock: number, called: ClaimCase[] = []) =>
+    getLandedNotes(30, verdicts, clock, called).map(({ caseId }) => caseId)
+  const names = (verdicts: StoryVerdicts) => getLastNight(verdicts).map(({ name }) => name)
+
+  it('sums up the month of Seu Zé, with a settlement as half a help', () => {
+    expect(getZeMonth({})).toBe('settlement')
+    expect(getZeMonth(HELPED)).toBe('approved')
+    expect(getZeMonth(REFUSED)).toBe('denied')
+    // By the manual: paid once, refused when the Sindicato did it, and settled.
+    const manual = { [ze.id]: 'approved', 'day4-ze-newsstand': 'denied', 'day10-ze-da-banca': 'settlement' } as const
+    expect(getZeMonth(manual)).toBe('settlement')
+    expect(getZeMonth({ ...manual, 'day7-ze-robot': 'denied' })).toBe('settlement')
+  })
+
+  it('brings him with a gift, as always, or not at all', () => {
+    expect(last(HELPED).polaroid?.props).toHaveLength(1)
+    expect(last(HELPED).absence).toBeUndefined()
+    expect(notes(HELPED, 480)).toEqual([])
+    expect(notes(HELPED, 240, [last(HELPED)])).toEqual(['day30-ze-paper'])
+    expect(last({}).absence).toBeUndefined()
+    expect(last({}).polaroid?.props).toBeUndefined()
+    expect(notes({}, 480, [last({})])).toEqual([])
+    expect(last(REFUSED).absence?.text).toContain('Ninguém veio')
+    expect(notes(REFUSED, 259)).toEqual([])
+    expect(notes(REFUSED, 260)).toEqual(['day30-bia-newsstand'])
+    expect(getCasesOnMap(null, [], getVisits(30, REFUSED))).toEqual([])
+  })
+
+  it('closes the newsstand in the final newspaper, and in the ending that mentions him', () => {
+    const lead = (verdicts: StoryVerdicts) => getFinalEdition([], [], 'neutral', verdicts)[0].headline
+    expect(lead(REFUSED)).toContain('NÃO ABRE MAIS')
+    expect(lead(HELPED)).not.toContain('NÃO ABRE MAIS')
+    expect(getCampaignEnding(REFUSED, 80).epilogue).not.toContain('Seu Zé')
+    expect(getCampaignEnding(REFUSED, 80).newspaper.body).not.toContain('Seu Zé')
+    expect(getCampaignEnding(HELPED, 80).epilogue).toContain('Seu Zé')
+  })
+
+  it('fills the street with who was paid, unless arrested the last time', () => {
+    const cases = new Set(fixedCases.map(({ id }) => id))
+    for (const { visits } of lastDay.street.people) for (const id of visits) expect(cases).toContain(id)
+    for (const id of lastDay.ze.visits) expect(cases).toContain(id)
+    expect(names({})).toEqual([])
+    expect(names(ALL_DENIED)).toEqual([])
+    expect(names(Object.fromEntries([...cases].map((id) => [id, 'approved'])))).toHaveLength(7)
+    expect(names({ 'day8-celeste-amaral': 'denied', 'day16-celeste-denied': 'approved' })).toEqual(['Celeste Amaral'])
+    expect(names({ 'day3-frankie-reyes': 'approved', 'day29-frankie-headlight': 'denied' })).toEqual(['Frankie Reyes'])
+    expect(names({ 'day3-frankie-reyes': 'approved', 'day29-frankie-headlight': 'fraud' })).toEqual([])
+    // Paying his scams does not count: only the day he told the truth.
+    expect(names({ 'day2-fake-web': 'approved', 'day28-valdir-truth': 'denied' })).toEqual([])
   })
 })
 

@@ -3,8 +3,9 @@ import { bribe, days, economy, shopItems } from '../data'
 import { getVisits } from '../engine/caseGenerator'
 import { FACT_FIELDS } from '../engine/inspection'
 import { getMemo } from '../engine/newspaper'
-import type { ClaimCase, Decision } from '../types/game'
+import type { ClaimCase, Decision, StoryVerdicts } from '../types/game'
 import {
+  selectAbsence,
   selectAiredBulletin,
   selectCaseBulletin,
   selectCurrentCase,
@@ -60,6 +61,8 @@ describe('game store', () => {
       expect(game()).toMatchObject({ phase: 'briefing', day })
       playDayAndSkipShop(byTheManual)
     }
+    expect(game().phase).toBe('last_night')
+    game().leaveOffice()
     expect(game().phase).toBe('finished')
     expect(game().reports.every(({ errorCount }) => errorCount === 0)).toBe(true)
     expect(game().balance).toBeGreaterThan(0)
@@ -339,6 +342,25 @@ describe('game store', () => {
     const affected = selectCurrentCase(game())!
     expect(selectCaseBulletin(game())?.id).toBe(bulletin!.id)
     expect(affected.form.claimedSuperId).toBe(selectAiredBulletin(game())!.affected!.superId)
+  })
+})
+
+describe('an empty booth', () => {
+  it('shows that Seu Zé did not come, and the next client is called without a ruling', () => {
+    const storyVerdicts: StoryVerdicts = { 'day1-ze-da-banca': 'denied', 'day4-ze-cart': 'denied' }
+    useGameStore.getState().startGame(42)
+    useGameStore.setState({ day: 30, storyVerdicts, visits: getVisits(30, storyVerdicts), clock: 300 })
+    game().startShift()
+    game().callNextClient()
+    expect(selectCurrentCase(game())).toBeNull()
+    expect(selectAbsence(game())).toContain('Seu Zé')
+    game().decide({ verdict: 'approved' })
+    expect(game().results).toEqual([])
+    game().callNextClient()
+    expect(selectAbsence(game())).toBeNull()
+    expect(game().cases).toHaveLength(1)
+    expect(selectCurrentCase(game())?.claimant.name).not.toBe('Seu Zé da Banca')
+    expect(game().storyVerdicts).toEqual(storyVerdicts)
   })
 })
 

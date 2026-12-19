@@ -35,7 +35,7 @@ export function EndingScreen() {
   const correct = reports.reduce((total, { correctCount }) => total + correctCount, 0)
   const errors = reports.reduce((total, { errorCount }) => total + errorCount, 0)
   const quotasMet = reports.filter(({ isQuotaMet }) => isQuotaMet).length
-  const edition = getFinalEdition(previousResults, reports, mood)
+  const edition = getFinalEdition(previousResults, reports, mood, storyVerdicts)
   const leadClaimant = edition.find(({ claimant }) => claimant)?.claimant
   const finalStories = [{ ...ending.newspaper, claimant: leadClaimant }, ...edition.slice(0, 2)]
 

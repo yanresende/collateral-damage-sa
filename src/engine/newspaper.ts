@@ -82,15 +82,18 @@ export function getFinalEdition(
   previousResults: CaseResult[],
   reports: DayReport[],
   mood: PublicMood,
+  verdicts: StoryVerdicts = {},
 ): PrintedStory[] {
-  const { homeInsured, homeUninsured } = briefings.epilogue
+  const { homeInsured, homeUninsured, newsstandClosed } = briefings.epilogue
   const isHomeInsured = economy.expenses
     .filter(({ isOptional }) => isOptional)
     .every(({ id }) =>
       reports.some(({ paidExpenses }) => paidExpenses.some((paid) => paid.id === id)),
     )
   return [
-    ...getConsequences(previousResults).slice(-1),
+    ...(isMet(newsstandClosed.requires, verdicts)
+      ? [tellStory(newsstandClosed, verdicts)]
+      : getConsequences(previousResults).slice(-1)),
     moraleConfig.epilogue[mood],
     isHomeInsured ? homeInsured : homeUninsured,
   ]

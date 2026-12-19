@@ -711,3 +711,15 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - A fala e a notícia do dia 28 sobre o carro dela não falam mais do dossiê, porque valem nos dois casos. O destino da edição extra é uma notícia à parte.
 - O jogo nunca explica a conta. Quem joga pelo manual, devolve o envelope e guarda o bilhete tem a confiança.
 - `SAVE_VERSION` não mudou: a conta usa carimbos que já eram gravados.
+
+## D-075 — O dia 30 cobra o mês (2026-12-19)
+
+**Decisão do autor:** programar a parte 4 de `docs/ROTEIRO-NOVO.md`. O Seu Zé vem com um presente, vem como sempre ou não vem, e a janela mostra quem o jogador ajudou.
+
+- **Média do Seu Zé:** pesos e limites ficam em `src/data/lastDay.json`; a conta, em `src/engine/lastDay.ts`. Como a confiança da Vera Lins (D-074), ela não é gravada: qualquer `requires` a consulta pelo id `ze-month`, com `approved` (ajudou), `settlement` (meio a meio) ou `denied` (negou quase sempre). Os limites de 60% e 25% são escolha de implementação. Seguir o manual dá 50%, ou 37,5% se ele veio no dia 7.
+- **Ninguém vem:** caso fixo com `absence` é chamado na hora marcada, mas o guichê fica vazio. O caso sai da lista do dia na chamada seguinte, sem acerto nem erro. A interface avisa com um texto, para não parecer defeito.
+- **Papéis da mesa** ganharam `broughtBy` (chega com um cliente) e `picture` (um desenho da Bia). Variante de caso ganhou `props`, e final ganhou `variant`.
+- **Última noite:** fase `last_night`, entre as contas do dia 30 e o final. Vem depois das contas, e não do último cliente, para ficar junto do final; quem é despejado no dia 30 não a vê. O botão só aparece depois que todos chegam. Os nomes só existem para leitor de tela.
+- Quem terminou acusado de FRAUDE não vem, mesmo que tenha sido pago antes. O roteiro não previa esse caso.
+- Os desenhos saem de `scripts/draw_last_night.py`.
+- `SAVE_VERSION` não mudou: a conta usa carimbos que já eram gravados.

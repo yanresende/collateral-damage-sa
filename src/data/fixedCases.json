@@ -5857,6 +5857,18 @@
         "settlement": "Um acordo justo para fechar o mês. A banca reabre na segunda, doutor. Obrigado."
       }
     },
+    "absence": {
+      "requires": { "caseId": "ze-month", "verdicts": ["denied"] },
+      "text": "Próximo: Seu Zé da Banca. Ninguém veio."
+    },
+    "variants": [
+      {
+        "requires": { "caseId": "ze-month", "verdicts": ["approved"] },
+        "greeting": "Bom dia, doutor. Hoje trouxe duas coisas: o formulário e um jornal.",
+        "statement": "O jornal é presente. A banca era nova, durou três semanas. A faixa ficou.",
+        "props": [{ "mark": "new-stand-banner", "x": 50, "y": 7 }]
+      }
+    ],
     "truth": {
       "isLegitimate": true,
       "actualSuperId": "iron-titan"

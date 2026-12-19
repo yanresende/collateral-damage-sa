@@ -103,6 +103,8 @@ Lista de tudo o que existe no jogo **hoje**, para consultar e pedir mudanças. P
 | 6.5 | Apagão | No dia 29 a sala fica escura e a luz segue o cursor. No fim da tarde, o farol do Frankie ilumina o guichê, e pode ficar aceso ou apagar conforme o carimbo. |
 | 6.6 | Mural | Calendário, recado do chefe e o desenho da Bia, que muda conforme a família. |
 | 6.7 | Placa da rua | Diz "NÃO QUEBRE". Cada dia ganha um reforço novo e é quebrada por um super diferente, com o segundo cliente no guichê. Passar o mouse conta o que tentaram ou o que aconteceu. Só cenário. |
+| 6.8 | Guichê vazio | No dia 30, quem negou o Seu Zé quase sempre o chama e ninguém vem. Não conta como acerto nem como erro: basta chamar o próximo. |
+| 6.9 | A rua na última noite | Depois das contas do dia 30, a janela mostra quem você ajudou no mês. APAGAR A LUZ leva ao final. |
 
 Tipos de plantão: licença de um herói suspensa (P-1), 4-B suspensa, limite da 1-B reduzido para $12.000 (dia 5), ataque novo no mapa, ataque do Cometa apagado do mapa (dia 9) e zona de guerra que muda de bairro (dia 22 em diante).
 

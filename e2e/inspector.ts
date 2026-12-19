@@ -451,9 +451,16 @@ export async function payBills(page: Page) {
   await page.getByRole('button', { name: 'FECHAR O DIA' }).click()
 }
 
-/** Pays the bills and goes on to the next newspaper, buying nothing. */
-export async function closeDay(page: Page) {
+/**
+ * Pays the bills and goes on to the next newspaper, buying nothing. After the last day, the
+ * window shows `street`, the names of who was helped, until the light is turned off.
+ */
+export async function closeDay(page: Page, street?: string) {
   await payBills(page)
+  if (street !== undefined) {
+    await expect(page.getByRole('img', { name: `A rua, à noite, pela janela. ${street}`.trim(), exact: true })).toBeVisible()
+    await page.getByRole('button', { name: 'APAGAR A LUZ' }).click()
+  }
   const shop = page.getByRole('heading', { name: 'MATERIAL DE ESCRITÓRIO' })
   const ending = page.getByRole('heading', { name: /FINAL:|ORDEM DE DESPEJO/ })
   // The first days have no shop.

@@ -1,16 +1,20 @@
 import type { Sprite } from '../PixelSprite'
 
-/** What shows up in the photos of Valdir Trambique: the pole, his cousin Valter and the props. */
+/** Scenery of the story photos: the pole, the cousin and the props of Valdir, and the banner of Seu Zé. */
 
 /** Letters of 3x5, only the ones his photos need. */
 const LETTERS: Record<string, string[]> = {
   '0': ['###', '#.#', '#.#', '#.#', '###'],
   A: ['.#.', '#.#', '###', '#.#', '#.#'],
+  B: ['##.', '#.#', '##.', '#.#', '##.'],
+  C: ['###', '#..', '#..', '#..', '###'],
   E: ['###', '#..', '##.', '#..', '###'],
   I: ['###', '.#.', '.#.', '.#.', '###'],
   K: ['#.#', '#.#', '##.', '#.#', '#.#'],
   L: ['#..', '#..', '#..', '#..', '###'],
   M: ['#.#', '###', '###', '#.#', '#.#'],
+  N: ['##.', '#.#', '#.#', '#.#', '#.#'],
+  O: ['###', '#.#', '#.#', '#.#', '###'],
   Q: ['###', '#.#', '#.#', '###', '..#'],
   R: ['##.', '#.#', '##.', '#.#', '#.#'],
   S: ['###', '#..', '###', '..#', '###'],
@@ -212,6 +216,7 @@ export const TRAMBIQUE_MARKS = {
     palette: { K: '#24262b', G: '#cfe3e8', R: '#c8421f', W: '#fbf6e8', O: '#e2662a' },
   },
   'zero-km-sticker': { rows: write('0 KM', 'W'), palette: { W: '#fffdf2', '#': '#c8221c' } },
+  'new-stand-banner': { rows: write('BANCA NOVA', 'W'), palette: { W: '#f6f1df', '#': '#2f7d3a' } },
   'plumb-line': {
     rows: [
       'KKKK......',

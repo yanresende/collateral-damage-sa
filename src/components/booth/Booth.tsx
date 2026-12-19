@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
-import { selectCurrentCase, selectShutOut, selectWaitingClients, useGameStore } from '../../store/gameStore'
+import { selectAbsence, selectCurrentCase, selectShutOut, selectWaitingClients, useGameStore } from '../../store/gameStore'
 import { box, getPiece, getSpriteUrl, pieceBox, px } from '../office'
 import { OfficeSprite, OfficeText } from '../OfficeSprite'
 import { VERDICT_MOODS } from '../verdicts'
@@ -12,6 +12,7 @@ export function Booth({ isPaused }: { isPaused: boolean }) {
   const hasArmoredGlass = useGameStore((state) => state.ownedItems.includes('armored-glass'))
   const waiting = useGameStore(selectWaitingClients)
   const shutOut = useGameStore(selectShutOut)
+  const absence = useGameStore(selectAbsence)
 
   return (
     <>
@@ -63,6 +64,21 @@ export function Booth({ isPaused }: { isPaused: boolean }) {
               {shutOut.panic.text}
             </span>
           </motion.div>
+        </div>
+      )}
+      {absence && (
+        <div
+          role="status"
+          className="pointer-events-none flex items-center justify-center text-center font-display text-[#f3ead6]"
+          style={{
+            ...pieceBox('guiche_vidro_e_bancada'),
+            zIndex: getPiece('guiche_vidro_e_bancada').z + 1,
+            padding: px(40),
+            fontSize: px(30),
+            lineHeight: 1.2,
+          }}
+        >
+          {absence}
         </div>
       )}
       {/* Above the window, since the speech bubble reaches over it. */}

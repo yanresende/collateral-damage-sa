@@ -1,6 +1,6 @@
 # Roteiro novo: escolhas que duram até o fim
 
-**Partes 1, 2 e 3 prontas. A parte 4 é proposta** e espera a aprovação do autor. O que existe hoje está em `HISTORIA.md`.
+**As quatro partes estão no jogo.** O que vale hoje está em `HISTORIA.md`.
 
 Quatro partes: o arco do Cobrador, o golpista que sempre volta, a confiança da Vera Lins e o dia 30. Valores em dinheiro são sugestões, a conferir no balanceamento.
 
@@ -213,6 +213,8 @@ Assim, quem guardou o envelope ainda pode ser Denunciante, mas precisa acertar t
 
 # 4. O dia 30 cobra o mês
 
+> **Já está no jogo** (D-075). O que vale hoje está em `docs/HISTORIA.md`.
+
 ## O Seu Zé
 
 Ele deixa de vir sempre igual. Contam os carimbos dos dias 1, 4, 7 (quando ele vem) e 10. ACORDO conta como meia ajuda.
@@ -233,9 +235,9 @@ Não há texto nem nota. É a resposta do jogo para "que tipo de perito você fo
 
 # O que o autor precisa decidir
 
-1. **O dia 29 do Cobrador** encerra o arco do jeito certo, ou deveria haver uma briga?
+1. ~~O dia 29 do Cobrador~~: **decidido, termina na conversa.**
 2. ~~O Valdir falar a verdade no dia 28~~: **decidido, fica.**
-3. **O Seu Zé não aparecer** no dia 30 para quem o negou sempre: pesado demais, ou é isso mesmo?
+3. ~~O Seu Zé não aparecer no dia 30~~: **decidido, fica.**
 
 # Ordem sugerida para programar
 

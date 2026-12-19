@@ -156,6 +156,32 @@
     }
   },
   {
+    "caseId": "day30-ze-paper",
+    "day": 30,
+    "broughtBy": "day30-ze-final",
+    "requires": { "caseId": "ze-month", "verdicts": ["approved"] },
+    "title": "\"O CARIMBO QUE LIA ATÉ O FIM\"",
+    "picture": "cape",
+    "lines": [
+      "Edição da Praça da Matriz. Tiragem: um exemplar. Preço: já foi pago.",
+      "Não existe foto do perito. O desenho é de uma freguesa de oito anos, que compra figurinha fiado."
+    ],
+    "closeLabel": "Guardar o jornal do Seu Zé"
+  },
+  {
+    "caseId": "day30-bia-newsstand",
+    "day": 30,
+    "at": "13:20",
+    "requires": { "caseId": "ze-month", "verdicts": ["denied"] },
+    "title": "BILHETE DA BIA",
+    "lines": [
+      "Pai, fui com a vovó comprar figurinha e a banca da praça fechou. Tem uma tábua na porta.",
+      "A vovó falou para perguntar para você. Por que a banca fechou?",
+      "Bia."
+    ],
+    "closeLabel": "Guardar o bilhete da Bia"
+  },
+  {
     "caseId": "day30-key",
     "day": 30,
     "requires": [

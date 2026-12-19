@@ -1,5 +1,5 @@
 import { deskNotes } from '../data'
-import type { DeskNote, GameDay, NoteIncome, StoryVerdicts } from '../types/game'
+import type { ClaimCase, DeskNote, GameDay, NoteIncome, StoryVerdicts } from '../types/game'
 import { getMinutesAfterOpening } from './shift'
 import { isMet } from './story'
 
@@ -12,9 +12,17 @@ const getDayNotes = (day: GameDay, verdicts: StoryVerdicts): DeskNote[] =>
       lines: [...note.lines, ...extraLines.filter(({ requires }) => isMet(requires, verdicts)).map(({ text }) => text)],
     }))
 
-/** The notes that have landed by `clock`, in minutes after opening. */
-export const getLandedNotes = (day: GameDay, verdicts: StoryVerdicts, clock: number): DeskNote[] =>
-  getDayNotes(day, verdicts).filter(({ at }) => !at || clock >= getMinutesAfterOpening(at))
+/** The notes that have landed by `clock`, in minutes after opening, with these clients already called. */
+export const getLandedNotes = (
+  day: GameDay,
+  verdicts: StoryVerdicts,
+  clock: number,
+  called: ClaimCase[] = [],
+): DeskNote[] =>
+  getDayNotes(day, verdicts).filter(
+    ({ at, broughtBy }) =>
+      (!at || clock >= getMinutesAfterOpening(at)) && (!broughtBy || called.some(({ id }) => id === broughtBy)),
+  )
 
 /** At closing, a note left unanswered answers itself. */
 export function settleNotes(day: GameDay, verdicts: StoryVerdicts): StoryVerdicts {

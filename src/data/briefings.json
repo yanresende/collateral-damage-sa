@@ -636,6 +636,11 @@
     }
   ],
   "epilogue": {
+    "newsstandClosed": {
+      "headline": "BANCA DA PRAÇA DA MATRIZ NÃO ABRE MAIS",
+      "body": "O jornaleiro levou as revistas num carrinho e não deixou endereço. Este jornal não sabe onde será vendido amanhã.",
+      "requires": { "caseId": "ze-month", "verdicts": ["denied"] }
+    },
     "homeInsured": {
       "headline": "BATALHA QUEBRA JANELAS NO BAIRRO DOS PERITOS",
       "body": "Um voo supersônico estilhaçou vidraças de madrugada. Quem estava com o seguro em dia já chamou o vidraceiro."

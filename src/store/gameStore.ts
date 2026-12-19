@@ -45,6 +45,8 @@ export type GamePhase =
   | 'shop'
   /** Balance fell below zero. */
   | 'game_over'
+  /** Last bills paid: the window shows who was helped (see lastDay.ts). */
+  | 'last_night'
   /** Last day closed. `previousResults` feeds the final newspaper. */
   | 'finished'
 
@@ -117,6 +119,8 @@ export interface GameActions {
   buyItem: (id: ShopItemId) => void
   /** Starts the next day. */
   leaveShop: () => void
+  /** Turns off the light on the last night. The ending comes next. */
+  leaveOffice: () => void
   /** Once a day, to slow the clock down (see shift.ts). */
   drinkCoffee: () => void
   /** Keeps or returns the envelope of the bribe, once, on its day. */
@@ -288,7 +292,7 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
   },
 
   callNextClient: () => {
-    const state = forgetShutOut(get())
+    const state = forgetUnseen(get())
     if (state.phase !== 'shift' || (selectCurrentCase(state) && !selectIsCurrentCaseDecided(state))) return
     const call = (claimCase: ClaimCase) => ({
       cases: [...state.cases, reviewCase(claimCase, getAiredBulletin(state.bulletin, state.clock))],
@@ -336,7 +340,7 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
     }
 
     if (report.balanceAfter < 0) set({ ...closed, phase: 'game_over' })
-    else if (!getNextDay(state.day)) set({ ...closed, phase: 'finished' })
+    else if (!getNextDay(state.day)) set({ ...closed, phase: 'last_night' })
     else if (isShopOpen(state.day)) set({ ...closed, phase: 'shop' })
     else set(openNextDay({ ...state, ...closed }))
   },
@@ -357,6 +361,10 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
     if (state.phase === 'shop') set(openNextDay(state))
   },
 
+  leaveOffice: () => {
+    if (get().phase === 'last_night') set({ phase: 'finished' })
+  },
+
   drinkCoffee: () => {
     if (selectCanDrinkCoffee(get())) set({ coffeeSeconds: COFFEE_SECONDS })
   },
@@ -368,8 +376,8 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
   },
 
   answerNote: (caseId, answer) => {
-    const { phase, day, storyVerdicts, clock } = get()
-    const note = getLandedNotes(day, storyVerdicts, clock).find((landed) => landed.caseId === caseId)
+    const { phase, day, storyVerdicts, clock, cases } = get()
+    const note = getLandedNotes(day, storyVerdicts, clock, cases).find((landed) => landed.caseId === caseId)
     if (phase !== 'shift' || !note?.choice || storyVerdicts[caseId]) return
     set({ storyVerdicts: { ...storyVerdicts, [caseId]: answer } })
   },
@@ -396,9 +404,9 @@ function settleBribe(day: GameDay, verdicts: StoryVerdicts): StoryVerdicts {
   return isFoundAtClosing(answered) ? markFound(answered) : answered
 }
 
-/** Takes whoever was shut out, with the form unstamped, off the clients of the day. */
-function forgetShutOut(state: GameState & GameActions): GameState & GameActions {
-  if (!selectShutOut(state)) return state
+/** Takes whoever was shut out, or never came, off the clients of the day. */
+function forgetUnseen(state: GameState & GameActions): GameState & GameActions {
+  if (!selectShutOut(state) && !selectAbsence(state)) return state
   return {
     ...state,
     cases: state.cases.slice(0, -1),
@@ -420,8 +428,12 @@ export function selectShutOut(state: GameState): ClaimCase | null {
   return last?.panic && state.isShutterDown ? last : null
 }
 
+/** What the booth shows when whoever was called did not come, until the next one is called. */
+export const selectAbsence = (state: GameState): string | null =>
+  (state.phase === 'shift' && state.cases[state.caseIndex]?.absence?.text) || null
+
 export const selectCurrentCase = (state: GameState): ClaimCase | null =>
-  state.phase === 'shift' && !selectShutOut(state) ? (state.cases[state.caseIndex] ?? null) : null
+  state.phase === 'shift' && !selectShutOut(state) && !selectAbsence(state) ? (state.cases[state.caseIndex] ?? null) : null
 
 /** Whether a headlight shines on the booth: while its owner is there, and after some stamps. */
 export const selectIsHeadlightOn = (state: GameState): boolean =>

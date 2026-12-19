@@ -50,7 +50,7 @@ export function getCues(previous: GameState, next: GameState): Cue[] {
 
 /** Background loop of each phase; the eviction notice plays over silence. */
 export function getLoop(phase: GameState['phase']): LoopName | null {
-  if (phase === 'shift') return 'ambience'
+  if (phase === 'shift' || phase === 'last_night') return 'ambience'
   if (phase === 'closing' || phase === 'shop') return 'closing-theme'
   return phase === 'game_over' ? null : 'theme'
 }

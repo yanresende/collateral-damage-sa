@@ -77,6 +77,14 @@ flowchart TD
     D14V{"Dia 14: o pedido da Vera Lins"} -.->|"Aprovado: 1 sinal"| VT
     VT -->|"Sim"| D27{"Ela manda a chave do arquivo: o dossiê do Sr. Vance"}
     VT -->|"Não: ela só busca o dinheiro do carro"| Q
+    ZM{"Dia 30: a média do Seu Zé nos dias 1, 4, 7 e 10"}
+    Z4A -.-> ZM
+    Z4B -.-> ZM
+    M7A -.-> ZM
+    ZM -->|"Ajudou: 60% ou mais"| ZA["Ele traz um jornal de presente, com você na capa"]
+    ZM -->|"Meio a meio"| ZB["Ele vem, e aceita o que você carimbar"]
+    ZM -->|"Negou: até 25%"| ZC["Ninguém vem. A Bia pergunta por que a banca fechou"]
+
     OP{"Opinião da cidade no dia 30"}
     D27 ==>|"Vazou"| FD(["FINAL: DENUNCIANTE"])
     D27 -->|"Triturou"| Q{"Guardou o envelope do dia 8?"}
@@ -103,11 +111,13 @@ O jogo confere nesta ordem e fica com o primeiro que servir.
 | 3 | **ANJO DA GUARDA** | Terminar com a cidade a favor (65 ou mais) | Você é demitido e aplaudido na rua. |
 | 4 | **FUNCIONÁRIO DO MÊS** | Nenhum dos outros | Você é promovido e passa a escrever as letras miúdas. |
 
+Antes do final, com o guichê fechado, a janela mostra na rua quem você ajudou (veja "O último dia").
+
 O final ainda muda em três detalhes:
 
 - **Família:** não recusou nada (a Bia pendura seu crachá na geladeira), dividida (guardam seu prato no forno) ou recusou mais do que pagou (a Bia para de desenhar você).
 - **Seguro residencial:** quem deixou de pagar vira notícia, dormindo de casaco sem janela.
-- **Último dia:** a notícia do Seu Zé, conforme o carimbo do dia 30.
+- **Último dia:** a notícia do Seu Zé, conforme o carimbo do dia 30. Se ele não veio, "BANCA DA PRAÇA DA MATRIZ NÃO ABRE MAIS", e o final ANJO DA GUARDA deixa de citá-lo: só a esquina da banca fica vazia.
 
 ## 4. Roteiro dia a dia
 
@@ -156,7 +166,7 @@ O final ainda muda em três detalhes:
 | 27 | Se a Vera Lins confia em você, ela manda a chave do arquivo do Sr. Vance: vazar ou triturar as escrituras. | Vera Lins, com tudo certo. Com confiança, conta por quê. Sem confiança, mudou de ideia. | Decide o final |
 | 28 | A seguradora pede indenização a si mesma. | Sr. Vance, $24.500, acima do limite. Valdir, e desta vez é verdade. Pelo manual, é aprovado. | |
 | 29 | Apagão e o último ataque. No fim da tarde, um farol acende na frente do vidro. | Mecha-Doom, com robô fora da apólice. Frankie, como O Cobrador ou como amigo. Pelo manual, é negado nos dois casos. | Sala escura |
-| 30 | Silêncio depois da batalha. | Seu Zé, que aceita o que você carimbar. | Final |
+| 30 | Silêncio depois da batalha. | Seu Zé, que aceita o que você carimbar, ou ninguém. | A rua na última noite, final |
 
 ### O arco do Frankie
 
@@ -189,17 +199,31 @@ Valdir Trambique vem sete vezes: dias 2, 5, 11, 18, 22, 25 e 28. As seis primeir
 - **Negado:** volta estudioso, e um bilhete na foto mostra o que ele corrigiu.
 - **Fraude:** volta direto da cadeia, de uniforme listrado, e pede menos. O cenário é um lençol da delegacia.
 
+### O último dia
+
+**O Seu Zé.** O jogo faz a média das visitas que ele fez nos dias 1, 4, 7 e 10: APROVADO vale 1, ACORDO vale meio, NEGADO e FRAUDE valem zero.
+
+- **60% ou mais:** ele vem com a faixa "BANCA NOVA" na foto e um jornal de presente. Na capa, um desenho da Bia: você, de capa.
+- **No meio:** ele vem como sempre, pedindo $16.000. É o que acontece com quem segue o manual.
+- **Até 25%:** às 13:00, o guichê diz "Próximo: Seu Zé da Banca. Ninguém veio." Às 13:20 chega o bilhete da Bia, perguntando por que a banca fechou.
+
+**A rua, na última noite.** Pagas as contas, a janela mostra quem você ajudou: Celeste, Helena, Dona Marlene, Severino, Pedro, Frankie e Valdir. Não há texto, nota nem nome.
+
+- Cada um vem se recebeu APROVADO ou ACORDO em alguma visita, e se a última não terminou em FRAUDE.
+- O Valdir só conta pelo dia 28, quando disse a verdade.
+- O Cobrador não vem nunca: aprovado no dia 29, ele se entrega à polícia.
+- Quem não ajudou ninguém vê a rua vazia, com a placa caída.
+
 ## 5. Pontas soltas
 
 Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opinião pública ou do calendário. Bons pontos para pedir mudanças:
 
 1. **Botão de Pânico com o Mecha-Doom (dias 20 e 29):** apertar ou não dá no mesmo. Com O Cobrador, encerra a visita.
-2. **Seu Zé:** os carimbos dos dias 4, 7 e 10 não mudam a visita do dia 30.
-3. **Sr. Vance:** negar o pedido dele, nos dias 5 e 28, não traz represália.
-4. **Dias 10 a 26:** só as visitas da Celeste, no dia 16, e as do Valdir dependem do que você decidiu.
-5. **Funcionário do Mês** é o final de quem não fez mais nada. Dá para chegar nele com a cidade contra e muitos erros.
-6. **Opinião pública:** só gera notícia própria nos dias 2 a 4 e no final.
-7. **Família:** não há pedidos depois do dia 14.
+2. **Sr. Vance:** negar o pedido dele, nos dias 5 e 28, não traz represália.
+3. **Helena, Dona Marlene, Severino e Pedro:** pagar ou negar só aparece na rua da última noite.
+4. **Funcionário do Mês** é o final de quem não fez mais nada. Dá para chegar nele com a cidade contra e muitos erros.
+5. **Opinião pública:** só gera notícia própria nos dias 2 a 4 e no final.
+6. **Família:** não há pedidos depois do dia 14.
 
 ## 6. Todos os personagens da história, carimbo por carimbo
 
@@ -740,6 +764,8 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 
 - **Pedido:** $16.000, contra Titã de Ferro. Na batalha final de hoje cedo, o Titã de Ferro salvou a praça e a minha banca inteira foi junto. Último dia do mês, doutor.
 - **Pelo manual:** ACORDO (7-A)
+- **Não vem se você negou o Seu Zé quase sempre.** No guichê: "Próximo: Seu Zé da Banca. Ninguém veio."
+- **Se você ajudou o Seu Zé na maior parte do mês:** "Bom dia, doutor. Hoje trouxe duas coisas: o formulário e um jornal." "O jornal é presente. A banca era nova, durou três semanas. A faixa ficou." Pede $16.000.
 - **APROVADO:** "BANCA DO SEU ZÉ REABRE NOVA EM FOLHA NO FIM DA GUERRA"
 - **NEGADO:** "PRAÇA DA MATRIZ SE DESPEDE DA BANCA DO SEU ZÉ NO DIA 30"
 - **FRAUDE:** "SEU ZÉ ENCERRA O MÊS EM ENGANO POLICIAL NA PRAÇA DA MATRIZ"
@@ -803,6 +829,22 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 
 - **VAZAR PARA VERA LINS:** Você escondeu as escrituras sob o balcão para entregar à Vera Lins. Não há mais volta.
 - **TRITURAR DOSSIÊ:** TSSSSSH! As escrituras viraram tiras na fragmentadora. O Sr. Vance jamais vai saber que você leu. Vale também sem resposta.
+
+### Dia 30, na sua mesa: "O CARIMBO QUE LIA ATÉ O FIM"
+
+`day30-ze-paper`
+
+> Edição da Praça da Matriz. Tiragem: um exemplar. Preço: já foi pago. Não existe foto do perito. O desenho é de uma freguesa de oito anos, que compra figurinha fiado.
+
+- **Só aparece se:** você ajudou o Seu Zé na maior parte do mês.
+
+### Dia 30, na sua mesa: BILHETE DA BIA
+
+`day30-bia-newsstand`
+
+> Pai, fui com a vovó comprar figurinha e a banca da praça fechou. Tem uma tábua na porta. A vovó falou para perguntar para você. Por que a banca fechou? Bia.
+
+- **Só aparece se:** você negou o Seu Zé quase sempre.
 
 ### Dia 30, na sua mesa: A CHAVE DE UM SEDAN
 

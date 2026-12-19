@@ -1,0 +1,22 @@
+{
+  "ze": {
+    "caseId": "ze-month",
+    "visits": ["day1-ze-da-banca", "day4-ze-newsstand", "day4-ze-cart", "day7-ze-robot", "day10-ze-da-banca"],
+    "worth": { "approved": 1, "settlement": 0.5, "denied": 0, "fraud": 0 },
+    "helpedFrom": 0.6,
+    "goneUpTo": 0.25
+  },
+  "street": {
+    "leaveLabel": "APAGAR A LUZ",
+    "sceneLabel": "A rua, à noite, pela janela.",
+    "people": [
+      { "name": "Celeste Amaral", "sprite": "celeste", "visits": ["day8-celeste-amaral", "day16-celeste-paid", "day16-celeste-denied"] },
+      { "name": "Helena Vasconcelos", "sprite": "helena", "visits": ["day12-helena-vasconcelos"] },
+      { "name": "Dona Marlene", "sprite": "marlene", "visits": ["day21-dona-marlene-warzone"] },
+      { "name": "Severino Mota", "sprite": "severino", "visits": ["day25-terremoto-mass"] },
+      { "name": "Pedro Soares", "sprite": "pedro", "visits": ["day18-pedro-soares"] },
+      { "name": "Frankie Reyes", "sprite": "frankie", "visits": ["day3-frankie-reyes", "day4-frankie-returns", "day29-frankie-headlight"] },
+      { "name": "Valdir Trambique", "sprite": "valdir", "visits": ["day28-valdir-truth"] }
+    ]
+  }
+}

@@ -2,6 +2,7 @@ import { endingsData } from '../data'
 import type { CampaignEnding, CampaignEndingId, StoryVerdicts } from '../types/game'
 import { isBribeKept } from './bribe'
 import { getPublicMood } from './morale'
+import { isMet } from './story'
 
 /** The note of day 27, in deskNotes.json. */
 const DOSSIER = 'day27-dossier'
@@ -20,5 +21,9 @@ export function resolveEnding(verdicts: StoryVerdicts, publicMorale: number): Ca
   return 'employee'
 }
 
-export const getCampaignEnding = (verdicts: StoryVerdicts, publicMorale: number): CampaignEnding =>
-  endingsData[resolveEnding(verdicts, publicMorale)]
+export function getCampaignEnding(verdicts: StoryVerdicts, publicMorale: number): CampaignEnding {
+  const ending = endingsData[resolveEnding(verdicts, publicMorale)]
+  const { variant, newspaper } = ending
+  if (!variant || !isMet(variant.requires, verdicts)) return ending
+  return { ...ending, epilogue: variant.epilogue, newspaper: { ...newspaper, body: variant.body } }
+}

@@ -108,7 +108,8 @@ export function Desk() {
   const clock = useGameStore((state) => state.clock)
   const [putAwayNotes, setPutAwayNotes] = useState<string[]>([])
   const [answeredBefore] = useState(verdicts)
-  const notes = getLandedNotes(day, verdicts, clock).filter(
+  const called = useGameStore((state) => state.cases)
+  const notes = getLandedNotes(day, verdicts, clock, called).filter(
     ({ caseId }) => !putAwayNotes.includes(caseId) && !answeredBefore[caseId],
   )
   const decide = useGameStore((state) => state.decide)

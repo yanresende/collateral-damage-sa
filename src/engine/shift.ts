@@ -52,5 +52,5 @@ export function getCasesOnMap(
   line: ClaimCase[],
   visits: Visit[],
 ): ClaimCase[] {
-  return [...(current ? [current] : []), ...line, ...visits.slice(0, 1).map((v) => v.claimCase)]
+  return [...(current ? [current] : []), ...line, ...visits.slice(0, 1).flatMap(({ claimCase }) => (claimCase.absence ? [] : claimCase))]
 }

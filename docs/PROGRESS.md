@@ -45,7 +45,7 @@
 - [x] **20. Placa da rua quebrada de um jeito por dia** (D-069; aguarda teste do autor)
 - [x] **21. Conferência da fala no manual, página 0-A** (D-070; aguarda teste do autor)
 - [x] **21. Mapa visual da história**: `docs/mapa-da-historia.html`, clicável e gerado dos dados (D-070; aguarda teste do autor)
-- [ ] **22. Escolhas que duram até o fim** (`docs/ROTEIRO-NOVO.md`). Pronto: Valdir em sete visitas (D-071), o arco do Cobrador, nos dois caminhos (D-073), e a confiança da Vera Lins (D-074); aguardam teste do autor. Falta, à espera da aprovação do autor: dia 30
+- [x] **22. Escolhas que duram até o fim** (`docs/ROTEIRO-NOVO.md`): Valdir em sete visitas (D-071), o arco do Cobrador, nos dois caminhos (D-073), a confiança da Vera Lins (D-074) e o dia 30 (D-075); aguardam teste do autor
 
 ### Tela inicial (`tela/COMECE-AQUI.md`, D-065)
 
@@ -65,7 +65,7 @@
 
 ## Como usar a store (itens 4 a 7)
 
-`useGameStore` em `src/store/gameStore.ts`. Fases: `title` → `briefing` → `shift` → `closing` → próximo `briefing`, `game_over` ou `finished`.
+`useGameStore` em `src/store/gameStore.ts`. Fases: `title` → `briefing` → `shift` → `closing` → próximo `briefing` ou `game_over`. Depois do dia 30, `last_night` → `finished` (`leaveOffice()`).
 
 - `startGame()`, `continueGame()`, `quitToTitle()`, `startShift()` (abre o guichê vazio)
 - `tick()` passa um segundo real; quem chama é `ShiftScreen`

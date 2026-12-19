@@ -406,6 +406,8 @@ export interface CaseVariant {
   portraitId?: string
   /** One more detail in the photo. */
   hotspot?: PhotoHotspot
+  /** Scenery of the photo, replacing the usual one. */
+  props?: Polaroid['props']
 }
 
 export interface ClaimCase {
@@ -415,6 +417,8 @@ export interface ClaimCase {
   requires?: StoryCondition
   /** Only in fixed cases: the first one that fits the story changes the visit. */
   variants?: CaseVariant[]
+  /** Only in fixed cases: when the story fits, nobody comes. The text is what the empty booth shows. */
+  absence?: { requires: StoryRequirement; text: string }
   /** Only in fixed cases: said after the other statements, each if it fits the story. */
   extraStatements?: { text: string; requires: StoryRequirement }[]
   claimant: Claimant
@@ -574,7 +578,7 @@ export interface DayBriefing {
 export interface Briefings {
   days: DayBriefing[]
   /** Closes the final newspaper, depending on the player's own home insurance. */
-  epilogue: { homeInsured: NewsStory; homeUninsured: NewsStory }
+  epilogue: { homeInsured: NewsStory; homeUninsured: NewsStory; newsstandClosed: BriefingStory }
 }
 
 // --- Public morale (morale.json) ---
@@ -659,6 +663,8 @@ export interface CampaignEnding {
   subtitle: string
   epilogue: string
   newspaper: NewsStory
+  /** Another way to tell the same ending, when the story fits. */
+  variant?: { requires: StoryRequirement; epilogue: string; body: string }
 }
 
 export type EndingsData = Record<CampaignEndingId, CampaignEnding>
@@ -843,14 +849,42 @@ export interface TrustConfig {
   signs: { label: string; anyOf: StoryCondition[] }[]
 }
 
+/** Someone who may come to the street on the last night. */
+export interface StreetPerson {
+  name: string
+  /** File in `rua/ultima_noite`. */
+  sprite: string
+  /** Cases of this person, in order. */
+  visits: string[]
+}
+
+/** What day 30 makes of the whole month (lastDay.json). */
+export interface LastDayConfig {
+  ze: {
+    /** Never stored: conditions ask for it, and get the stamp that sums up the month (see lastDay.ts). */
+    caseId: string
+    visits: string[]
+    /** How much each stamp helped him, from 0 to 1. */
+    worth: Record<Verdict, number>
+    /** Average from which he was helped, and up to which he does not come. */
+    helpedFrom: number
+    goneUpTo: number
+  }
+  street: { leaveLabel: string; sceneLabel: string; people: StreetPerson[] }
+}
+
 export interface DeskNote {
   /** Not a case: the answer is kept in `StoryVerdicts` under this id. */
   caseId: string
   day: GameDay
   /** When it lands, like 14:30. Without it, the note is there when the booth opens. */
   at?: string
+  /** Brought by this client: it lands once they are called. */
+  broughtBy?: string
   requires?: StoryRequirement
   title: string
+  /** A drawing of Bia's, printed under the title. */
+  picture?: FamilyDrawing
   lines: string[]
   /** Added after `lines` when the story fits. */
   extraLines?: { requires: StoryRequirement; text: string }[]

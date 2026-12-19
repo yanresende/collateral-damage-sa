@@ -52,7 +52,7 @@ for (const random of [0.1, 0.42, 0.87]) {
       if (day === 21) await expect(page.getByText('soldado com a palavra NORMA')).toHaveCount(callsPrecinct ? 1 : 0)
       if (day === 2) await expect(page.getByText('Vence amanhã')).toBeVisible()
       if (day === 5) await expect(page.getByText('soldado pelo Cobrador')).toBeVisible()
-      await closeDay(page)
+      await closeDay(page, day === 30 ? 'Celeste Amaral Valdir Trambique' : undefined)
       if (day === 5) await expect(page.getByText('SEGURADORA NEGA PEDIDO DO PRÓPRIO DIRETOR')).toBeVisible()
       // Paying the robot is right by the manual, and the robot steps on Seu Zé.
       if (day === 6) await expect(page.getByText('SEGURADORA PAGA O ROBÔ DO MECHA-DOOM')).toBeVisible()
@@ -117,7 +117,7 @@ test('sparing Frankie costs one error, and he comes back with a tip', async ({ p
     errors.push(await playDay(page, { day, override: day <= 5 ? spare : undefined }))
     if (day === 25) await expect(page.getByText('Transporte: por conta do Frankie')).toBeVisible()
     if (day % 3 === 0) await page.getByRole('checkbox', { name: 'Seu seguro residencial' }).uncheck()
-    await closeDay(page)
+    await closeDay(page, day === 30 ? 'Celeste Amaral Frankie Reyes Valdir Trambique' : undefined)
     if (day === 3) {
       await expect(page.getByText('MOTORISTA DA VILA OPERÁRIA VOLTA ÀS RUAS')).toBeVisible()
     }

@@ -1,7 +1,8 @@
 import { playSound } from '../../audio/sounds'
 import { useGameStore } from '../../store/gameStore'
 import type { DeskNote } from '../../types/game'
-import { px } from '../office'
+import { familyData } from '../../data'
+import { getDrawingUrl, px } from '../office'
 
 const NEWSPRINT = '#e6e0cc'
 const INK = '#24201c'
@@ -39,6 +40,15 @@ export function DeskNotePaper({ note, onClose }: { note: DeskNote; onClose: () =
       <h2 className="font-display" style={{ fontSize: px(36), lineHeight: 1 }}>
         {note.title}
       </h2>
+      {note.picture && (
+        <img
+          src={getDrawingUrl(note.picture)}
+          alt={familyData.drawingAlt[note.picture]}
+          draggable={false}
+          className="mx-auto border-outline"
+          style={{ marginTop: px(12), height: px(230), borderWidth: px(4) }}
+        />
+      )}
       {note.lines.map((line) => (
         <p key={line} style={{ marginTop: px(10), fontSize: px(27), lineHeight: px(30) }}>
           {line}

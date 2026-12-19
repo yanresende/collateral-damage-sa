@@ -1,5 +1,6 @@
-import { supers, trust } from '../data'
-import type { ClaimCase, GameDay, StoryCondition, StoryRequirement, StoryVerdicts, Super } from '../types/game'
+import { lastDay, supers, trust } from '../data'
+import type { ClaimCase, GameDay, StoryCondition, StoryRequirement, StoryVerdicts, Super, Verdict } from '../types/game'
+import { getZeMonth } from './lastDay'
 
 const isStamped = ({ caseId, verdicts: accepted }: StoryCondition, verdicts: StoryVerdicts) =>
   accepted.includes(verdicts[caseId])
@@ -8,31 +9,42 @@ const isStamped = ({ caseId, verdicts: accepted }: StoryCondition, verdicts: Sto
 export const isTrusted = (verdicts: StoryVerdicts): boolean =>
   trust.signs.filter(({ anyOf }) => anyOf.some((sign) => isStamped(sign, verdicts))).length >= trust.needed
 
+/** Answers that no stamp gives alone: they sum up several of them. */
+const SUMMARIES: Record<string, (verdicts: StoryVerdicts) => Verdict> = {
+  [trust.caseId]: (verdicts) => (isTrusted(verdicts) ? 'approved' : 'denied'),
+  [lastDay.ze.caseId]: getZeMonth,
+}
+
 export function isMet(required: StoryRequirement | undefined, verdicts: StoryVerdicts): boolean {
   return [required ?? []].flat().every((condition) =>
-    condition.caseId === trust.caseId
-      ? condition.verdicts.includes(isTrusted(verdicts) ? 'approved' : 'denied')
+    condition.caseId in SUMMARIES
+      ? condition.verdicts.includes(SUMMARIES[condition.caseId](verdicts))
       : isStamped(condition, verdicts),
   )
 }
 
 /** The visit as the story shaped it: the client remembers the last stamp. */
 export function applyVariant(claimCase: ClaimCase, verdicts: StoryVerdicts): ClaimCase {
-  const { variants = [], extraStatements = [], ...base } = claimCase
+  const { variants = [], extraStatements = [], absence, ...base } = claimCase
   const extra = extraStatements.filter(({ requires }) => isMet(requires, verdicts)).map(({ text }) => text)
   const plain = {
     ...base,
+    ...(absence && isMet(absence.requires, verdicts) && { absence }),
     dialogue: { ...base.dialogue, statements: [...base.dialogue.statements, ...extra] },
   }
   const variant = variants.find(({ requires }) => isMet(requires, verdicts))
   if (!variant) return plain
   const { claimant, form, polaroid, dialogue } = plain
-  const { greeting, statement, claimedAmount = form.claimedAmount, portraitId = claimant.portraitId, hotspot } = variant
+  const { greeting, statement, claimedAmount = form.claimedAmount, portraitId = claimant.portraitId, hotspot, props } = variant
   return {
     ...plain,
     claimant: { ...claimant, portraitId },
     form: { ...form, claimedAmount, ...(form.idCard && { idCard: { ...form.idCard, portraitId } }) },
-    polaroid: polaroid && hotspot ? { ...polaroid, hotspots: [...polaroid.hotspots, hotspot] } : polaroid,
+    polaroid: polaroid && {
+      ...polaroid,
+      ...(hotspot && { hotspots: [...polaroid.hotspots, hotspot] }),
+      ...(props && { props }),
+    },
     dialogue: { ...dialogue, greeting, statements: [statement, ...dialogue.statements] },
   }
 }
