@@ -1,4 +1,4 @@
-import { inspectionLines, supers } from '../data'
+import { inspectionLines, manualGuide, supers } from '../data'
 import { formatMoney } from '../components/format'
 import type { Challenge, ClaimCase, Rule, TestimonyFact } from '../types/game'
 import { withArticle } from './testimony'
@@ -92,7 +92,8 @@ export function findDiscrepancy(
 
   for (const [index, { isWrong, fact, challenge, reply }] of (dialogue.testimony ?? []).entries()) {
     const id = `line:${index}`
-    if (isWrong && isPointedAt([id, FACT_FIELDS[fact]])) return { id, question: challenge, reply }
+    const pairs: Pair[] = [FACT_FIELDS[fact], `rule:${manualGuide.id}`].map((item) => [id, item])
+    if (isWrong && pairs.some(isPointedAt)) return { id, question: challenge, reply }
   }
 
   const rule = rules.find(

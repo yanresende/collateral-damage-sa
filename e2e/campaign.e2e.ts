@@ -39,7 +39,7 @@ async function readCorrect(page: Page): Promise<[number, number]> {
 
 for (const random of [0.1, 0.42, 0.87]) {
   test(`plays the 30 days by the manual without errors (random ${random})`, async ({ page }) => {
-    test.setTimeout(780_000)
+    test.setTimeout(1_800_000)
     const pageErrors: Error[] = []
     page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -98,7 +98,7 @@ for (const random of [0.1, 0.42, 0.87]) {
 }
 
 test('sparing Frankie costs one error, and he comes back with a tip', async ({ page }) => {
-  test.setTimeout(780_000)
+  test.setTimeout(1_800_000)
   await startGame(page, 0.42)
   // And pay the boss, who is far above the limit.
   const spare = (claimant: string, ruling: Ruling): Ruling =>

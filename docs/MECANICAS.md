@@ -50,6 +50,7 @@ Lista de tudo o que existe no jogo **hoje**, para consultar e pedir mudanças. P
 
 | Cláusula | Desde | Regra | Carimbo |
 | --- | --- | --- | --- |
+| 0-A | Dia 1 | Fala do cliente diferente do formulário (data, horário, bairro, endereço, causador ou valor) | Nenhum: contestar antes de pagar |
 | 1-A | Dia 1 | Formulário sem assinatura | NEGADO |
 | 1-B | Dia 1 | Valor acima de $20.000 | NEGADO |
 | 2-A | Dia 2 | Dano verdadeiro, mas de outro super | NEGADO |

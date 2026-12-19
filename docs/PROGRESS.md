@@ -43,6 +43,8 @@
 - [x] **18. Aviso de erro só com o próximo cliente** (D-067; aguarda teste do autor)
 - [x] **19. Cliente chega e sai andando, e se cala na pausa** (D-068; aguarda teste do autor)
 - [x] **20. Placa da rua quebrada de um jeito por dia** (D-069; aguarda teste do autor)
+- [x] **21. Conferência da fala no manual, página 0-A** (D-070; aguarda teste do autor)
+- [x] **21. Mapa visual da história**: `docs/mapa-da-historia.html`, clicável e gerado dos dados (D-070; aguarda teste do autor)
 
 ### Tela inicial (`tela/COMECE-AQUI.md`, D-065)
 
@@ -129,3 +131,5 @@
 - **2026-12-19 (Claude Code):** tela inicial, etapa 4: chuva, fumaça, fogo, luzes e herói animados, e tudo parado para quem pede menos movimento. 114 testes de unidade, 34 E2E e `npm run build` sem erros.
 - **2026-12-19 (Claude Code):** o bilhete de erro chega só quando o próximo cliente é chamado, ou no fechamento; cota, eficiência, alarme e polícia também esperam. 114 testes de unidade, 34 E2E e `npm run build` sem erros.
 - **2026-12-19 (Claude Code):** o cliente entra e sai andando do guichê, e a pausa congela a fala dele. 114 testes de unidade, 36 E2E e `npm run build` sem erros.
+- **2026-12-19 (Claude Code):** mapa visual da história, com decisões, ramos, finais e os 30 dias. 116 testes de unidade e `npm run build` sem erros.
+- **2026-12-19 (Claude Code):** placa da rua quebrada de um jeito por dia, com 30 animações, e conferência da fala no manual (0-A). 116 testes de unidade, 37 E2E e `npm run build` sem erros.

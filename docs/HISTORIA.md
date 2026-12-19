@@ -3,9 +3,9 @@
 Roteiro do que existe no jogo **hoje**: decisões, rumos e finais. Serve para consultar e pedir mudanças.
 
 - Atualize este arquivo na mesma tarefa que mudar a história (regra em `AGENTS.md`).
-- A seção 6 é gerada dos dados. Depois de mexer neles, rode `python scripts/update_story_doc.py`.
+- A seção 6 é gerada dos dados. Depois de mexer neles, rode `python scripts/update_story_doc.py`. O mesmo comando refaz o mapa visual.
 - As mecânicas ficam em `docs/MECANICAS.md`.
-- Última atualização: 18/12/2026.
+- Última atualização: 19/12/2026.
 
 ## 1. Resumo
 
@@ -16,6 +16,8 @@ Você é perito novo na Metro Collateral Insurance, numa cidade que heróis e vi
 - **Ato 3, Dano Total (dias 21 a 30):** guerra aberta e a prova do esquema: o Sr. Vance e o Mecha-Doom compram juntos, barato, os quarteirões destruídos.
 
 ## 2. Mapa das decisões
+
+**Versão visual e clicável:** [mapa-da-historia.html](mapa-da-historia.html). Abra no navegador e clique nos carimbos para ver o que muda e quais finais sobram.
 
 Só entram aqui as decisões que mudam o que vem depois. As setas grossas levam a um final.
 

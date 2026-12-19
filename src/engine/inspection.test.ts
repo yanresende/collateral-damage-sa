@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { days, fixedCases, inspectionLines, rules } from '../data'
+import { days, fixedCases, inspectionLines, manualGuide, rules } from '../data'
 import type { ClaimCase } from '../types/game'
 import { drawClient } from './caseGenerator'
 import { findDiscrepancy } from './inspection'
@@ -22,7 +22,7 @@ const FIELDS = [
 /** Everything on screen that can be pointed at, for a case. */
 const getThings = ({ form, dialogue }: ClaimCase) => [
   ...FIELDS.map((field) => `form:${field}`),
-  ...rules.map(({ id }) => `rule:${id}`),
+  ...[manualGuide, ...rules].map(({ id }) => `rule:${id}`),
   ...(dialogue.testimony ?? []).map((_, index) => `line:${index}`),
   ...['photo', 'phone', 'id', 'face', 'policy', 'prices'],
   `catalog:${form.claimedSuperId}`,

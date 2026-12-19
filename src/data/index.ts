@@ -10,6 +10,7 @@ import type {
   District,
   EconomyConfig,
   EndingsData,
+  ManualEntry,
   MoraleConfig,
   ReporterData,
   Rule,
@@ -35,6 +36,7 @@ import heroesJson from './heroes.json'
 import moraleJson from './morale.json'
 import dossierJson from './dossier.json'
 import reporterJson from './reporter.json'
+import manualGuideJson from './manualGuide.json'
 import rulesJson from './rules.json'
 import inspectionJson from './inspection.json'
 import shiftJson from './shift.json'
@@ -46,6 +48,7 @@ export const bulletinsData = bulletinsJson as BulletinsData
 export const pressData: PressData = pressJson
 export const calendarText = calendarJson as CalendarText
 export const supers = heroesJson as Super[]
+export const manualGuide: ManualEntry = manualGuideJson
 export const rules = rulesJson as Rule[]
 export const fixedCases = fixedCasesJson as ClaimCase[]
 export const days = daysJson as DayConfig[]

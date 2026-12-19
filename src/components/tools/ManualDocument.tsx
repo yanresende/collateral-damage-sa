@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { bulletinsData } from '../../data'
-import { getManualPages } from '../../engine/bulletins'
+import { bulletinsData, manualGuide } from '../../data'
+import { getManualPages, type PageStatus } from '../../engine/bulletins'
 import { selectCaseBulletin, useGameStore } from '../../store/gameStore'
+import type { ManualEntry } from '../../types/game'
 import officeLayout from '../../data/officeLayout.json'
 import { box, getPiece, getSpriteUrl, px, type OfficePieceId } from '../office'
 import { OfficeText, PieceArt } from '../OfficeSprite'
@@ -12,7 +13,7 @@ const TAB_WIDTH = 63
 const hasTab = (code: string) => `aba_manual_${code}` in officeLayout
 /** Clauses without art borrow the 5-A tab, tinted per clause. */
 const tabTint = (code: string) =>
-  `hue-rotate(${code === '6-A' ? 260 : code === '7-A' ? 200 : code === '8-A' ? 110 : code === '9-A' ? 40 : code === '10-A' ? 300 : code === '11-A' ? 180 : code === '12-A' ? 80 : code === '13-A' ? 15 : code === '14-A' ? 230 : code === '15-A' ? 330 : 150}deg) saturate(1.6)`
+  `hue-rotate(${code === '0-A' ? 60 : code === '6-A' ? 260 : code === '7-A' ? 200 : code === '8-A' ? 110 : code === '9-A' ? 40 : code === '10-A' ? 300 : code === '11-A' ? 180 : code === '12-A' ? 80 : code === '13-A' ? 15 : code === '14-A' ? 230 : code === '15-A' ? 330 : 150}deg) saturate(1.6)`
 /** Tabs overlap a little when there are too many for the side of the book. */
 const getTabStep = (count: number) => Math.min(87, Math.floor(435 / count / 3) * 3)
 /** Below this step the tabs cover each other, and only the top of each one shows. */
@@ -27,18 +28,20 @@ function splitRuleText(text: string) {
 export function ManualDocument() {
   const day = useGameStore((state) => state.day)
   const bulletin = useGameStore(selectCaseBulletin)
-  const pages = getManualPages(day, bulletin)
-  const rules = pages.map(({ rule }) => rule)
-  const [selectedId, setSelectedId] = useState(rules[0].id)
-  const selected = rules.find(({ id }) => id === selectedId) ?? rules[0]
-  const status = pages.find(({ rule }) => rule === selected)?.status ?? 'normal'
+  const clauses = getManualPages(day, bulletin)
+  const pages: { rule: ManualEntry; status: PageStatus }[] = [
+    { rule: manualGuide, status: 'normal' },
+    ...clauses,
+  ]
+  const [selectedId, setSelectedId] = useState(clauses[0].rule.id)
+  const { rule: selected, status } = pages.find(({ rule }) => rule.id === selectedId) ?? pages[1]
   const book = getPiece('manual_livro')
 
   const text = splitRuleText(selected.text)
   const isLong = selected.text.length > 110
   const size = isLong ? 24 : 28
   const leading = isLong ? 25 : 29
-  const showsSignature = selected.condition.type === 'signature_required'
+  const showsSignature = selected.id === 'signature-required'
 
   return (
     <article
@@ -132,7 +135,7 @@ export function ManualDocument() {
               style={box(
                 // The open clause sticks out of the book.
                 tab.x - book.x + (isSelected ? 72 - tab.width : 0),
-                getPiece('aba_manual_1-A').y - book.y + index * getTabStep(rules.length),
+                getPiece('aba_manual_1-A').y - book.y + index * getTabStep(pages.length),
                 isSelected ? tab.width : TAB_WIDTH,
                 tab.height,
               )}
@@ -150,11 +153,11 @@ export function ManualDocument() {
                 }}
               />
               <span
-                className={getTabStep(rules.length) < COVERED_STEP ? 'absolute inset-x-0 top-0' : 'relative'}
+                className={getTabStep(pages.length) < COVERED_STEP ? 'absolute inset-x-0 top-0' : 'relative'}
                 style={{
                   color: '#1c150c',
                   fontSize: px(25),
-                  lineHeight: getTabStep(rules.length) < COVERED_STEP ? px(getTabStep(rules.length) + 2) : 1,
+                  lineHeight: getTabStep(pages.length) < COVERED_STEP ? px(getTabStep(pages.length) + 2) : 1,
                 }}
               >
                 {code}

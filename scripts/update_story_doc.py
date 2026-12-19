@@ -1,10 +1,12 @@
-"""Rewrites the last section of docs/HISTORIA.md from the content files.
+"""Rewrites the last section of docs/HISTORIA.md and the visual map from the content files.
 
 Run it from the root of the repository after changing a story case: python scripts/update_story_doc.py
 """
 
 import json
 from pathlib import Path
+
+import story_map
 
 DATA = Path('src/data')
 DOC = Path('docs/HISTORIA.md')
@@ -57,6 +59,7 @@ def main():
     before, rest = text.split(START)
     after = rest.split(END)[1]
     DOC.write_text(f'{before}{START}\n\n{section}\n\n{END}{after}', encoding='utf-8', newline='\n')
+    story_map.build()
 
 
 if __name__ == '__main__':

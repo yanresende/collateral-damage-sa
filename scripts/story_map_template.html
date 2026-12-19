@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!-- docs/mapa-da-historia.html é gerado: rode python scripts/update_story_doc.py -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Mapa da história: Collateral Damage S.A.</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap">
+<style>
+  :root {
+    --desk: #2a3533; --desk-deep: #1d2624; --line: #8fa39c; --paper: #efe6cf; --paper-dim: #dccfae;
+    --ink: #2b2622; --ink-soft: #5d503b; --on-desk: #f1ead8; --amber: #ffc04d; --depends: #c5d6cf;
+    --approved: #2a7a44; --settlement: #965605; --denied: #b0261e; --fraud: #7a35a8;
+    --loved: var(--ink); --other: var(--ink);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--desk); color: var(--on-desk); font: 16px/1.45 system-ui, sans-serif; }
+  h1, h2, h3, .day { font-family: 'Jersey 10', 'Arial Narrow', sans-serif; font-weight: 400; line-height: 1; text-wrap: balance; }
+  h1 { font-size: 48px; margin: 0 0 8px; }
+  h2 { font-size: 36px; margin: 0 0 4px; }
+  h3 { font-size: 26px; margin: 0; }
+  p { margin: 0; max-width: 68ch; }
+  header, main { max-width: 1400px; margin: auto; padding: 32px 24px 0; }
+  main { padding-bottom: 64px; }
+  section { margin-top: 56px; }
+  main > section:first-child { margin-top: 8px; }
+  section > p { margin-bottom: 24px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  img { image-rendering: pixelated; display: block; }
+
+  .bar { position: sticky; top: 0; z-index: 2; background: var(--desk-deep); border-bottom: 2px solid var(--line); margin-top: 24px; }
+  .bar > div { max-width: 1400px; margin: auto; padding: 10px 24px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+  #goals { display: contents; }
+  .goal { padding: 3px 10px; border: 2px solid var(--amber); color: var(--amber); font-size: 14px; }
+  .goal.off { border-color: transparent; color: var(--line); text-decoration: line-through; }
+  .plain { background: none; border: 2px solid var(--line); padding: 4px 12px; margin-left: auto; }
+
+  .thread { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 0 44px; margin-top: 32px; align-items: center; }
+  .card { background: var(--paper); color: var(--ink); padding: 12px; border: 0; text-align: left; }
+  .card small, .sub { color: var(--ink-soft); font-size: 14px; }
+  .day { font-size: 20px; color: var(--denied); display: block; }
+  .root { position: relative; display: grid; gap: 8px; }
+  .root img { width: 104px; height: 118px; }
+  .root::after { content: ''; position: absolute; left: 100%; top: calc(50% - 1px); width: 22px; height: 3px; background: var(--line); }
+  .branches { display: grid; }
+  .branch { position: relative; padding: 10px 0; display: flex; align-items: stretch; gap: 28px; }
+  /* The fork: a trunk cut at the middle of the first and last branch, and one arm for each. */
+  .branch::before { content: ''; position: absolute; left: -22px; top: 0; bottom: 0; width: 3px; background: var(--line); }
+  .branch:first-child::before { top: 50%; }
+  .branch:last-child::before { bottom: 50%; }
+  .branch > * { position: relative; }
+  .branch > *::before { content: ''; position: absolute; right: 100%; top: calc(50% - 1px); height: 3px; width: 28px; background: var(--line); }
+  .branch > :first-child::before { width: 22px; }
+  .choice { flex: 0 0 180px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+  .choice small { font-size: 13px; }
+  .stamp { width: 100%; background: var(--paper); border: 3px solid var(--ink-of); color: var(--ink-of); font-weight: 700; font-size: 14px; padding: 7px 8px; }
+  .stamp:hover { background: #fff; }
+  .stamp[aria-pressed=true] { background: var(--ink-of); color: #fff; }
+  .step { flex: 1 1 0; min-width: 0; max-width: 350px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+  .effect { font-size: 14px; line-height: 1.35; display: flex; flex-direction: column; gap: 4px; }
+  button.effect:hover, .visit:hover { background: #fff; }
+  .effect b { font-size: 15px; line-height: 1.25; overflow-wrap: break-word; }
+  .effect small { font-size: 13px; }
+  .effect img { width: 52px; height: 59px; float: right; margin-left: 8px; }
+  .effect.soft { background: var(--paper-dim); }
+  .nothing { align-self: center; }
+  .off-path { opacity: .3; }
+
+  .finals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px 52px; }
+  .finals > * { position: relative; }
+  .question { display: grid; gap: 10px; align-content: start; }
+  .question .stamp { --ink-of: var(--ink); }
+  .ending { border-top: 6px solid var(--amber); }
+  .ending b, .ending .sub { display: block; margin-top: 6px; }
+  .ending::before, .asks::after { position: absolute; color: var(--amber); font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .ending::before { content: '↓ ' attr(data-when); bottom: calc(100% + 18px); left: 0; }
+  .asks::after { content: 'Não →'; left: 100%; width: 52px; text-align: center; top: 40%; font-size: 13px; }
+  .evicted { margin-top: 28px; border-left: 6px solid var(--denied); padding: 4px 0 4px 14px; }
+
+  .legend { max-width: none; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .key { width: 18px; height: 18px; border: 3px solid transparent; background: var(--paper); }
+  .act { margin-top: 24px; }
+  .days { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+  .cell { background: var(--desk-deep); padding: 8px; min-width: 0; }
+  .cell .day { color: var(--on-desk); margin-bottom: 6px; }
+  .visit { display: block; width: 100%; padding: 4px; margin-top: 4px; background: var(--paper); color: var(--ink); border: 3px solid transparent; font-size: 13px; line-height: 1.2; overflow-wrap: break-word; }
+  .visit img { width: 52px; height: 59px; margin: 0 auto 4px; }
+  .visit.depends, .key.depends { background: var(--depends); }
+  .visit.forks, .key.forks { border-color: var(--amber); }
+  .after { margin-top: 24px; }
+
+  dialog { width: min(560px, calc(100vw - 32px)); background: var(--paper); color: var(--ink); border: 0; padding: 24px; }
+  dialog::backdrop { background: rgb(0 0 0 / .65); }
+  dialog img { width: 104px; height: 118px; float: right; margin-left: 16px; }
+  dialog p { margin: 10px 0; }
+  dialog li { margin-bottom: 8px; }
+  dialog ul { padding: 0; list-style: none; }
+  .tag { font-weight: 700; color: var(--ink-of); }
+
+  @media (max-width: 1100px) {
+    .thread { grid-template-columns: minmax(0, 1fr); }
+    .root::after { display: none; }
+    .branches { margin-left: 24px; }
+    .branch { flex-direction: column; gap: 10px; }
+    .branch:first-child::before { top: 0; }
+    .branch:last-child::before { bottom: auto; height: 39px; }
+    .branch > *::before { display: none; }
+    .branch > :first-child::before { display: block; top: 27px; }
+    .branch > .choice { justify-content: start; padding-top: 8px; }
+    .choice, .step { flex: none; max-width: none; }
+    .nothing { align-self: start; }
+    .goal { font-size: 12px; padding: 1px 6px; }
+    .finals { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+    .finals > * { order: var(--order); }
+    .asks::after { content: none; }
+    .days { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+  }
+</style>
+
+<header>
+  <h1>Mapa da história</h1>
+  <p>Cada carimbo abre um caminho. Clique nos carimbos para montar uma partida: o que não acontece nela fica apagado, e a barra mostra os finais ainda possíveis. Clique em um personagem para ver o caso inteiro.</p>
+</header>
+<div class="bar"><div>
+  <span id="status" role="status"></span><span id="goals"></span>
+  <button class="plain" id="reset">Limpar escolhas</button>
+</div></div>
+<main>
+  <section>
+    <h2>Decisões que mudam o futuro</h2>
+    <p>Da decisão para a direita: os carimbos e o que cada um traz nos dias seguintes.</p>
+    <div id="threads"></div>
+  </section>
+  <section>
+    <h2>Como sai o final</h2>
+    <p>No dia 30 o jogo faz três perguntas, nesta ordem, e para no primeiro "sim".</p>
+    <div class="finals" id="finals"></div>
+    <p class="evicted"><b>DESPEJO:</b> fechar qualquer dia com saldo negativo acaba o jogo ali mesmo, antes de todas as perguntas.</p>
+  </section>
+  <section>
+    <h2>Os 30 dias</h2>
+    <p class="legend">
+      <span><i class="key forks"></i>Muda os dias seguintes</span>
+      <span><i class="key depends"></i>Só vem conforme uma decisão anterior</span>
+      <span><i class="key"></i>Só muda o jornal e a opinião da cidade</span>
+    </p>
+    <div id="acts"></div>
+    <p class="after">No dia 14 há mais uma escolha: guardar ou fragmentar o bilhete da Vera Lins. Hoje ela só muda o nome do ramo no calendário.</p>
+  </section>
+</main>
+<dialog id="details"></dialog>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const data = JSON.parse(document.getElementById('data').textContent)
+const STAMPS = { approved: 'APROVADO', settlement: 'ACORDO', denied: 'NEGADO', fraud: 'FRAUDE' }
+const DOSSIER = 'day27-dossier'
+const OPINION = 'opinion'
+const BRIBE = data.bribe.caseId
+const choices = {}
+/** Called after every click, to show which parts of the page belong to the chosen path. */
+const painters = []
+
+function h(tag, props = {}, ...children) {
+  const node = document.createElement(tag)
+  for (const [name, value] of Object.entries(props)) {
+    if (name in node && name !== 'style') node[name] = value
+    else node.setAttribute(name, value)
+  }
+  node.append(...children.filter((child) => child != null))
+  return node
+}
+const portrait = (id) => h('img', { src: data.portraits[id], alt: '' })
+
+/** Paying the florist always gives the envelope away. */
+function verdictOf(id) {
+  const isGivenAway =
+    id === BRIBE && choices[BRIBE] === 'approved' && choices[data.bribe.targetCaseId] === 'approved'
+  return isGivenAway ? 'fraud' : choices[id]
+}
+
+/** Same order as src/engine/endings.ts. */
+function resolveEnding(dossier, bribe, opinion) {
+  if (dossier === 'approved') return 'whistleblower'
+  if (bribe !== 'denied') return 'corrupt'
+  return opinion === 'loved' ? 'guardian' : 'employee'
+}
+function possibleEndings() {
+  const open = (id, all) => (choices[id] ? [choices[id]] : all)
+  const found = new Set()
+  for (const dossier of open(DOSSIER, ['approved', 'denied']))
+    for (const bribe of open(BRIBE, ['approved', 'denied']))
+      for (const opinion of open(OPINION, ['loved', 'other'])) found.add(resolveEnding(dossier, bribe, opinion))
+  return found
+}
+
+const paint = () => painters.forEach((painter) => painter())
+function choose(id, value) {
+  if (verdictOf(id) === value) delete choices[id]
+  else choices[id] = value
+  paint()
+}
+function stampButton(id, value, label) {
+  const button = h('button', { className: 'stamp', style: `--ink-of: var(--${value})`, onclick: () => choose(id, value) }, label)
+  painters.push(() => button.setAttribute('aria-pressed', verdictOf(id) === value))
+  return button
+}
+/** Fades a piece when a decision already made rules it out. */
+function fadeUnless(node, id, verdicts) {
+  painters.push(() => node.classList.toggle('off-path', Boolean(verdictOf(id)) && !verdicts.includes(verdictOf(id))))
+}
+
+function openCase(id) {
+  const item = data.cases[id]
+  const tag = (verdict) => h('span', { className: 'tag', style: `--ink-of: var(--${verdict})` }, STAMPS[verdict])
+  const asked = item.requires
+  const headlines = Object.entries(item.headlines)
+  const dialog = document.getElementById('details')
+  dialog.replaceChildren(
+    ...[
+      portrait(item.portrait),
+      h('span', { className: 'day' }, `Dia ${item.day}`),
+      h('h3', {}, item.name),
+      h('span', { className: 'sub' }, item.job),
+      h('p', {}, `Pede ${item.amount}, contra ${item.super}. ${item.text}`),
+      asked &&
+        h('p', {}, h('b', {}, 'Só aparece se: '),
+          `${data.cases[asked.caseId].name} (dia ${data.cases[asked.caseId].day}) recebeu ${asked.verdicts.map((verdict) => STAMPS[verdict]).join(' ou ')}.`),
+      h('p', {}, h('b', {}, 'Pelo manual: '), tag(item.manual), item.clauses.length ? ` (${item.clauses.join(', ')})` : ''),
+      h('b', {}, headlines.length ? 'No jornal do dia seguinte:' : 'Não sai no jornal.'),
+      h('ul', {}, ...headlines.map(([verdict, headline]) => h('li', {}, tag(verdict), ` ${headline}`))),
+      h('button', { className: 'stamp', style: '--ink-of: var(--ink)', onclick: () => dialog.close() }, 'Fechar'),
+    ].filter(Boolean),
+  )
+  dialog.showModal()
+}
+
+function effectCard(effect) {
+  const day = h('span', { className: 'day' }, `Dia ${effect.day}`)
+  if (effect.kind === 'case') {
+    const item = data.cases[effect.caseId]
+    return h('button', { className: 'card effect', onclick: () => openCase(effect.caseId) },
+      h('span', {}, portrait(item.portrait), day, h('b', {}, `${item.name} no guichê`)),
+      h('small', {}, item.text))
+  }
+  return h('div', { className: 'card effect soft' }, day,
+    effect.kind === 'news' ? h('small', {}, 'No jornal') : null,
+    h('b', {}, effect.title),
+    effect.text ? h('small', {}, effect.text) : null)
+}
+
+/** What happens on the same day is stacked, so each step to the right is a later day. */
+const daySteps = (cards) =>
+  [...new Set(cards.map(({ day }) => day))].map((day) =>
+    h('div', { className: 'step' }, ...cards.filter((card) => card.day === day).map(effectCard)))
+
+for (const thread of data.threads) {
+  const item = data.cases[thread.caseId]
+  const root = h(item ? 'button' : 'div', { className: 'card root' },
+    item ? portrait(item.portrait) : null,
+    h('span', {}, h('span', { className: 'day' }, `Dia ${thread.day}`), h('h3', {}, thread.title)),
+    h('span', { className: 'sub' }, item ? `${item.name}, ${item.amount}. Pelo manual: ${STAMPS[item.manual]}.` : thread.text))
+  if (item) root.onclick = () => openCase(thread.caseId)
+  const branches = thread.branches.map(({ verdicts, label, hint, cards }) => {
+    const branch = h('div', { className: 'branch' },
+      h('div', { className: 'choice' },
+        ...verdicts.map((verdict) => stampButton(thread.caseId, verdict, label ?? STAMPS[verdict])),
+        hint ? h('small', {}, hint) : null),
+      ...(cards.length ? daySteps(cards) : [h('span', { className: 'nothing' }, 'Nada acontece.')]))
+    fadeUnless(branch, thread.caseId, verdicts)
+    return branch
+  })
+  document.getElementById('threads').append(
+    h('div', { className: 'thread' }, root, h('div', { className: 'branches' }, ...branches)))
+}
+
+const question = (order, day, title, text, ...answers) =>
+  h('div', { className: 'card question asks', style: `--order: ${order}` },
+    h('span', {}, h('span', { className: 'day' }, day), h('h3', {}, title)),
+    h('span', { className: 'sub' }, text), ...answers)
+function endingCard(id, order, when) {
+  const { title, subtitle, epilogue } = data.endings[id]
+  const card = h('div', { className: 'card ending', style: `--order: ${order}`, 'data-when': when },
+    h('h3', {}, title), h('b', {}, subtitle), h('span', { className: 'sub' }, epilogue))
+  painters.push(() => card.classList.toggle('off-path', !possibleEndings().has(id)))
+  return card
+}
+const bribeState = h('b')
+painters.push(() => {
+  const verdict = verdictOf(BRIBE)
+  bribeState.textContent = !verdict ? 'Ainda não escolhido.' : verdict === 'denied' ? 'Não, devolveu.' : 'Sim, guardou.'
+})
+document.getElementById('finals').append(
+  question(1, 'Dia 27', 'Vazou o dossiê?', 'As escrituras provam que o Sr. Vance e o Mecha-Doom compram juntos os quarteirões destruídos.',
+    stampButton(DOSSIER, 'approved', 'VAZAR PARA VERA LINS'), stampButton(DOSSIER, 'denied', 'TRITURAR')),
+  question(3, 'Dia 8', 'Guardou o envelope?', 'Vale a escolha do envelope pardo, descoberto ou não.', bribeState),
+  question(5, 'Dia 30', 'A cidade está a favor?', `A opinião pública precisa terminar em ${data.lovedFrom} ou mais, de 100. Sobe quando você paga gente honesta.`,
+    stampButton(OPINION, 'loved', 'A FAVOR'), stampButton(OPINION, 'other', 'DIVIDIDA OU CONTRA')),
+  h('div', { className: 'card question', style: '--order: 7' },
+    h('h3', {}, 'Nenhum "sim"'), h('span', { className: 'sub' }, 'Sobra o final de quem só cumpriu o expediente.')),
+  endingCard('whistleblower', 2, 'Sim'), endingCard('corrupt', 4, 'Sim'),
+  endingCard('guardian', 6, 'Sim'), endingCard('employee', 8, 'Então'),
+)
+
+const forks = new Set(data.threads.map(({ caseId }) => caseId))
+const ACTS = ['Ato 1: A Rotina', 'Ato 2: As Rachaduras', 'Ato 3: Dano Total']
+ACTS.forEach((title, act) => {
+  const cells = Array.from({ length: 10 }, (_, index) => {
+    const day = act * 10 + index + 1
+    const visits = Object.entries(data.cases).filter(([, item]) => item.day === day).map(([id, item]) => {
+      const visit = h('button', { className: 'visit', onclick: () => openCase(id) }, portrait(item.portrait), item.name)
+      visit.classList.toggle('forks', forks.has(id))
+      visit.classList.toggle('depends', Boolean(item.requires))
+      if (item.requires) fadeUnless(visit, item.requires.caseId, item.requires.verdicts)
+      return visit
+    })
+    return h('div', { className: 'cell' }, h('span', { className: 'day' }, `Dia ${day}`), ...visits)
+  })
+  document.getElementById('acts').append(
+    h('div', { className: 'act' }, h('h3', {}, title), h('div', { className: 'days' }, ...cells)))
+})
+
+painters.push(() => {
+  const possible = possibleEndings()
+  document.getElementById('status').textContent = possible.size === 1 ? 'Seu final:' : 'Finais possíveis:'
+  document.getElementById('goals').replaceChildren(
+    ...Object.values(data.endings).map(({ id, title }) => h('span', { className: possible.has(id) ? 'goal' : 'goal off' }, title)))
+})
+document.getElementById('reset').onclick = () => {
+  Object.keys(choices).forEach((id) => delete choices[id])
+  paint()
+}
+paint()
+</script>
+</html>

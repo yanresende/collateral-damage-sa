@@ -46,6 +46,15 @@ test('a paper carries its text, and never leaves the desk', async ({ page }) => 
   expect(Math.abs(corner.y - 298)).toBeLessThan(5)
 })
 
+test('the manual tells to check what the client says against the form', async ({ page }) => {
+  await startGame(page, 0.42)
+  await openBooth(page)
+  const manual = paper(page, 'Manual de Cláusulas')
+  await manual.getByRole('button', { name: '0-A', exact: true }).click()
+  await expect(manual).toContainText('Conferência da fala')
+  await expect(manual).toContainText('INSPECIONAR')
+})
+
 test('the manual is dropped back in its place, and pulled out again', async ({ page }) => {
   await startGame(page, 0.42)
   await openBooth(page)

@@ -648,3 +648,21 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - O filme dura 2 segundos, toca uma vez, com o segundo cliente no guichê, e congela na pausa (`useStreetSign.tsx`). Quem carrega uma partida salva depois disso encontra a placa já quebrada. Com `prefers-reduced-motion`, ela troca sem animação.
 - É só cenário: não muda regra, dinheiro nem história. Os supers só aparecem a partir do dia em que entram no catálogo. A exceção é o Aracno-Vigia no dia 1, que já passava na rua.
 - O Cobrador fica de fora, porque só existe em parte das partidas.
+
+## D-070 — Mapa visual da história (2026-12-19)
+
+**Decisão do autor:** além do texto, a história tem uma página clicável, `docs/mapa-da-historia.html`, com as decisões, os ramos, os finais e as visitas dos 30 dias.
+
+- `scripts/update_story_doc.py` a refaz junto com a seção 6 de `HISTORIA.md`. A montagem fica em `scripts/story_map.py`, e o visual, em `scripts/story_map_template.html`. Não edite a página gerada.
+- Os ramos saem dos `requires` dos dados: caso fixo que passa a depender de um carimbo aparece sozinho no mapa.
+- São escritos à mão, e precisam ser mudados junto com o jogo: os títulos das decisões, os três ramos do envelope (D-047), a ordem das perguntas do final (`endings.ts`) e o aviso sobre o bilhete do dia 14.
+- `docs.test.ts` falha se a página ficar atrás dos casos, dos ramos ou dos finais.
+
+## D-070 — A conferência da fala está no manual (2026-12-19)
+
+**Decisão do autor:** comparar o que o cliente diz com o formulário (D-057) precisa estar no manual. Antes, só o memorando do dia 1 explicava, e o jogador era multado por uma regra que não achava no livro.
+
+- É a página **0-A**, a primeira aba, desde o dia 1. O texto fica em `src/data/manualGuide.json`.
+- Ela não é uma cláusula: não tem carimbo e não aparece ao escolher a cláusula de NEGADO nem no mural. Por isso fica fora de `rules.json`.
+- No modo Inspecionar, apontar a página 0-A e a fala errada também contesta. O terminal de busca encontra a página.
+- A 3-A continua sendo a que compara o formulário com o Mapa de Incidentes.

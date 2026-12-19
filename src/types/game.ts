@@ -155,6 +155,9 @@ export interface Rule {
   verdictOnViolation: Exclude<Verdict, 'approved'>
 }
 
+/** A page of the manual. The one about the testimony has no stamp of its own, so it is not a rule. */
+export type ManualEntry = Pick<Rule, 'id' | 'code' | 'title' | 'text' | 'howToCheck'>
+
 // --- Cases (fixedCases.json and the procedural generator) ---
 
 export interface Claimant {

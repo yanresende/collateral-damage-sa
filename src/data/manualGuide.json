@@ -1,0 +1,7 @@
+{
+  "id": "testimony",
+  "code": "0-A",
+  "title": "Conferência da fala",
+  "text": "O que o cliente diz deve bater com o formulário: data, horário, bairro, endereço, causador e valor. Antes de pagar, a fala errada deve ser CONTESTADA.",
+  "howToCheck": "Ouça o cliente, ou releia tudo no microfone do balcão. Algo não bate? Aperte INSPECIONAR e aponte a fala e o campo do formulário. Ele corrige, e o caso segue. Engano não é fraude, e para negar não é preciso contestar."
+}

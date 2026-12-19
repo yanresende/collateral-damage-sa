@@ -1,8 +1,9 @@
-import type { Bulletin, GameDay, Rule, StoryVerdicts, Super } from '../types/game'
+import { manualGuide } from '../data'
+import type { Bulletin, GameDay, ManualEntry, Rule, StoryVerdicts, Super } from '../types/game'
 import { getActiveRules } from './rules'
 import { getKnownSupers } from './story'
 
-export type SearchResult = { kind: 'rule'; rule: Rule } | { kind: 'super'; entry: Super }
+export type SearchResult = { kind: 'rule'; rule: ManualEntry } | { kind: 'super'; entry: Super }
 
 /** Shorter queries would match almost everything. */
 export const MIN_QUERY_LENGTH = 2
@@ -68,7 +69,9 @@ export function search(
     ),
   )
   const rules = getActiveRules(day, bulletin)
-  const direct = rules.filter((rule) => matches(rule.code, rule.title, rule.text, rule.howToCheck))
+  const direct: ManualEntry[] = [manualGuide, ...rules].filter((rule) =>
+    matches(rule.code, rule.title, rule.text, rule.howToCheck),
+  )
   const related = rules.filter(
     (rule) => !direct.includes(rule) && entries.some((entry) => isExcludedBy(rule, entry)),
   )
