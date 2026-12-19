@@ -8,7 +8,7 @@ import { box, getPiece, getSpriteUrl, px } from '../office'
 /** Frames in each film, as drawn by `scripts/draw_street_signs.py`. */
 const FRAMES = 40
 const DELAY_MS = 2500
-const FILM_MS = 4000
+const FILM_MS = 2000
 
 const STREET = getPiece('rua_fundo')
 /** The sign in the film, in pixels of the art. */
