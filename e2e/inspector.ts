@@ -139,7 +139,7 @@ function isCrime(activity: string): boolean {
 async function readPhoto(page: Page, day: number): Promise<{ caption: string; details: string[] }> {
   await ensureOpen(page, 'Lupa')
   if (day >= 12) {
-    const uv = page.getByRole('button', { name: /^LUZ UV/ })
+    const uv = page.getByRole('button', { name: 'Luz UV' })
     if ((await uv.getAttribute('aria-pressed')) === 'false') await uv.click()
   }
   await ensureOpen(page, 'Foto do cliente')
@@ -173,21 +173,21 @@ async function isOnMap(page: Page, form: Awaited<ReturnType<typeof readForm>>) {
 }
 
 async function isPoliceReportValid(page: Page): Promise<boolean> {
-  await ensureOpen(page, 'TELEFONE')
+  await ensureOpen(page, 'Telefone')
   const phone = page.getByRole('article', { name: 'Telefone Interno' })
   await phone.getByRole('button', { name: 'LIGAR PARA A DELEGACIA' }).click()
   const status = phone.getByRole('status')
   await expect(status).toBeVisible({ timeout: 5_000 })
   const isConfirmed = (await status.innerText()).includes('B.O. CONFIRMADO')
-  await ensureClosed(page, 'TELEFONE')
+  await ensureClosed(page, 'Telefone')
   return isConfirmed
 }
 
 async function isInArchive(page: Page, policyNumber: string): Promise<boolean> {
-  await ensureOpen(page, 'ARQUIVO')
+  await ensureOpen(page, 'Arquivo')
   const archive = page.getByRole('article', { name: 'Arquivo de Sinistros' })
   const isDuplicate = (await archive.getByRole('listitem').filter({ hasText: policyNumber }).count()) > 0
-  await ensureClosed(page, 'ARQUIVO')
+  await ensureClosed(page, 'Arquivo')
   return isDuplicate
 }
 

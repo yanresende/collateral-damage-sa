@@ -39,7 +39,7 @@
 - [x] **14. Ato 3 — Doutor Isótopo, Terremoto, cláusula absurda (15-A) e Dossiê Confidencial (dias 24 a 27)** (aguarda teste do autor)
 - [x] **15. Ajustes do teste do autor**: feições depois do carimbo, falas que contam, modo Inspecionar, relógio e fim de tarde, prévia do carimbo, economia mais apertada, loja no dia 4 e causador trocado como NEGADO (D-056 a D-062; aguarda teste do autor)
 - [x] **16. Documentos do autor**: `docs/MECANICAS.md` (tudo que o jogo tem) e `docs/HISTORIA.md` (roteiro, mapa de decisões, finais e pontas soltas), a manter atualizados (D-063)
-- [ ] **17. Ícones viram objetos da sala**: balcão com papéis, mapa, microfone e manual pronto (D-064; aguarda teste do autor). Falta: luminária UV, telefone, arquivo, tabela, fichário e botão de inspecionar
+- [x] **17. Ícones viram objetos da sala**: balcão com papéis, mapa, microfone e manual (D-064); luminária UV, telefone, caixa de fichas, tabela e botão de inspecionar (D-076). Aguarda teste do autor
 - [x] **18. Aviso de erro só com o próximo cliente** (D-067; aguarda teste do autor)
 - [x] **19. Cliente chega e sai andando, e se cala na pausa** (D-068; aguarda teste do autor)
 - [x] **20. Placa da rua quebrada de um jeito por dia** (D-069; aguarda teste do autor)
@@ -139,3 +139,4 @@
 - **2026-12-19 (Claude Code):** Frankie virou o primeiro cliente do dia 3, e o mapa da história mostra as conversas inteiras. 118 testes de unidade, os E2E do calendário e `npm run build` sem erros.
 - **2026-12-19 (Claude Code):** arco do Cobrador até o dia 30, nos dois caminhos: bilhete da Norma ou caderneta do Frankie, farol no apagão, o formulário do dia 3 de volta e Botão de Pânico que encerra a visita. Jornal com três notícias deixou de cortar a última linha. Bateria E2E rodada junto com a entrada seguinte.
 - **2026-12-19 (Claude Code):** confiança da Vera Lins: três de quatro sinais trazem o dossiê do dia 27, e só com ele há o final Denunciante. 131 testes de unidade, 37 E2E e `npm run build` sem erros.
+- **2026-12-19 (Claude Code):** dia 30 cobra o mês: o Seu Zé vem com presente, vem como sempre ou não vem, e a janela mostra na última noite quem foi ajudado. 136 testes de unidade, 37 E2E e `npm run build` sem erros.

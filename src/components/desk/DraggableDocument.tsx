@@ -23,9 +23,9 @@ interface DraggableDocumentProps {
   /** Less than 1 to hold it at the size it has in the tray. */
   scale?: number
   /** Called while dragging, with the pointer in window coordinates. */
-  onMove?: (pointerX: number) => void
+  onMove?: (pointerX: number, pointerY: number) => void
   /** Called on release; the returned distance, in window pixels, slides the paper sideways. */
-  onRelease?: (pointerX: number, paper: DOMRect) => number
+  onRelease?: (pointerX: number, paper: DOMRect, pointerY: number) => number
   ref?: Ref<HTMLDivElement>
   children: ReactNode
 }
@@ -87,12 +87,12 @@ export function DraggableDocument({
         if (paper && shrinkRef.current) {
           shrinkRef.current.style.transformOrigin = `${point.x - paper.left}px ${point.y - paper.top}px`
         }
-        onMove?.(point.x)
+        onMove?.(point.x, point.y)
       }}
       onDragEnd={(_event, { point }) => {
         playSound('paper')
         if (!onRelease || !contentRef.current) return
-        const slide = onRelease(point.x, contentRef.current.getBoundingClientRect())
+        const slide = onRelease(point.x, contentRef.current.getBoundingClientRect(), point.y)
         if (slide) animate(offsetX, offsetX.get() + slide, { duration: 0.15 })
       }}
       style={{ ...box(x, y), zIndex, x: offsetX }}

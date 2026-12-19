@@ -24,7 +24,7 @@ interface CounterObjectProps {
   onPull?: (event: globalThis.PointerEvent) => void
 }
 
-/** A thing kept on the counter. Its name shows under the pointer. */
+/** A thing kept on the counter, or at the back of the desk. Its name shows under the pointer. */
 export function CounterObject({
   name,
   piece,
@@ -40,7 +40,7 @@ export function CounterObject({
   onClick,
   onPull,
 }: CounterObjectProps) {
-  const { x, y, width, height } = getPiece(piece)
+  const { x, y, width, height, z } = getPiece(piece)
   const pull = usePull(isAway || isDisabled || !onPull ? null : onPull)
   const artStyle: CSSProperties = box(x - place.x, y - place.y, width, height)
   const outline = isActive
@@ -59,7 +59,7 @@ export function CounterObject({
       onClick={onClick}
       {...pull}
       className="group touch-none"
-      style={{ ...box(place.x, place.y, place.width, place.height), zIndex: 32 }}
+      style={{ ...box(place.x, place.y, place.width, place.height), zIndex: z }}
     >
       {!isAway && (
         <>

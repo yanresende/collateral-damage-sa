@@ -38,7 +38,8 @@ import { SettlementPicker } from './SettlementPicker'
 import { StampDock, type Point } from './StampDock'
 import { StampImprint } from './StampImprint'
 import { TranscriptDocument } from './TranscriptDocument'
-import { ToolShelf, type StoredId, type ToggleToolId } from './ToolShelf'
+import { BACK_PLACES } from './counterPlaces'
+import { ToolShelf, type BackPaperId, type StoredId, type ToggleToolId } from './ToolShelf'
 
 type DocumentId =
   | ClientPaperId
@@ -65,7 +66,7 @@ interface StampMark {
 }
 
 /** Papers kept on the counter, which can be dropped back there. */
-type CounterPaperId = ClientPaperId | StoredId
+type CounterPaperId = ClientPaperId | StoredId | BackPaperId
 
 /** Size of each paper on the counter, over its size on the desk. */
 const COUNTER_SCALES: Record<CounterPaperId, number> = {
@@ -75,7 +76,12 @@ const COUNTER_SCALES: Record<CounterPaperId, number> = {
   manual: 0.12,
   catalog: 0.15,
   transcript: 0.2,
+  archive: 0.2,
+  price_table: 0.15,
 }
+
+/** Where papers can be dragged, in design pixels. */
+const DESK_BOX = { x: 408, y: 447, width: 1800, height: 1020 }
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 
@@ -166,7 +172,7 @@ export function Desk() {
 
   /** With `event`, the paper of the tool appears already in the hand. */
   const toggleTool = (tool: ToggleToolId | 'transcript', event: PointerEvent | null = null) => {
-    setPull(event && { paper: tool as StoredId, event })
+    setPull(event && { paper: tool as CounterPaperId, event })
     if (tool === 'transcript') toggleTranscript()
     else
       setOpenTools((current) =>
@@ -209,6 +215,30 @@ export function Desk() {
 
   const storedProps = (id: StoredId, piece: OfficePieceId) =>
     counterPaperProps(id, piece, () => toggleTool(id))
+
+  /** Whether a point of the window is over the place of a paper at the back of the desk. */
+  const isOverBack = (id: BackPaperId, pointerX: number, pointerY: number) => {
+    const desk = boundsRef.current?.getBoundingClientRect()
+    if (!desk) return false
+    const pixel = desk.width / DESK_BOX.width
+    const x = DESK_BOX.x + (pointerX - desk.left) / pixel
+    const y = DESK_BOX.y + (pointerY - desk.top) / pixel
+    const place = BACK_PLACES[id]
+    return x >= place.x && x <= place.x + place.width && y >= place.y && y <= place.y + place.height
+  }
+
+  /** A paper that can also be dropped back on its object, at the back of the desk. */
+  const backPaperProps = (id: BackPaperId) => ({
+    ...documentProps(id, 'polaroid'),
+    grabbedBy: pull?.paper === id ? pull.event : null,
+    scale: overCounter === id ? COUNTER_SCALES[id] : 1,
+    onMove: (pointerX: number, pointerY: number) => setOverCounter(isOverBack(id, pointerX, pointerY) ? id : null),
+    onRelease: (pointerX: number, _paper: DOMRect, pointerY: number) => {
+      setOverCounter(null)
+      if (isOverBack(id, pointerX, pointerY)) toggleTool(id)
+      return 0
+    },
+  })
 
   /** The mark for a stamp at `point` (window coordinates), or null off the form. */
   const getMarkPlace = (point: Point): Point | null => {
@@ -266,7 +296,7 @@ export function Desk() {
         style={{ clipPath: `inset(${px(432)} 0 0 0)` }}
       >
         {/* Papers may hang off the desk edges, but never far enough to get lost. */}
-        <div ref={boundsRef} style={box(408, 447, 1800, 1020)} />
+        <div ref={boundsRef} style={box(DESK_BOX.x, DESK_BOX.y, DESK_BOX.width, DESK_BOX.height)} />
         {/* What is kept on the counter also reaches it, held by any corner. */}
         <div ref={counterBoundsRef} style={box(-600, 447, 2808, 1020)} />
 
@@ -348,12 +378,12 @@ export function Desk() {
           </DraggableDocument>
         )}
         {openTools.includes('price_table') && (
-          <DraggableDocument {...documentProps('price_table', 'polaroid')} x={880} y={490}>
+          <DraggableDocument {...backPaperProps('price_table')} x={880} y={490}>
             <PriceTableDocument />
           </DraggableDocument>
         )}
         {openTools.includes('archive') && (
-          <DraggableDocument {...documentProps('archive', 'polaroid')} x={860} y={510}>
+          <DraggableDocument {...backPaperProps('archive')} x={860} y={510}>
             <ArchiveDocument />
           </DraggableDocument>
         )}

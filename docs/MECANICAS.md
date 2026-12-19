@@ -85,11 +85,11 @@ Lista de tudo o que existe no jogo **hoje**, para consultar e pedir mudanças. P
 | 5.5 | Catálogo de supers | Dia 2 | Marcas, equipe e tipo de dano de cada super. |
 | 5.6 | Mapa de Incidentes | Dia 3 | O que aconteceu em cada bairro, com data, hora e super. |
 | 5.7 | Apólice de vilão | Dia 7 | Bens declarados e atividade na hora, grampeados no formulário. |
-| 5.8 | Luz UV | Dia 12 | Mostra marcas invisíveis, como ectoplasma e radiação. |
-| 5.9 | Telefone Interno | Dia 13 | Confirma o B.O. com a delegacia. |
+| 5.8 | Luz UV | Dia 12 | Luminária no fundo da mesa. Mostra marcas invisíveis, como ectoplasma e radiação. |
+| 5.9 | Telefone Interno | Dia 13 | Telefone de disco no fundo da mesa. Confirma o B.O. com a delegacia. |
 | 5.10 | Carteira de Identidade (RG) | Dia 15 | Nome e foto para comparar com quem está no guichê. |
-| 5.11 | Tabela de Preços | Dia 17 | Teto de valor de cada bem. |
-| 5.12 | Arquivo de Sinistros | Dia 19 | Apólices que já foram pagas. |
+| 5.11 | Tabela de Preços | Dia 17 | Folha num suporte de latão. Teto de valor de cada bem. Dá para puxar e devolver. |
+| 5.12 | Arquivo de Sinistros | Dia 19 | Caixa de fichas no fundo da mesa. Apólices que já foram pagas. Dá para puxar e devolver. |
 | 5.13 | Botão de Pânico | Dias 20 e 29 | Baixa a persiana de aço. Com o Mecha-Doom é só cena. Com O Cobrador, no dia 29, encerra a visita: o formulário fica sem carimbo, não conta como acerto nem como erro, e volta no dia 30. |
 
 ## 6. Sala e clima

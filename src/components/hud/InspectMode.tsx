@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { playSound } from '../../audio/sounds'
 import { useConversation } from '../../store/conversation'
 import { selectCurrentCase, selectIsCurrentCaseDecided, useGameStore } from '../../store/gameStore'
-import { box, px } from '../office'
+import { box, getSpriteUrl, pieceBox, px } from '../office'
 
 const MESSAGES = {
   found: 'DISCREPÂNCIA!',
@@ -161,7 +161,7 @@ function InspectLayer({ onClose }: { onClose: () => void }) {
   )
 }
 
-/** The lever of the inspection, over the papers on the corner of the desk. */
+/** The red button of the inspection, over the papers on the corner of the desk. */
 export function InspectMode() {
   const [isOn, setIsOn] = useState(false)
   const canInspect = useGameStore(
@@ -178,18 +178,24 @@ export function InspectMode() {
         disabled={!canInspect}
         data-sound="toggle"
         onClick={() => setIsOn(!isActive)}
-        className={`border-outline font-display text-[#fff5e6] hover:brightness-125 disabled:bg-[#3c3830] disabled:text-[#8d8578] ${
-          isActive ? 'bg-[#e0402c]' : 'bg-[#8f241c]'
+        className={`font-display hover:brightness-125 disabled:text-[#7f878c] disabled:brightness-100 ${
+          isActive ? 'text-[#ff8a6a]' : 'text-[#ffb13a]'
         }`}
-        style={{
-          ...box(1686, 1014, 222, 56),
-          zIndex: 50,
-          borderWidth: px(4),
-          fontSize: px(30),
-          lineHeight: 1,
-        }}
+        style={pieceBox('inspecionar')}
       >
-        {isActive ? 'CANCELAR' : 'INSPECIONAR'}
+        <img
+          src={getSpriteUrl(`mesa/inspecionar${isActive ? '_ligado' : canInspect ? '' : '_apagado'}.png`)}
+          alt=""
+          draggable={false}
+          className="pointer-events-none absolute inset-0 size-full max-w-none"
+        />
+        {/* On the plate of the drawing. */}
+        <span
+          className="flex items-center justify-center"
+          style={{ ...box(63, 18, 150, 36), fontSize: px(27), lineHeight: 1 }}
+        >
+          {isActive ? 'CANCELAR' : 'INSPECIONAR'}
+        </span>
       </button>
       {isActive && <InspectLayer onClose={close} />}
     </>

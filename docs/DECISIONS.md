@@ -723,3 +723,15 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - Quem terminou acusado de FRAUDE não vem, mesmo que tenha sido pago antes. O roteiro não previa esse caso.
 - Os desenhos saem de `scripts/draw_last_night.py`.
 - `SAVE_VERSION` não mudou: a conta usa carimbos que já eram gravados.
+
+## D-076 — Objetos no fundo da mesa (2026-12-19)
+
+**Decisão:** segunda etapa de D-064. Os botões ARQUIVO, TABELA, TELEFONE e LUZ UV viraram objetos encostados na parede, e INSPECIONAR virou um botão vermelho numa caixa de aço.
+
+- Cada objeto tem um segundo desenho para quando está em uso: gaveta aberta, suporte vazio, fone fora do gancho, tubo aceso. `scripts/draw_desk_objects.py` desenha todos em `src/assets/office/mesa/`.
+- Usam o mesmo `CounterObject` do balcão: o nome aparece ao passar o mouse e pisca no dia de estreia.
+- A folha da tabela e a do arquivo podem ser puxadas e devolvidas, soltando o ponteiro sobre o objeto delas.
+- INSPECIONAR mantém o nome escrito, porque o manual e a transcrição mandam apertá-lo.
+- O "fichário" da lista de D-064 não correspondia a nenhuma outra ferramenta: é a caixa de fichas do arquivo.
+- A aba CARIMBOS continua como veio no pacote de arte do autor.
+- As posições foram escritas à mão em `officeLayout.json`: rodar `prepare_office_sprites.py` as apaga.
