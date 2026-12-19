@@ -454,7 +454,8 @@
       "settlement"
     ],
     "visitTimes": [
-      "11:30"
+      "11:30",
+      "15:00"
     ],
     "proceduralSlots": [
       [
@@ -805,7 +806,8 @@
       "settlement"
     ],
     "visitTimes": [
-      "13:00"
+      "13:00",
+      "15:30"
     ],
     "proceduralSlots": [
       [
@@ -1013,7 +1015,8 @@
       "settlement"
     ],
     "visitTimes": [
-      "11:30"
+      "11:30",
+      "15:00"
     ],
     "proceduralSlots": [
       [
@@ -1172,7 +1175,8 @@
       "settlement"
     ],
     "visitTimes": [
-      "10:30"
+      "10:30",
+      "14:30"
     ],
     "proceduralSlots": [
       [
@@ -1330,7 +1334,8 @@
       "settlement"
     ],
     "visitTimes": [
-      "11:00"
+      "11:00",
+      "15:00"
     ],
     "proceduralSlots": [
       [

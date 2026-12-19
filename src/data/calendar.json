@@ -37,6 +37,12 @@
     "day27-dossier": {
       "approved": "Dossiê vazado",
       "denied": "Dossiê triturado"
+    },
+    "day28-valdir-truth": {
+      "approved": "Valdir pago, com razão",
+      "denied": "Valdir honesto, negado",
+      "fraud": "Valdir preso à toa",
+      "settlement": "Acordo com Valdir"
     }
   },
   "untitled": "Partida",

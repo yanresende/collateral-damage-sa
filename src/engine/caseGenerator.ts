@@ -27,7 +27,7 @@ import { applyMood } from './morale'
 import { createRng, deal, pick, randomInt, shuffle, type Rng } from './rng'
 import { findViolatedRules, getActiveRules, getExpectedVerdict, reviewCase } from './rules'
 import { formatClock, getMinutesAfterOpening } from './shift'
-import { getKnownSupers, isMet } from './story'
+import { applyVariant, getKnownSupers, isMet } from './story'
 import { isArrest } from './street'
 import { createTestimony } from './testimony'
 
@@ -498,7 +498,10 @@ export function getVisits(day: GameDay, verdicts: StoryVerdicts = {}): Visit[] {
   const { visitTimes } = getDayConfig(day)
   return fixedCases
     .filter((fixed) => fixed.day === day && isMet(fixed.requires, verdicts))
-    .map((claimCase, index) => ({ at: getMinutesAfterOpening(visitTimes[index]), claimCase }))
+    .map((fixed, index) => ({
+      at: getMinutesAfterOpening(visitTimes[index]),
+      claimCase: applyVariant(fixed, verdicts),
+    }))
 }
 
 /** The history after a day, for the drawn clients who were served in it. */

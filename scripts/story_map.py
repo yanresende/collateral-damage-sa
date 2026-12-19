@@ -20,6 +20,11 @@ TITLES = {
     'day3-frankie-reyes': 'O sedan cortado ao meio',
     'day6-mecha-doom': 'O robô gigante',
     'day8-celeste-amaral': 'A floricultura',
+    'day5-valdir-fire': 'O fogo de celofane',
+    'day11-valdir-ice': 'O gelo de isopor',
+    'day18-valdir-ghost': 'A gosma de marca-texto',
+    'day22-valdir-rust': 'A ferrugem de páprica',
+    'day25-valdir-quake': 'O terremoto de canetinha',
 }
 
 
@@ -82,6 +87,18 @@ def effects(case_id, verdict, data):
         {'kind': 'case', 'day': case['day'], 'caseId': case['id']}
         for case in data['cases']
         if follows(case, case_id, verdict)
+    ]
+    found += [
+        {
+            'kind': 'case',
+            'day': case['day'],
+            'caseId': case['id'],
+            'portrait': variant.get('portraitId', case['claimant']['portraitId']),
+            'text': f"“{variant['greeting']}” Pede {money(variant.get('claimedAmount', case['form']['claimedAmount']))}.",
+        }
+        for case in data['cases']
+        for variant in case.get('variants', [])
+        if follows(variant, case_id, verdict)
     ]
     return sorted(found, key=lambda effect: effect['day'])
 
@@ -166,7 +183,12 @@ def build():
     }
     codes = {rule['id']: rule['code'] for rule in load('rules.json')}
     supers = {entry['id']: entry['name'] for entry in data['supers']}
-    asked = {condition['caseId'] for case in data['cases'] for condition in conditions(case)}
+    asked = {
+        condition['caseId']
+        for case in data['cases']
+        for entry in [case, *case.get('variants', [])]
+        for condition in conditions(entry)
+    }
     threads = [case_thread(case, data) for case in data['cases'] if case['id'] in asked]
     threads.append(bribe_thread(data))
     # The envelope comes before the florist it is about.
@@ -179,7 +201,15 @@ def build():
         'lovedFrom': load('morale.json')['lovedFrom'],
         'portraits': {
             portrait: image(OFFICE / 'cliente' / f'{PORTRAIT_FILES.get(portrait, portrait)}.png')
-            for portrait in sorted({case['claimant']['portraitId'] for case in data['cases']})
+            for portrait in sorted(
+                {case['claimant']['portraitId'] for case in data['cases']}
+                | {
+                    variant['portraitId']
+                    for case in data['cases']
+                    for variant in case.get('variants', [])
+                    if 'portraitId' in variant
+                }
+            )
         },
     }
     text = json.dumps(page, ensure_ascii=False).replace('<', '\\u003c')

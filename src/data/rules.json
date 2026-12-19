@@ -43,7 +43,7 @@
     "id": "evidence-forged",
     "code": "2-B",
     "title": "Prova fabricada",
-    "text": "Dano montado pelo próprio segurado, com tinta, cola, ferramenta ou enfeite, é golpe. Prova fabricada deve ser carimbada como FRAUDE.",
+    "text": "Dano montado pelo próprio segurado, com tinta, cola, ferramenta ou enfeite, é golpe. Prova fabricada deve ser carimbada como FRAUDE. Vale antes de qualquer outra cláusula.",
     "howToCheck": "Passe a lupa em cada detalhe da Polaroid. Fita adesiva, esmalte e maçarico não são poder de ninguém.",
     "summary": "Foto com prova falsa",
     "activeFromDay": 2,

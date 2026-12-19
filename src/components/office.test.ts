@@ -20,6 +20,7 @@ describe('portraits', () => {
       ...caseTemplates.claimants,
       ...caseTemplates.villains.claimants,
       ...fixedCases.map(({ claimant }) => claimant),
+      ...fixedCases.flatMap(({ variants = [] }) => variants.flatMap(({ portraitId }) => (portraitId ? [{ portraitId }] : []))),
     ]
     for (const { portraitId } of claimants) {
       const faces = [null, 'sad', 'angry'] as const

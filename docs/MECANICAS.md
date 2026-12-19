@@ -32,6 +32,7 @@ Lista de tudo o que existe no jogo **hoje**, para consultar e pedir mudanças. P
 | 2.9 | Papéis na mesa | Arraste e empilhe os documentos. Os do cliente voltam para ele antes do próximo. |
 | 2.10 | Balcão | À esquerda da mesa. Em cima, os papéis que o cliente deixou. Nos vãos, mapa, microfone e manual. Na prateleira, interfone, café, lupa e catálogo. Clique ou puxe para usar; solte sobre o balcão, ou clique no lugar vazio, para guardar. O nome aparece ao passar o mouse, e o que é novo no dia pisca até o primeiro uso. |
 | 2.11 | Chegada e saída | O cliente atendido sai andando do guichê, e só então o próximo entra. Ele deixa os papéis e começa a falar ao chegar ao vidro. |
+| 2.12 | Cliente da história que lembra | O último carimbo muda a próxima visita: fala de chegada, valor, roupa e um detalhe da foto. Hoje, só o Valdir (dias 5 a 28). |
 
 ## 3. Carimbos
 

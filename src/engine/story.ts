@@ -1,8 +1,24 @@
 import { supers } from '../data'
-import type { GameDay, StoryCondition, StoryVerdicts, Super } from '../types/game'
+import type { ClaimCase, GameDay, StoryCondition, StoryVerdicts, Super } from '../types/game'
 
 export function isMet(condition: StoryCondition | undefined, verdicts: StoryVerdicts): boolean {
   return !condition || condition.verdicts.includes(verdicts[condition.caseId])
+}
+
+/** The visit as the story shaped it: the client remembers the last stamp. */
+export function applyVariant(claimCase: ClaimCase, verdicts: StoryVerdicts): ClaimCase {
+  const { variants = [], ...plain } = claimCase
+  const variant = variants.find(({ requires }) => isMet(requires, verdicts))
+  if (!variant) return plain
+  const { claimant, form, polaroid, dialogue } = plain
+  const { greeting, statement, claimedAmount = form.claimedAmount, portraitId = claimant.portraitId, hotspot } = variant
+  return {
+    ...plain,
+    claimant: { ...claimant, portraitId },
+    form: { ...form, claimedAmount, ...(form.idCard && { idCard: { ...form.idCard, portraitId } }) },
+    polaroid: polaroid && hotspot ? { ...polaroid, hotspots: [...polaroid.hotspots, hotspot] } : polaroid,
+    dialogue: { ...dialogue, greeting, statements: [statement, ...dialogue.statements] },
+  }
 }
 
 /** Supers in the catalog today. Day 1 has no catalog, but its forms already name the first ones. */

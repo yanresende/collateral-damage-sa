@@ -164,6 +164,25 @@ describe('case generator', () => {
     }
   })
 
+  it('brings Valdir back seven times, marked by the last stamp, and honest only once', () => {
+    const visits = fixedCases.filter(({ claimant }) => claimant.name === 'Valdir Trambique')
+    expect(visits.map(({ day }) => day)).toEqual([2, 5, 11, 18, 22, 25, 28])
+    expect(visits.map(({ expectedVerdict }) => expectedVerdict)).toEqual([...Array(6).fill('fraud'), 'approved'])
+    for (const [index, { id, day }] of visits.entries()) {
+      if (index === 0) continue
+      const last = visits[index - 1]
+      const faces = days[last.day - 1].stamps.map((verdict) => {
+        const { claimCase } = getVisits(day, { [last.id]: verdict }).find((visit) => visit.claimCase.id === id)!
+        expect(claimCase.dialogue.greeting, `${id} ${verdict}`).not.toBe(visits[index].dialogue.greeting)
+        const violated = findViolatedRules(claimCase, day)
+        expect(violated.map((rule) => rule.id), `${id} ${verdict}`).toEqual(claimCase.violatedRuleIds)
+        expect(getExpectedVerdict(violated)).toBe(visits[index].expectedVerdict)
+        return claimCase.claimant.portraitId
+      })
+      expect(new Set(faces).size).toBe(3)
+    }
+  })
+
   it('makes every case solvable with the day tools, with a single possible verdict', () => {
     for (const seed of SEEDS) {
       for (const { day, stamps, tools } of days) {
@@ -176,7 +195,8 @@ describe('case generator', () => {
           const verdicts = rules
             .filter(({ id }) => claim.violatedRuleIds.includes(id))
             .map(({ verdictOnViolation }) => verdictOnViolation)
-          expect(new Set(verdicts).size).toBeLessThanOrEqual(1)
+          // Staged evidence comes before any other clause, as the manual says.
+          if (!claim.violatedRuleIds.includes('evidence-forged')) expect(new Set(verdicts).size).toBeLessThanOrEqual(1)
           expect(claim.polaroid !== null).toBe(tools.includes('polaroid'))
           if (!tools.includes('map')) expect(claim.mapRecord).toBeNull()
           expect(claim.form.description).not.toContain('{')

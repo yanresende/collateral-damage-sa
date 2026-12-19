@@ -1,5 +1,6 @@
 import type { DamageMarkId, DamageType } from '../../types/game'
 import type { Sprite } from '../PixelSprite'
+import { TRAMBIQUE_MARKS } from './trambiqueMarks'
 
 /** What each clue looks like in a Polaroid. Forged ones resemble the real damage from afar. */
 export const DAMAGE_MARKS: Record<DamageMarkId, Sprite> = {
@@ -749,6 +750,7 @@ export const DAMAGE_MARKS: Record<DamageMarkId, Sprite> = {
     ],
     palette: { R: '#b54632' },
   },
+  ...TRAMBIQUE_MARKS,
 }
 
 /** The real marks of each kind of damage, as printed in the catalog. */

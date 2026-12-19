@@ -666,3 +666,14 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - Ela não é uma cláusula: não tem carimbo e não aparece ao escolher a cláusula de NEGADO nem no mural. Por isso fica fora de `rules.json`.
 - No modo Inspecionar, apontar a página 0-A e a fala errada também contesta. O terminal de busca encontra a página.
 - A 3-A continua sendo a que compara o formulário com o Mapa de Incidentes.
+
+## D-071 — O Valdir volta sete vezes e lembra do último carimbo (2026-12-19)
+
+**Decisão do autor:** Valdir Trambique aplica um golpe novo a cada visita (dias 2, 5, 11, 18, 22 e 25) e diz a verdade no dia 28. O primo Valter deixou de ser cliente e virou o ajudante que aparece nas fotos.
+
+- Cada visita é **um só caso fixo**, com `variants`: a primeira cujo `requires` combina com a história troca a fala de chegada, o valor, o retrato e um detalhe da foto (`applyVariant`, em `src/engine/story.ts`). Assim o `requires` da visita seguinte continua com uma condição só. Variante nunca muda o veredito; um teste cobra.
+- `props`, na Polaroid, é cenário: aparece na foto, mas a lupa não o descreve e ele não conta como prova. `tilt` gira o cenário, e não as marcas.
+- No dia 28 o poste caído é uma marca verdadeira do Titã de Ferro, porque detalhe sem super é prova fabricada (2-B).
+- Golpes contra supers excluídos (dias 18 e 25) violam também a 8-A e a 5-A. A 2-B agora diz que vale antes de qualquer outra cláusula.
+- O Valdir tem três roupas, desenhadas por `scripts/draw_claimant_portraits.py`. Os desenhos das fotos ficam em `src/components/tools/trambiqueMarks.ts`.
+- `SAVE_VERSION` não mudou: partida salva antes abre, e o Valdir usa a fala comum quando não há carimbo anterior.

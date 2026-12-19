@@ -41,6 +41,12 @@ def describe(case, cases, codes, supers):
         f"- **Pedido:** {money(form['claimedAmount'])}, contra {supers[form['claimedSuperId']]}. {form['description']}",
         f'- **Pelo manual:** {verdict}',
     ]
+    for variant in case.get('variants', []):
+        asked = cases[variant['requires']['caseId']]
+        stamps = ' ou '.join(STAMPS[verdict] for verdict in variant['requires']['verdicts'])
+        amount = money(variant.get('claimedAmount', form['claimedAmount']))
+        extra = f" Na foto: {variant['hotspot']['description']}" if 'hotspot' in variant else ''
+        lines.append(f"- **Se no dia {asked['day']} recebeu {stamps}:** \"{variant['greeting']}\" Pede {amount}.{extra}")
     for verdict_id, outcome in case['outcomes'].items():
         lines.append(f"- **{STAMPS[verdict_id]}:** \"{outcome['newspaper']['headline']}\"")
     if not case['outcomes']:

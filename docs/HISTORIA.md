@@ -28,8 +28,12 @@ flowchart TD
     D1 -->|"Negado"| Z4B["Dia 4: só sobrou um carrinho, pisoteado"]
 
     D2{"Dia 2: teia falsa do Valdir"}
-    D2 -->|"Aprovado ou negado"| V5A["Dia 5: Valdir volta com outro golpe"]
-    D2 -->|"Fraude"| V5B["Dia 5: Valdir preso, vem o Valter"]
+    D2 -->|"Qualquer carimbo"| V5["Dias 5, 11, 18, 22 e 25: Valdir volta com um golpe novo. O último carimbo muda a fala, o valor, a roupa e um detalhe da foto"]
+    V5 --> V28{"Dia 28: o único pedido honesto do Valdir"}
+    V28 -->|"Aprovado"| V29A["Dia 29: ele abre uma loja de fotografia honesta"]
+    V28 -->|"Acordo"| V29B["Dia 29: conserta meio carro"]
+    V28 -->|"Negado"| V29C["Dia 29: põe o poste à venda"]
+    V28 -->|"Fraude"| V29D["Dia 29: preso pelo único crime que não cometeu"]
 
     D3{"Dia 3: sedan do Frankie, dilema do laser"}
     D3 -->|"Aprovado"| F1["Dia 4: Frankie volta e entrega um golpista. Dia 5: o Piro-Maníaco queima o carro do Sr. Vance"]
@@ -93,7 +97,7 @@ O final ainda muda em três detalhes:
 | 2 | Chegam os golpistas. | Valdir Trambique, com teia de lã. | Foto, lupa, catálogo, FRAUDE |
 | 3 | A diretoria decide que laser barato é desgaste urbano. | Frankie Reyes, honesto, com o sedan cortado pelo Capitão Cometa. Pelo manual, é negado. | Mapa, 4-B, plantão da TV |
 | 4 | A Ponte do Cais cai e o transporte fica caro. | Frankie ou a irmã, Norma. Seu Zé, pisoteado pelo Mecha-Doom. | 5-A, loja |
-| 5 | Fim da experiência. | Valdir ou Valter, com fogo de celofane. Sr. Vance pede $38.000, acima do limite. | Piro-Maníaco, O Cobrador |
+| 5 | Fim da experiência. | Valdir, com fogo de celofane. Sr. Vance pede $38.000, acima do limite. | Piro-Maníaco, O Cobrador |
 | 6 | Um vilão pede seguro, e o manual não tem nada contra. | Mecha-Doom, pela perna do robô. Pelo manual, é aprovado. | |
 | 7 | Vilão agora precisa de apólice. | Seu Zé de novo, ou o capanga Jurandir. | 6-A |
 | 8 | Aniversário da Bia. O empresário do Cometa deixa $120 para você não pagar a florista. | Celeste Amaral, com tudo certo. | Suborno |
@@ -104,14 +108,14 @@ O final ainda muda em três detalhes:
 
 | Dia | O que acontece | Quem vem | Novidade |
 | --- | --- | --- | --- |
-| 11 | Auditoria surpresa: todo erro é multado. | Celso, auditor disfarçado, sem assinatura. | |
+| 11 | Auditoria surpresa: todo erro é multado. | Celso, auditor disfarçado, sem assinatura. Valdir, com gelo de isopor. | |
 | 12 | Uma heroína sem registro salva uma rua. | Helena, com a vitrine atravessada pela Dama Espectral. | Luz UV, 8-A |
 | 13 | A delegacia ganha música de espera. | Ademir, com o B.O. da cantina. | Telefone, 9-A |
 | 14 | Vera Lins deixa um bilhete: guardar ou fragmentar. | Vera Lins, com tudo certo. | Fragmentadora |
 | 15 | Um vilão imita qualquer um. | O Mímico, com o RG de outra pessoa. | RG, 10-A |
 | 16 | Conhecidos voltam. | Marquinhos, seu irmão, $2.500 acima do limite. Celeste, grata ou magoada. | |
 | 17 | Alguém cobra caro por anões de jardim. | Gilson, com valor inflado. | Tabela, 11-A |
-| 18 | Heróis na fila, sem máscara. | Pedro, que obviamente é o Aracno-Vigia. Pelo manual, é negado. | |
+| 18 | Heróis na fila, sem máscara. | Pedro, que obviamente é o Aracno-Vigia. Pelo manual, é negado. Valdir, com gosma de marca-texto. | |
 | 19 | Golpe da mesma van. | Waldemar, com apólice já paga. | Arquivo, 12-A |
 | 20 | O Mecha-Doom invade o guichê e insinua que o Sr. Vance compra o que ele derruba. | Mecha-Doom, ferido em assalto. | Botão de Pânico |
 
@@ -120,15 +124,24 @@ O final ainda muda em três detalhes:
 | Dia | O que acontece | Quem vem | Novidade |
 | --- | --- | --- | --- |
 | 21 | Guerra aberta. A Zona Portuária perde a cobertura. | Dona Marlene, da lanchonete do cais. | 13-A |
-| 22 | Um herói envelhece carros em segundos. | Otávio, com o carro zero enferrujado. | Cronos, 14-A |
+| 22 | Um herói envelhece carros em segundos. | Otávio, com o carro zero enferrujado. Valdir, com ferrugem de páprica. | Cronos, 14-A |
 | 23 | Disputa de cota entre guichês. | Cláudio, do Guichê 2, que esqueceu de assinar. | |
 | 24 | Papéis que brilham no escuro. | Bruna, com a oficina contaminada. | Doutor Isótopo |
-| 25 | Fila de três quarteirões. | Severino, com a casa partida ao meio. | Terremoto |
+| 25 | Fila de três quarteirões. | Severino, com a casa partida ao meio. Valdir, com a câmera torta. | Terremoto |
 | 26 | Quem suspirou na fila é negado. | Kenji, que respirou fundo. | 15-A, só hoje |
 | 27 | As escrituras do Sr. Vance caem na sua mesa: vazar ou triturar. | Vera Lins, com tudo certo. | Decide o final |
-| 28 | A seguradora pede indenização a si mesma. | Sr. Vance, $24.500, acima do limite. | |
+| 28 | A seguradora pede indenização a si mesma. | Sr. Vance, $24.500, acima do limite. Valdir, e desta vez é verdade. Pelo manual, é aprovado. | |
 | 29 | Apagão e o último ataque. | Mecha-Doom, com robô fora da apólice. | Sala escura |
 | 30 | Silêncio depois da batalha. | Seu Zé, que aceita o que você carimbar. | Final |
+
+### O arco do Valdir
+
+Valdir Trambique vem sete vezes: dias 2, 5, 11, 18, 22, 25 e 28. As seis primeiras são golpe, com um truque novo em cada foto. A última é verdade.
+
+- **O que se repete nas fotos:** o poste que ele acertou no dia 2, cada vez mais torto, até cair em cima do carro no dia 28; e o primo Valter, que o ajuda, aparecendo aos poucos (mão, pé, rosto).
+- **Aprovado ou acordo na última visita:** volta rico, de corrente de ouro, chama você de sócio e pede mais. Na foto há um refletor.
+- **Negado:** volta estudioso, e um bilhete na foto mostra o que ele corrigiu.
+- **Fraude:** volta direto da cadeia, de uniforme listrado, e pede menos. O cenário é um lençol da delegacia.
 
 ## 5. Pontas soltas
 
@@ -139,7 +152,7 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 3. **Botão de Pânico (dias 20 e 29):** apertar ou não dá no mesmo.
 4. **Seu Zé:** os carimbos dos dias 4, 7 e 10 não mudam a visita do dia 30.
 5. **Sr. Vance:** negar o pedido dele, nos dias 5 e 28, não traz represália.
-6. **Dias 10 a 26:** nenhuma visita depende do que você decidiu, menos a da Celeste, no dia 16.
+6. **Dias 10 a 26:** nenhuma visita depende do que você decidiu, menos a da Celeste, no dia 16, e as do Valdir.
 7. **Funcionário do Mês** é o final de quem não fez mais nada. Dá para chegar nele com a cidade contra e muitos erros.
 8. **Opinião pública:** só gera notícia própria nos dias 2 a 4 e no final.
 9. **Família:** não há pedidos depois do dia 14.
@@ -223,21 +236,16 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 
 ### Dia 5: Valdir Trambique, Vendedor de vans usadas
 
-`day5-valdir-returns`
+`day5-valdir-fire`
 
-- **Só aparece se:** Valdir Trambique (dia 2) recebeu APROVADO ou NEGADO.
 - **Pedido:** $9.900, contra Piro-Maníaco. O Piro-Maníaco tacou fogo azul na minha van, estacionada e cheia de mercadoria de primeira.
 - **Pelo manual:** FRAUDE (2-B, 3-A)
-- Não sai no jornal.
-
-### Dia 5: Valter Trambique, Vendedor de vans usadas
-
-`day5-valter-trambique`
-
-- **Só aparece se:** Valdir Trambique (dia 2) recebeu FRAUDE.
-- **Pedido:** $9.900, contra Piro-Maníaco. O Piro-Maníaco tacou fogo azul na minha van, estacionada e cheia de mercadoria de primeira.
-- **Pelo manual:** FRAUDE (2-B, 3-A)
-- Não sai no jornal.
+- **Se no dia 2 recebeu APROVADO:** "Meu sócio! Reinvesti tudo no negócio." Pede $11.900. Na foto: Há um refletor novo. A etiqueta diz "Trambique Produções".
+- **Se no dia 2 recebeu NEGADO:** "Negado uma vez, mas não duas. Estudei." Pede $9.900. Na foto: Um bilhete colado na calçada: "desta vez, SEM LÃ".
+- **Se no dia 2 recebeu FRAUDE:** "Saí hoje de manhã. Vim direto. Olha o carinho." Pede $7.000. Na foto: O pano no chão é um lençol listrado. No canto: "propriedade da delegacia".
+- **APROVADO:** "FOGO DE CELOFANE RENDE CHEQUE DA METRO COLLATERAL"
+- **NEGADO:** "VAN "EM CHAMAS" É VISTA RODANDO NORMALMENTE NO CAIS"
+- **FRAUDE:** "PERITO APAGA INCÊNDIO DE PAPEL COM UM CARIMBO"
 
 ### Dia 5: Sr. Vance, Diretor da Metro Collateral
 
@@ -356,6 +364,20 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 - **FRAUDE:** "AUDITOR É ESCOLTADO PARA FORA DA PRÓPRIA AUDITORIA"
 - **ACORDO:** "AUDITOR RECEBE PROPOSTA DE ACORDO EM FORMULÁRIO SEM ASSINATURA"
 
+### Dia 11: Valdir Trambique, Sorveteiro desde ontem
+
+`day11-valdir-ice`
+
+- **Pedido:** $4.800, contra Zero Absoluto. O Zero Absoluto congelou meu carrinho de sorvete. Ficou gelado demais para vender.
+- **Pelo manual:** FRAUDE (2-B)
+- **Se no dia 5 recebeu APROVADO ou ACORDO:** "Meu sócio! A empresa cresceu: temos crachá." Pede $5.900. Na foto: O refletor tem outra etiqueta: "pago pela Metro Collateral".
+- **Se no dia 5 recebeu NEGADO:** "Voltei. Li o manual. Corrigi tudo, menos o principal." Pede $4.800. Na foto: Um bilhete no muro: "conferir: celofane NÃO".
+- **Se no dia 5 recebeu FRAUDE:** "A comida de lá é melhor que a da cantina daqui." Pede $2.400. Na foto: O fundo é um lençol listrado, com marca de grade passada a ferro.
+- **APROVADO:** "CARRINHO DE SORVETE CONGELADO É PAGO; SORVETE, NUNCA VISTO"
+- **NEGADO:** "SORVETEIRO RECLAMA DE FRIEZA NO GUICHÊ"
+- **FRAUDE:** "POLÍCIA APREENDE QUARENTA QUILOS DE ISOPOR"
+- **ACORDO:** "SEGURADORA PAGA METADE DE UM GELO INTEIRAMENTE FALSO"
+
 ### Dia 12: Helena Vasconcelos, Restauradora de móveis
 
 `day12-helena-vasconcelos`
@@ -457,6 +479,20 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 - **FRAUDE:** "FOTÓGRAFO É DETIDO POR ENGANO E LIBERADO APÓS ARACNO-VIGIA APARECER NA JANELA"
 - **ACORDO:** "GUICHÊ QUEBRA CLÁUSULA DE TERRORISMO PARA AJUDAR ESTAGIÁRIO"
 
+### Dia 18: Valdir Trambique, Herdeiro
+
+`day18-valdir-ghost`
+
+- **Pedido:** $9.600, contra Dama Espectral. A Dama Espectral atravessou a estátua do meu avô. Ficou cheia de gosma invisível. Não dá para ver, mas é muita.
+- **Pelo manual:** FRAUDE (2-B, 8-A)
+- **Se no dia 11 recebeu APROVADO ou ACORDO:** "Meu sócio! Agora temos departamento de efeitos." Pede $11.900. Na foto: O refletor agora tem uma cadeira de diretor do lado.
+- **Se no dia 11 recebeu NEGADO:** "Você venceu o gelo. Então vim com algo que não se vê." Pede $9.600. Na foto: Um bilhete na calçada: "gelo derrete. isopor não. ANOTAR".
+- **Se no dia 11 recebeu FRAUDE:** "Já tenho escova de dentes na delegacia." Pede $5.200. Na foto: Há um lençol listrado dobrado no chão, com um número de preso.
+- **APROVADO:** "SEGURADORA PAGA POR GOSMA QUE NINGUÉM VIU"
+- **NEGADO:** "HERDEIRO DE ESTÁTUA PÚBLICA SAI SEM INDENIZAÇÃO"
+- **FRAUDE:** "LUZ UV REVELA RECADO DE GOLPISTA PARA O PRÓPRIO PRIMO"
+- **ACORDO:** "FANTASMA RENDE MEIO CHEQUE A HERDEIRO DUVIDOSO"
+
 ### Dia 19: Waldemar Paiva, Motorista de entregas
 
 `day19-waldemar-paiva`
@@ -501,6 +537,20 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 - **FRAUDE:** "CHEF É DETIDO POR APRESENTAR CARRO "VELHO DEMAIS""
 - **ACORDO:** "ACORDO TEMPORAL REJUVENESCE METADE DE SEDAN NO CENTRO"
 
+### Dia 22: Valdir Trambique, Colecionador de carros antigos
+
+`day22-valdir-rust`
+
+- **Pedido:** $11.000, contra Cronos. O Cronos olhou para o meu carro zero e ele envelheceu trinta anos. Agora é antigo, mas sem o charme.
+- **Pelo manual:** FRAUDE (2-B)
+- **Se no dia 18 recebeu APROVADO ou ACORDO:** "Meu sócio! Pensei em colocar você no contrato." Pede $11.900. Na foto: Há dois refletores e uma placa: "Silêncio, gravando".
+- **Se no dia 18 recebeu NEGADO:** "Você negou até o que não dava para ver. Respeito." Pede $11.000. Na foto: Um bilhete no muro: "NÃO escrever para o Valter na prova".
+- **Se no dia 18 recebeu FRAUDE:** "Voltei. A cela tem o meu nome na porta agora." Pede $10.100. Na foto: O fundo é um lençol listrado, com risquinhos contando os dias.
+- **APROVADO:** "CARRO ENVELHECIDO PELO CRONOS ATRAI CÃES DO BAIRRO"
+- **NEGADO:** ""ANTIGUIDADE" DE TRÊS SEMANAS FICA SEM SEGURO"
+- **FRAUDE:** "GOLPE DA PÁPRICA ACABA EM ALMOÇO NA DELEGACIA"
+- **ACORDO:** "ACORDO COBRE METADE DE UMA FERRUGEM COMESTÍVEL"
+
 ### Dia 23: Cláudio Mendes, Perito do Guichê 2
 
 `day23-claudio-rival`
@@ -534,6 +584,20 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 - **FRAUDE:** "PORTEIRO É ACUSADO DE FORJAR TERREMOTO DE MAGNITUDE 5"
 - **ACORDO:** "GUICHÊ OFERECE ACORDO EXTRAOFICIAL PARA VÍTIMA DO TERREMOTO"
 
+### Dia 25: Valdir Trambique, Dono de imóvel
+
+`day25-valdir-quake`
+
+- **Pedido:** $10.800, contra Terremoto. O Terremoto entortou minha casa inteira. Olha a foto: nada está reto.
+- **Pelo manual:** FRAUDE (2-B, 5-A)
+- **Se no dia 22 recebeu APROVADO ou ACORDO:** "Meu sócio! Já escolhi a cor do nosso iate." Pede $11.900. Na foto: O refletor está ligado. É meio-dia.
+- **Se no dia 22 recebeu NEGADO:** "Sem comida na prova. Prometi à minha mãe." Pede $10.800. Na foto: Um bilhete no chão: "páprica dá fome. EVITAR".
+- **Se no dia 22 recebeu FRAUDE:** "O delegado pediu para eu variar. Variei." Pede $8.500. Na foto: O tapete da casa é um lençol listrado da delegacia.
+- **APROVADO:** "CASA TORTA É INDENIZADA E ENDIREITA SOZINHA À TARDE"
+- **NEGADO:** "DONO DE CASA TORTA É AVISADO DE QUE A CASA ESTÁ RETA"
+- **FRAUDE:** "GOLPISTA QUE ENTORTOU A CÂMERA VAI PRESO EM LINHA RETA"
+- **ACORDO:** "SEGURADORA PAGA MEIO TERREMOTO DE CANETINHA"
+
 ### Dia 26: Kenji Morita, Fotógrafo
 
 `day26-absurd-sigh`
@@ -566,6 +630,20 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 - **NEGADO:** "PERITO NEGA PEDIDO DA PRÓPRIA SEGURADORA CITANDO A SEÇÃO 1-B"
 - **FRAUDE:** "SEGURADORA ACUSA A SI MESMA DE FRAUDE NO PRÓPRIO GUICHÊ"
 - **ACORDO:** "METRO COLLATERAL FECHA ACORDO AMIGÁVEL CONSIGO MESMA"
+
+### Dia 28: Valdir Trambique, Vendedor de carros usados
+
+`day28-valdir-truth`
+
+- **Pedido:** $3.200, contra Titã de Ferro. O Titã de Ferro errou um soco e acertou meu carro. Depois o poste caiu em cima. Eu estava comprando pão.
+- **Pelo manual:** APROVADO
+- **Se no dia 25 recebeu APROVADO ou ACORDO:** "Não me chame de sócio hoje." Pede $3.200.
+- **Se no dia 25 recebeu NEGADO:** "Não li o manual desta vez. Não precisou." Pede $3.200.
+- **Se no dia 25 recebeu FRAUDE:** "Eu tinha acabado de sair. Fui comprar pão." Pede $3.200.
+- **APROVADO:** "VALDIR TRAMBIQUE DIZ A VERDADE E ABRE LOJA DE FOTOGRAFIA"
+- **NEGADO:** "VENDE-SE POSTE, USADO, COM MARCA DE TITÃ"
+- **FRAUDE:** "GOLPISTA É PRESO PELO ÚNICO CRIME QUE NÃO COMETEU"
+- **ACORDO:** "VALDIR TRAMBIQUE CONSERTA MEIO CARRO COM DINHEIRO LIMPO"
 
 ### Dia 29: Mecha-Doom, Vilão do Sindicato da Fissura
 

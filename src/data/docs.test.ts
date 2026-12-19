@@ -39,14 +39,16 @@ describe('documents', () => {
     const json = /<script type="application\/json" id="data">(.*)<\/script>/.exec(storyMap)?.[1] ?? '{}'
     const { cases, threads, endings } = JSON.parse(json)
     expect(endings).toEqual(endingsData)
-    for (const { id, form, outcomes, requires } of fixedCases) {
+    for (const { id, form, outcomes, requires, variants = [] } of fixedCases) {
       expect(cases[id]).toMatchObject({
         text: form.description,
         headlines: Object.fromEntries(
           Object.entries(outcomes).map(([verdict, { newspaper }]) => [verdict, newspaper.headline]),
         ),
       })
-      if (requires) expect(threads).toContainEqual(expect.objectContaining({ caseId: requires.caseId }))
+      for (const asked of [requires, ...variants.map((variant) => variant.requires)]) {
+        if (asked) expect(threads).toContainEqual(expect.objectContaining({ caseId: asked.caseId }))
+      }
     }
   })
 })

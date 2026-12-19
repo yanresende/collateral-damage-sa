@@ -45,6 +45,7 @@
 - [x] **20. Placa da rua quebrada de um jeito por dia** (D-069; aguarda teste do autor)
 - [x] **21. Conferência da fala no manual, página 0-A** (D-070; aguarda teste do autor)
 - [x] **21. Mapa visual da história**: `docs/mapa-da-historia.html`, clicável e gerado dos dados (D-070; aguarda teste do autor)
+- [ ] **22. Escolhas que duram até o fim** (`docs/ROTEIRO-NOVO.md`). Pronto: Valdir em sete visitas (D-071; aguarda teste do autor). Falta, à espera da aprovação do autor: Cobrador, Vera Lins e dia 30
 
 ### Tela inicial (`tela/COMECE-AQUI.md`, D-065)
 
@@ -133,3 +134,4 @@
 - **2026-12-19 (Claude Code):** o cliente entra e sai andando do guichê, e a pausa congela a fala dele. 114 testes de unidade, 36 E2E e `npm run build` sem erros.
 - **2026-12-19 (Claude Code):** mapa visual da história, com decisões, ramos, finais e os 30 dias. 116 testes de unidade e `npm run build` sem erros.
 - **2026-12-19 (Claude Code):** placa da rua quebrada de um jeito por dia, com 30 animações, e conferência da fala no manual (0-A). 116 testes de unidade, 37 E2E e `npm run build` sem erros.
+- **2026-12-19 (Claude Code):** Valdir em sete visitas, com golpes novos, memória do último carimbo e um pedido honesto no dia 28. 117 testes de unidade, 37 E2E e `npm run build` sem erros.

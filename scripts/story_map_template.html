@@ -241,8 +241,8 @@ function effectCard(effect) {
   if (effect.kind === 'case') {
     const item = data.cases[effect.caseId]
     return h('button', { className: 'card effect', onclick: () => openCase(effect.caseId) },
-      h('span', {}, portrait(item.portrait), day, h('b', {}, `${item.name} no guichê`)),
-      h('small', {}, item.text))
+      h('span', {}, portrait(effect.portrait ?? item.portrait), day, h('b', {}, `${item.name} no guichê`)),
+      h('small', {}, effect.text ?? item.text))
   }
   return h('div', { className: 'card effect soft' }, day,
     effect.kind === 'news' ? h('small', {}, 'No jornal') : null,

@@ -262,17 +262,30 @@ def ze_da_banca():
     p.save("ze-da-banca")
 
 
-def draw_trambique(name, jacket, check, shirt, hair, is_cousin=False):
-    """Two cousins, one tailor."""
+def draw_trambique(name, jacket, check, shirt, hair, is_cousin=False, outfit=None):
+    """Two cousins, one tailor. `outfit` is how Valdir comes back: rich, or straight from jail."""
     p = Portrait(OLIVE)
     p.body(jacket, 1)
-    p.pattern(jacket, check, lambda x, y: x % 9 == 0 or y % 8 == 0)
+    if outfit == "jail":
+        p.pattern(jacket, check, lambda x, y: y % 9 < 4)
+    else:
+        p.pattern(jacket, check, lambda x, y: x % 9 == 0 or y % 8 == 0)
     p.neck()
     p.neckline(p.skin, 104, 12)
     p.both([(42, 73), (34, 78), (43, 94), (53, 106), (49, 90)], shirt)
     p.dots([(51, 92), (54, 94), (57, 92), (53, 96)], p.line)
-    p.path([(44, 80), (47, 88), (54, 92), (61, 88), (64, 80)], GOLD, 2)
-    p.rect(52, 92, 56, 96, "#ffd95e")
+    if outfit == "jail":
+        # The number he still wears.
+        p.rect(64, 96, 82, 103, WHITE)
+        p.paths([[(67, 98), (67, 101)], [(70, 98), (72, 98), (71, 101)], [(75, 98), (75, 101)], [(78, 98), (80, 98), (79, 101)]], INK)
+    else:
+        p.path([(44, 80), (47, 88), (54, 92), (61, 88), (64, 80)], GOLD, 2)
+        p.rect(52, 92, 56, 96, "#ffd95e")
+    if outfit == "rich":
+        p.path([(41, 80), (44, 92), (54, 100), (64, 92), (67, 80)], GOLD, 3)
+        p.rect(49, 98, 59, 107, "#ffd95e")
+        p.path([(57, 100), (51, 100), (51, 102), (57, 102), (57, 105), (51, 105)], "#8a5a12")
+        p.path([(54, 99), (54, 106)], "#8a5a12")
     p.ears()
     p.head(22, 29, 73, 12)
     p.eyes(lid=1)
@@ -305,6 +318,14 @@ def draw_trambique(name, jacket, check, shirt, hair, is_cousin=False):
 
 def valdir_trambique():
     draw_trambique("valdir-trambique", "#c08a2c", "#8c5a1c", "#7a3f7c", "#241a18")
+
+
+def valdir_rich():
+    draw_trambique("valdir-trambique-rich", "#6a3f8f", "#8f62b5", "#f1ead8", "#241a18", outfit="rich")
+
+
+def valdir_jail():
+    draw_trambique("valdir-trambique-jail", "#e8e4d8", "#34363f", "#e8e4d8", "#241a18", outfit="jail")
 
 
 def valter_trambique():
@@ -955,6 +976,8 @@ def draw_all():
     for draw_client in (
         ze_da_banca,
         valdir_trambique,
+        valdir_rich,
+        valdir_jail,
         valter_trambique,
         frankie_reyes,
         norma_reyes,

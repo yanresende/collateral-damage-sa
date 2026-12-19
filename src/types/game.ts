@@ -288,6 +288,24 @@ export type DamageMarkId =
   | 'rubble-pile'
   | 'painted-crack'
   | 'loose-bricks'
+  | 'pole-straight'
+  | 'pole-leaning'
+  | 'pole-tilted'
+  | 'pole-bent'
+  | 'pole-fallen'
+  | 'valter-hand'
+  | 'valter-foot'
+  | 'valter-peek'
+  | 'studio-lamp'
+  | 'sticky-note'
+  | 'striped-sheet'
+  | 'styrofoam-ice'
+  | 'ice-bag'
+  | 'marker-writing'
+  | 'paprika-rust'
+  | 'paprika-jar'
+  | 'zero-km-sticker'
+  | 'plumb-line'
 
 /** A spot on the Polaroid revealed by the magnifier. */
 export interface PhotoHotspot {
@@ -312,6 +330,10 @@ export interface Polaroid {
   /** What was photographed; picks the placeholder scene (see `ClaimSubject`). */
   subjectId: string
   caption: string
+  /** Scenery behind the subject, which the lens does not describe. */
+  props?: Pick<PhotoHotspot, 'mark' | 'x' | 'y'>[]
+  /** Degrees the camera was turned. The marks stay where they are. */
+  tilt?: number
   hotspots: PhotoHotspot[]
 }
 
@@ -369,11 +391,25 @@ export interface CaseOutcome {
   villainOriginId: string | null
 }
 
+/** How the same visit changes with what the player stamped before. */
+export interface CaseVariant {
+  requires: StoryCondition
+  greeting: string
+  /** Said before the other statements. */
+  statement: string
+  claimedAmount?: number
+  portraitId?: string
+  /** One more detail in the photo. */
+  hotspot?: PhotoHotspot
+}
+
 export interface ClaimCase {
   id: string
   day: GameDay
   /** Only in fixed cases: variants of the same visit exclude each other. */
   requires?: StoryCondition
+  /** Only in fixed cases: the first one that fits the story changes the visit. */
+  variants?: CaseVariant[]
   claimant: Claimant
   form: ClaimForm
   /** Null before the Polaroid unlocks (day 2). */

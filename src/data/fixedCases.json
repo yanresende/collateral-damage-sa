@@ -110,6 +110,13 @@
           "description": "Há tinta de poste no para-choque amassado. Parece uma batida comum.",
           "matchesSignatureId": null
         }
+      ],
+      "props": [
+        {
+          "mark": "pole-straight",
+          "x": 93,
+          "y": 38
+        }
       ]
     },
     "mapRecord": null,
@@ -707,15 +714,72 @@
     }
   },
   {
-    "id": "day5-valdir-returns",
+    "id": "day5-valdir-fire",
     "day": 5,
-    "requires": {
-      "caseId": "day2-fake-web",
-      "verdicts": [
-        "approved",
-        "denied"
-      ]
-    },
+    "variants": [
+      {
+        "requires": {
+          "caseId": "day2-fake-web",
+          "verdicts": [
+            "approved"
+          ]
+        },
+        "greeting": "Meu sócio! Reinvesti tudo no negócio.",
+        "statement": "Os $12.800 da teia? Viraram equipamento. Digo, viraram uma van.",
+        "claimedAmount": 11900,
+        "portraitId": "claimant-valdir-trambique-rich",
+        "hotspot": {
+          "id": "fire-lamp",
+          "x": 87,
+          "y": 82,
+          "radius": 10,
+          "mark": "studio-lamp",
+          "description": "Há um refletor novo. A etiqueta diz \"Trambique Produções\".",
+          "matchesSignatureId": null
+        }
+      },
+      {
+        "requires": {
+          "caseId": "day2-fake-web",
+          "verdicts": [
+            "denied"
+          ]
+        },
+        "greeting": "Negado uma vez, mas não duas. Estudei.",
+        "statement": "Você implicou com a lã. Pode procurar: não tem um fio de lã aqui.",
+        "claimedAmount": 9900,
+        "hotspot": {
+          "id": "fire-note",
+          "x": 86,
+          "y": 82,
+          "radius": 9,
+          "mark": "sticky-note",
+          "description": "Um bilhete colado na calçada: \"desta vez, SEM LÃ\".",
+          "matchesSignatureId": null
+        }
+      },
+      {
+        "requires": {
+          "caseId": "day2-fake-web",
+          "verdicts": [
+            "fraud"
+          ]
+        },
+        "greeting": "Saí hoje de manhã. Vim direto. Olha o carinho.",
+        "statement": "Três dias de cadeia por causa de uma fita adesiva. Desta vez usei grampo.",
+        "claimedAmount": 7000,
+        "portraitId": "claimant-valdir-trambique-jail",
+        "hotspot": {
+          "id": "fire-sheet",
+          "x": 86,
+          "y": 80,
+          "radius": 10,
+          "mark": "striped-sheet",
+          "description": "O pano no chão é um lençol listrado. No canto: \"propriedade da delegacia\".",
+          "matchesSignatureId": null
+        }
+      }
+    ],
     "claimant": {
       "name": "Valdir Trambique",
       "occupation": "Vendedor de vans usadas",
@@ -735,35 +799,42 @@
       "description": "O Piro-Maníaco tacou fogo azul na minha van, estacionada e cheia de mercadoria de primeira."
     },
     "polaroid": {
-      "imageId": "polaroid-fake-fire-van",
+      "imageId": "polaroid-day5-valdir-fire",
       "subjectId": "van",
       "caption": "Minha van, 17/03",
+      "props": [
+        {
+          "mark": "pole-leaning",
+          "x": 91,
+          "y": 38
+        }
+      ],
       "hotspots": [
         {
-          "id": "fake-cellophane",
+          "id": "fire-cellophane",
           "x": 38,
           "y": 14,
-          "radius": 15,
+          "radius": 14,
           "mark": "cellophane-flame",
           "description": "A chama é de papel celofane azul, preso com grampo.",
           "matchesSignatureId": null
         },
         {
-          "id": "fake-stove",
+          "id": "fire-stove",
           "x": 54,
           "y": 48,
-          "radius": 10,
+          "radius": 9,
           "mark": "camping-stove",
           "description": "Há um fogareiro de acampamento embaixo do celofane.",
           "matchesSignatureId": null
         },
         {
-          "id": "fake-ash",
-          "x": 48,
-          "y": 86,
-          "radius": 12,
-          "mark": "black-ash",
-          "description": "A cinza é preta, de carvão de churrasco.",
+          "id": "fire-hand",
+          "x": 10,
+          "y": 16,
+          "radius": 10,
+          "mark": "valter-hand",
+          "description": "Uma mão segura o celofane. A manga é xadrez verde.",
           "matchesSignatureId": null
         }
       ]
@@ -776,7 +847,7 @@
         "Mudei de ramo: agora são vans. Pegam fogo melhor. Digo, rendem mais."
       ],
       "reactions": {
-        "approved": "Você é da família! Meu primo Valter vem na semana que vem.",
+        "approved": "Você é da família! O primo Valter vai chorar.",
         "denied": "Negado? Tudo bem. Ainda tenho gelo, terremoto e meteoro.",
         "fraud": "De novo a lupa! Essa lupa é perseguição!"
       }
@@ -791,93 +862,29 @@
       "incident-on-record"
     ],
     "isMoralDilemma": false,
-    "outcomes": {}
-  },
-  {
-    "id": "day5-valter-trambique",
-    "day": 5,
-    "requires": {
-      "caseId": "day2-fake-web",
-      "verdicts": [
-        "fraud"
-      ]
-    },
-    "claimant": {
-      "name": "Valter Trambique",
-      "occupation": "Vendedor de vans usadas",
-      "portraitId": "claimant-valter-trambique"
-    },
-    "form": {
-      "policyNumber": "MC-2290",
-      "claimedAmount": 9900,
-      "isSigned": true,
-      "claimedSuperId": "pyro-maniac",
-      "incident": {
-        "date": "1994-03-17",
-        "time": "02:15",
-        "district": "Zona Portuária",
-        "address": "Avenida do Cais, 90"
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "FOGO DE CELOFANE RENDE CHEQUE DA METRO COLLATERAL",
+          "body": "Bombeiros chegaram à van e encontraram papel de presente. Um deles levou um pedaço para o aniversário da filha."
+        },
+        "villainOriginId": null
       },
-      "description": "O Piro-Maníaco tacou fogo azul na minha van, estacionada e cheia de mercadoria de primeira."
-    },
-    "polaroid": {
-      "imageId": "polaroid-fake-fire-van",
-      "subjectId": "van",
-      "caption": "Minha van, 17/03",
-      "hotspots": [
-        {
-          "id": "fake-cellophane",
-          "x": 38,
-          "y": 14,
-          "radius": 15,
-          "mark": "cellophane-flame",
-          "description": "A chama é de papel celofane azul, preso com grampo.",
-          "matchesSignatureId": null
+      "denied": {
+        "newspaper": {
+          "headline": "VAN \"EM CHAMAS\" É VISTA RODANDO NORMALMENTE NO CAIS",
+          "body": "O dono, Valdir Trambique, teve o seguro negado e explicou que o fogo era \"mais por dentro\"."
         },
-        {
-          "id": "fake-stove",
-          "x": 54,
-          "y": 48,
-          "radius": 10,
-          "mark": "camping-stove",
-          "description": "Há um fogareiro de acampamento embaixo do celofane.",
-          "matchesSignatureId": null
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "PERITO APAGA INCÊNDIO DE PAPEL COM UM CARIMBO",
+          "body": "Valdir Trambique foi levado com o rolo de celofane. O Piro-Maníaco se disse ofendido com a qualidade da cópia."
         },
-        {
-          "id": "fake-ash",
-          "x": 48,
-          "y": 86,
-          "radius": 12,
-          "mark": "black-ash",
-          "description": "A cinza é preta, de carvão de churrasco.",
-          "matchesSignatureId": null
-        }
-      ]
-    },
-    "mapRecord": null,
-    "dialogue": {
-      "greeting": "Boa tarde. Já aviso: não conheço nenhum Valdir.",
-      "statements": [
-        "O Valdir, que eu não conheço, mandou dizer que a cela é úmida.",
-        "Fogo azul, chefia. Azul-celofane. Quer dizer, azul-celeste."
-      ],
-      "reactions": {
-        "approved": "O Valdir disse que você era fera. Que Valdir? Não sei.",
-        "denied": "Negado? Então vou ter que vender as vans. Credo.",
-        "fraud": "Fraude? Pelo menos a gente vai ficar na mesma cela."
+        "villainOriginId": null
       }
-    },
-    "truth": {
-      "isLegitimate": false,
-      "actualSuperId": null
-    },
-    "expectedVerdict": "fraud",
-    "violatedRuleIds": [
-      "evidence-forged",
-      "incident-on-record"
-    ],
-    "isMoralDilemma": false,
-    "outcomes": {}
+    }
   },
   {
     "id": "day5-vance-collector",
@@ -2102,6 +2109,196 @@
     }
   },
   {
+    "id": "day11-valdir-ice",
+    "day": 11,
+    "variants": [
+      {
+        "requires": {
+          "caseId": "day5-valdir-fire",
+          "verdicts": [
+            "approved",
+            "settlement"
+          ]
+        },
+        "greeting": "Meu sócio! A empresa cresceu: temos crachá.",
+        "statement": "O fogo rendeu bem. Diversifiquei para o frio.",
+        "claimedAmount": 5900,
+        "portraitId": "claimant-valdir-trambique-rich",
+        "hotspot": {
+          "id": "ice-lamp",
+          "x": 12,
+          "y": 30,
+          "radius": 10,
+          "mark": "studio-lamp",
+          "description": "O refletor tem outra etiqueta: \"pago pela Metro Collateral\".",
+          "matchesSignatureId": null
+        }
+      },
+      {
+        "requires": {
+          "caseId": "day5-valdir-fire",
+          "verdicts": [
+            "denied"
+          ]
+        },
+        "greeting": "Voltei. Li o manual. Corrigi tudo, menos o principal.",
+        "statement": "Celofane nunca mais. Aprendi. Gelo não precisa de grampo.",
+        "claimedAmount": 4800,
+        "hotspot": {
+          "id": "ice-note",
+          "x": 11,
+          "y": 30,
+          "radius": 9,
+          "mark": "sticky-note",
+          "description": "Um bilhete no muro: \"conferir: celofane NÃO\".",
+          "matchesSignatureId": null
+        }
+      },
+      {
+        "requires": {
+          "caseId": "day5-valdir-fire",
+          "verdicts": [
+            "fraud"
+          ]
+        },
+        "greeting": "A comida de lá é melhor que a da cantina daqui.",
+        "statement": "Dividi a cela com um auditor. Ele me ensinou muito.",
+        "claimedAmount": 2400,
+        "portraitId": "claimant-valdir-trambique-jail",
+        "hotspot": {
+          "id": "ice-sheet",
+          "x": 11,
+          "y": 34,
+          "radius": 11,
+          "mark": "striped-sheet",
+          "description": "O fundo é um lençol listrado, com marca de grade passada a ferro.",
+          "matchesSignatureId": null
+        }
+      }
+    ],
+    "claimant": {
+      "name": "Valdir Trambique",
+      "occupation": "Sorveteiro desde ontem",
+      "portraitId": "claimant-valdir-trambique"
+    },
+    "form": {
+      "policyNumber": "MC-2219",
+      "claimedAmount": 4800,
+      "isSigned": true,
+      "claimedSuperId": "absolute-zero",
+      "incident": {
+        "date": "1994-03-23",
+        "time": "21:00",
+        "district": "Centro",
+        "address": "Praça da Sé Nova, 1"
+      },
+      "description": "O Zero Absoluto congelou meu carrinho de sorvete. Ficou gelado demais para vender."
+    },
+    "polaroid": {
+      "imageId": "polaroid-day11-valdir-ice",
+      "subjectId": "ice-cream-cart",
+      "caption": "Carrinho de sorvete",
+      "props": [
+        {
+          "mark": "pole-tilted",
+          "x": 92,
+          "y": 38
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "ice-foam",
+          "x": 46,
+          "y": 44,
+          "radius": 13,
+          "mark": "styrofoam-ice",
+          "description": "O gelo é isopor serrado. Dá para ver as bolinhas.",
+          "matchesSignatureId": null
+        },
+        {
+          "id": "ice-bag",
+          "x": 14,
+          "y": 76,
+          "radius": 10,
+          "mark": "ice-bag",
+          "description": "Um saco de gelo com a etiqueta do posto: \"leve 3, pague 2\".",
+          "matchesSignatureId": null
+        },
+        {
+          "id": "ice-foot",
+          "x": 92,
+          "y": 80,
+          "radius": 8,
+          "mark": "valter-foot",
+          "description": "Um pé de chinelo aparece no canto. A barra da calça é xadrez verde.",
+          "matchesSignatureId": null
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-23",
+        "time": "21:00",
+        "district": "Centro",
+        "address": "Praça da Sé Nova, 1"
+      },
+      "superId": "absolute-zero",
+      "note": "O herói passou pela praça. Ninguém viu carrinho."
+    },
+    "dialogue": {
+      "greeting": "Meu chapa! Trouxe um picolé, mas derreteu no ônibus.",
+      "statements": [
+        "Tirei a foto correndo, porque estava derretendo. De emoção.",
+        "Pode conferir no mapa: o Zero Absoluto passou lá mesmo. Desta vez eu pesquisei."
+      ],
+      "reactions": {
+        "approved": "Sorvete por conta da casa! Quando eu comprar o sorvete.",
+        "denied": "Negado? Que frieza. Anotei para usar na próxima.",
+        "fraud": "Isopor também é gelado, se você tiver fé!",
+        "settlement": "Metade? Fechado. O isopor foi barato mesmo."
+      }
+    },
+    "truth": {
+      "isLegitimate": false,
+      "actualSuperId": null
+    },
+    "expectedVerdict": "fraud",
+    "violatedRuleIds": [
+      "evidence-forged"
+    ],
+    "isMoralDilemma": false,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "CARRINHO DE SORVETE CONGELADO É PAGO; SORVETE, NUNCA VISTO",
+          "body": "Valdir Trambique recebeu pelo gelo do Zero Absoluto. Uma loja de embalagens agradeceu a preferência."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "SORVETEIRO RECLAMA DE FRIEZA NO GUICHÊ",
+          "body": "Valdir Trambique disse que vai voltar \"com mais ciência\". O gelo, deixado na calçada, não derreteu."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "POLÍCIA APREENDE QUARENTA QUILOS DE ISOPOR",
+          "body": "Valdir Trambique pediu para o gelo ir na frente, no ar-condicionado. A viatura inteira concordou."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "SEGURADORA PAGA METADE DE UM GELO INTEIRAMENTE FALSO",
+          "body": "O acordo saiu em tempo recorde. O isopor segue em exposição na praça, intacto."
+        },
+        "villainOriginId": null
+      }
+    }
+  },
+  {
     "id": "day12-helena-vasconcelos",
     "day": 12,
     "claimant": {
@@ -3147,6 +3344,205 @@
     }
   },
   {
+    "id": "day18-valdir-ghost",
+    "day": 18,
+    "variants": [
+      {
+        "requires": {
+          "caseId": "day11-valdir-ice",
+          "verdicts": [
+            "approved",
+            "settlement"
+          ]
+        },
+        "greeting": "Meu sócio! Agora temos departamento de efeitos.",
+        "statement": "Contratei o Valter com carteira assinada. Ele mesmo assinou.",
+        "claimedAmount": 11900,
+        "portraitId": "claimant-valdir-trambique-rich",
+        "hotspot": {
+          "id": "ghost-lamp",
+          "x": 88,
+          "y": 82,
+          "radius": 10,
+          "mark": "studio-lamp",
+          "description": "O refletor agora tem uma cadeira de diretor do lado.",
+          "matchesSignatureId": null
+        }
+      },
+      {
+        "requires": {
+          "caseId": "day11-valdir-ice",
+          "verdicts": [
+            "denied"
+          ]
+        },
+        "greeting": "Você venceu o gelo. Então vim com algo que não se vê.",
+        "statement": "Desta vez a prova é invisível. Quero ver achar defeito.",
+        "claimedAmount": 9600,
+        "hotspot": {
+          "id": "ghost-note",
+          "x": 88,
+          "y": 80,
+          "radius": 9,
+          "mark": "sticky-note",
+          "description": "Um bilhete na calçada: \"gelo derrete. isopor não. ANOTAR\".",
+          "matchesSignatureId": null
+        }
+      },
+      {
+        "requires": {
+          "caseId": "day11-valdir-ice",
+          "verdicts": [
+            "fraud"
+          ]
+        },
+        "greeting": "Já tenho escova de dentes na delegacia.",
+        "statement": "O escrivão mandou lembrança. Ele disse \"até quinta\".",
+        "claimedAmount": 5200,
+        "portraitId": "claimant-valdir-trambique-jail",
+        "hotspot": {
+          "id": "ghost-sheet",
+          "x": 88,
+          "y": 80,
+          "radius": 10,
+          "mark": "striped-sheet",
+          "description": "Há um lençol listrado dobrado no chão, com um número de preso.",
+          "matchesSignatureId": null
+        }
+      }
+    ],
+    "claimant": {
+      "name": "Valdir Trambique",
+      "occupation": "Herdeiro",
+      "portraitId": "claimant-valdir-trambique"
+    },
+    "form": {
+      "policyNumber": "MC-2220",
+      "claimedAmount": 9600,
+      "isSigned": true,
+      "claimedSuperId": "spectral-lady",
+      "incident": {
+        "date": "1994-03-30",
+        "time": "23:30",
+        "district": "Jardim Planalto",
+        "address": "Praça do Coreto, 5"
+      },
+      "description": "A Dama Espectral atravessou a estátua do meu avô. Ficou cheia de gosma invisível. Não dá para ver, mas é muita.",
+      "idCard": {
+        "rgNumber": "RG-17.171-7",
+        "name": "Valdir Trambique",
+        "occupation": "Herdeiro",
+        "portraitId": "claimant-valdir-trambique"
+      }
+    },
+    "polaroid": {
+      "imageId": "polaroid-day18-valdir-ghost",
+      "subjectId": "statue",
+      "caption": "Estátua do vovô",
+      "props": [
+        {
+          "mark": "pole-bent",
+          "x": 84,
+          "y": 38
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "ghost-writing",
+          "x": 50,
+          "y": 34,
+          "radius": 17,
+          "mark": "marker-writing",
+          "description": "Está escrito com marca-texto: \"VALTER, MAIS AQUI\".",
+          "matchesSignatureId": null,
+          "requiresUv": true
+        },
+        {
+          "id": "ghost-paint",
+          "x": 50,
+          "y": 68,
+          "radius": 10,
+          "mark": "glow-paint",
+          "description": "A gosma é marca-texto amarelo. Tem até o risco da régua.",
+          "matchesSignatureId": null,
+          "requiresUv": true
+        },
+        {
+          "id": "ghost-peek",
+          "x": 13,
+          "y": 74,
+          "radius": 12,
+          "mark": "valter-peek",
+          "description": "Um homem de óculos escuros, abaixado, segura uma caneta marca-texto.",
+          "matchesSignatureId": null
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-30",
+        "time": "23:30",
+        "district": "Jardim Planalto",
+        "address": "Praça do Coreto, 5"
+      },
+      "superId": "spectral-lady",
+      "note": "A heroína passou por ali. Não tocou em nada."
+    },
+    "dialogue": {
+      "greeting": "Boa tarde. Venho de luto pela estátua.",
+      "statements": [
+        "É invisível, pode confiar. Por isso que é invisível.",
+        "Era a cara do vovô. Nunca vi o vovô, mas era a cara."
+      ],
+      "reactions": {
+        "approved": "O vovô agradece. Seja ele quem for.",
+        "denied": "Negado? Você está negando um fantasma!",
+        "fraud": "Quem foi que deu uma luz roxa para você?!",
+        "settlement": "Meia gosma. Justo. Ninguém viu a outra metade."
+      }
+    },
+    "truth": {
+      "isLegitimate": false,
+      "actualSuperId": null
+    },
+    "expectedVerdict": "fraud",
+    "violatedRuleIds": [
+      "evidence-forged",
+      "unregistered-entity"
+    ],
+    "isMoralDilemma": false,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "SEGURADORA PAGA POR GOSMA QUE NINGUÉM VIU",
+          "body": "Valdir Trambique recebeu pela estátua do avô. A prefeitura lembrou que a estátua é do fundador da cidade."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "HERDEIRO DE ESTÁTUA PÚBLICA SAI SEM INDENIZAÇÃO",
+          "body": "Valdir Trambique prometeu recorrer em nome do avô, que segundo o cartório nunca existiu."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "LUZ UV REVELA RECADO DE GOLPISTA PARA O PRÓPRIO PRIMO",
+          "body": "A frase \"Valter, mais aqui\" foi lida em voz alta na delegacia. Valter pediu para não ser citado."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "FANTASMA RENDE MEIO CHEQUE A HERDEIRO DUVIDOSO",
+          "body": "O acordo cobre metade da gosma. Uma papelaria da região ficou sem marca-texto amarelo."
+        },
+        "villainOriginId": null
+      }
+    }
+  },
+  {
     "id": "day19-waldemar-paiva",
     "day": 19,
     "claimant": {
@@ -3626,6 +4022,211 @@
     }
   },
   {
+    "id": "day22-valdir-rust",
+    "day": 22,
+    "variants": [
+      {
+        "requires": {
+          "caseId": "day18-valdir-ghost",
+          "verdicts": [
+            "approved",
+            "settlement"
+          ]
+        },
+        "greeting": "Meu sócio! Pensei em colocar você no contrato.",
+        "statement": "O tempo é dinheiro. O Cronos que o diga.",
+        "claimedAmount": 11900,
+        "portraitId": "claimant-valdir-trambique-rich",
+        "hotspot": {
+          "id": "rust-lamp",
+          "x": 12,
+          "y": 24,
+          "radius": 10,
+          "mark": "studio-lamp",
+          "description": "Há dois refletores e uma placa: \"Silêncio, gravando\".",
+          "matchesSignatureId": null
+        }
+      },
+      {
+        "requires": {
+          "caseId": "day18-valdir-ghost",
+          "verdicts": [
+            "denied"
+          ]
+        },
+        "greeting": "Você negou até o que não dava para ver. Respeito.",
+        "statement": "Sem recado para o Valter desta vez. Pode passar a luz roxa.",
+        "claimedAmount": 11000,
+        "hotspot": {
+          "id": "rust-note",
+          "x": 11,
+          "y": 22,
+          "radius": 9,
+          "mark": "sticky-note",
+          "description": "Um bilhete no muro: \"NÃO escrever para o Valter na prova\".",
+          "matchesSignatureId": null
+        }
+      },
+      {
+        "requires": {
+          "caseId": "day18-valdir-ghost",
+          "verdicts": [
+            "fraud"
+          ]
+        },
+        "greeting": "Voltei. A cela tem o meu nome na porta agora.",
+        "statement": "Na cadeia o tempo não passa. Aí tive a ideia.",
+        "claimedAmount": 10100,
+        "portraitId": "claimant-valdir-trambique-jail",
+        "hotspot": {
+          "id": "rust-sheet",
+          "x": 12,
+          "y": 26,
+          "radius": 11,
+          "mark": "striped-sheet",
+          "description": "O fundo é um lençol listrado, com risquinhos contando os dias.",
+          "matchesSignatureId": null
+        }
+      }
+    ],
+    "claimant": {
+      "name": "Valdir Trambique",
+      "occupation": "Colecionador de carros antigos",
+      "portraitId": "claimant-valdir-trambique"
+    },
+    "form": {
+      "policyNumber": "MC-2221",
+      "claimedAmount": 11000,
+      "isSigned": true,
+      "claimedSuperId": "chronos",
+      "incident": {
+        "date": "1994-04-03",
+        "time": "16:00",
+        "district": "Jardim Planalto",
+        "address": "Rua dos Condomínios, 1200"
+      },
+      "description": "O Cronos olhou para o meu carro zero e ele envelheceu trinta anos. Agora é antigo, mas sem o charme.",
+      "idCard": {
+        "rgNumber": "RG-17.171-7",
+        "name": "Valdir Trambique",
+        "occupation": "Colecionador de carros antigos",
+        "portraitId": "claimant-valdir-trambique"
+      }
+    },
+    "polaroid": {
+      "imageId": "polaroid-day22-valdir-rust",
+      "subjectId": "car",
+      "caption": "Meu carro",
+      "props": [
+        {
+          "mark": "pole-bent",
+          "x": 80,
+          "y": 36
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "rust-paprika",
+          "x": 40,
+          "y": 52,
+          "radius": 13,
+          "mark": "paprika-rust",
+          "description": "A ferrugem é páprica. Sai com o dedo.",
+          "matchesSignatureId": null
+        },
+        {
+          "id": "rust-jar",
+          "x": 14,
+          "y": 84,
+          "radius": 10,
+          "mark": "paprika-jar",
+          "description": "Um pote de páprica doce caiu embaixo do carro.",
+          "matchesSignatureId": null
+        },
+        {
+          "id": "rust-sticker",
+          "x": 57,
+          "y": 35,
+          "radius": 9,
+          "mark": "zero-km-sticker",
+          "description": "O adesivo de \"0 KM\" ainda está no vidro, novinho.",
+          "matchesSignatureId": null
+        },
+        {
+          "id": "rust-peek",
+          "x": 90,
+          "y": 72,
+          "radius": 11,
+          "mark": "valter-peek",
+          "description": "O homem de óculos escuros espirra ao lado do carro.",
+          "matchesSignatureId": null
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-04-03",
+        "time": "16:00",
+        "district": "Jardim Planalto",
+        "address": "Rua dos Condomínios, 1200"
+      },
+      "superId": "chronos",
+      "note": "Vento forte do tempo. Vizinhos ficaram nostálgicos."
+    },
+    "dialogue": {
+      "greeting": "Você nem envelheceu! Já o meu carro...",
+      "statements": [
+        "Envelheceu trinta anos em um segundo. Igual a mim, quando vejo você.",
+        "O cheiro de churrasco é da época."
+      ],
+      "reactions": {
+        "approved": "Vou mandar lavar. Digo, restaurar.",
+        "denied": "Negado? Eu envelheci só de ouvir.",
+        "fraud": "Páprica doce! Se fosse picante, você nem chegava perto!",
+        "settlement": "Metade? Então envelheceu só quinze anos. Aceito."
+      }
+    },
+    "truth": {
+      "isLegitimate": false,
+      "actualSuperId": null
+    },
+    "expectedVerdict": "fraud",
+    "violatedRuleIds": [
+      "evidence-forged"
+    ],
+    "isMoralDilemma": false,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "CARRO ENVELHECIDO PELO CRONOS ATRAI CÃES DO BAIRRO",
+          "body": "Valdir Trambique recebeu a indenização e lavou o carro em seguida. Saiu novo, e com cheiro de frango."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "\"ANTIGUIDADE\" DE TRÊS SEMANAS FICA SEM SEGURO",
+          "body": "Valdir Trambique tentou vender o carro como clássico. O comprador lambeu o capô e desistiu."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "GOLPE DA PÁPRICA ACABA EM ALMOÇO NA DELEGACIA",
+          "body": "A prova foi recolhida em potes. O delegado não confirmou o cardápio."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "ACORDO COBRE METADE DE UMA FERRUGEM COMESTÍVEL",
+          "body": "Cronos negou envolvimento e pediu a receita."
+        },
+        "villainOriginId": null
+      }
+    }
+  },
+  {
     "id": "day23-claudio-rival",
     "day": 23,
     "claimant": {
@@ -3983,6 +4584,213 @@
     }
   },
   {
+    "id": "day25-valdir-quake",
+    "day": 25,
+    "variants": [
+      {
+        "requires": {
+          "caseId": "day22-valdir-rust",
+          "verdicts": [
+            "approved",
+            "settlement"
+          ]
+        },
+        "greeting": "Meu sócio! Já escolhi a cor do nosso iate.",
+        "statement": "Comprei até um tripé. O Valter ainda não sabe usar.",
+        "claimedAmount": 11900,
+        "portraitId": "claimant-valdir-trambique-rich",
+        "hotspot": {
+          "id": "quake-lamp",
+          "x": 12,
+          "y": 82,
+          "radius": 10,
+          "mark": "studio-lamp",
+          "description": "O refletor está ligado. É meio-dia.",
+          "matchesSignatureId": null
+        }
+      },
+      {
+        "requires": {
+          "caseId": "day22-valdir-rust",
+          "verdicts": [
+            "denied"
+          ]
+        },
+        "greeting": "Sem comida na prova. Prometi à minha mãe.",
+        "statement": "Você reprovou lã, fogo, gelo... Terremoto ninguém cola com fita.",
+        "claimedAmount": 10800,
+        "hotspot": {
+          "id": "quake-note",
+          "x": 12,
+          "y": 82,
+          "radius": 9,
+          "mark": "sticky-note",
+          "description": "Um bilhete no chão: \"páprica dá fome. EVITAR\".",
+          "matchesSignatureId": null
+        }
+      },
+      {
+        "requires": {
+          "caseId": "day22-valdir-rust",
+          "verdicts": [
+            "fraud"
+          ]
+        },
+        "greeting": "O delegado pediu para eu variar. Variei.",
+        "statement": "Fiz amizade com o carcereiro. Ele torce por mim.",
+        "claimedAmount": 8500,
+        "portraitId": "claimant-valdir-trambique-jail",
+        "hotspot": {
+          "id": "quake-sheet",
+          "x": 12,
+          "y": 80,
+          "radius": 11,
+          "mark": "striped-sheet",
+          "description": "O tapete da casa é um lençol listrado da delegacia.",
+          "matchesSignatureId": null
+        }
+      }
+    ],
+    "claimant": {
+      "name": "Valdir Trambique",
+      "occupation": "Dono de imóvel",
+      "portraitId": "claimant-valdir-trambique"
+    },
+    "form": {
+      "policyNumber": "MC-2222",
+      "claimedAmount": 10800,
+      "isSigned": true,
+      "claimedSuperId": "earthquake",
+      "incident": {
+        "date": "1994-04-06",
+        "time": "18:40",
+        "district": "Centro",
+        "address": "Rua dos Bancos, 300"
+      },
+      "description": "O Terremoto entortou minha casa inteira. Olha a foto: nada está reto.",
+      "idCard": {
+        "rgNumber": "RG-17.171-7",
+        "name": "Valdir Trambique",
+        "occupation": "Dono de imóvel",
+        "portraitId": "claimant-valdir-trambique"
+      }
+    },
+    "polaroid": {
+      "imageId": "polaroid-day25-valdir-quake",
+      "subjectId": "roof",
+      "caption": "Minha casa",
+      "tilt": -9,
+      "props": [
+        {
+          "mark": "pole-bent",
+          "x": 88,
+          "y": 38
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "quake-plumb",
+          "x": 15,
+          "y": 44,
+          "radius": 10,
+          "mark": "plumb-line",
+          "description": "O prumo do pedreiro está torto junto com a casa. Quem tombou foi a câmera.",
+          "matchesSignatureId": null
+        },
+        {
+          "id": "quake-marker",
+          "x": 50,
+          "y": 58,
+          "radius": 11,
+          "mark": "drawn-cracks",
+          "description": "A rachadura foi feita com canetinha preta.",
+          "matchesSignatureId": null
+        },
+        {
+          "id": "quake-tape",
+          "x": 72,
+          "y": 60,
+          "radius": 8,
+          "mark": "taped-web",
+          "description": "Uma telha está presa com fita adesiva. A fita parece conhecida.",
+          "matchesSignatureId": null
+        },
+        {
+          "id": "quake-peek",
+          "x": 88,
+          "y": 78,
+          "radius": 11,
+          "mark": "valter-peek",
+          "description": "O homem de óculos escuros se inclina para parecer reto.",
+          "matchesSignatureId": null
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-04-06",
+        "time": "18:40",
+        "district": "Centro",
+        "address": "Rua dos Bancos, 300"
+      },
+      "superId": "earthquake",
+      "note": "O tremor foi real. Começou a fila de três quarteirões."
+    },
+    "dialogue": {
+      "greeting": "Segura o balcão! Passou. Às vezes ainda sinto.",
+      "statements": [
+        "Foi tão forte que entortou até a foto.",
+        "Tive que ficar torto para tirar. Digo, eu fiquei torto de susto."
+      ],
+      "reactions": {
+        "approved": "Agora sim minha vida endireita.",
+        "denied": "Negado? Estou sentindo outro tremor. É raiva.",
+        "fraud": "Se você virar a cabeça, não é fraude!",
+        "settlement": "Metade? Então endireito só a cozinha."
+      }
+    },
+    "truth": {
+      "isLegitimate": false,
+      "actualSuperId": null
+    },
+    "expectedVerdict": "fraud",
+    "violatedRuleIds": [
+      "evidence-forged",
+      "terrorism-exclusion"
+    ],
+    "isMoralDilemma": false,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "CASA TORTA É INDENIZADA E ENDIREITA SOZINHA À TARDE",
+          "body": "Um engenheiro foi ao local de Valdir Trambique e encontrou a casa reta. Torto, só o tripé."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "DONO DE CASA TORTA É AVISADO DE QUE A CASA ESTÁ RETA",
+          "body": "Valdir Trambique saiu do guichê inclinado, por coerência."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "GOLPISTA QUE ENTORTOU A CÂMERA VAI PRESO EM LINHA RETA",
+          "body": "A foto da ficha policial também saiu torta. O fotógrafo da delegacia garante que foi sem querer."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "SEGURADORA PAGA MEIO TERREMOTO DE CANETINHA",
+          "body": "O acordo com Valdir Trambique incluiu uma caixa de doze cores."
+        },
+        "villainOriginId": null
+      }
+    }
+  },
+  {
     "id": "day26-absurd-sigh",
     "day": 26,
     "claimant": {
@@ -4333,6 +5141,170 @@
       "denied": 8,
       "fraud": 6,
       "settlement": -4
+    }
+  },
+  {
+    "id": "day28-valdir-truth",
+    "day": 28,
+    "variants": [
+      {
+        "requires": {
+          "caseId": "day25-valdir-quake",
+          "verdicts": [
+            "approved",
+            "settlement"
+          ]
+        },
+        "greeting": "Não me chame de sócio hoje.",
+        "statement": "Vendi os refletores. Não quis usar nada disso aqui.",
+        "portraitId": "claimant-valdir-trambique-rich"
+      },
+      {
+        "requires": {
+          "caseId": "day25-valdir-quake",
+          "verdicts": [
+            "denied"
+          ]
+        },
+        "greeting": "Não li o manual desta vez. Não precisou.",
+        "statement": "Você sempre achou o defeito. Procura. Por favor, procura."
+      },
+      {
+        "requires": {
+          "caseId": "day25-valdir-quake",
+          "verdicts": [
+            "fraud"
+          ]
+        },
+        "greeting": "Eu tinha acabado de sair. Fui comprar pão.",
+        "statement": "Cinco minutos de liberdade, e cai um poste.",
+        "portraitId": "claimant-valdir-trambique-jail"
+      }
+    ],
+    "claimant": {
+      "name": "Valdir Trambique",
+      "occupation": "Vendedor de carros usados",
+      "portraitId": "claimant-valdir-trambique"
+    },
+    "form": {
+      "policyNumber": "MC-2217",
+      "claimedAmount": 3200,
+      "isSigned": true,
+      "claimedSuperId": "iron-titan",
+      "incident": {
+        "date": "1994-04-09",
+        "time": "07:50",
+        "district": "Centro",
+        "address": "Rua do Comércio, 212"
+      },
+      "description": "O Titã de Ferro errou um soco e acertou meu carro. Depois o poste caiu em cima. Eu estava comprando pão.",
+      "policeReport": {
+        "number": "BO-94-2828",
+        "isValid": true,
+        "clerkNote": "É verdade. A gente também não acreditou. Fomos lá ver o poste."
+      },
+      "idCard": {
+        "rgNumber": "RG-17.171-7",
+        "name": "Valdir Trambique",
+        "occupation": "Vendedor de carros usados",
+        "portraitId": "claimant-valdir-trambique"
+      }
+    },
+    "polaroid": {
+      "imageId": "polaroid-day28-valdir-truth",
+      "subjectId": "car",
+      "caption": "Meu carro. Juro.",
+      "props": [],
+      "hotspots": [
+        {
+          "id": "truth-fist",
+          "x": 34,
+          "y": 52,
+          "radius": 13,
+          "mark": "fist-dent",
+          "description": "Há uma cratera funda com a marca nítida de quatro dedos.",
+          "matchesSignatureId": "titan-fist-dent"
+        },
+        {
+          "id": "truth-pole",
+          "x": 64,
+          "y": 32,
+          "radius": 15,
+          "mark": "pole-fallen",
+          "description": "O soco rachou a base do poste, e ele caiu em cima do carro. É o mesmo poste de sempre.",
+          "matchesSignatureId": "titan-cracked-ground"
+        },
+        {
+          "id": "truth-ground",
+          "x": 50,
+          "y": 87,
+          "radius": 12,
+          "mark": "cracked-ground",
+          "description": "O chão em volta rachou em estrela a partir do impacto.",
+          "matchesSignatureId": "titan-cracked-ground"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-04-09",
+        "time": "07:50",
+        "district": "Centro",
+        "address": "Rua do Comércio, 212"
+      },
+      "superId": "iron-titan",
+      "note": "Testemunhas: uma padaria inteira."
+    },
+    "dialogue": {
+      "greeting": "Oi. Sou eu. Eu sei.",
+      "statements": [
+        "Eu sei o que você vai dizer. Eu também diria.",
+        "Três mil e duzentos. Não arredondei. Nem sei como se faz isso.",
+        "O Valter está lá fora, chorando. Desta vez não é ensaio."
+      ],
+      "reactions": {
+        "approved": "Então é assim que é? Você carimba e pronto? ...Obrigado.",
+        "denied": "A única vez. A única!",
+        "fraud": "É justo. Não é verdade, mas é justo.",
+        "settlement": "Metade da verdade. Já é mais do que eu costumo trazer."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "iron-titan"
+    },
+    "expectedVerdict": "approved",
+    "violatedRuleIds": [],
+    "isMoralDilemma": false,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "VALDIR TRAMBIQUE DIZ A VERDADE E ABRE LOJA DE FOTOGRAFIA",
+          "body": "A placa promete \"fotos sem efeito nenhum\". O primo Valter atende no balcão, de frente para a câmera."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "VENDE-SE POSTE, USADO, COM MARCA DE TITÃ",
+          "body": "O anúncio é de Valdir Trambique, que teve negado o único pedido honesto da vida. Aceita troca por fita adesiva."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "GOLPISTA É PRESO PELO ÚNICO CRIME QUE NÃO COMETEU",
+          "body": "Valdir Trambique foi recebido com a cama feita. A padaria inteira testemunhou a favor dele. Ninguém acreditou na padaria."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "VALDIR TRAMBIQUE CONSERTA MEIO CARRO COM DINHEIRO LIMPO",
+          "body": "Ele guardou o recibo numa moldura. É o primeiro que não imprimiu em casa."
+        },
+        "villainOriginId": null
+      }
     }
   },
   {
