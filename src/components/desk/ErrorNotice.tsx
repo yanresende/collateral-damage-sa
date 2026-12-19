@@ -1,31 +1,37 @@
 import { economy } from '../../data'
-import type { ClaimCase, Rule, TestimonyLine } from '../../types/game'
+import { isAudited } from '../../engine/bribe'
+import { getAiredBulletin } from '../../engine/bulletins'
+import { getActiveRules } from '../../engine/rules'
+import { selectLastDismissedIndex, useGameStore } from '../../store/gameStore'
 import { formatMoney } from '../format'
 import { px } from '../office'
 import { VERDICT_STYLES } from '../verdicts'
 
-interface ErrorNoticeProps {
-  claimCase: ClaimCase
-  /** What the client said wrong and went uncontested, when that is the error. */
-  missedSlip?: TestimonyLine
-  /** Errors made today, this one included. */
-  errorCount: number
+/** Slip from the boss about the last client who left, when the decision broke the manual. */
+export function ErrorNotice({ onClose }: { onClose: () => void }) {
+  const index = useGameStore(selectLastDismissedIndex)
+  const claimCase = useGameStore((state) => state.cases[index])
+  const results = useGameStore((state) => state.results)
+  const day = useGameStore((state) => state.day)
   /** Under audit, even the first error is fined. */
-  isAudited: boolean
-  /** The clauses in force for this client. */
-  rules: Rule[]
-}
+  const isUnderAudit = useGameStore((state) => isAudited(state.day, state.storyVerdicts))
+  /** The bulletin in force for that client. */
+  const bulletin = useGameStore((state) => getAiredBulletin(state.bulletin, state.calledAt[index] ?? -1))
+  const result = results[index]
+  if (!claimCase || !result || result.isCorrect) return null
 
-/** Slip from the boss after a decision that breaks the manual. */
-export function ErrorNotice({ claimCase, missedSlip, errorCount, isAudited, rules }: ErrorNoticeProps) {
+  const { missedSlip } = result
+  const rules = getActiveRules(day, bulletin)
+  /** Errors made today, this one included. */
+  const errorCount = results.slice(0, index + 1).filter(({ isCorrect }) => !isCorrect).length
   const codes = rules
     .filter(({ id }) => claimCase.violatedRuleIds.includes(id))
     .map(({ code }) => code)
-  const isWarning = !isAudited && errorCount <= economy.freeErrorsPerDay
+  const isWarning = !isUnderAudit && errorCount <= economy.freeErrorsPerDay
 
   return (
     <article
-      className="border-outline bg-[#f2b8ae] text-page-ink"
+      className="relative border-outline bg-[#f2b8ae] text-page-ink"
       style={{
         width: px(396),
         borderWidth: px(4),
@@ -42,9 +48,12 @@ export function ErrorNotice({ claimCase, missedSlip, errorCount, isAudited, rule
       >
         ERRO TÉCNICO
       </h2>
+      <p className="font-display" style={{ marginTop: px(12) }}>
+        Cliente anterior: {claimCase.claimant.name}
+      </p>
       {missedSlip ? (
         <p style={{ marginTop: px(14) }}>
-          O cliente disse “{missedSlip.text}” {missedSlip.challenge} Você pagou sem contestar.
+          Você ouviu “{missedSlip.text}” {missedSlip.challenge} Você pagou sem contestar.
         </p>
       ) : (
         <p style={{ marginTop: px(14) }}>
@@ -55,11 +64,20 @@ export function ErrorNotice({ claimCase, missedSlip, errorCount, isAudited, rule
       <p style={{ marginTop: px(10) }}>
         {isWarning
           ? 'Desta vez é só um aviso.'
-          : `Multa de ${formatMoney(economy.errorFine)} no fim do dia.${isAudited ? ' Você está sob auditoria.' : ''}`}
+          : `Multa de ${formatMoney(economy.errorFine)} no fim do dia.${isUnderAudit ? ' Você está sob auditoria.' : ''}`}
       </p>
       <p className="text-right" style={{ marginTop: px(10) }}>
         Sr. Vance
       </p>
+      <button
+        type="button"
+        aria-label="Guardar o aviso de erro"
+        onClick={onClose}
+        className="absolute font-display text-page-red hover:brightness-125"
+        style={{ top: px(16), right: px(18), fontSize: px(36), lineHeight: 1 }}
+      >
+        X
+      </button>
     </article>
   )
 }

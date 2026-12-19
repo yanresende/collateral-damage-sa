@@ -10,6 +10,10 @@ export interface Cue {
 
 const now = (sound: SoundName): Cue[] => [{ sound, delay: 0 }]
 
+/** The error slip arrives when the client leaves, not when the form is stamped. */
+const errorSlip = ({ results, caseIndex }: GameState): Cue[] =>
+  results[caseIndex]?.isCorrect === false ? [{ sound: 'error', delay: 600 }] : []
+
 /** Which sounds a change in the game state makes. */
 export function getCues(previous: GameState, next: GameState): Cue[] {
   if (next.phase !== previous.phase) {
@@ -20,7 +24,7 @@ export function getCues(previous: GameState, next: GameState): Cue[] {
       case 'shop':
         return now('paper')
       case 'closing':
-        return now('cash')
+        return [...now('cash'), ...errorSlip(previous)]
       case 'game_over':
         return now('eviction')
       default:
@@ -29,15 +33,15 @@ export function getCues(previous: GameState, next: GameState): Cue[] {
   }
   if (next.ownedItems.length > previous.ownedItems.length) return now('cash')
   if (next.phase !== 'shift') return []
-  if (next.caseIndex !== previous.caseIndex) return now('intercom')
+  if (next.caseIndex !== previous.caseIndex) return [...now('intercom'), ...errorSlip(previous)]
   // The TV bulletin airs.
   if (getAiredBulletin(next.bulletin, next.clock) && !getAiredBulletin(previous.bulletin, previous.clock)) {
     return now('alarm')
   }
 
   if (next.results.length > previous.results.length) {
-    const { isCorrect, decision } = next.results[next.results.length - 1]
-    if (!isCorrect) return [...now('stamp'), { sound: 'error', delay: 450 }]
+    const { decision } = next.results[next.results.length - 1]
+    // Security is called for any fraud: the alarm does not tell whether it was one.
     if (decision.verdict === 'fraud') return [...now('stamp'), { sound: 'alarm', delay: 350 }]
     return now('stamp')
   }

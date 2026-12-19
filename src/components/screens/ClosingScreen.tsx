@@ -11,6 +11,7 @@ import type { Expense } from '../../types/game'
 import { useGameStore } from '../../store/gameStore'
 import { formatDate, formatMoney } from '../format'
 import { PrimaryButton } from '../PrimaryButton'
+import { ErrorNotice } from '../desk/ErrorNotice'
 import { HomeNote } from './HomeNote'
 import { PaperDrop } from './PaperDrop'
 
@@ -55,6 +56,8 @@ export function ClosingScreen() {
   const verdicts = useGameStore((state) => state.storyVerdicts)
   const ownedItems = useGameStore((state) => state.ownedItems)
   const closeDay = useGameStore((state) => state.closeDay)
+  const isLastWrong = results.at(-1)?.isCorrect === false
+  const [isNoticeOpen, setIsNoticeOpen] = useState(true)
   const [skippedIds, setSkippedIds] = useState<string[]>([])
 
   const report = buildDayReport(day, results, balance, skippedIds, verdicts, ownedItems)
@@ -73,7 +76,7 @@ export function ClosingScreen() {
     )
 
   return (
-    <main className="flex h-full items-center justify-center gap-8 bg-wood wood-grain">
+    <main className="relative flex h-full items-center justify-center gap-8 bg-wood wood-grain">
       <PaperDrop>
         <article className="w-[36rem] bg-paper p-8 text-ink paper-shadow">
           <header className="border-b-[0.1875rem] border-ink pb-4">
@@ -199,6 +202,12 @@ export function ClosingScreen() {
         ))}
         <PrimaryButton onClick={() => closeDay(skippedIds)}>FECHAR O DIA</PrimaryButton>
       </div>
+      {/* The last client of the day has no next one to bring the slip. */}
+      {isLastWrong && isNoticeOpen && (
+        <PaperDrop delay={0.5} className="absolute top-12 left-4 z-10">
+          <ErrorNotice onClose={() => setIsNoticeOpen(false)} />
+        </PaperDrop>
+      )}
     </main>
   )
 }

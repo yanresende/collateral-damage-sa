@@ -17,7 +17,7 @@ test('the line never ends, and the hero tears the sign off once a day', async ({
   await expect(sign).toHaveAttribute('data-torn', 'true')
 })
 
-test('the police come only when a swindler is caught', async ({ page }) => {
+test('the police take a caught swindler away when the next client is called', async ({ page }) => {
   await startGame(page, 0.42)
   await playDay(page, { day: 1 })
   await closeDay(page)
@@ -32,14 +32,13 @@ test('the police come only when a swindler is caught', async ({ page }) => {
     await stampForm(page, ruling)
     const mood = ruling.stamp === 'FRAUDE' ? 'angry' : ruling.stamp === 'NEGADO' ? 'sad' : 'neutral'
     await expect(face).toHaveAttribute('data-mood', mood)
+    await callNext(page)
     if (ruling.stamp === 'FRAUDE') {
       await expect(arrest).toHaveCount(1)
       arrests++
     } else {
       await expect(arrest).toHaveCount(0)
     }
-    await callNext(page)
-    await expect(arrest).toHaveCount(0)
   }
   expect(arrests).toBeGreaterThan(0)
 })

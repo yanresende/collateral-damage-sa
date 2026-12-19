@@ -42,6 +42,8 @@ Lista de tudo o que existe no jogo **hoje**, para consultar e pedir mudanças. P
 | 3.4 | ACORDO | Dia 10 | Pedido coberto acima de $12.000. Oferece 30%, 40% ou 50%. |
 | 3.5 | Prioridade | | Se houver mais de um problema: FRAUDE vence NEGADO, que vence ACORDO. |
 | 3.6 | Prévia | Dia 1 | Com o carimbo na mão, a marca aparece clara no lugar em que vai ficar. |
+| 3.7 | Aviso de erro | Dia 1 | O bilhete do Sr. Vance só chega quando o próximo cliente é chamado, ou no fechamento, para o último do dia. Até lá, cota, eficiência, alarme e polícia não revelam se o carimbo estava certo. |
+| 3.8 | Carimbo definitivo | Dia 1 | Carimbado, não dá para trocar. NEGADO e ACORDO ainda podem ser cancelados antes de escolher a cláusula ou a porcentagem. |
 
 ## 4. Cláusulas do manual
 

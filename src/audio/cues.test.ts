@@ -35,8 +35,10 @@ describe('getCues', () => {
     for (let second = 0; second < 480; second++) expect(cuesOf(() => game().tick())).toEqual([])
     while (game().phase === 'shift') {
       expect(cuesOf(() => decide(currentCase().expectedVerdict))[0]).toBe('stamp')
+      const wasWrong = game().results.at(-1)?.isCorrect === false
       const cues = cuesOf(() => game().callNextClient())
-      expect(cues).toEqual([game().phase === 'shift' ? 'intercom' : 'cash'])
+      const change = game().phase === 'shift' ? 'intercom' : 'cash'
+      expect(cues).toEqual(wasWrong ? [change, 'error'] : [change])
     }
     // The evening the shop opens.
     useGameStore.setState({ balance: 300, day: 4 })
@@ -45,7 +47,7 @@ describe('getCues', () => {
     expect(cuesOf(() => game().leaveShop())).toEqual(['newspaper'])
   })
 
-  it('follows a wrong stamp with the error slip', () => {
+  it('brings the error slip only when the next client is called', () => {
     game().startShift()
     game().callNextClient()
     const wrong = currentCase().expectedVerdict === 'approved' ? 'denied' : 'approved'
@@ -55,16 +57,23 @@ describe('getCues', () => {
           wrong === 'denied' ? { verdict: wrong, citedRuleId: 'none' } : { verdict: wrong },
         ),
       ),
-    ).toEqual(['stamp', 'error'])
+    ).toEqual(['stamp'])
+    expect(cuesOf(() => game().callNextClient())).toEqual(['intercom', 'error'])
   })
 
-  it('calls security when a fraud is caught', () => {
+  it('calls security for any fraud stamp, right or wrong', () => {
     useGameStore.setState({ phase: 'shop' })
     game().leaveShop()
     game().startShift()
     game().callNextClient()
     while (currentCase().expectedVerdict !== 'fraud') {
       decide(currentCase().expectedVerdict)
+      game().callNextClient()
+    }
+    expect(cuesOf(() => decide('fraud'))).toEqual(['stamp', 'alarm'])
+    game().callNextClient()
+    while (currentCase().expectedVerdict === 'fraud') {
+      decide('fraud')
       game().callNextClient()
     }
     expect(cuesOf(() => decide('fraud'))).toEqual(['stamp', 'alarm'])

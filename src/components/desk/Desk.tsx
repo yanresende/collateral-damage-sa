@@ -12,6 +12,7 @@ import {
   selectIsDossierPending,
   selectIsReporterPending,
   selectCurrentCase,
+  selectLastDismissedIndex,
   useGameStore,
 } from '../../store/gameStore'
 import type { Verdict } from '../../types/game'
@@ -29,7 +30,6 @@ import { ClaimFormDocument } from './ClaimFormDocument'
 import { ClausePicker } from './ClausePicker'
 import { DocumentTray, type ClientPaperId } from './DocumentTray'
 import { DraggableDocument } from './DraggableDocument'
-import { isAudited } from '../../engine/bribe'
 import { getHomeNotes } from '../../engine/family'
 import { HomeNote } from '../screens/HomeNote'
 import { BribeEnvelope } from './BribeEnvelope'
@@ -85,9 +85,10 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
 export function Desk() {
   const claimCase = useGameStore(selectCurrentCase)
   const result = useGameStore((state) => state.results[state.caseIndex] ?? null)
-  const errorCount = useGameStore(
-    (state) => state.results.filter(({ isCorrect }) => !isCorrect).length,
-  )
+  // The boss's slip about an error arrives with the next client, and stays until put away.
+  const lastDismissed = useGameStore(selectLastDismissedIndex)
+  const wasWrong = useGameStore((state) => state.results[lastDismissed]?.isCorrect === false)
+  const [putAwayNotice, setPutAwayNotice] = useState(-1)
   const day = useGameStore((state) => state.day)
   const caseBulletin = useGameStore(selectCaseBulletin)
   const airedBulletin = useGameStore(selectAiredBulletin)
@@ -116,7 +117,6 @@ export function Desk() {
   const [dossierAnswer, setDossierAnswer] = useState<boolean | null>(null)
   const [isDossierOpen, setIsDossierOpen] = useState(true)
   const decide = useGameStore((state) => state.decide)
-  const isUnderAudit = useGameStore((state) => isAudited(state.day, state.storyVerdicts))
   const isShutterDown = useGameStore((state) => state.isShutterDown)
   const triggerPanicShutter = useGameStore((state) => state.triggerPanicShutter)
 
@@ -441,20 +441,14 @@ export function Desk() {
             <BulletinNote bulletin={airedBulletin} onClose={() => scheduled && putAway(scheduled)} />
           </DraggableDocument>
         )}
-        {claimCase && result && !result.isCorrect && (
+        {wasWrong && putAwayNotice !== lastDismissed && (
           <DraggableDocument
-            key={`notice-${claimCase.id}`}
+            key={`notice-${lastDismissed}`}
             {...documentProps('notice', 'polaroid')}
             x={1080}
             y={640}
           >
-            <ErrorNotice
-              claimCase={claimCase}
-              missedSlip={result.missedSlip}
-              errorCount={errorCount}
-              isAudited={isUnderAudit}
-              rules={activeRules}
-            />
+            <ErrorNotice onClose={() => setPutAwayNotice(lastDismissed)} />
           </DraggableDocument>
         )}
       </div>

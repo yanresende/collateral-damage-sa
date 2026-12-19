@@ -447,6 +447,13 @@ export function selectTicker(state: GameState): string {
 export const selectCaseBulletin = (state: GameState): Bulletin | null =>
   getAiredBulletin(state.bulletin, state.calledAt[state.caseIndex] ?? -1)
 
+/**
+ * Index of the last client who left, once the booth called the next one or closed; -1 before.
+ * Until then nothing on the screen tells whether the stamp was right.
+ */
+export const selectLastDismissedIndex = (state: GameState): number =>
+  state.phase === 'closing' ? state.caseIndex : Math.max(-1, state.caseIndex - 1)
+
 /** Only while the clock runs; otherwise the mug would be wasted. */
 export const selectCanDrinkCoffee = (state: GameState): boolean =>
   state.ownedItems.includes('coffee') &&

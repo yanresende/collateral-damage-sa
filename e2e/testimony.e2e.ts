@@ -32,7 +32,17 @@ test('the client talks alone, and paying a slip without contesting it is an erro
     claim = await readCase(page)
   }
   await stampForm(page, await inspectClient(page, 1))
-  await expect(page.getByRole('alert')).toContainText('Você pagou sem contestar')
+  // The doubt lasts until the next client: no slip, and the top bar does not move.
+  const efficiency = page.getByText('EFICIÊNCIA').locator('xpath=following-sibling::dd[1]')
+  const before = await efficiency.innerText()
+  await expect(page.getByRole('alert')).toHaveCount(0)
+  await callNext(page)
+  const notice = page.getByRole('alert')
+  await expect(notice).toContainText('Você pagou sem contestar')
+  await expect(notice).toContainText(claim.claimant.name)
+  await expect(efficiency).not.toHaveText(before)
+  await notice.getByRole('button', { name: 'Guardar o aviso de erro' }).click()
+  await expect(notice).toHaveCount(0)
 })
 
 test('the inspector asks about what does not match, and the client corrects it', async ({ page }) => {

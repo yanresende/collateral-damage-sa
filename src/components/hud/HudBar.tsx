@@ -2,7 +2,7 @@ import { bribe } from '../../data'
 import { isAudited } from '../../engine/bribe'
 import { getDayConfig } from '../../engine/economy'
 import { formatClock, getEfficiency, isLastCall } from '../../engine/shift'
-import { useGameStore } from '../../store/gameStore'
+import { selectLastDismissedIndex, useGameStore } from '../../store/gameStore'
 import { formatMoney } from '../format'
 import { box, getPiece, pieceBox, px } from '../office'
 import { PieceArt } from '../OfficeSprite'
@@ -33,11 +33,14 @@ function HudStat({ x, label, value, color = '#ffb13a' }: HudStatProps) {
 export function HudBar({ onPause }: { onPause: () => void }) {
   const day = useGameStore((state) => state.day)
   const balance = useGameStore((state) => state.balance)
-  const results = useGameStore((state) => state.results)
+  const allResults = useGameStore((state) => state.results)
+  const lastDismissed = useGameStore(selectLastDismissedIndex)
   const clock = useGameStore((state) => state.clock)
   const isSlow = useGameStore((state) => Boolean(state.coffeeSeconds))
   const isUnderAudit = useGameStore((state) => isAudited(state.day, state.storyVerdicts))
 
+  // The stamp of the client still at the booth does not count yet, or it would tell an error.
+  const results = allResults.slice(0, lastDismissed + 1)
   const correctCount = results.filter(({ isCorrect }) => isCorrect).length
   const efficiency = getEfficiency(results)
 

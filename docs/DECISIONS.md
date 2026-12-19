@@ -112,6 +112,8 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 
 ## D-015 — Aviso de erro imediato (2026-12-16)
 
+> **Substituída por D-067.**
+
 **Decisão:** ao errar, o jogador recebe na hora um bilhete do Sr. Vance com o veredito correto e a multa, se houver.
 
 **Motivo:** a cota e a eficiência do HUD já revelam o erro; o bilhete explica o porquê.
@@ -221,7 +223,7 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 **Decisão:** tudo o que acontece na rua é cenário e não muda o jogo. As regras de quando acontece ficam em `src/engine/street.ts`.
 
 - **Fila:** uma pessoa por cliente que ainda não foi chamado. Quem é chamado entra pela porta e os outros andam.
-- **Polícia:** só vem quando FRAUDE era o veredito certo, e vai embora com o próximo cliente.
+- **Polícia:** só vem quando FRAUDE era o veredito certo. Desde D-067, chega com o próximo cliente.
 - **Herói:** passa uma vez por dia, durante o segundo cliente, e derruba a placa, que fica no chão até o fim do dia. Por isso a placa aparece em pé desde o começo, embora o pacote a marque como invisível no início.
 
 ## D-029 — Entrega e devolução dos documentos (2026-12-16)
@@ -616,3 +618,12 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 **Decisão:** o calendário mostra 10 dias por vez, com os botões ATO 1, ATO 2 e ATO 3, e abre no ato em que está o ramo atual. Com os 30 dias lado a lado, os últimos saíam da tela.
 
 - Cabem 6 ramos sem scroll (`MAX_BRANCHES`). O nome do ramo ocupa até 2 linhas; se for maior, é cortado e aparece inteiro ao passar o mouse.
+
+## D-067 — Aviso de erro só com o próximo cliente (2026-12-19)
+
+**Decisão do autor:** enquanto o cliente está no guichê, o jogador fica na dúvida se acertou. O bilhete do Sr. Vance, com o som de erro, chega quando o próximo é chamado. Substitui D-015.
+
+- O bilhete traz o nome do cliente anterior e fica na mesa até ser guardado no X ou até a próxima chamada. O do último cliente do dia aparece no fechamento.
+- Nada mais entrega o erro antes: cota e eficiência só contam quem já saiu (`selectLastDismissedIndex`), o alarme toca em todo carimbo de FRAUDE, e a polícia só leva o golpista depois da chamada.
+- As reações ao carimbo continuam diferentes para honestos e golpistas, e ainda podem dar uma pista.
+- Regras, multas e dinheiro não mudaram. O carimbo continua definitivo (D-014).

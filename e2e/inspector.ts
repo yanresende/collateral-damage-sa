@@ -419,10 +419,16 @@ export async function playDay(page: Page, { day, override, keepsEnvelope = false
     const ruling = await inspectClient(page, day, bulletin)
     await contestSlips(page)
     await stampForm(page, override?.(claimant, ruling) ?? ruling)
-    if (await page.getByRole('alert').isVisible()) errors++
+    // Nothing tells the error while the client is still there.
+    await expect(page.getByRole('alert')).toHaveCount(0)
     await passSeconds(page, SECONDS_PER_CLIENT)
     aired = (await readBulletin(page)) ?? aired
     await callNext(page)
+    const notice = page.getByRole('alert')
+    if (await notice.isVisible()) {
+      errors++
+      await notice.getByRole('button', { name: 'Guardar o aviso de erro' }).click()
+    }
   }
 
   await expect(page.getByRole('heading', { name: `FECHAMENTO DO DIA ${day}` })).toBeVisible()

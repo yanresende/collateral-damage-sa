@@ -2,7 +2,7 @@ import { AnimatePresence, motion, MotionConfig, type Variants } from 'framer-mot
 import { useEffect, useState, type CSSProperties } from 'react'
 import { isClosingTime } from '../../engine/shift'
 import { getQueue, HERO_VISIT_CLIENT, isArrest } from '../../engine/street'
-import { selectWaitingClients, useGameStore } from '../../store/gameStore'
+import { selectLastDismissedIndex, selectWaitingClients, useGameStore } from '../../store/gameStore'
 import { box, getPiece, getSpriteUrl, px, type OfficePieceId } from '../office'
 import { OfficeSprite } from '../OfficeSprite'
 import { getDaylight, getWindowLights } from './daylight'
@@ -115,10 +115,10 @@ const CAR: Variants = {
   gone: { x: px(260), transition: { duration: 0.9, delay: 0.6, ease: 'easeIn' } },
 }
 
-/** The police takes a caught swindler away; they leave with the next client. */
+/** The police takes a caught swindler away once the next client is called, and stays until another. */
 function Arrest() {
   const caseIndex = useGameStore((state) => state.caseIndex)
-  const isHappening = useGameStore((state) => isArrest(state.results[state.caseIndex]))
+  const isHappening = useGameStore((state) => isArrest(state.results[selectLastDismissedIndex(state)]))
 
   return (
     <AnimatePresence>
