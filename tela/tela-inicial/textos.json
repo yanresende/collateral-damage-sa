@@ -1,0 +1,117 @@
+{
+ "fontes": {
+  "titulo": "Jersey 10",
+  "corpo": "VT323"
+ },
+ "elementos": [
+  {
+   "id": "placa",
+   "texto": "METRO COLLATERAL INSURANCE",
+   "x": 1260,
+   "y": 288,
+   "w": 612,
+   "h": 78,
+   "fonte": "Jersey 10",
+   "tam": 40,
+   "espacamento": 5,
+   "cor": "#ffb13a",
+   "efeito": "brilho âmbar, pisca de leve"
+  },
+  {
+   "id": "titulo",
+   "texto": "COLLATERAL DAMAGE S.A.",
+   "x": 60,
+   "y": 78,
+   "fonte": "Jersey 10",
+   "tam": 176,
+   "linha": 0.84,
+   "cor": "#ffc24a",
+   "efeito": "sombras empilhadas"
+  },
+  {
+   "id": "tagline",
+   "texto": "Eles salvam o dia. Você cobre a conta.",
+   "x": 66,
+   "y": 404,
+   "fonte": "VT323",
+   "tam": 46,
+   "cor": "#e8dcb8",
+   "destaque": {
+    "texto": "Você cobre a conta.",
+    "cor": "#ff6a58"
+   }
+  },
+  {
+   "id": "painel",
+   "x": 60,
+   "y": 590,
+   "w": 640,
+   "fundo": "rgba(10,8,22,.8)",
+   "borda": "4px #3a3050",
+   "cantos": "detalhes dourados",
+   "padding": "34 40 26 92"
+  },
+  {
+   "id": "btn_continuar",
+   "texto": "CONTINUAR",
+   "sub": "DIA 1",
+   "altura": 84,
+   "fundo": "#9a342a",
+   "borda": "#d66a58",
+   "estados": [
+    "normal",
+    "foco (seta ▶ à esquerda, -52px)",
+    "clique (desce 6px)",
+    "desabilitado: sem save"
+   ]
+  },
+  {
+   "id": "btn_novo",
+   "texto": "NOVO JOGO",
+   "altura": 84,
+   "fundo": "#4a5068",
+   "borda": "#8a90aa"
+  },
+  {
+   "id": "btn_calendario",
+   "texto": "CALENDÁRIO",
+   "altura": 84,
+   "fundo": "#4a5068",
+   "borda": "#8a90aa"
+  },
+  {
+   "id": "vol_musica",
+   "texto": "Música 40%",
+   "barra": "12 segmentos 17x20, ligado #ffc24a, apagado #2e2a3c",
+   "fonte": "VT323",
+   "tam": 34,
+   "cor": "#b8b09a"
+  },
+  {
+   "id": "vol_efeitos",
+   "texto": "Efeitos 70%",
+   "barra": "12 segmentos"
+  },
+  {
+   "id": "mudo",
+   "texto": "[M] desligar o som",
+   "alternativo": "[M] ligar o som (tag SOM DESLIGADO, volumes cinza)"
+  },
+  {
+   "id": "dica",
+   "texto": "↑ ↓ escolher · Enter confirmar"
+  },
+  {
+   "id": "rodape",
+   "texto": "© 1994 Metro Collateral Insurance · v0.1",
+   "fonte": "VT323",
+   "tam": 26,
+   "cor": "#8a84a0",
+   "pos": "canto inferior direito"
+  },
+  {
+   "id": "scanlines",
+   "nota": "sobreposição de linhas horizontais, opacidade baixa, por cima de tudo"
+  }
+ ]
+}

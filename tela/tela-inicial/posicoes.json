@@ -1,0 +1,307 @@
+{
+ "tela": {
+  "largura": 1920,
+  "altura": 1080,
+  "pixel_art_nativa": "640x360 (ampliada 3x)",
+  "nota": "posições e tamanhos já em px da tela 1920x1080; imagens têm tamanho nativo, ampliar 3x com image-rendering:pixelated"
+ },
+ "camadas": [
+  {
+   "id": "ceu",
+   "arquivo": "camadas/00_ceu.png",
+   "x": 0,
+   "y": 0,
+   "largura": 1920,
+   "altura": 1080,
+   "z": 0,
+   "mistura": "normal",
+   "animacao": "estática"
+  },
+  {
+   "id": "lua_brilho",
+   "arquivo": "camadas/01_lua_brilho.png",
+   "x": 1104,
+   "y": 9,
+   "largura": 531,
+   "altura": 447,
+   "z": 1,
+   "mistura": "plus-lighter",
+   "animacao": "pulso suave de opacidade (4s)"
+  },
+  {
+   "id": "lua",
+   "arquivo": "camadas/02_lua.png",
+   "x": 1275,
+   "y": 144,
+   "largura": 183,
+   "altura": 183,
+   "z": 2,
+   "mistura": "normal",
+   "animacao": "estática"
+  },
+  {
+   "id": "holofote",
+   "arquivo": "camadas/03_holofote.png",
+   "x": 975,
+   "y": 168,
+   "largura": 423,
+   "altura": 291,
+   "z": 3,
+   "mistura": "normal",
+   "animacao": "oscila de leve (rotação ±1.5° em torno da lâmpada, 6s)"
+  },
+  {
+   "id": "holofote_lampada",
+   "arquivo": "camadas/04_holofote_lampada.png",
+   "x": 963,
+   "y": 435,
+   "largura": 36,
+   "altura": 27,
+   "z": 4,
+   "mistura": "normal",
+   "animacao": "estática"
+  },
+  {
+   "id": "holofote_brilho",
+   "arquivo": "camadas/05_holofote_brilho.png",
+   "x": 948,
+   "y": 426,
+   "largura": 75,
+   "altura": 54,
+   "z": 5,
+   "mistura": "plus-lighter",
+   "animacao": "pulso"
+  },
+  {
+   "id": "heroi",
+   "arquivo": "camadas/06_heroi.png",
+   "x": 1212,
+   "y": 189,
+   "largura": 204,
+   "altura": 87,
+   "z": 6,
+   "mistura": "normal",
+   "animacao": "atravessa a tela da esquerda para a direita, passando na frente da lua (opcional, a cada ~40s)"
+  },
+  {
+   "id": "skyline",
+   "arquivo": "camadas/07_skyline.png",
+   "x": 0,
+   "y": 429,
+   "largura": 1920,
+   "altura": 471,
+   "z": 7,
+   "mistura": "normal",
+   "animacao": "estática"
+  },
+  {
+   "id": "predio_incendio",
+   "arquivo": "camadas/08_predio_incendio.png",
+   "x": 714,
+   "y": 474,
+   "largura": 159,
+   "altura": 426,
+   "z": 8,
+   "mistura": "normal",
+   "animacao": "estática"
+  },
+  {
+   "id": "incendio_brilho",
+   "arquivo": "camadas/09_incendio_brilho.png",
+   "x": 600,
+   "y": 345,
+   "largura": 387,
+   "altura": 315,
+   "z": 9,
+   "mistura": "plus-lighter",
+   "animacao": "tremula (opacidade .75–1, 0.4s irregular)"
+  },
+  {
+   "id": "fumaca",
+   "arquivo": "camadas/10_fumaca.png",
+   "x": 768,
+   "y": 0,
+   "largura": 264,
+   "altura": 498,
+   "z": 10,
+   "mistura": "normal",
+   "animacao": "sobe devagar e reaparece em loop (translateY -30px, fade)"
+  },
+  {
+   "id": "qg",
+   "arquivo": "camadas/11_qg.png",
+   "x": 1212,
+   "y": 270,
+   "largura": 708,
+   "altura": 645,
+   "z": 11,
+   "mistura": "normal",
+   "animacao": "estática"
+  },
+  {
+   "id": "entrada",
+   "arquivo": "camadas/12_entrada.png",
+   "x": 1464,
+   "y": 774,
+   "largura": 216,
+   "altura": 126,
+   "z": 12,
+   "mistura": "normal",
+   "animacao": "estática"
+  },
+  {
+   "id": "entrada_brilho",
+   "arquivo": "camadas/13_entrada_brilho.png",
+   "x": 1356,
+   "y": 831,
+   "largura": 447,
+   "altura": 141,
+   "z": 13,
+   "mistura": "plus-lighter",
+   "animacao": "estático"
+  },
+  {
+   "id": "rua",
+   "arquivo": "camadas/14_rua.png",
+   "x": 0,
+   "y": 900,
+   "largura": 1920,
+   "altura": 180,
+   "z": 14,
+   "mistura": "normal",
+   "animacao": "estática"
+  },
+  {
+   "id": "poste",
+   "arquivo": "camadas/15_poste.png",
+   "x": 1140,
+   "y": 576,
+   "largura": 54,
+   "altura": 330,
+   "z": 15,
+   "mistura": "normal",
+   "animacao": "estática"
+  },
+  {
+   "id": "poste_brilho",
+   "arquivo": "camadas/16_poste_brilho.png",
+   "x": 1014,
+   "y": 453,
+   "largura": 309,
+   "altura": 327,
+   "z": 16,
+   "mistura": "plus-lighter",
+   "animacao": "falha de vez em quando (opacidade cai a .4 por 80ms)"
+  },
+  {
+   "id": "mobiliario",
+   "arquivo": "camadas/17_mobiliario.png",
+   "x": 1050,
+   "y": 858,
+   "largura": 216,
+   "altura": 54,
+   "z": 17,
+   "mistura": "normal",
+   "animacao": "estática"
+  },
+  {
+   "id": "reflexos",
+   "arquivo": "camadas/18_reflexos.png",
+   "x": 1137,
+   "y": 939,
+   "largura": 579,
+   "altura": 141,
+   "z": 18,
+   "mistura": "normal",
+   "animacao": "estática"
+  },
+  {
+   "id": "carro",
+   "arquivo": "camadas/19_carro.png",
+   "x": 1410,
+   "y": 945,
+   "largura": 297,
+   "altura": 114,
+   "z": 19,
+   "mistura": "normal",
+   "animacao": "estática"
+  },
+  {
+   "id": "carro_farol",
+   "arquivo": "camadas/20_carro_farol.png",
+   "x": 1608,
+   "y": 963,
+   "largura": 183,
+   "altura": 87,
+   "z": 20,
+   "mistura": "plus-lighter",
+   "animacao": "pisca devagar"
+  },
+  {
+   "id": "carro_fumaca",
+   "arquivo": "camadas/21_carro_fumaca.png",
+   "x": 1629,
+   "y": 732,
+   "largura": 99,
+   "altura": 228,
+   "z": 21,
+   "mistura": "normal",
+   "animacao": "sobe em loop"
+  },
+  {
+   "id": "faiscas",
+   "arquivo": "camadas/22_faiscas.png",
+   "x": 1704,
+   "y": 1032,
+   "largura": 36,
+   "altura": 15,
+   "z": 22,
+   "mistura": "normal",
+   "animacao": "pisca aleatório"
+  },
+  {
+   "id": "pocas",
+   "arquivo": "camadas/23_pocas.png",
+   "x": 750,
+   "y": 978,
+   "largura": 1068,
+   "altura": 57,
+   "z": 23,
+   "mistura": "normal",
+   "animacao": "estática"
+  },
+  {
+   "id": "chuva",
+   "arquivo": "camadas/24_chuva.png",
+   "x": 12,
+   "y": 3,
+   "largura": 1902,
+   "altura": 1002,
+   "z": 24,
+   "mistura": "normal",
+   "animacao": "trocar pela chuva_loop.png rolando para baixo (translateY 0→360px em 0.5s linear, repetir)"
+  },
+  {
+   "id": "vinheta",
+   "arquivo": "camadas/25_vinheta.png",
+   "x": 0,
+   "y": 0,
+   "largura": 1920,
+   "altura": 1080,
+   "z": 25,
+   "mistura": "normal",
+   "animacao": "fixa por cima de tudo"
+  },
+  {
+   "id": "chuva_loop",
+   "arquivo": "camadas/chuva_loop.png",
+   "x": 0,
+   "y": 0,
+   "largura": 1920,
+   "altura": 1080,
+   "z": 24,
+   "mistura": "normal",
+   "animacao": "substitui \"chuva\": ladrilho sem emenda 640x360 nativo, repetir e rolar"
+  }
+ ]
+}

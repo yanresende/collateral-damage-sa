@@ -23,7 +23,7 @@
 ### Plano dos 30 dias (`docs/PLANO.md`)
 
 - [x] **1a. Turno por tempo** (aguarda teste do autor)
-- [x] **1b. Calendário: voltar a um dia anterior** (aguarda teste do autor)
+- [x] **1b. Calendário: voltar a um dia anterior**, com uma página por ato desde D-066 (aguarda teste do autor)
 - [x] **2. Plantão da TV** (aguarda teste do autor)
 - [x] **3. Variedade e humor**: textos, objetos e 20 rostos novos (aguarda teste do autor)
 - [x] **4. Família**: pedidos de casa, bilhetes, desenhos da Bia e frase no final (aguarda teste do autor)
@@ -40,6 +40,13 @@
 - [x] **15. Ajustes do teste do autor**: feições depois do carimbo, falas que contam, modo Inspecionar, relógio e fim de tarde, prévia do carimbo, economia mais apertada, loja no dia 4 e causador trocado como NEGADO (D-056 a D-062; aguarda teste do autor)
 - [x] **16. Documentos do autor**: `docs/MECANICAS.md` (tudo que o jogo tem) e `docs/HISTORIA.md` (roteiro, mapa de decisões, finais e pontas soltas), a manter atualizados (D-063)
 - [ ] **17. Ícones viram objetos da sala**: balcão com papéis, mapa, microfone e manual pronto (D-064; aguarda teste do autor). Falta: luminária UV, telefone, arquivo, tabela, fichário e botão de inspecionar
+
+### Tela inicial (`tela/COMECE-AQUI.md`, D-065)
+
+- [x] **1. Tela estática** (aguarda teste do autor)
+- [x] **2. Menu** (aguarda teste do autor)
+- [x] **3. Som** (aguarda teste do autor)
+- [x] **4. Animações** (aguarda teste do autor)
 
 ## Pendências conhecidas
 
@@ -112,3 +119,8 @@
 - **2026-12-18 (Claude Code):** expressões no guichê: o cliente fica triste com NEGADO e zangado com FRAUDE, em todos os 63 retratos (antes o rosto não mudava). Teste E2E do calendário corrigido: são 5 finais desde os dias 24 a 27. 101 testes de unidade, 26 E2E e `npm run build` sem erros.
 - **2026-12-18 (Claude Code):** ajustes do teste do autor (item 15), documentos de mecânicas e história (item 16), mural com páginas e abas do manual legíveis quando há mais de 7 cláusulas. 114 testes de unidade, 30 E2E e `npm run build` sem erros.
 - **2026-12-18 (Claude Code):** relógio de volta em número; balcão no lugar da bandeja e da grade de ícones. 114 testes de unidade, 31 E2E e `npm run build` sem erros.
+- **2026-12-18 (Claude Code):** tela inicial, etapa 1: arte do autor em camadas, placa, título, slogan e rodapé. 114 testes de unidade, 31 E2E e `npm run build` sem erros.
+- **2026-12-18 (Claude Code):** tela inicial, etapa 2: menu no painel do autor, por teclado e mouse, com os quatro estados. 114 testes de unidade, 32 E2E e `npm run build` sem erros.
+- **2026-12-19 (Claude Code):** calendário com uma página por ato: os 30 dias e 6 ramos cabem na tela. 114 testes de unidade, os E2E do calendário e do menu e `npm run build` sem erros.
+- **2026-12-19 (Claude Code):** tela inicial, etapa 3: barras de volume e mudo dentro do painel. 114 testes de unidade, 33 E2E e `npm run build` sem erros. Na bateria completa, uma campanha de 30 dias (semente 0.1) parou no dia 23, com a mensagem da inspeção presa na tela; repetida sozinha, passou. Causa não confirmada.
+- **2026-12-19 (Claude Code):** tela inicial, etapa 4: chuva, fumaça, fogo, luzes e herói animados, e tudo parado para quem pede menos movimento. 114 testes de unidade, 34 E2E e `npm run build` sem erros.

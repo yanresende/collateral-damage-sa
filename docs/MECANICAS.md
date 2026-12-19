@@ -153,9 +153,10 @@ Golpista não mexe na opinião. Vilões, o Sr. Vance e alguns personagens têm v
 | Nº | Mecânica | Como funciona |
 | --- | --- | --- |
 | 11.1 | Salvamento | Automático, no navegador. Mudança grande no jogo descarta a partida antiga. |
-| 11.2 | Calendário | Volta para a manhã de qualquer dia já jogado e cria um ramo novo, até 6. Marca os finais já vistos. |
+| 11.2 | Calendário | Volta para a manhã de qualquer dia já jogado e cria um ramo novo, até 6. Tem uma página por ato. Marca os finais já vistos. |
 | 11.3 | Pausa | Esc ou PAUSA. Trocar de aba também pausa. |
-| 11.4 | Som | Volume de música e de efeitos, e mudo. |
+| 11.4 | Som | Volume de música e de efeitos, e mudo (tecla M). No menu inicial, barras de 12 segmentos, por clique ou ← →. |
+| 11.5 | Menu inicial | CONTINUAR, NOVO JOGO e CALENDÁRIO, por mouse ou teclado (↑ ↓ e Enter). Sem partida salva, CONTINUAR fica desligado. NOVO JOGO avisa antes de apagar uma partida. |
 
 ## 12. No GDD, mas ainda não feito
 

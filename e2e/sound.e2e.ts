@@ -59,13 +59,36 @@ test('changes the song when the day closes', async ({ page }) => {
   await expectPlayed(page, 'closing-theme')
 })
 
-test('remembers the sound settings', async ({ page }) => {
+test('sets the volumes by keyboard and by mouse, and remembers them', async ({ page }) => {
   await page.goto('/')
-  await page.getByLabel('Música').fill('20')
-  await page.getByRole('button', { name: 'Desligar o som (M)' }).click()
+  const music = page.getByRole('slider', { name: 'Música' })
+  const effects = page.getByRole('slider', { name: 'Efeitos' })
+  const muteTag = page.getByText('SOM DESLIGADO')
+
+  // 12 segments: the arrows walk one at a time, and stop at the ends.
+  await expect(music).toHaveAttribute('aria-valuenow', '50')
+  await music.focus()
+  await page.keyboard.press('ArrowLeft')
+  await expect(music).toHaveAttribute('aria-valuenow', '42')
+  for (let press = 0; press < 12; press++) await page.keyboard.press('ArrowRight')
+  await expect(music).toHaveAttribute('aria-valuenow', '100')
+
+  await music.locator('[data-segment="3"]').click()
+  await expect(music).toHaveAttribute('aria-valuenow', '25')
+  const first = effects.locator('[data-segment="1"]')
+  await first.click()
+  await expect(effects).toHaveAttribute('aria-valuenow', '8')
+  await first.click()
+  await expect(effects).toHaveAttribute('aria-valuenow', '0')
+
+  await expect(muteTag).toBeHidden()
+  await page.getByRole('button', { name: '[M] desligar o som' }).click()
+  await expect(muteTag).toBeVisible()
   await page.reload()
-  await expect(page.getByLabel('Música')).toHaveValue('20')
-  await expect(page.getByRole('button', { name: 'Ligar o som (M)', exact: true })).toBeVisible()
+  await expect(muteTag).toBeVisible()
+  await expect(music).toHaveAttribute('aria-valuenow', '25')
+  await expect(effects).toHaveAttribute('aria-valuenow', '0')
   await page.keyboard.press('m')
-  await expect(page.getByRole('button', { name: 'Desligar o som (M)' })).toBeVisible()
+  await expect(page.getByRole('button', { name: '[M] desligar o som' })).toBeVisible()
+  await expect(muteTag).toBeHidden()
 })

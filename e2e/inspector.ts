@@ -50,7 +50,7 @@ export async function startGame(page: Page, random: number) {
   }, random)
   await holdClock(page)
   await page.goto('/')
-  await page.getByRole('button', { name: 'COMEÇAR' }).click()
+  await page.getByRole('button', { name: 'NOVO JOGO' }).click()
 }
 
 /**

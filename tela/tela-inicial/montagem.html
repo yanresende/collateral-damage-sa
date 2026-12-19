@@ -1,0 +1,40 @@
+<!doctype html><meta charset=utf-8><title>Montagem – tela inicial</title>
+<style>body{margin:0;background:#000}#t{position:relative;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0}
+.l{position:absolute;image-rendering:pixelated}
+#rain{position:absolute;inset:0;z-index:24;background:url(camadas/chuva_loop.png) 0 0/1920px 1080px;image-rendering:pixelated;animation:r .5s linear infinite}
+@keyframes r{to{background-position:-24px 1080px}}
+@keyframes up{0%{transform:translateY(0);opacity:.9}100%{transform:translateY(-30px);opacity:.5}}
+@keyframes pul{50%{opacity:.6}}@keyframes tre{0%,100%{opacity:1}30%{opacity:.78}60%{opacity:.92}}
+@keyframes cruza{from{transform:translateX(-1500px)}to{transform:translateX(900px)}}
+#fumaca,#carro_fumaca{animation:up 3s ease-out infinite alternate}#lua_brilho{animation:pul 4s infinite}#incendio_brilho{animation:tre .5s infinite}#carro_farol{animation:pul 2.4s infinite}
+#heroi{animation:cruza 14s linear infinite}#chuva{display:none}#chuva_loop{display:none}
+</style><div id=t>
+<img class="l" id="ceu" src="camadas/00_ceu.png" style="left:0px;top:0px;width:1920px;height:1080px;z-index:0;">
+<img class="l" id="lua_brilho" src="camadas/01_lua_brilho.png" style="left:1104px;top:9px;width:531px;height:447px;z-index:1;mix-blend-mode:plus-lighter;">
+<img class="l" id="lua" src="camadas/02_lua.png" style="left:1275px;top:144px;width:183px;height:183px;z-index:2;">
+<img class="l" id="holofote" src="camadas/03_holofote.png" style="left:975px;top:168px;width:423px;height:291px;z-index:3;">
+<img class="l" id="holofote_lampada" src="camadas/04_holofote_lampada.png" style="left:963px;top:435px;width:36px;height:27px;z-index:4;">
+<img class="l" id="holofote_brilho" src="camadas/05_holofote_brilho.png" style="left:948px;top:426px;width:75px;height:54px;z-index:5;mix-blend-mode:plus-lighter;">
+<img class="l" id="heroi" src="camadas/06_heroi.png" style="left:1212px;top:189px;width:204px;height:87px;z-index:6;">
+<img class="l" id="skyline" src="camadas/07_skyline.png" style="left:0px;top:429px;width:1920px;height:471px;z-index:7;">
+<img class="l" id="predio_incendio" src="camadas/08_predio_incendio.png" style="left:714px;top:474px;width:159px;height:426px;z-index:8;">
+<img class="l" id="incendio_brilho" src="camadas/09_incendio_brilho.png" style="left:600px;top:345px;width:387px;height:315px;z-index:9;mix-blend-mode:plus-lighter;">
+<img class="l" id="fumaca" src="camadas/10_fumaca.png" style="left:768px;top:0px;width:264px;height:498px;z-index:10;">
+<img class="l" id="qg" src="camadas/11_qg.png" style="left:1212px;top:270px;width:708px;height:645px;z-index:11;">
+<img class="l" id="entrada" src="camadas/12_entrada.png" style="left:1464px;top:774px;width:216px;height:126px;z-index:12;">
+<img class="l" id="entrada_brilho" src="camadas/13_entrada_brilho.png" style="left:1356px;top:831px;width:447px;height:141px;z-index:13;mix-blend-mode:plus-lighter;">
+<img class="l" id="rua" src="camadas/14_rua.png" style="left:0px;top:900px;width:1920px;height:180px;z-index:14;">
+<img class="l" id="poste" src="camadas/15_poste.png" style="left:1140px;top:576px;width:54px;height:330px;z-index:15;">
+<img class="l" id="poste_brilho" src="camadas/16_poste_brilho.png" style="left:1014px;top:453px;width:309px;height:327px;z-index:16;mix-blend-mode:plus-lighter;">
+<img class="l" id="mobiliario" src="camadas/17_mobiliario.png" style="left:1050px;top:858px;width:216px;height:54px;z-index:17;">
+<img class="l" id="reflexos" src="camadas/18_reflexos.png" style="left:1137px;top:939px;width:579px;height:141px;z-index:18;">
+<img class="l" id="carro" src="camadas/19_carro.png" style="left:1410px;top:945px;width:297px;height:114px;z-index:19;">
+<img class="l" id="carro_farol" src="camadas/20_carro_farol.png" style="left:1608px;top:963px;width:183px;height:87px;z-index:20;mix-blend-mode:plus-lighter;">
+<img class="l" id="carro_fumaca" src="camadas/21_carro_fumaca.png" style="left:1629px;top:732px;width:99px;height:228px;z-index:21;">
+<img class="l" id="faiscas" src="camadas/22_faiscas.png" style="left:1704px;top:1032px;width:36px;height:15px;z-index:22;">
+<img class="l" id="pocas" src="camadas/23_pocas.png" style="left:750px;top:978px;width:1068px;height:57px;z-index:23;">
+<img class="l" id="chuva" src="camadas/24_chuva.png" style="left:12px;top:3px;width:1902px;height:1002px;z-index:24;">
+<img class="l" id="vinheta" src="camadas/25_vinheta.png" style="left:0px;top:0px;width:1920px;height:1080px;z-index:25;">
+<img class="l" id="chuva_loop" src="camadas/chuva_loop.png" style="left:0px;top:0px;width:1920px;height:1080px;z-index:24;display:none;">
+<div id=rain></div></div>
+<script>function f(){t.style.transform='scale('+Math.min(innerWidth/1920,innerHeight/1080)+')'}f();onresize=f</script>

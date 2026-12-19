@@ -147,3 +147,186 @@
     var(--color-wood-dark) 4.25rem 4.5rem
   );
 }
+
+/*
+ * Title screen art (see TitleArt and D-065). The names are the `animation` of each layer in
+ * titleLayout.json. Who asks for less motion gets the still picture.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .title-pulse-slow {
+    animation: title-pulse 4s ease-in-out infinite;
+  }
+  .title-pulse {
+    animation: title-pulse 2.4s ease-in-out infinite;
+  }
+  .title-flicker {
+    animation: title-flicker 1.3s linear infinite;
+  }
+  .title-fault {
+    animation: title-fault 9s step-end infinite;
+  }
+  .title-spark {
+    animation: title-spark 2.7s step-end infinite;
+  }
+  .title-sign {
+    animation: title-sign 11s step-end infinite;
+  }
+  /* Around the lamp, at the bottom left of the beam. */
+  .title-sway {
+    transform-origin: 0.25rem 11.6667rem;
+    animation: title-sway 6s ease-in-out infinite alternate;
+  }
+  /* Crosses in 14 of every 40 seconds. The first time is 3 seconds after the screen opens. */
+  .title-fly {
+    animation: title-fly 40s linear 3s infinite backwards;
+  }
+  /* Two copies, half a cycle apart: one fades in while the other fades out. */
+  .title-rise {
+    animation: title-rise 4s linear infinite;
+  }
+  .title-rise-slow {
+    animation: title-rise 8s linear infinite;
+  }
+  .title-rise.title-echo {
+    animation-delay: -2s;
+  }
+  .title-rise-slow.title-echo {
+    animation-delay: -4s;
+  }
+  /* A whole tile each way, so neither loop has a seam. Together they follow the slant of the drops. */
+  .title-rain-drift {
+    animation: title-rain-drift 40s linear infinite;
+  }
+  .title-rain-fall {
+    animation: title-rain-fall 0.5s linear infinite;
+  }
+}
+
+@keyframes title-pulse {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes title-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  11% {
+    opacity: 0.78;
+  }
+  23% {
+    opacity: 0.95;
+  }
+  38% {
+    opacity: 0.82;
+  }
+  47% {
+    opacity: 1;
+  }
+  64% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.92;
+  }
+  90% {
+    opacity: 0.8;
+  }
+}
+
+/* Each fault lasts about 80 ms. */
+@keyframes title-fault {
+  0%,
+  31.9%,
+  34.4%,
+  78.9% {
+    opacity: 1;
+  }
+  31%,
+  33.5%,
+  78% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes title-spark {
+  0%,
+  14%,
+  26%,
+  55%,
+  73% {
+    opacity: 0;
+  }
+  9%,
+  21%,
+  49%,
+  52%,
+  70%,
+  91% {
+    opacity: 1;
+  }
+}
+
+@keyframes title-sign {
+  0%,
+  42%,
+  44%,
+  81% {
+    opacity: 1;
+  }
+  41%,
+  43%,
+  80% {
+    opacity: 0.75;
+  }
+}
+
+@keyframes title-sway {
+  from {
+    transform: rotate(-1.5deg);
+  }
+  to {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes title-fly {
+  0% {
+    transform: translateX(-60rem);
+  }
+  35%,
+  100% {
+    transform: translateX(30rem);
+  }
+}
+
+@keyframes title-rise {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-1.25rem);
+    opacity: 0;
+  }
+}
+
+@keyframes title-rain-drift {
+  to {
+    transform: translateX(-80rem);
+  }
+}
+
+@keyframes title-rain-fall {
+  from {
+    transform: translateY(-45rem);
+  }
+  to {
+    transform: translateY(0);
+  }
+}

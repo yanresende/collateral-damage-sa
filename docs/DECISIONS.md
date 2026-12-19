@@ -595,3 +595,24 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - As posições novas foram escritas à mão em `officeLayout.json`: rodar `prepare_office_sprites.py` as apaga.
 - O nome só aparece ao passar o mouse ou com o foco do teclado. O que é novo no dia pisca com o nome até o primeiro uso, sem gravar nada na partida.
 - Segunda etapa, depois do teste do autor: luminária UV, telefone, arquivo, tabela, fichário e botão de inspecionar.
+
+## D-065 — Arte da tela inicial (2026-12-18)
+
+**Decisão:** a tela inicial usa o pacote do autor em `tela/tela-inicial/`, refeita em 4 etapas (`tela/COMECE-AQUI.md`). As camadas ficam em `src/assets/title/` e as posições em `src/data/titleLayout.json`, copiadas de `posicoes.json`. `TitleArt.tsx` as empilha.
+
+- As medidas são pixels da tela de 1920x1080, como em D-023. As camadas de luz (`isLight`) usam `mix-blend-mode: plus-lighter`.
+- O pacote não define as cores da sombra do título nem a margem do rodapé. As atuais foram escolhidas aqui e podem mudar.
+- **Menu (`TitleMenu.tsx`):** a seta segue o foco do teclado, e passar o mouse move o foco. As setas dão a volta e pulam botão desabilitado. Sem partida salva, quem começa o jogo é NOVO JOGO; o botão COMEÇAR deixou de existir.
+- CALENDÁRIO aparece sempre, mesmo sem nenhuma manhã guardada.
+- Começar por cima de uma partida salva ainda pede confirmação, no mesmo painel, com o foco em VOLTAR. O pacote não previa essa tela.
+- **Som (`TitleVolume.tsx`):** cada um dos 12 segmentos é um passo das setas ← →, então a porcentagem anda de 1/12 em 1/12. Clicar no primeiro segmento, quando só ele está aceso, zera o volume. Os volumes entram na mesma fila do ↑ ↓ que os botões.
+- Volumes e mudo continuam em `settingsStore` (D-022). A pausa mantém os controles antigos (`SoundSettings`).
+- **Animações:** só CSS, em `src/index.css`. O campo `animation` de cada camada em `titleLayout.json` é o nome da classe `title-*`. Com `prefers-reduced-motion`, nada se move e a chuva parada do pacote volta.
+- A chuva anda um ladrilho inteiro por ciclo (1080 px da tela, ou 360 da arte, em 0,5 s). Os 360 px de `posicoes.json` só fecham sem emenda se forem pixels da arte.
+- A fumaça são duas cópias alternadas, para a coluna não sumir a cada volta. O herói cruza a tela em 14 de cada 40 segundos.
+
+## D-066 — Calendário com uma página por ato (2026-12-18)
+
+**Decisão:** o calendário mostra 10 dias por vez, com os botões ATO 1, ATO 2 e ATO 3, e abre no ato em que está o ramo atual. Com os 30 dias lado a lado, os últimos saíam da tela.
+
+- Cabem 6 ramos sem scroll (`MAX_BRANCHES`). O nome do ramo ocupa até 2 linhas; se for maior, é cortado e aparece inteiro ao passar o mouse.

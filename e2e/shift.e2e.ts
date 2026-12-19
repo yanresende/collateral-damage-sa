@@ -4,7 +4,7 @@ import { callNext, inspectClient, openBooth, passSeconds, stampForm, startGame }
 test('the clock runs from the first call, and stops when the game is paused', async ({ page }) => {
   // Not `startGame`, which holds the clock.
   await page.goto('/')
-  await page.getByRole('button', { name: 'COMEÇAR' }).click()
+  await page.getByRole('button', { name: 'NOVO JOGO' }).click()
   await page.getByRole('button', { name: 'ABRIR GUICHÊ' }).click()
   const clock = page.getByRole('definition').nth(1)
   await page.waitForTimeout(1500)
