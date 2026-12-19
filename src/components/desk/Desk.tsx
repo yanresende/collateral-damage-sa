@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { playSound } from '../../audio/sounds'
-import { dossier } from '../../data'
+import { getLandedNotes } from '../../engine/deskNotes'
 import { getDayConfig } from '../../engine/economy'
 import { getActiveRules } from '../../engine/rules'
 import { useConversation } from '../../store/conversation'
@@ -9,8 +9,6 @@ import {
   selectAiredBulletin,
   selectCaseBulletin,
   selectIsBribePending,
-  selectIsDossierPending,
-  selectIsReporterPending,
   selectCurrentCase,
   selectLastDismissedIndex,
   useGameStore,
@@ -28,6 +26,7 @@ import { PriceTableDocument } from '../tools/PriceTableDocument'
 import { TerminalDocument } from '../tools/TerminalDocument'
 import { ClaimFormDocument } from './ClaimFormDocument'
 import { ClausePicker } from './ClausePicker'
+import { DeskNotePaper } from './DeskNotePaper'
 import { DocumentTray, type ClientPaperId } from './DocumentTray'
 import { DraggableDocument } from './DraggableDocument'
 import { getHomeNotes } from '../../engine/family'
@@ -35,7 +34,6 @@ import { HomeNote } from '../screens/HomeNote'
 import { BribeEnvelope } from './BribeEnvelope'
 import { BulletinNote } from './BulletinNote'
 import { ErrorNotice } from './ErrorNotice'
-import { ReporterNote } from './ReporterNote'
 import { SettlementPicker } from './SettlementPicker'
 import { StampDock, type Point } from './StampDock'
 import { StampImprint } from './StampImprint'
@@ -55,8 +53,7 @@ type DocumentId =
   | 'bulletin'
   | 'home'
   | 'envelope'
-  | 'reporter'
-  | 'dossier'
+  | `note:${string}`
   | 'transcript'
 
 /** Where the current form was stamped. A denial or settlement waits here until picked. */
@@ -106,16 +103,14 @@ export function Desk() {
   const answerBribe = useGameStore((state) => state.answerBribe)
   const [bribeAnswer, setBribeAnswer] = useState<boolean | null>(null)
   const [isEnvelopeOpen, setIsEnvelopeOpen] = useState(true)
-  // The reporter's note waits on the desk on day 14 until kept or shredded.
-  const isReporterPending = useGameStore(selectIsReporterPending)
-  const answerReporter = useGameStore((state) => state.answerReporter)
-  const [reporterAnswer, setReporterAnswer] = useState<boolean | null>(null)
-  const [isReporterOpen, setIsReporterOpen] = useState(true)
-  // The confidential dossier waits on the desk on day 27 until leaked or shredded.
-  const isDossierPending = useGameStore(selectIsDossierPending)
-  const answerDossier = useGameStore((state) => state.answerDossier)
-  const [dossierAnswer, setDossierAnswer] = useState<boolean | null>(null)
-  const [isDossierOpen, setIsDossierOpen] = useState(true)
+  // Other papers land during the day, and wait for an answer or to be put away.
+  const verdicts = useGameStore((state) => state.storyVerdicts)
+  const clock = useGameStore((state) => state.clock)
+  const [putAwayNotes, setPutAwayNotes] = useState<string[]>([])
+  const [answeredBefore] = useState(verdicts)
+  const notes = getLandedNotes(day, verdicts, clock).filter(
+    ({ caseId }) => !putAwayNotes.includes(caseId) && !answeredBefore[caseId],
+  )
   const decide = useGameStore((state) => state.decide)
   const isShutterDown = useGameStore((state) => state.isShutterDown)
   const triggerPanicShutter = useGameStore((state) => state.triggerPanicShutter)
@@ -403,32 +398,11 @@ export function Desk() {
             />
           </DraggableDocument>
         )}
-        {isReporterOpen && (isReporterPending || reporterAnswer !== null) && (
-          <DraggableDocument {...documentProps('reporter', 'polaroid')} x={720} y={520}>
-            <ReporterNote
-              answer={reporterAnswer}
-              onAnswer={(isKept) => {
-                answerReporter(isKept)
-                setReporterAnswer(isKept)
-              }}
-              onClose={() => setIsReporterOpen(false)}
-            />
+        {notes.map((note) => (
+          <DraggableDocument key={note.caseId} {...documentProps(`note:${note.caseId}`, 'polaroid')} x={720} y={520}>
+            <DeskNotePaper note={note} onClose={() => setPutAwayNotes((current) => [...current, note.caseId])} />
           </DraggableDocument>
-        )}
-        {isDossierOpen && (isDossierPending || dossierAnswer !== null) && (
-          <DraggableDocument {...documentProps('dossier', 'polaroid')} x={700} y={500}>
-            <ReporterNote
-              data={dossier}
-              closeLabel="Guardar o dossiê"
-              answer={dossierAnswer}
-              onAnswer={(isKept) => {
-                answerDossier(isKept)
-                setDossierAnswer(isKept)
-              }}
-              onClose={() => setIsDossierOpen(false)}
-            />
-          </DraggableDocument>
-        )}
+        ))}
         {airedBulletin && isNoteOpen && (
           <DraggableDocument
             key={`bulletin-${airedBulletin.id}`}
@@ -453,7 +427,7 @@ export function Desk() {
         )}
       </div>
 
-      {claimCase?.isHostileAttack && (
+      {(claimCase?.isHostileAttack || (claimCase?.panic && !result)) && (
         <button
           type="button"
           onClick={() => {

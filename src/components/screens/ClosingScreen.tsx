@@ -109,6 +109,9 @@ export function ClosingScreen() {
               amount={report.quotaBonus}
             />
             {report.bribe > 0 && <Line label={bribe.incomeLabel} amount={report.bribe} />}
+            {report.noteIncome.map(({ label, amount }) => (
+              <Line key={label} label={label} amount={amount} />
+            ))}
             {report.fines > 0 && <Line label="Multas por erro técnico" amount={-report.fines} />}
           </ul>
           <h2 className="mt-5 border-b-[0.125rem] border-paper-dark pb-1.5 text-xl leading-none text-denied">

@@ -30,6 +30,14 @@
       "settlement": "Acordo com Seu Zé",
       "denied": "Seu Zé negado"
     },
+    "day13-norma-note": {
+      "approved": "Norma protegida",
+      "denied": "Norma entregue"
+    },
+    "day13-frankie-notebook": {
+      "approved": "Caderneta guardada",
+      "denied": "Caderneta devolvida"
+    },
     "day14-reporter": {
       "approved": "Com a Repórter",
       "denied": "Bilhete fragmentado"
@@ -43,6 +51,12 @@
       "denied": "Valdir honesto, negado",
       "fraud": "Valdir preso à toa",
       "settlement": "Acordo com Valdir"
+    },
+    "day29-collector": {
+      "approved": "Cobrador pago",
+      "denied": "Cobrador negado",
+      "fraud": "Cobrador preso",
+      "settlement": "Acordo com o Cobrador"
     }
   },
   "untitled": "Partida",

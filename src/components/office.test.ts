@@ -12,7 +12,9 @@ describe('portraits', () => {
     ]
     const urls = claimants.map(({ portraitId }) => getClaimantPortraitUrl(portraitId))
     expect(urls.every(Boolean)).toBe(true)
-    expect(new Set(urls).size).toBe(new Set(claimants.map(({ name }) => name)).size)
+    // Nobody shares a face, though the same person may have more than one.
+    for (const url of urls)
+      expect(new Set(claimants.filter((_, index) => urls[index] === url).map(({ name }) => name)).size, url).toBe(1)
   })
 
   it('has a sad and an angry face for every client', () => {

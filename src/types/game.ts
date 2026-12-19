@@ -74,6 +74,9 @@ export interface StoryCondition {
   verdicts: Verdict[]
 }
 
+/** One condition, or several that must all be met. */
+export type StoryRequirement = StoryCondition | StoryCondition[]
+
 // --- Supers (heroes.json) ---
 
 /** A Vanguarda, Sindicato da Fissura, or no team. */
@@ -227,6 +230,8 @@ export interface ClaimForm {
   alreadyPaid?: ArchiveRecord
   /** One-day absurd queue-behavior observation stamped on day 26 (Seção 15-A). */
   absurdFlag?: string
+  /** This same paper was stamped before: it still has the stamp given in this fixed case. */
+  oldStampFrom?: string
 }
 
 /** How a clue is drawn (see `DAMAGE_MARKS`). */
@@ -393,7 +398,7 @@ export interface CaseOutcome {
 
 /** How the same visit changes with what the player stamped before. */
 export interface CaseVariant {
-  requires: StoryCondition
+  requires: StoryRequirement
   greeting: string
   /** Said before the other statements. */
   statement: string
@@ -410,6 +415,8 @@ export interface ClaimCase {
   requires?: StoryCondition
   /** Only in fixed cases: the first one that fits the story changes the visit. */
   variants?: CaseVariant[]
+  /** Only in fixed cases: said after the other statements, each if it fits the story. */
+  extraStatements?: { text: string; requires: StoryRequirement }[]
   claimant: Claimant
   form: ClaimForm
   /** Null before the Polaroid unlocks (day 2). */
@@ -435,6 +442,18 @@ export interface ClaimCase {
   publicOpinion?: Partial<Record<Verdict, number>>
   /** When true, the panic button appears to lower the steel shutter during this visit. */
   isHostileAttack?: boolean
+  /**
+   * The panic button also ends this visit, with the form unstamped. It is remembered in
+   * `StoryVerdicts` under `caseId`, as approved. The text is what the player sees on the shutter.
+   */
+  panic?: { caseId: string; text: string }
+  /**
+   * A headlight shines on the booth while this client is there. It stays on for the rest of the
+   * day after some stamps, and goes out at once after others.
+   */
+  headlight?: { staysAfter: Verdict[]; offAfter: Verdict[] }
+  /** Portrait after each stamp, instead of the usual sad or angry face. */
+  faceAfter?: Partial<Record<Verdict, string>>
   /** When true, the form is radioactively contaminated (day 24, Doutor Isótopo). */
   isContaminated?: boolean
 }
@@ -538,10 +557,16 @@ export type ClientHistory = Record<string, 'served' | 'arrested'>
 
 // --- Briefings (briefings.json) ---
 
+export interface BriefingStory extends NewsStory {
+  requires?: StoryRequirement
+  /** The first one that fits the story changes the text. */
+  variants?: (Partial<NewsStory> & { requires: StoryRequirement })[]
+}
+
 export interface DayBriefing {
   day: GameDay
   /** Printed after the consequences of the previous day. */
-  stories: (NewsStory & { requires?: StoryCondition })[]
+  stories: BriefingStory[]
   /** Paragraphs of the memo from the boss. New clauses and the quota are added by the screen. */
   memo: (string | { text: string; requires: StoryCondition[] })[]
 }
@@ -705,7 +730,9 @@ export interface Expense {
   /** Not charged after this day. */
   toDay?: number
   isOptional: boolean
-  requires?: StoryCondition
+  requires?: StoryRequirement
+  /** Someone else pays it on this day, if the story got there. */
+  waiver?: { day: GameDay; label: string; requires: StoryRequirement }
   /** Not charged to whoever owns this item. */
   preventedBy?: ShopItemId
 }
@@ -759,6 +786,8 @@ export interface DayReport {
   preventedExpenses: Expense[]
   /** What the player took in an envelope today. */
   bribe: number
+  /** What the answers to the notes on the desk paid today. */
+  noteIncome: NoteIncome[]
   balanceBefore: number
   balanceAfter: number
 }
@@ -790,17 +819,36 @@ export interface BribeData {
   auditLabel: string
 }
 
-export interface ReporterData {
-  /** Kept in `StoryVerdicts`: approved = kept note (ally), denied = shredded. */
+// --- Notes on the desk (deskNotes.json) ---
+
+export interface NoteIncome {
+  label: string
+  amount: number
+}
+
+export interface NoteAnswer {
+  label: string
+  /** Printed on the note after the answer. */
+  result: string
+  income?: NoteIncome
+}
+
+/** A paper that lands on the desk by itself. With a choice, it waits for the answer. */
+export interface DeskNote {
+  /** Not a case: the answer is kept in `StoryVerdicts` under this id. */
   caseId: string
   day: GameDay
-  note: {
-    title: string
-    lines: string[]
-    keep: string
-    shred: string
-    kept: string
-    shredded: string
+  /** When it lands, like 14:30. Without it, the note is there when the booth opens. */
+  at?: string
+  requires?: StoryRequirement
+  title: string
+  lines: string[]
+  closeLabel: string
+  choice?: {
+    approved: NoteAnswer
+    denied: NoteAnswer
+    /** What counts at closing when the player never answers. */
+    unanswered: 'approved' | 'denied'
   }
 }
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import story from '../../docs/HISTORIA.md?raw'
 import storyMap from '../../docs/mapa-da-historia.html?raw'
 import mechanics from '../../docs/MECANICAS.md?raw'
-import { economy, endingsData, fixedCases, manualGuide, rules, shopItems } from '.'
+import { deskNotes, economy, endingsData, fixedCases, manualGuide, rules, shopItems } from '.'
 
 const missingFrom = (doc: string, texts: string[]) => texts.filter((text) => !doc.includes(text))
 
@@ -34,20 +34,26 @@ describe('documents', () => {
     expect(missingFrom(story, told)).toEqual([])
   })
 
+  it('tells every note that asks for a choice', () => {
+    const answers = deskNotes.flatMap(({ choice }) => (choice ? [choice.approved.label, choice.denied.label] : []))
+    expect(missingFrom(story, answers)).toEqual([])
+  })
+
   it('shows every story case, fork and ending in the visual map', () => {
     // Out of date? Run: python scripts/update_story_doc.py
     const json = /<script type="application\/json" id="data">(.*)<\/script>/.exec(storyMap)?.[1] ?? '{}'
     const { cases, threads, endings } = JSON.parse(json)
     expect(endings).toEqual(endingsData)
-    for (const { id, form, outcomes, requires, variants = [] } of fixedCases) {
+    for (const { id, form, dialogue, outcomes, requires, variants = [] } of fixedCases) {
       expect(cases[id]).toMatchObject({
         text: form.description,
+        dialogue,
         headlines: Object.fromEntries(
           Object.entries(outcomes).map(([verdict, { newspaper }]) => [verdict, newspaper.headline]),
         ),
       })
-      for (const asked of [requires, ...variants.map((variant) => variant.requires)]) {
-        if (asked) expect(threads).toContainEqual(expect.objectContaining({ caseId: asked.caseId }))
+      for (const { caseId } of [requires ?? [], ...variants.map((variant) => variant.requires)].flat()) {
+        expect(threads).toContainEqual(expect.objectContaining({ caseId }))
       }
     }
   })

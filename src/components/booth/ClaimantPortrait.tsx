@@ -11,13 +11,15 @@ const STEPS = [px(0), px(9), px(0), px(9), px(0)]
 interface ClaimantPortraitProps {
   claimant: Claimant
   mood?: ClientMood | null
+  /** Another portrait for the whole face, instead of a mood. */
+  face?: string
 }
 
 /** Fills the height of its parent, which decides where it goes: the booth, or a newspaper photo. */
-export function ClaimantPortrait({ claimant, mood = null }: ClaimantPortraitProps) {
+export function ClaimantPortrait({ claimant, mood = null, face }: ClaimantPortraitProps) {
   return (
     <img
-      src={getClaimantPortraitUrl(claimant.portraitId, mood)}
+      src={face ? getClaimantPortraitUrl(face) : getClaimantPortraitUrl(claimant.portraitId, mood)}
       data-mood={mood ?? 'neutral'}
       alt={`Retrato de ${claimant.name}`}
       draggable={false}
@@ -27,7 +29,7 @@ export function ClaimantPortrait({ claimant, mood = null }: ClaimantPortraitProp
 }
 
 /** The client behind the glass, walking in from the door and back to it. Every portrait has the size of Dona Marlene's. */
-export function BoothPortrait({ claimant, mood }: ClaimantPortraitProps) {
+export function BoothPortrait({ claimant, mood, face }: ClaimantPortraitProps) {
   return (
     <motion.div
       data-inspect="face"
@@ -37,7 +39,7 @@ export function BoothPortrait({ claimant, mood }: ClaimantPortraitProps) {
       exit={{ x: OUTSIDE, y: STEPS, transition: { duration: LEAVE_SECONDS, ease: 'linear' } }}
       style={box(0, 0, getPiece('dona_marlene').width, getPiece('dona_marlene').height)}
     >
-      <ClaimantPortrait claimant={claimant} mood={mood} />
+      <ClaimantPortrait claimant={claimant} mood={mood} face={face} />
     </motion.div>
   )
 }

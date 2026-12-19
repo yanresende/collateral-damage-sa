@@ -3,6 +3,7 @@ import { briefings, caseTemplates, days, districts, fixedCases, rules, supers } 
 import type { CaseResult, GameDay, StoryVerdicts, Verdict } from '../types/game'
 import { drawClient, getVisits, LINE_LENGTH, nameSwindler, rememberClients, type RunHistory } from './caseGenerator'
 import { buildDayReport, getDueExpenses } from './economy'
+import { getLandedNotes, settleNotes } from './deskNotes'
 import { getIncidentLog } from './incidents'
 import { getDayEdition, getFinalEdition } from './newspaper'
 import { getCasesOnMap, isClosingTime } from './shift'
@@ -259,6 +260,10 @@ describe('case generator', () => {
     }
   })
 
+  it('opens day 3 with Frankie, while the new clause is fresh', () => {
+    expect(getVisits(3, {})[0]).toMatchObject({ at: 0, claimCase: { id: frankie.id } })
+  })
+
   it('brings Frankie back with a true tip, or O Cobrador in his place', () => {
     for (const seed of SEEDS) {
       const [frankieBack] = getVisits(4, ALL_APPROVED)
@@ -286,6 +291,85 @@ describe('case generator', () => {
     expect(times).toHaveLength(onMap.filter(({ mapRecord }) => mapRecord).length)
     // Every district has room for all the pins.
     for (const { pins } of districts) expect(pins.length).toBeGreaterThanOrEqual(onMap.length)
+  })
+})
+
+describe('the arc of O Cobrador', () => {
+  const HUNTED: StoryVerdicts = { ...BY_THE_MANUAL, 'day4-norma-reyes': 'approved' }
+  const CALLED: StoryVerdicts = { ...HUNTED, 'day13-norma-note': 'denied' }
+  const SILENT: StoryVerdicts = { ...HUNTED, 'day13-norma-note': 'approved' }
+  const FRIEND: StoryVerdicts = { ...ALL_APPROVED, 'day4-frankie-returns': 'approved' }
+  const headlines = (day: GameDay, verdicts: StoryVerdicts) =>
+    getDayEdition(day, [], 'neutral', verdicts).map(({ headline }) => headline).join()
+  const billsOf = (day: GameDay, verdicts: StoryVerdicts) =>
+    getDueExpenses(day, verdicts).map(({ id, amount }) => `${id} ${amount}`)
+
+  it('asks for one choice on day 13, about Norma or about the notebook', () => {
+    const landed = (verdicts: StoryVerdicts, clock: number) =>
+      getLandedNotes(13, verdicts, clock).map(({ caseId }) => caseId)
+    expect(landed(HUNTED, 329)).toEqual([])
+    expect(landed(HUNTED, 330)).toEqual(['day13-norma-note'])
+    expect(landed(FRIEND, 330)).toEqual(['day13-frankie-notebook'])
+    expect(landed({ ...FRIEND, 'day4-frankie-returns': 'fraud' }, 330)).toEqual([])
+    expect(settleNotes(13, HUNTED)['day13-norma-note']).toBe('approved')
+    expect(settleNotes(13, CALLED)['day13-norma-note']).toBe('denied')
+  })
+
+  it('pays for the call, and charges for it on day 21, with or without the armored glass', () => {
+    const total = (verdicts: StoryVerdicts) => buildDayReport(13, [], 0, [], verdicts).balanceAfter
+    expect(total(CALLED) - total(SILENT)).toBe(150)
+    expect(billsOf(21, CALLED)).toContain('collector-norma 40')
+    expect(buildDayReport(21, [], 0, [], CALLED, ['armored-glass']).paidExpenses.map(({ id }) => id)).toContain(
+      'collector-norma',
+    )
+    expect(billsOf(21, SILENT)).not.toContain('collector-norma 40')
+  })
+
+  it('gives a free ride on day 25 to who has a friend', () => {
+    expect(billsOf(25, FRIEND)).toContain('transport 0')
+    expect(billsOf(24, FRIEND)).toContain('transport 20')
+    expect(billsOf(25, HUNTED)).toContain('transport 20')
+  })
+
+  it('tells the story in the newspaper', () => {
+    expect(headlines(10, HUNTED)).toContain('COBRADOR ARROMBA')
+    expect(headlines(10, FRIEND)).not.toContain('COBRADOR')
+    const story = (verdicts: StoryVerdicts) => getDayEdition(10, [], 'neutral', verdicts)[0].body
+    expect(story({ ...HUNTED, 'day8-celeste-amaral': 'denied', 'day4-norma-reyes': 'denied' })).toContain('Celeste')
+    expect(headlines(14, CALLED)).toMatch(/PRESA DE UNIFORME(,|$)/)
+    expect(headlines(14, { ...CALLED, 'day4-norma-reyes': 'fraud' })).toContain('SEGUNDA VEZ')
+    expect(headlines(14, SILENT)).not.toContain('ENFERMEIRA')
+    expect(headlines(21, SILENT)).toContain('PÉ SOLDADO')
+  })
+
+  it('brings the same form back on day 29, and what he says depends on the past', () => {
+    const last = (verdicts: StoryVerdicts) => getVisits(29, verdicts).at(-1)!.claimCase
+    const { form, polaroid } = last(SILENT)
+    expect(form).toEqual({ ...frankie.form, oldStampFrom: frankie.id })
+    expect(polaroid?.hotspots.map(({ description }) => description)).toEqual(
+      frankie.polaroid?.hotspots.map(({ description }) => description),
+    )
+    expect(last(SILENT).dialogue.statements.at(-1)).toContain('onze pessoas')
+    expect(last(CALLED).dialogue.statements.at(-1)).toContain('minha irmã')
+    expect(last({ ...CALLED, [frankie.id]: 'fraud' }).dialogue.statements.at(-1)).toContain('a palavra')
+    expect(last(FRIEND).id).toBe('day29-frankie-headlight')
+    // Above $12.000, but a barred claim is denied, never settled.
+    expect(evaluateDecision(last(SILENT), { verdict: 'denied', citedRuleId: 'partial-settlement' }).isCorrect).toBe(false)
+  })
+
+  it('leaves on day 30 what the last stamp decided, always within the page', () => {
+    const titles = (verdicts: StoryVerdicts) => getLandedNotes(30, verdicts, 0).map(({ caseId }) => caseId)
+    expect(titles({ ...SILENT, 'day29-collector': 'approved' })).toEqual(['day30-key'])
+    expect(titles({ ...CALLED, 'day29-collector': 'approved' })).toEqual(['day30-key-mail'])
+    expect(titles({ ...SILENT, 'day29-shutter': 'approved' })).toEqual(['day30-form'])
+    expect(titles({ ...SILENT, 'day29-collector': 'denied' })).toEqual([])
+    for (const verdicts of [CALLED, SILENT, { ...FRIEND, 'day13-frankie-notebook': 'denied' as const }])
+      for (const { day } of days.slice(1)) {
+        const yesterday = getVisits((day - 1) as GameDay, verdicts).map(({ claimCase }) =>
+          evaluateDecision(claimCase, { verdict: 'approved' }),
+        )
+        expect(getDayEdition(day, yesterday, 'loved', verdicts).length, `day ${day}`).toBeLessThanOrEqual(3)
+      }
   })
 })
 

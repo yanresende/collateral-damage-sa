@@ -13,6 +13,8 @@ TEMPLATE = Path('scripts/story_map_template.html')
 OUTPUT = Path('docs/mapa-da-historia.html')
 # Came with the art package, under another name (see src/components/office.ts).
 PORTRAIT_FILES = {'claimant-marlene-prado': 'dona_marlene'}
+# Ends its story: nothing on the booth depends on it, but the notes of day 30 do.
+COLLECTOR = 'day29-collector'
 VERDICTS = ['approved', 'settlement', 'denied', 'fraud']
 TITLES = {
     'day1-ze-da-banca': 'A banca congelada',
@@ -20,6 +22,7 @@ TITLES = {
     'day3-frankie-reyes': 'O sedan cortado ao meio',
     'day6-mecha-doom': 'O robô gigante',
     'day8-celeste-amaral': 'A floricultura',
+    COLLECTOR: 'O mesmo formulário',
     'day5-valdir-fire': 'O fogo de celofane',
     'day11-valdir-ice': 'O gelo de isopor',
     'day18-valdir-ghost': 'A gosma de marca-texto',
@@ -46,9 +49,9 @@ def conditions(entry):
 
 
 def follows(entry, case_id, verdict):
-    """Whether this content exists because of this stamp. Content with two conditions is the bribe's."""
+    """Whether this content exists because of this stamp. With several conditions, the last one decides."""
     asked = conditions(entry)
-    return len(asked) == 1 and asked[0]['caseId'] == case_id and verdict in asked[0]['verdicts']
+    return bool(asked) and asked[-1]['caseId'] == case_id and verdict in asked[-1]['verdicts']
 
 
 def bill_effect(bill, shop):
@@ -100,7 +103,63 @@ def effects(case_id, verdict, data):
         for variant in case.get('variants', [])
         if follows(variant, case_id, verdict)
     ]
+    found += [
+        {
+            'kind': 'case',
+            'day': case['day'],
+            'caseId': case['id'],
+            'text': f"Uma fala a mais: “{line['text']}”",
+        }
+        for case in data['cases']
+        for line in case.get('extraStatements', [])
+        if follows(line, case_id, verdict)
+    ]
+    found += [
+        {'kind': 'note', 'day': note['day'], 'title': note['title'], 'text': ' '.join(note['lines'])}
+        for note in data['notes']
+        if follows(note, case_id, verdict)
+    ]
+    found += [
+        {'kind': 'bill', 'day': bill['waiver']['day'], 'title': bill['waiver']['label'], 'text': 'Custa $0 neste dia.'}
+        for bill in data['economy']['expenses']
+        if 'waiver' in bill and follows(bill['waiver'], case_id, verdict)
+    ]
+    found += [
+        {
+            'kind': 'news',
+            'day': index + 1,
+            'title': variant.get('headline', story['headline']),
+            'text': variant.get('body', story['body']),
+        }
+        for index, day in enumerate(data['briefings']['days'])
+        for story in day['stories']
+        for variant in story.get('variants', [])
+        if follows(variant, case_id, verdict)
+    ]
     return sorted(found, key=lambda effect: effect['day'])
+
+
+def note_thread(note, data):
+    """A note on the desk that asks for a choice."""
+    branches = []
+    for verdict in ('approved', 'denied'):
+        answer = note['choice'][verdict]
+        income = answer.get('income')
+        cards = effects(note['caseId'], verdict, data)
+        if income:
+            cards.insert(0, {'kind': 'money', 'day': note['day'], 'title': f"+{money(income['amount'])} no fechamento", 'text': ''})
+        branch = {'verdicts': [verdict], 'label': answer['label'], 'cards': cards}
+        if note['choice']['unanswered'] == verdict:
+            branch['hint'] = 'Também vale se você não responder até o fim do turno.'
+        branches.append(branch)
+    return {
+        'caseId': note['caseId'],
+        'day': note['day'],
+        'title': note['title'],
+        'text': ' '.join(note['lines']),
+        'asks': conditions(note),
+        'branches': branches,
+    }
 
 
 def case_thread(case, data):
@@ -169,6 +228,12 @@ def describe(case, codes, supers):
         'clauses': [codes[rule] for rule in case['violatedRuleIds']],
         'headlines': {verdict: outcome['newspaper']['headline'] for verdict, outcome in case['outcomes'].items()},
         'requires': case.get('requires'),
+        'dialogue': case['dialogue'],
+        'variants': [
+            {key: variant[key] for key in ('requires', 'greeting', 'statement')} for variant in case.get('variants', [])
+        ],
+        'extra': case.get('extraStatements', []),
+        'panic': case.get('panic', {}).get('text'),
     }
 
 
@@ -180,6 +245,7 @@ def build():
         'economy': load('economy.json'),
         'shop': load('shop.json'),
         'bribe': load('bribe.json'),
+        'notes': load('deskNotes.json'),
     }
     codes = {rule['id']: rule['code'] for rule in load('rules.json')}
     supers = {entry['id']: entry['name'] for entry in data['supers']}
@@ -189,13 +255,24 @@ def build():
         for entry in [case, *case.get('variants', [])]
         for condition in conditions(entry)
     }
-    threads = [case_thread(case, data) for case in data['cases'] if case['id'] in asked]
+    threads = [case_thread(case, data) for case in data['cases'] if case['id'] in asked or case['id'] == COLLECTOR]
     threads.append(bribe_thread(data))
+    # The reporter's note and the dossier have their own place, next to the endings.
+    threads += [note_thread(note, data) for note in data['notes'] if 'choice' in note and 'requires' in note]
     # The envelope comes before the florist it is about.
     threads.sort(key=lambda thread: (thread['day'], thread['caseId'] != data['bribe']['caseId']))
     page = {
         'cases': {case['id']: describe(case, codes, supers) for case in data['cases']},
         'threads': threads,
+        'notes': {
+            note['caseId']: {
+                'title': note['title'],
+                'day': note['day'],
+                'answers': {verdict: note['choice'][verdict]['label'] for verdict in ('approved', 'denied')},
+            }
+            for note in data['notes']
+            if 'choice' in note
+        },
         'bribe': {'caseId': data['bribe']['caseId'], 'targetCaseId': data['bribe']['targetCaseId']},
         'endings': load('endings.json'),
         'lovedFrom': load('morale.json')['lovedFrom'],

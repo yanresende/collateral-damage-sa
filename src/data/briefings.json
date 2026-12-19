@@ -209,7 +209,86 @@
       "stories": [
         {
           "headline": "METRO COLLATERAL ANUNCIA \"ACORDO AMIGÁVEL\" E VERA LINS FAZ PERGUNTAS",
-          "body": "Segurados não foram consultados sobre a amizade. Enquanto a seguradora corta pagamentos pela metade, Vera Lins apura quem compra os terrenos após cada batalha no Centro. Na semana que vem, ela promete visitar o guichê."
+          "body": "Segurados não foram consultados sobre a amizade. Enquanto a seguradora corta pagamentos pela metade, Vera Lins apura quem compra os terrenos após cada batalha no Centro. Na semana que vem, ela promete visitar o guichê.",
+          "requires": {
+            "caseId": "day3-frankie-reyes",
+            "verdicts": [
+              "approved"
+            ]
+          }
+        },
+        {
+          "headline": "COBRADOR ARROMBA COFRE DA SEGURADORA E PAGA CONTA ALHEIA",
+          "body": "Levou só o valor exato de um pedido negado, o de um morador da Vila Operária, e deixou recibo. A polícia procura o ladrão. O segurado, não. Na mesma página: a seguradora lança o \"Acordo Amigável\", e Vera Lins pergunta quem compra os terrenos depois de cada batalha.",
+          "requires": {
+            "caseId": "day3-frankie-reyes",
+            "verdicts": [
+              "denied",
+              "fraud"
+            ]
+          },
+          "variants": [
+            {
+              "requires": {
+                "caseId": "day9-osvaldo-brito",
+                "verdicts": [
+                  "denied",
+                  "fraud"
+                ]
+              },
+              "body": "Levou só o valor exato de um pedido negado, o do taxista Osvaldo Brito, e deixou recibo. A polícia procura o ladrão. O segurado, não. Na mesma página: a seguradora lança o \"Acordo Amigável\", e Vera Lins pergunta quem compra os terrenos depois de cada batalha."
+            },
+            {
+              "requires": {
+                "caseId": "day8-celeste-amaral",
+                "verdicts": [
+                  "denied",
+                  "fraud"
+                ]
+              },
+              "body": "Levou só o valor exato de um pedido negado, o da florista Celeste Amaral, e deixou recibo. A polícia procura o ladrão. O segurado, não. Na mesma página: a seguradora lança o \"Acordo Amigável\", e Vera Lins pergunta quem compra os terrenos depois de cada batalha."
+            },
+            {
+              "requires": {
+                "caseId": "day7-ze-robot",
+                "verdicts": [
+                  "denied",
+                  "fraud"
+                ]
+              },
+              "body": "Levou só o valor exato de um pedido negado, o do jornaleiro Seu Zé, e deixou recibo. A polícia procura o ladrão. O segurado, não. Na mesma página: a seguradora lança o \"Acordo Amigável\", e Vera Lins pergunta quem compra os terrenos depois de cada batalha."
+            },
+            {
+              "requires": {
+                "caseId": "day4-ze-newsstand",
+                "verdicts": [
+                  "denied",
+                  "fraud"
+                ]
+              },
+              "body": "Levou só o valor exato de um pedido negado, o do jornaleiro Seu Zé, e deixou recibo. A polícia procura o ladrão. O segurado, não. Na mesma página: a seguradora lança o \"Acordo Amigável\", e Vera Lins pergunta quem compra os terrenos depois de cada batalha."
+            },
+            {
+              "requires": {
+                "caseId": "day4-ze-cart",
+                "verdicts": [
+                  "denied",
+                  "fraud"
+                ]
+              },
+              "body": "Levou só o valor exato de um pedido negado, o do jornaleiro Seu Zé, e deixou recibo. A polícia procura o ladrão. O segurado, não. Na mesma página: a seguradora lança o \"Acordo Amigável\", e Vera Lins pergunta quem compra os terrenos depois de cada batalha."
+            },
+            {
+              "requires": {
+                "caseId": "day4-norma-reyes",
+                "verdicts": [
+                  "denied",
+                  "fraud"
+                ]
+              },
+              "body": "Levou só o valor exato de um pedido negado, o do telhado de Norma Reyes, e deixou recibo. A polícia procura o ladrão. O segurado, não. Na mesma página: a seguradora lança o \"Acordo Amigável\", e Vera Lins pergunta quem compra os terrenos depois de cada batalha."
+            }
+          ]
         }
       ],
       "memo": [
@@ -253,7 +332,19 @@
       ],
       "memo": [
         "Instalamos o Telefone Interno na sua mesa, ligado direto à delegacia.",
-        "Confira a Seção 9-A: sempre que um formulário declarar número de B.O., ligue para confirmar se ele existe e pertence ao segurado. B.O. inventado é FRAUDE."
+        "Confira a Seção 9-A: sempre que um formulário declarar número de B.O., ligue para confirmar se ele existe e pertence ao segurado. B.O. inventado é FRAUDE.",
+        {
+          "text": "A empresa paga $150 por qualquer pista do Cobrador. Ligue para a delegacia. Ninguém vai perguntar como você soube.",
+          "requires": [
+            {
+              "caseId": "day3-frankie-reyes",
+              "verdicts": [
+                "denied",
+                "fraud"
+              ]
+            }
+          ]
+        }
       ]
     },
     {
@@ -262,6 +353,27 @@
         {
           "headline": "IMOBILIÁRIA MISTERIOSA COMPRA TERCEIRO QUARTEIRÃO APÓS ATAQUE",
           "body": "Por Vera Lins. Os contratos foram assinados horas depois do último combate. O Sr. Vance disse não conhecer a corretora, embora use o mesmo estacionamento."
+        },
+        {
+          "headline": "ENFERMEIRA É PRESA DE UNIFORME",
+          "body": "A oficina estava vazia quando a polícia chegou. Norma Reyes não disse onde está o irmão. Perguntou só quem tinha lido o bilhete.",
+          "requires": {
+            "caseId": "day13-norma-note",
+            "verdicts": [
+              "denied"
+            ]
+          },
+          "variants": [
+            {
+              "requires": {
+                "caseId": "day4-norma-reyes",
+                "verdicts": [
+                  "fraud"
+                ]
+              },
+              "headline": "ENFERMEIRA É PRESA DE UNIFORME PELA SEGUNDA VEZ NO MÊS"
+            }
+          ]
         }
       ],
       "memo": [
@@ -353,6 +465,26 @@
         {
           "headline": "GUERRA ABERTA: ZONA PORTUÁRIA É DECLARADA ZONA DE GUERRA",
           "body": "A Vanguarda e o Sindicato da Fissura transformaram o cais em campo de batalha. A Metro Collateral suspendeu imediatamente a cobertura no bairro inteiro."
+        },
+        {
+          "headline": "MECHA-DOOM PERDE UMA HORA COM O PÉ SOLDADO NA CALÇADA",
+          "body": "O vilão saía da Metro Collateral quando não conseguiu dar o segundo passo. Testemunhas viram um farol virando a esquina.",
+          "requires": {
+            "caseId": "day13-norma-note",
+            "verdicts": [
+              "approved"
+            ]
+          }
+        },
+        {
+          "headline": "RUA DAS ENGRENAGENS É VENDIDA INTEIRA EM UMA TARDE",
+          "body": "Os moradores souberam pela placa. O comprador não quis se identificar e pagou com cheque da mesma agência da seguradora.",
+          "requires": {
+            "caseId": "day13-frankie-notebook",
+            "verdicts": [
+              "denied"
+            ]
+          }
         }
       ],
       "memo": [
@@ -470,6 +602,16 @@
         {
           "headline": "DIA 30: CIDADE ACORDA EM SILÊNCIO APÓS O ÚLTIMO COMBATE",
           "body": "A Vanguarda conteve o Sindicato na madrugada. Hoje fecha o mês na Metro Collateral — e se decide o destino da seguradora, dos peritos e de quem ficou na fila."
+        },
+        {
+          "headline": "SEGURADORA BAIXA PERSIANA PARA UM HOMEM QUE SÓ TRAZIA PAPEL",
+          "body": "O Cobrador esperou na calçada até a luz voltar, e foi embora. Ninguém sabe dizer se ainda está bravo.",
+          "requires": {
+            "caseId": "day29-shutter",
+            "verdicts": [
+              "approved"
+            ]
+          }
         }
       ],
       "memo": [

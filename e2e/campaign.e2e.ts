@@ -45,7 +45,11 @@ for (const random of [0.1, 0.42, 0.87]) {
 
     await startGame(page, random)
     for (const day of DAYS) {
-      expect(await playDay(page, { day })).toBe(0)
+      // In one of the runs, the player gives Norma away.
+      const callsPrecinct = random === 0.87
+      expect(await playDay(page, { day, callsPrecinct })).toBe(0)
+      if (day === 13) await expect(page.getByText('Recompensa pela pista')).toHaveCount(callsPrecinct ? 1 : 0)
+      if (day === 21) await expect(page.getByText('soldado com a palavra NORMA')).toHaveCount(callsPrecinct ? 1 : 0)
       if (day === 2) await expect(page.getByText('Vence amanhã')).toBeVisible()
       if (day === 5) await expect(page.getByText('soldado pelo Cobrador')).toBeVisible()
       await closeDay(page)
@@ -56,6 +60,10 @@ for (const random of [0.1, 0.42, 0.87]) {
       if (day === 8) await expect(page.getByText('FLORICULTURA DA RUA DAS ACÁCIAS REABRE')).toBeVisible()
       // The bulletin of day 9 erased the attack from the map: by the manual, a fraud.
       if (day === 9) await expect(page.getByText('TAXISTA É PRESO POR INVENTAR ATAQUE')).toBeVisible()
+      if (day === 9) await expect(page.getByText('COBRADOR ARROMBA COFRE')).toBeVisible()
+      if (day === 13) await expect(page.getByText('ENFERMEIRA É PRESA')).toHaveCount(callsPrecinct ? 1 : 0)
+      if (day === 20) await expect(page.getByText('PÉ SOLDADO NA CALÇADA')).toHaveCount(callsPrecinct ? 0 : 1)
+      if (day === 29) await expect(page.getByText('"ACEITA APRENDIZES"')).toBeVisible()
       if (day === 10) await expect(page.getByText('SEU ZÉ REABRE MEIA BANCA NA PRAÇA DA MATRIZ')).toBeVisible()
       if (day === 11) await expect(page.getByText('AUDITOR DA SEGURADORA É BARRADO NO PRÓPRIO TESTE')).toBeVisible()
       if (day === 12) await expect(page.getByText('DAMA ESPECTRAL SALVA RUA, MAS CLÁUSULA 8-A BARRA REEMBOLSO')).toBeVisible()
@@ -107,6 +115,7 @@ test('sparing Frankie costs one error, and he comes back with a tip', async ({ p
   const errors: number[] = []
   for (const day of DAYS) {
     errors.push(await playDay(page, { day, override: day <= 5 ? spare : undefined }))
+    if (day === 25) await expect(page.getByText('Transporte: por conta do Frankie')).toBeVisible()
     if (day % 3 === 0) await page.getByRole('checkbox', { name: 'Seu seguro residencial' }).uncheck()
     await closeDay(page)
     if (day === 3) {
@@ -115,6 +124,7 @@ test('sparing Frankie costs one error, and he comes back with a tip', async ({ p
     if (day === 4) {
       await expect(page.getByText('MOTORISTA FAZ CORRIDAS DE GRAÇA')).toBeVisible()
     }
+    if (day === 29) await expect(page.getByText('SEDAN AMASSADO ILUMINA GUICHÊ')).toBeVisible()
     if (day === 5) await expect(page.getByText('DIRETOR RECEBE $38.000')).toBeVisible()
   }
 

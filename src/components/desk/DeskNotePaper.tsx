@@ -1,27 +1,17 @@
 import { playSound } from '../../audio/sounds'
-import { reporter } from '../../data'
-import type { ReporterData } from '../../types/game'
+import { useGameStore } from '../../store/gameStore'
+import type { DeskNote } from '../../types/game'
 import { px } from '../office'
 
 const NEWSPRINT = '#e6e0cc'
 const INK = '#24201c'
 
-/** Folded note from Vera Lins (day 14) or confidential dossier (day 27): keep/leak or shred. */
-export function ReporterNote({
-  data = reporter,
-  closeLabel = 'Guardar o bilhete da repórter',
-  answer,
-  onAnswer,
-  onClose,
-}: {
-  data?: ReporterData
-  closeLabel?: string
-  /** Null while the player has not decided. */
-  answer: boolean | null
-  onAnswer: (isKept: boolean) => void
-  onClose: () => void
-}) {
-  const { note } = data
+/** A paper that landed on the desk. With a choice, it can only be put away after the answer. */
+export function DeskNotePaper({ note, onClose }: { note: DeskNote; onClose: () => void }) {
+  const { choice } = note
+  const answer = useGameStore((state) => state.storyVerdicts[note.caseId])
+  const answerNote = useGameStore((state) => state.answerNote)
+  const isWaiting = choice !== undefined && !answer
   return (
     <article
       aria-label={note.title}
@@ -35,10 +25,10 @@ export function ReporterNote({
         color: INK,
       }}
     >
-      {answer !== null && (
+      {!isWaiting && (
         <button
           type="button"
-          aria-label={closeLabel}
+          aria-label={note.closeLabel}
           onClick={onClose}
           className="absolute font-display leading-none hover:brightness-125"
           style={{ top: px(10), right: px(16), fontSize: px(40) }}
@@ -54,34 +44,35 @@ export function ReporterNote({
           {line}
         </p>
       ))}
-      {answer === null ? (
+      {isWaiting && (
         <div className="flex justify-between" style={{ marginTop: px(18), gap: px(16) }}>
           <button
             type="button"
             onClick={() => {
               playSound('paper')
-              onAnswer(true)
+              answerNote(note.caseId, 'approved')
             }}
             className="flex-1 border-outline bg-[#2b5f7a] font-display text-[#f3ead6] hover:brightness-110"
             style={{ padding: px(10), borderWidth: px(4), fontSize: px(28) }}
           >
-            {note.keep}
+            {choice.approved.label}
           </button>
           <button
             type="button"
             onClick={() => {
               playSound('paper-drag')
-              onAnswer(false)
+              answerNote(note.caseId, 'denied')
             }}
             className="flex-1 border-outline bg-[#9b2f25] font-display text-[#f3ead6] hover:brightness-110"
             style={{ padding: px(10), borderWidth: px(4), fontSize: px(28) }}
           >
-            {note.shred}
+            {choice.denied.label}
           </button>
         </div>
-      ) : (
+      )}
+      {choice && (answer === 'approved' || answer === 'denied') && (
         <p className="italic" style={{ marginTop: px(16), fontSize: px(27), lineHeight: px(30) }}>
-          {answer ? note.kept : note.shredded}
+          {choice[answer].result}
         </p>
       )}
     </article>

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { bribe, days, economy, shopItems } from '../data'
+import { getVisits } from '../engine/caseGenerator'
 import { FACT_FIELDS } from '../engine/inspection'
 import { getMemo } from '../engine/newspaper'
 import type { ClaimCase, Decision } from '../types/game'
@@ -7,6 +8,8 @@ import {
   selectAiredBulletin,
   selectCaseBulletin,
   selectCurrentCase,
+  selectIsHeadlightOn,
+  selectShutOut,
   useGameStore,
 } from './gameStore'
 
@@ -197,9 +200,61 @@ describe('game store', () => {
         'day28-metro-collateral-claim',
         'day28-valdir-truth',
         'day29-blackout-attack',
+        'day29-collector',
         'day30-ze-final',
       ])
     }
+  })
+
+  /** The afternoon of day 29, with Frankie at the booth. */
+  function meetFrankieInTheDark(verdict: 'approved' | 'denied') {
+    const storyVerdicts = { 'day3-frankie-reyes': verdict }
+    useGameStore.setState({ day: 29, storyVerdicts, visits: getVisits(29, storyVerdicts) })
+    game().startShift()
+    game().callNextClient()
+    while (selectCurrentCase(game())!.claimant.name !== 'Frankie Reyes') {
+      expect(selectIsHeadlightOn(game())).toBe(false)
+      wait(60)
+      game().decide(byTheManual(selectCurrentCase(game())!))
+      game().callNextClient()
+    }
+    expect(selectIsHeadlightOn(game())).toBe(true)
+  }
+
+  it('lets the panic button send O Cobrador away unstamped, and goes on', () => {
+    meetFrankieInTheDark('denied')
+    const served = game().results.length
+    game().triggerPanicShutter()
+    expect(selectCurrentCase(game())).toBeNull()
+    expect(selectShutOut(game())?.id).toBe('day29-collector')
+    expect(selectIsHeadlightOn(game())).toBe(false)
+    game().decide({ verdict: 'approved' })
+    expect(game().results).toHaveLength(served)
+    wait(600)
+    game().callNextClient()
+    expect(game().phase).toBe('closing')
+    expect(game().cases).toHaveLength(served)
+    expect(game().storyVerdicts).toMatchObject({ 'day29-shutter': 'approved' })
+    expect(game().storyVerdicts).not.toHaveProperty('day29-collector')
+  })
+
+  it('keeps or loses the headlight with the stamp', () => {
+    const lights = (path: 'approved' | 'denied', decision: Decision) => {
+      game().startGame(42)
+      meetFrankieInTheDark(path)
+      game().decide(decision)
+      // Before closing time, so that someone else comes in.
+      useGameStore.setState({ clock: 450 })
+      const before = selectIsHeadlightOn(game())
+      game().callNextClient()
+      return [before, selectIsHeadlightOn(game())]
+    }
+    const deny: Decision = { verdict: 'denied', citedRuleId: 'laser-exclusion' }
+    expect(lights('denied', deny)).toEqual([false, false])
+    expect(lights('denied', { verdict: 'approved' })).toEqual([true, true])
+    expect(lights('denied', { verdict: 'settlement', rate: 40 })).toEqual([true, false])
+    expect(lights('approved', deny)).toEqual([true, true])
+    expect(lights('approved', { verdict: 'fraud' })).toEqual([false, false])
   })
 
   it('serves one coffee a day, if bought, while the clock runs', () => {

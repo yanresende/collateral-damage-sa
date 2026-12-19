@@ -45,7 +45,7 @@
 - [x] **20. Placa da rua quebrada de um jeito por dia** (D-069; aguarda teste do autor)
 - [x] **21. Conferência da fala no manual, página 0-A** (D-070; aguarda teste do autor)
 - [x] **21. Mapa visual da história**: `docs/mapa-da-historia.html`, clicável e gerado dos dados (D-070; aguarda teste do autor)
-- [ ] **22. Escolhas que duram até o fim** (`docs/ROTEIRO-NOVO.md`). Pronto: Valdir em sete visitas (D-071; aguarda teste do autor). Falta, à espera da aprovação do autor: Cobrador, Vera Lins e dia 30
+- [ ] **22. Escolhas que duram até o fim** (`docs/ROTEIRO-NOVO.md`). Pronto: Valdir em sete visitas (D-071) e o arco do Cobrador, nos dois caminhos (D-073); aguardam teste do autor. Falta, à espera da aprovação do autor: Vera Lins e dia 30
 
 ### Tela inicial (`tela/COMECE-AQUI.md`, D-065)
 
@@ -73,6 +73,7 @@
 - `bulletin` é o plantão do dia; `selectAiredBulletin` diz se já foi ao ar e `selectCaseBulletin`, se vale para o cliente do guichê
 - `replayDay(branchId, day)` recomeça de uma manhã do calendário (`loadCalendar`, em `src/store/calendar.ts`)
 - `decide(decision)` carimba; o cliente continua no guichê para reagir (`dialogue.reactions`)
+- `answerNote(caseId, resposta)` responde um papel da mesa (`deskNotes.json`)
 - `callNextClient()` chama o primeiro, o próximo ou, depois das 17:00, encerra o turno
 - `closeDay(skippedExpenseIds)` paga as contas; para a prévia na tela, use `buildDayReport`
 - O jornal usa `getDayEdition` e `getFinalEdition`, de `src/engine/newspaper.ts`
@@ -135,3 +136,5 @@
 - **2026-12-19 (Claude Code):** mapa visual da história, com decisões, ramos, finais e os 30 dias. 116 testes de unidade e `npm run build` sem erros.
 - **2026-12-19 (Claude Code):** placa da rua quebrada de um jeito por dia, com 30 animações, e conferência da fala no manual (0-A). 116 testes de unidade, 37 E2E e `npm run build` sem erros.
 - **2026-12-19 (Claude Code):** Valdir em sete visitas, com golpes novos, memória do último carimbo e um pedido honesto no dia 28. 117 testes de unidade, 37 E2E e `npm run build` sem erros.
+- **2026-12-19 (Claude Code):** Frankie virou o primeiro cliente do dia 3, e o mapa da história mostra as conversas inteiras. 118 testes de unidade, os E2E do calendário e `npm run build` sem erros.
+- **2026-12-19 (Claude Code):** arco do Cobrador até o dia 30, nos dois caminhos: bilhete da Norma ou caderneta do Frankie, farol no apagão, o formulário do dia 3 de volta e Botão de Pânico que encerra a visita. Jornal com três notícias deixou de cortar a última linha. 127 testes de unidade, @E2E@ e `npm run build` sem erros.

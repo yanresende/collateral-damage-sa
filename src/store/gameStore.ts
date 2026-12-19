@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { bribe, bulletinsData, days, dossier, economy, fixedCases, moraleConfig, reporter } from '../data'
+import { bribe, bulletinsData, days, economy, fixedCases, moraleConfig } from '../data'
 import { isFoundAtClosing, isFoundAtShop, markFound } from '../engine/bribe'
 import {
   drawClient,
@@ -8,6 +8,7 @@ import {
   nameSwindler,
   rememberClients,
 } from '../engine/caseGenerator'
+import { getLandedNotes, settleNotes } from '../engine/deskNotes'
 import { buildDayReport, getDayConfig } from '../engine/economy'
 import { applyMorale, forgetOvernight, getMoraleChange, getPublicMood } from '../engine/morale'
 import { findDiscrepancy, getContested } from '../engine/inspection'
@@ -120,11 +121,9 @@ export interface GameActions {
   drinkCoffee: () => void
   /** Keeps or returns the envelope of the bribe, once, on its day. */
   answerBribe: (isKept: boolean) => void
-  /** Keeps or shreds the investigative reporter's note on day 14. */
-  answerReporter: (isKept: boolean) => void
-  /** Leaks or shreds the confidential real-estate dossier on day 27. */
-  answerDossier: (isKept: boolean) => void
-  /** Slams down the steel shutter during a hostile booth attack (day 20). */
+  /** Answers a note on the desk, once (see deskNotes.json). */
+  answerNote: (caseId: string, answer: 'approved' | 'denied') => void
+  /** Slams down the steel shutter, where the client allows it. It may end the visit. */
   triggerPanicShutter: () => void
 }
 
@@ -289,20 +288,21 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
   },
 
   callNextClient: () => {
-    const state = get()
+    const state = forgetShutOut(get())
     if (state.phase !== 'shift' || (selectCurrentCase(state) && !selectIsCurrentCaseDecided(state))) return
     const call = (claimCase: ClaimCase) => ({
       cases: [...state.cases, reviewCase(claimCase, getAiredBulletin(state.bulletin, state.clock))],
       calledAt: [...state.calledAt, state.clock],
       caseIndex: state.caseIndex + 1,
       challenges: [],
+      isShutterDown: false,
     })
 
     const visit = getDueVisit(state.visits, state.clock)
     if (visit) {
       set({ ...call(nameSwindler(visit.claimCase, state.line)), visits: state.visits.slice(1) })
     } else if (isClosingTime(state.clock)) {
-      set({ phase: 'closing' })
+      set({ ...state, phase: 'closing' })
     } else {
       const [first, ...others] = state.line
       set({
@@ -317,10 +317,7 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
     const state = get()
     if (state.phase !== 'closing') return
 
-    const storyVerdicts = settleDossier(
-      state.day,
-      settleReporter(state.day, settleBribe(state.day, state.storyVerdicts)),
-    )
+    const storyVerdicts = settleNotes(state.day, settleBribe(state.day, state.storyVerdicts))
     const report = buildDayReport(
       state.day,
       state.results,
@@ -370,27 +367,25 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
     set({ storyVerdicts: { ...state.storyVerdicts, [bribe.caseId]: isKept ? 'approved' : 'denied' } })
   },
 
-  answerReporter: (isKept) => {
-    const state = get()
-    if (!selectIsReporterPending(state)) return
-    set({
-      storyVerdicts: { ...state.storyVerdicts, [reporter.caseId]: isKept ? 'approved' : 'denied' },
-    })
-  },
-
-  answerDossier: (isKept) => {
-    const state = get()
-    if (!selectIsDossierPending(state)) return
-    set({
-      storyVerdicts: { ...state.storyVerdicts, [dossier.caseId]: isKept ? 'approved' : 'denied' },
-    })
+  answerNote: (caseId, answer) => {
+    const { phase, day, storyVerdicts, clock } = get()
+    const note = getLandedNotes(day, storyVerdicts, clock).find((landed) => landed.caseId === caseId)
+    if (phase !== 'shift' || !note?.choice || storyVerdicts[caseId]) return
+    set({ storyVerdicts: { ...storyVerdicts, [caseId]: answer } })
   },
 
   triggerPanicShutter: () => {
     const state = get()
     const current = selectCurrentCase(state)
-    if (!current?.isHostileAttack || state.isShutterDown) return
-    set({ isShutterDown: true })
+    if (!current || !(current.isHostileAttack || current.panic) || state.isShutterDown) return
+    // Once stamped, the client is only leaving.
+    if (current.panic && selectIsCurrentCaseDecided(state)) return
+    set({
+      isShutterDown: true,
+      ...(current.panic && {
+        storyVerdicts: { ...state.storyVerdicts, [current.panic.caseId]: 'approved' },
+      }),
+    })
   },
 }))
 
@@ -401,35 +396,41 @@ function settleBribe(day: GameDay, verdicts: StoryVerdicts): StoryVerdicts {
   return isFoundAtClosing(answered) ? markFound(answered) : answered
 }
 
-/** A reporter note left unanswered is shredded at closing. */
-function settleReporter(day: GameDay, verdicts: StoryVerdicts): StoryVerdicts {
-  if (day !== reporter.day || verdicts[reporter.caseId]) return verdicts
-  return { ...verdicts, [reporter.caseId]: 'denied' as const }
-}
-
-/** A confidential dossier left unanswered is shredded at closing. */
-function settleDossier(day: GameDay, verdicts: StoryVerdicts): StoryVerdicts {
-  if (day !== dossier.day || verdicts[dossier.caseId]) return verdicts
-  return { ...verdicts, [dossier.caseId]: 'denied' as const }
+/** Takes whoever was shut out, with the form unstamped, off the clients of the day. */
+function forgetShutOut(state: GameState & GameActions): GameState & GameActions {
+  if (!selectShutOut(state)) return state
+  return {
+    ...state,
+    cases: state.cases.slice(0, -1),
+    calledAt: state.calledAt.slice(0, -1),
+    caseIndex: state.caseIndex - 1,
+  }
 }
 
 /** The envelope waits on the desk, during its day, until the player answers it. */
 export const selectIsBribePending = (state: GameState): boolean =>
   state.phase === 'shift' && state.day === bribe.day && !state.storyVerdicts[bribe.caseId]
 
-/** The reporter's note waits on the desk on day 14 until kept or shredded. */
-export const selectIsReporterPending = (state: GameState): boolean =>
-  state.phase === 'shift' && state.day === reporter.day && !state.storyVerdicts[reporter.caseId]
-
-/** The confidential dossier waits on the desk on day 27 until leaked or shredded. */
-export const selectIsDossierPending = (state: GameState): boolean =>
-  state.phase === 'shift' && state.day === dossier.day && !state.storyVerdicts[dossier.caseId]
-
 useGameStore.subscribe(saveGame)
 useGameStore.subscribe(trackCalendar)
 
+/** The client left outside the steel shutter, until the next one is called. */
+export function selectShutOut(state: GameState): ClaimCase | null {
+  const last = state.phase === 'shift' ? state.cases[state.caseIndex] : undefined
+  return last?.panic && state.isShutterDown ? last : null
+}
+
 export const selectCurrentCase = (state: GameState): ClaimCase | null =>
-  state.phase === 'shift' ? (state.cases[state.caseIndex] ?? null) : null
+  state.phase === 'shift' && !selectShutOut(state) ? (state.cases[state.caseIndex] ?? null) : null
+
+/** Whether a headlight shines on the booth: while its owner is there, and after some stamps. */
+export const selectIsHeadlightOn = (state: GameState): boolean =>
+  state.cases.some(({ headlight }, index) => {
+    if (!headlight || selectShutOut(state)) return false
+    const verdict = state.results[index]?.decision.verdict
+    if (!verdict) return index === state.caseIndex
+    return headlight.staysAfter.includes(verdict) || (index === state.caseIndex && !headlight.offAfter.includes(verdict))
+  })
 
 /** The bulletin that has aired, which the manual and the TV already show. */
 export const selectAiredBulletin = (state: GameState): Bulletin | null =>

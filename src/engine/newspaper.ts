@@ -1,5 +1,6 @@
 import { briefings, economy, fixedCases, moraleConfig, pressData } from '../data'
 import type {
+  BriefingStory,
   CaseResult,
   Claimant,
   DayBriefing,
@@ -31,7 +32,7 @@ export const getMemo = (day: GameDay, verdicts: StoryVerdicts = {}): string[] =>
   getDayBriefing(day).memo.flatMap((line) =>
     typeof line === 'string'
       ? [line]
-      : line.requires.every((condition) => isMet(condition, verdicts))
+      : isMet(line.requires, verdicts)
         ? [line.text]
         : [],
   )
@@ -45,6 +46,12 @@ function getConsequences(results: CaseResult[]): PrintedStory[] {
   )
 }
 
+/** The story as the player's decisions shaped it. */
+function tellStory({ headline, body, variants = [] }: BriefingStory, verdicts: StoryVerdicts): NewsStory {
+  const variant = variants.find(({ requires }) => isMet(requires, verdicts))
+  return { headline: variant?.headline ?? headline, body: variant?.body ?? body }
+}
+
 export function getDayEdition(
   day: GameDay,
   previousResults: CaseResult[],
@@ -54,7 +61,9 @@ export function getDayEdition(
   const aboutInspector =
     mood === 'neutral' ? undefined : moraleConfig.stories.find((story) => story.day === day)?.[mood]
   const consequences = getConsequences(previousResults)
-  const stories = getDayBriefing(day).stories.filter(({ requires }) => isMet(requires, verdicts))
+  const stories = getDayBriefing(day)
+    .stories.filter(({ requires }) => isMet(requires, verdicts))
+    .map((story) => tellStory(story, verdicts))
   const hasRoom = consequences.length + stories.length < MAX_STORIES
   return [...consequences, ...(aboutInspector && hasRoom ? [aboutInspector] : []), ...stories]
 }

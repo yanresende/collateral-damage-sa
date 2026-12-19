@@ -1,13 +1,18 @@
 import { supers } from '../data'
-import type { ClaimCase, GameDay, StoryCondition, StoryVerdicts, Super } from '../types/game'
+import type { ClaimCase, GameDay, StoryRequirement, StoryVerdicts, Super } from '../types/game'
 
-export function isMet(condition: StoryCondition | undefined, verdicts: StoryVerdicts): boolean {
-  return !condition || condition.verdicts.includes(verdicts[condition.caseId])
+export function isMet(required: StoryRequirement | undefined, verdicts: StoryVerdicts): boolean {
+  return [required ?? []].flat().every((condition) => condition.verdicts.includes(verdicts[condition.caseId]))
 }
 
 /** The visit as the story shaped it: the client remembers the last stamp. */
 export function applyVariant(claimCase: ClaimCase, verdicts: StoryVerdicts): ClaimCase {
-  const { variants = [], ...plain } = claimCase
+  const { variants = [], extraStatements = [], ...base } = claimCase
+  const extra = extraStatements.filter(({ requires }) => isMet(requires, verdicts)).map(({ text }) => text)
+  const plain = {
+    ...base,
+    dialogue: { ...base.dialogue, statements: [...base.dialogue.statements, ...extra] },
+  }
   const variant = variants.find(({ requires }) => isMet(requires, verdicts))
   if (!variant) return plain
   const { claimant, form, polaroid, dialogue } = plain

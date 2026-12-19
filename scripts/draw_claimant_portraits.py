@@ -365,6 +365,35 @@ def frankie_reyes():
     p.save("frankie-reyes")
 
 
+def frankie_collector():
+    """O Cobrador: the same man, in a welder's coat, with the headlight of his sedan on the face."""
+    p = Portrait(BROWN)
+    coat, plate, chrome = "#2a2d38", "#5c6068", "#b9bec6"
+    p.body(coat, 5)
+    p.neck()
+    p.collar("#1f212a", 88)
+    p.lapels("#1f212a", 104)
+    # Pieces of the car welded on the shoulders.
+    p.both([(9, 100), (14, 88), (31, 80), (38, 84), (30, 96), (20, 102)], plate)
+    p.paths([[(14, 90), (31, 82)], [(19, 100), (33, 88)]], "#e08a3a")
+    p.paths([[(77, 82), (94, 90)], [(75, 88), (89, 100)]], "#e08a3a")
+    p.ears()
+    p.head(23, 24, 74, 13)
+    p.both([(31, 34), (36, 24), (54, 19), (54, 27), (37, 34), (34, 48)], "#1e1614")
+    p.pattern(p.skin, p.shadow, lambda x, y: y > 60 and (x + 2 * y) % 3 == 0)
+    p.brows("#1e1614", 1, 2)
+    p.mouth("calm", "#7a3b30")
+    # The strap, the chrome rim and the lamp, over both eyes.
+    p.rect(29, 43, 79, 47, "#17181f")
+    p.oval(36, 27, 72, 60, "#17181f")
+    p.oval(37, 28, 71, 59, chrome)
+    p.oval(40, 31, 68, 56, "#e8c766")
+    p.oval(43, 33, 65, 54, "#ffe9a0")
+    p.oval(48, 37, 60, 49, "#fffbe6")
+    p.paths([[(47, 32), (47, 55)], [(54, 31), (54, 56)], [(61, 32), (61, 55)]], "#d9b95c")
+    p.save("frankie-collector")
+
+
 # --- The drawn clients ---
 
 
@@ -980,6 +1009,7 @@ def draw_all():
         valdir_jail,
         valter_trambique,
         frankie_reyes,
+        frankie_collector,
         norma_reyes,
         mr_vance,
         osvaldo_pinheiro,

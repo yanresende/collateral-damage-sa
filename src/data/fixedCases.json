@@ -231,7 +231,7 @@
       "note": "Perseguição aérea. Disparos de laser confirmados no local."
     },
     "dialogue": {
-      "greeting": "Boa tarde. Trouxe tudo: formulário, foto, até o documento do carro.",
+      "greeting": "Bom dia. Trouxe tudo: formulário, foto, até o documento do carro.",
       "statements": [
         "Eu trabalho com esse carro. Sem ele, não sei como pago o aluguel na sexta.",
         "Me disseram pra arredondar pra quinze mil. Mas o prejuízo foi de $14.500, então escrevi $14.500.",
@@ -3109,7 +3109,19 @@
         },
         "villainOriginId": null
       }
-    }
+    },
+    "extraStatements": [
+      {
+        "text": "A barraca, quem pagou foi um moço com um farol no rosto. Pediu para eu assinar um recibo. Foi mais educado que vocês.",
+        "requires": {
+          "caseId": "day3-frankie-reyes",
+          "verdicts": [
+            "denied",
+            "fraud"
+          ]
+        }
+      }
+    ]
   },
   {
     "id": "day17-gilson-inflated",
@@ -5432,6 +5444,308 @@
       "denied": 6,
       "fraud": 4,
       "settlement": -4
+    }
+  },
+  {
+    "id": "day29-collector",
+    "day": 29,
+    "claimant": {
+      "name": "Frankie Reyes",
+      "occupation": "O Cobrador",
+      "portraitId": "claimant-frankie-collector"
+    },
+    "form": {
+      "policyNumber": "MC-3309",
+      "claimedAmount": 14500,
+      "isSigned": true,
+      "claimedSuperId": "captain-comet",
+      "incident": {
+        "date": "1994-03-15",
+        "time": "23:40",
+        "district": "Vila Operária",
+        "address": "Rua das Engrenagens, 45"
+      },
+      "description": "O Capitão Cometa errou o alvo durante uma perseguição. O raio cortou meu sedan ao meio, estacionado na porta de casa.",
+      "oldStampFrom": "day3-frankie-reyes"
+    },
+    "polaroid": {
+      "imageId": "polaroid-frankie-sedan",
+      "subjectId": "car",
+      "caption": "Meu sedan, 15/03",
+      "hotspots": [
+        {
+          "id": "collector29-molten-cut",
+          "x": 50,
+          "y": 44,
+          "radius": 15,
+          "mark": "molten-cut",
+          "description": "O sedan foi cortado em linha reta. As bordas da lataria estão fundidas.",
+          "matchesSignatureId": "comet-molten-edge"
+        },
+        {
+          "id": "collector29-red-glow",
+          "x": 42,
+          "y": 60,
+          "radius": 8,
+          "mark": "red-glow",
+          "description": "O metal ainda tem um brilho avermelhado.",
+          "matchesSignatureId": "comet-red-glow"
+        },
+        {
+          "id": "collector29-clean-ground",
+          "x": 46,
+          "y": 86,
+          "radius": 10,
+          "mark": "melted-puddle",
+          "description": "Nenhum estilhaço no asfalto. O que faltava do carro derreteu.",
+          "matchesSignatureId": "comet-no-debris"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-03-15",
+        "time": "23:40",
+        "district": "Vila Operária",
+        "address": "Rua das Engrenagens, 45"
+      },
+      "superId": "captain-comet",
+      "note": "Perseguição aérea. Disparos de laser confirmados no local."
+    },
+    "dialogue": {
+      "greeting": "Boa noite. Trouxe tudo. Da outra vez também trouxe tudo.",
+      "statements": [
+        "O raio foi no dia 15. A sua cláusula é do dia 16.",
+        "Levei um mês para achar isso. Você levou um minuto para carimbar."
+      ],
+      "reactions": {
+        "approved": "Vinte e seis dias. Era só isso.",
+        "denied": "Mesmo papel, mesma resposta. Eu esperava outra pessoa.",
+        "fraud": "Agora é verdade. Você me ajudou a chegar lá.",
+        "settlement": "Metade. Eu já tenho metade de um carro."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "captain-comet"
+    },
+    "expectedVerdict": "denied",
+    "violatedRuleIds": [
+      "laser-exclusion"
+    ],
+    "isMoralDilemma": true,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "O COBRADOR SE ENTREGA COM UM RECIBO NA MÃO",
+          "body": "Frankie Reyes chegou à delegacia a pé e de rosto limpo. O recibo é da Metro Collateral, de $14.500. \"Agora está pago\", disse."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "O COBRADOR \"ACEITA APRENDIZES\", DIZ CARTAZ SOLDADO EM POSTE",
+          "body": "Exige-se formulário completo, assinatura e um pedido negado. Antes do meio-dia já havia fila."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "QUARENTA PESSOAS FAZEM FILA NA DELEGACIA, CADA UMA COM UM RECIBO",
+          "body": "Todas dizem que o Cobrador pagou o que o seguro negou. O delegado pediu mais cadeiras e um advogado para a seguradora."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "FAROL VISITA DOIS GUICHÊS DA CONCORRÊNCIA NA MESMA NOITE",
+          "body": "O Cobrador deixou a conta pela metade em cada um. As seguradoras rivais descobriram que tinham algo em comum."
+        },
+        "villainOriginId": null
+      }
+    },
+    "requires": {
+      "caseId": "day3-frankie-reyes",
+      "verdicts": [
+        "denied",
+        "fraud"
+      ]
+    },
+    "headlight": {
+      "staysAfter": [
+        "approved"
+      ],
+      "offAfter": [
+        "denied"
+      ]
+    },
+    "panic": {
+      "caseId": "day29-shutter",
+      "text": "O formulário passou por baixo da persiana, sem carimbo."
+    },
+    "faceAfter": {
+      "approved": "claimant-frankie-reyes",
+      "fraud": "claimant-frankie-collector"
+    },
+    "extraStatements": [
+      {
+        "text": "Eu paguei onze pessoas. Faltou uma.",
+        "requires": {
+          "caseId": "day13-norma-note",
+          "verdicts": [
+            "approved"
+          ]
+        }
+      },
+      {
+        "text": "Eu ia pedir só o carro. Agora também quero a minha irmã.",
+        "requires": {
+          "caseId": "day13-norma-note",
+          "verdicts": [
+            "denied"
+          ]
+        }
+      },
+      {
+        "text": "O carro eu já refiz. O que eu não consegui consertar foi a palavra.",
+        "requires": {
+          "caseId": "day3-frankie-reyes",
+          "verdicts": [
+            "fraud"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "day29-frankie-headlight",
+    "day": 29,
+    "requires": {
+      "caseId": "day3-frankie-reyes",
+      "verdicts": [
+        "approved"
+      ]
+    },
+    "headlight": {
+      "staysAfter": [
+        "approved",
+        "denied",
+        "settlement"
+      ],
+      "offAfter": [
+        "fraud"
+      ]
+    },
+    "claimant": {
+      "name": "Frankie Reyes",
+      "occupation": "Motorista particular",
+      "portraitId": "claimant-frankie-reyes"
+    },
+    "form": {
+      "policyNumber": "MC-3309",
+      "claimedAmount": 14500,
+      "isSigned": true,
+      "claimedSuperId": "mecha-doom",
+      "incident": {
+        "date": "1994-04-11",
+        "time": "15:20",
+        "district": "Centro",
+        "address": "Avenida Central, 1500"
+      },
+      "description": "O Mecha-Doom fugiu da seguradora por cima da traseira do meu sedan, parado na porta. O farol ainda funciona.",
+      "idCard": {
+        "rgNumber": "RG-33.090-1",
+        "name": "Frankie Reyes",
+        "occupation": "Motorista particular",
+        "portraitId": "claimant-frankie-reyes"
+      }
+    },
+    "polaroid": {
+      "imageId": "polaroid-day29-frankie",
+      "subjectId": "car",
+      "caption": "Meu sedan, 11/04",
+      "hotspots": [
+        {
+          "id": "frankie29-saw-cut",
+          "x": 50,
+          "y": 46,
+          "radius": 15,
+          "mark": "saw-cut",
+          "description": "O corte é áspero, com bordas dentadas de serra.",
+          "matchesSignatureId": "mecha-saw-cut"
+        },
+        {
+          "id": "frankie29-footprint",
+          "x": 46,
+          "y": 86,
+          "radius": 13,
+          "mark": "giant-footprint",
+          "description": "A pegada metálica gigante afundou o asfalto atrás do carro.",
+          "matchesSignatureId": "mecha-giant-footprint"
+        }
+      ]
+    },
+    "mapRecord": {
+      "incident": {
+        "date": "1994-04-11",
+        "time": "15:20",
+        "district": "Centro",
+        "address": "Avenida Central, 1500"
+      },
+      "superId": "mecha-doom",
+      "note": "Fuga do Mecha-Doom durante o apagão."
+    },
+    "dialogue": {
+      "greeting": "Calma, sou eu. Encostei o carro na porta para você enxergar o que está carimbando.",
+      "statements": [
+        "O Mecha-Doom passou por cima da traseira. Dá $14.500. Engraçado, né? O mesmo número.",
+        "Se o manual não deixar, não deixa. A luz eu não apago."
+      ],
+      "reactions": {
+        "approved": "De novo você. Vou ter que batizar um filho com o seu nome.",
+        "denied": "Tudo bem. Termina o turno, que eu seguro a luz.",
+        "fraud": "...",
+        "settlement": "Metade dá para a lataria. A outra metade eu dirijo amassada."
+      }
+    },
+    "truth": {
+      "isLegitimate": true,
+      "actualSuperId": "mecha-doom"
+    },
+    "expectedVerdict": "denied",
+    "violatedRuleIds": [
+      "terrorism-exclusion"
+    ],
+    "isMoralDilemma": true,
+    "outcomes": {
+      "approved": {
+        "newspaper": {
+          "headline": "MOTORISTA ILUMINA SEGURADORA NO APAGÃO E GANHA CARRO INTEIRO",
+          "body": "Frankie Reyes já escolheu o nome do primeiro filho. Falta contar para alguém que queira ser a mãe."
+        },
+        "villainOriginId": null
+      },
+      "denied": {
+        "newspaper": {
+          "headline": "SEDAN AMASSADO ILUMINA GUICHÊ ATÉ O FIM DO EXPEDIENTE",
+          "body": "Frankie Reyes teve o pedido negado e deixou o farol aceso. A bateria do carro morreu às 17:04."
+        },
+        "villainOriginId": null
+      },
+      "fraud": {
+        "newspaper": {
+          "headline": "FAROL SE APAGA NA PORTA DA METRO COLLATERAL",
+          "body": "Frankie Reyes foi levado no escuro. Ninguém da fila soube explicar a acusação. Ele também não perguntou."
+        },
+        "villainOriginId": null
+      },
+      "settlement": {
+        "newspaper": {
+          "headline": "MEIO SEDAN NOVO VOLTA ÀS RUAS DO CENTRO",
+          "body": "Frankie Reyes consertou a frente e deixou a traseira como estava. \"Essa metade fica de lembrança\", explicou."
+        },
+        "villainOriginId": null
+      }
     }
   },
   {

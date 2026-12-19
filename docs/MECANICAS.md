@@ -32,7 +32,9 @@ Lista de tudo o que existe no jogo **hoje**, para consultar e pedir mudanças. P
 | 2.9 | Papéis na mesa | Arraste e empilhe os documentos. Os do cliente voltam para ele antes do próximo. |
 | 2.10 | Balcão | À esquerda da mesa. Em cima, os papéis que o cliente deixou. Nos vãos, mapa, microfone e manual. Na prateleira, interfone, café, lupa e catálogo. Clique ou puxe para usar; solte sobre o balcão, ou clique no lugar vazio, para guardar. O nome aparece ao passar o mouse, e o que é novo no dia pisca até o primeiro uso. |
 | 2.11 | Chegada e saída | O cliente atendido sai andando do guichê, e só então o próximo entra. Ele deixa os papéis e começa a falar ao chegar ao vidro. |
-| 2.12 | Cliente da história que lembra | O último carimbo muda a próxima visita: fala de chegada, valor, roupa e um detalhe da foto. Hoje, só o Valdir (dias 5 a 28). |
+| 2.12 | Cliente da história que lembra | O último carimbo muda a próxima visita: fala de chegada, valor, roupa e um detalhe da foto. Hoje, o Valdir (dias 5 a 28), a Celeste (dia 16) e o Frankie (dia 29). |
+| 2.13 | Papéis que chegam sozinhos | Bilhetes da história caem na mesa, na abertura ou no meio do turno, e ficam até serem guardados. Alguns pedem uma escolha (dias 13, 14 e 27). Sem resposta até o fechamento, vale uma escolha padrão. |
+| 2.14 | Formulário já carimbado | No dia 29, o papel do Cobrador ainda traz, apagado, o carimbo que você deu no dia 3. |
 
 ## 3. Carimbos
 
@@ -42,7 +44,7 @@ Lista de tudo o que existe no jogo **hoje**, para consultar e pedir mudanças. P
 | 3.2 | NEGADO | Dia 1 | Alguma cláusula de negação violada. É preciso escolher a cláusula certa. |
 | 3.3 | FRAUDE | Dia 2 | Má-fé: prova fabricada, documento falso, valor inflado, pedido repetido, ocorrência inventada. |
 | 3.4 | ACORDO | Dia 10 | Pedido coberto acima de $12.000. Oferece 30%, 40% ou 50%. |
-| 3.5 | Prioridade | | Se houver mais de um problema: FRAUDE vence NEGADO, que vence ACORDO. |
+| 3.5 | Prioridade | | Se houver mais de um problema: FRAUDE vence NEGADO, que vence ACORDO. Pedido barrado por uma cláusula de NEGADO não se nega pela 7-A. |
 | 3.6 | Prévia | Dia 1 | Com o carimbo na mão, a marca aparece clara no lugar em que vai ficar. |
 | 3.7 | Aviso de erro | Dia 1 | O bilhete do Sr. Vance só chega quando o próximo cliente é chamado, ou no fechamento, para o último do dia. Até lá, cota, eficiência, alarme e polícia não revelam se o carimbo estava certo. |
 | 3.8 | Carimbo definitivo | Dia 1 | Carimbado, não dá para trocar. NEGADO e ACORDO ainda podem ser cancelados antes de escolher a cláusula ou a porcentagem. |
@@ -87,7 +89,7 @@ Lista de tudo o que existe no jogo **hoje**, para consultar e pedir mudanças. P
 | 5.10 | Carteira de Identidade (RG) | Dia 15 | Nome e foto para comparar com quem está no guichê. |
 | 5.11 | Tabela de Preços | Dia 17 | Teto de valor de cada bem. |
 | 5.12 | Arquivo de Sinistros | Dia 19 | Apólices que já foram pagas. |
-| 5.13 | Botão de Pânico | Dias 20 e 29 | Baixa a persiana de aço durante o ataque do Mecha-Doom. Hoje é só cena: não muda dinheiro nem história. |
+| 5.13 | Botão de Pânico | Dias 20 e 29 | Baixa a persiana de aço. Com o Mecha-Doom é só cena. Com O Cobrador, no dia 29, encerra a visita: o formulário fica sem carimbo, não conta como acerto nem como erro, e volta no dia 30. |
 
 ## 6. Sala e clima
 
@@ -97,7 +99,7 @@ Lista de tudo o que existe no jogo **hoje**, para consultar e pedir mudanças. P
 | 6.2 | Anoitecer | A rua escurece a partir das 13:00 e as janelas dos prédios acendem. |
 | 6.3 | Janela | Fila na calçada, viatura quando um golpista é flagrado e a placa que alguém quebra todo dia. Só cenário. |
 | 6.4 | Plantão da TV | Do dia 3 em diante, um por dia entre 11:00 e 14:00. Muda uma regra até o fim do turno, a partir do cliente seguinte. |
-| 6.5 | Apagão | No dia 29 a sala fica escura e a luz segue o cursor. |
+| 6.5 | Apagão | No dia 29 a sala fica escura e a luz segue o cursor. No fim da tarde, o farol do Frankie ilumina o guichê, e pode ficar aceso ou apagar conforme o carimbo. |
 | 6.6 | Mural | Calendário, recado do chefe e o desenho da Bia, que muda conforme a família. |
 | 6.7 | Placa da rua | Diz "NÃO QUEBRE". Cada dia ganha um reforço novo e é quebrada por um super diferente, com o segundo cliente no guichê. Passar o mouse conta o que tentaram ou o que aconteceu. Só cenário. |
 
@@ -154,7 +156,8 @@ Tipos de plantão: licença de um herói suspensa (P-1), 4-B suspensa, limite da
 | 7.10 | Aluguel e comida | $40 e $20 por dia |
 | 7.11 | Transporte | $20 por dia, do dia 4 em diante |
 | 7.12 | Seguro residencial | $35 a cada 3 dias, opcional. Muda só uma notícia no final. |
-| 7.13 | Saldo negativo | Despejo e fim de jogo |
+| 7.13 | Dinheiro da história | Recompensa de $150 por entregar O Cobrador (dia 13) e conserto de $40 depois disso (dia 21, nem o vidro blindado evita). O Frankie amigo paga o transporte do dia 25. |
+| 7.14 | Saldo negativo | Despejo e fim de jogo |
 
 ## 8. Loja (a partir da noite do dia 4)
 

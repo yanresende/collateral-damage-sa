@@ -1,12 +1,14 @@
 # Roteiro novo: escolhas que duram até o fim
 
-**Proposta, ainda fora do jogo.** Espera a aprovação do autor. O que existe hoje está em `HISTORIA.md`.
+**Partes 1 e 2 prontas. As partes 3 e 4 são proposta** e esperam a aprovação do autor. O que existe hoje está em `HISTORIA.md`.
 
 Quatro partes: o arco do Cobrador, o golpista que sempre volta, a confiança da Vera Lins e o dia 30. Valores em dinheiro são sugestões, a conferir no balanceamento.
 
 ---
 
 # 1. O arco do Cobrador
+
+> **Já está no jogo** (D-073). O que vale hoje está em `docs/HISTORIA.md`. Falta só a caderneta virar prova para a Vera Lins, que é da parte 3.
 
 **A ideia:** o Cobrador não é um vilão que destrói. Ele **paga quem você negou**. Rouba da seguradora e entrega o dinheiro às pessoas honestas que saíram do guichê sem nada. Faz o seu trabalho, do jeito que deveria ser feito, e a polícia o procura por isso.
 

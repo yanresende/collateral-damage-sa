@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test'
 import caseTemplates from '../src/data/caseTemplates.json' with { type: 'json' }
+import deskNotes from '../src/data/deskNotes.json' with { type: 'json' }
 import fixedCases from '../src/data/fixedCases.json' with { type: 'json' }
 import heroes from '../src/data/heroes.json' with { type: 'json' }
 import type { ClaimCase, SuperTemplate } from '../src/types/game.ts'
@@ -380,36 +381,46 @@ interface DayOptions {
   override?: (claimant: string, ruling: Ruling) => Ruling
   /** What to do with an envelope on the desk. By default, it goes back. */
   keepsEnvelope?: boolean
+  /** Whether to give Norma Reyes away on day 13. */
+  callsPrecinct?: boolean
+}
+
+/** Answers the papers that landed on the desk, and puts them away. */
+async function answerNotes(page: Page, callsPrecinct: boolean) {
+  for (const { title, closeLabel, choice, caseId } of deskNotes) {
+    const note = page.getByRole('article', { name: title, exact: true })
+    if (!(await note.isVisible())) continue
+    if (choice) {
+      const answer = caseId === 'day13-norma-note' && callsPrecinct ? choice.denied : choice.approved
+      await note.getByRole('button', { name: answer.label }).click()
+      await expect(note.getByText(answer.result)).toBeVisible()
+    }
+    await note.getByRole('button', { name: closeLabel }).click()
+  }
 }
 
 /** Plays from the newspaper to the closing screen. Returns how many technical errors were made. */
-export async function playDay(page: Page, { day, override, keepsEnvelope = false }: DayOptions): Promise<number> {
+export async function playDay(page: Page, { day, override, keepsEnvelope = false, callsPrecinct = false }: DayOptions): Promise<number> {
   await openBooth(page)
   const envelope = page.getByRole('article', { name: 'ENVELOPE PARDO' })
   if (await envelope.isVisible()) {
     await envelope.getByRole('button', { name: keepsEnvelope ? 'GUARDAR NO BOLSO' : 'DEVOLVER' }).click()
     await envelope.getByRole('button', { name: 'Guardar o envelope' }).click()
   }
-  const reporterNote = page.getByRole('article', { name: 'BILHETE DOBRADO NO FORMULÁRIO' })
-  if (await reporterNote.isVisible()) {
-    await reporterNote.getByRole('button', { name: 'GUARDAR PROVA' }).click()
-    await reporterNote.getByRole('button', { name: 'Guardar o bilhete da repórter' }).click()
-  }
-  const dossierNote = page.getByRole('article', { name: 'DOSSIÊ CONFIDENCIAL — ESCRITURAS DO CENTRO' })
-  if (await dossierNote.isVisible()) {
-    await dossierNote.getByRole('button', { name: 'VAZAR PARA VERA LINS' }).click()
-    await dossierNote.getByRole('button', { name: 'Guardar o dossiê' }).click()
-  }
 
   let errors = 0
   // A bulletin counts from the client after the one at the booth when it aired.
   let bulletin: BulletinChange | null = null
   let aired: BulletinChange | null = null
-  for (let client = 1; client <= CLIENTS_PER_DAY; client++) {
+  // The last visit of day 29 comes near the end, after the others.
+  const clients = day === 29 ? CLIENTS_PER_DAY + 1 : CLIENTS_PER_DAY
+  for (let client = 1; client <= clients; client++) {
     bulletin = aired
+    await answerNotes(page, callsPrecinct)
     const claimant = await page.getByRole('region', { name: 'Diálogo' }).getByRole('heading').innerText()
     const panicButton = page.getByRole('button', { name: 'BOTÃO DE PÂNICO — BAIXAR PERSIANA' })
-    if (await panicButton.isVisible()) {
+    // On O Cobrador, the shutter would end the visit.
+    if (claimant !== 'Frankie Reyes' && (await panicButton.isVisible())) {
       await panicButton.click()
       await expect(page.getByRole('button', { name: 'PERSIANA DE AÇO BAIXADA' })).toBeVisible()
     }

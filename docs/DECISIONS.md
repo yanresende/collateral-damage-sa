@@ -677,3 +677,25 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - Golpes contra supers excluídos (dias 18 e 25) violam também a 8-A e a 5-A. A 2-B agora diz que vale antes de qualquer outra cláusula.
 - O Valdir tem três roupas, desenhadas por `scripts/draw_claimant_portraits.py`. Os desenhos das fotos ficam em `src/components/tools/trambiqueMarks.ts`.
 - `SAVE_VERSION` não mudou: partida salva antes abre, e o Valdir usa a fala comum quando não há carimbo anterior.
+
+## D-072 — Frankie é o primeiro cliente do dia 3 (2026-12-19)
+
+**Decisão do autor:** o Frankie chega às 09:00, e não mais às 14:30, logo depois do memorando que anuncia a 4-B. Com a regra fresca na cabeça, mais jogadores devem negar o pedido e criar O Cobrador, o rumo mais interessante da história.
+
+- O carimbo certo, as falas e as consequências não mudaram, fora o "Bom dia".
+- O mapa da história mostra a conversa inteira de cada caso fixo: chegada, espera, variantes e reação a cada carimbo. Perguntas do modo Inspecionar e falas de clientes sorteados ficam de fora.
+
+## D-073 — O arco do Cobrador, do dia 10 ao dia 30 (2026-12-19)
+
+**Decisão do autor:** programar a parte 1 de `docs/ROTEIRO-NOVO.md`, que termina só na conversa do dia 29, sem luta. O roteiro de cada caminho está em `docs/HISTORIA.md`.
+
+- **Papéis na mesa:** os bilhetes da repórter e do dossiê, e os novos, ficam em `src/data/deskNotes.json` (regras em `src/engine/deskNotes.ts`). Cada um pode ter hora, condição, escolha, dinheiro e resposta padrão. Substitui `reporter.json` e `dossier.json`, de D-050 e D-055.
+- **Várias condições:** `requires` aceita uma condição ou uma lista, e todas precisam valer. No mapa da história, a última da lista é a decisão a que o conteúdo pertence.
+- **Textos que mudam:** caso fixo ganhou `extraStatements`, e notícia ganhou `variants`. A do dia 10 cita a última pessoa honesta da história que o jogador negou.
+- **Dia 29:** `headlight` acende o farol e diz depois de quais carimbos ele fica ou apaga; `faceAfter` troca o rosto; `oldStampFrom` mostra o carimbo do dia 3 no papel.
+- **Botão de Pânico:** caso com `panic` termina sem carimbo. O cliente sai da lista do dia, sem acerto nem erro, e a escolha fica em `storyVerdicts`. O jogo não avisa se foi certo.
+- **7-A não serve para negar:** pedido acima de $12.000 barrado por outra cláusula só viola essa outra.
+- **Plantões:** a 4-B suspensa e a zona de guerra que muda de bairro saíram do dia 29, porque mudariam o caso do Frankie. Entrou o ataque do Titã.
+- **Dia 10 cheio:** o jornal já tinha três notícias. Com O Cobrador na história, a dele toma o lugar da do acordo e a cita no fim. Com três notícias, a página fica mais apertada, para caber.
+- Quem aprovou o Frankie no dia 3 e o acusou no dia 4 não recebe a caderneta nem a corrida de graça. O roteiro não previa esse caso.
+- `SAVE_VERSION` não mudou: partida salva abre, mas quem passou do dia 13 não tem a resposta do bilhete, e O Cobrador fala menos no dia 29.

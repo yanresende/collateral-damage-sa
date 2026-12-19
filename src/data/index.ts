@@ -12,7 +12,7 @@ import type {
   EndingsData,
   ManualEntry,
   MoraleConfig,
-  ReporterData,
+  DeskNote,
   Rule,
   ShiftConfig,
   ShopItem,
@@ -34,8 +34,7 @@ import familyJson from './family.json'
 import fixedCasesJson from './fixedCases.json'
 import heroesJson from './heroes.json'
 import moraleJson from './morale.json'
-import dossierJson from './dossier.json'
-import reporterJson from './reporter.json'
+import deskNotesJson from './deskNotes.json'
 import manualGuideJson from './manualGuide.json'
 import rulesJson from './rules.json'
 import inspectionJson from './inspection.json'
@@ -53,8 +52,7 @@ export const rules = rulesJson as Rule[]
 export const fixedCases = fixedCasesJson as ClaimCase[]
 export const days = daysJson as DayConfig[]
 export const bribe = bribeJson as BribeData
-export const reporter = reporterJson as ReporterData
-export const dossier = dossierJson as ReporterData
+export const deskNotes = deskNotesJson as DeskNote[]
 export const briefings = briefingsJson as Briefings
 export const districts = districtsJson as District[]
 export const moraleConfig = moraleJson as MoraleConfig

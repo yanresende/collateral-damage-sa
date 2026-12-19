@@ -6,10 +6,13 @@ import { StreetWindow } from '../booth/StreetWindow'
 import { Desk } from '../desk/Desk'
 import { HudBar } from '../hud/HudBar'
 import { InspectMode } from '../hud/InspectMode'
-import { useGameStore } from '../../store/gameStore'
+import { selectIsHeadlightOn, useGameStore } from '../../store/gameStore'
 import { OfficeSprite } from '../OfficeSprite'
 import { LENS_LAYER_ID } from '../tools/PolaroidDocument'
 import { PauseOverlay } from './PauseOverlay'
+
+/** Where a headlight in front of the booth shines from: the face of who is there. */
+const HEADLIGHT = '9.4% 19.7%'
 
 /** Main screen. Every piece sits at the place and depth given by `officeLayout.json`. */
 export function ShiftScreen() {
@@ -18,6 +21,7 @@ export function ShiftScreen() {
   const day = useGameStore((state) => state.day)
   const tick = useGameStore((state) => state.tick)
   const isBlackout = day === 29
+  const isHeadlightOn = useGameStore(selectIsHeadlightOn)
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -74,7 +78,22 @@ export function ShiftScreen() {
             aria-label="Apagão no escritório"
             className="pointer-events-none absolute inset-0 z-[55]"
             style={{
-              background: `radial-gradient(circle 16rem at ${light.x}% ${light.y}%, rgba(255, 240, 190, 0.06) 0%, rgba(8, 8, 16, 0.72) 65%, rgba(4, 4, 10, 0.88) 100%)`,
+              background: 'rgba(4, 4, 10, 0.88)',
+              // The dark opens around the pointer and, when there is one, in front of the headlight.
+              maskImage: [
+                `radial-gradient(circle 16rem at ${light.x}% ${light.y}%, transparent, rgb(0 0 0 / 0.82) 65%, #000)`,
+                ...(isHeadlightOn ? [`radial-gradient(ellipse 46rem 34rem at ${HEADLIGHT}, transparent 35%, #000)`] : []),
+              ].join(', '),
+              maskComposite: 'intersect',
+            }}
+          />
+        )}
+        {isHeadlightOn && (
+          <div
+            aria-label="Farol aceso na frente do guichê"
+            className="pointer-events-none absolute inset-0 z-[56] mix-blend-screen"
+            style={{
+              background: `radial-gradient(circle 3rem at ${HEADLIGHT}, rgb(255 244 200 / 0.75), transparent), radial-gradient(ellipse 40rem 30rem at ${HEADLIGHT}, rgb(255 226 150 / 0.28), transparent)`,
             }}
           />
         )}

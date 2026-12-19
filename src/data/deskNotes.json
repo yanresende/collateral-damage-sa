@@ -1,0 +1,214 @@
+[
+  {
+    "caseId": "day13-norma-note",
+    "day": 13,
+    "at": "14:30",
+    "requires": {
+      "caseId": "day3-frankie-reyes",
+      "verdicts": [
+        "denied",
+        "fraud"
+      ]
+    },
+    "title": "BILHETE DE NORMA REYES",
+    "lines": [
+      "Ele dorme na oficina da Rua das Engrenagens, 45. Está com febre e não me deixa levar ao hospital.",
+      "O senhor sabe o nome dele. Eu sei que sabe. Não estou pedindo dinheiro, estou pedindo que não conte.",
+      "Norma Reyes."
+    ],
+    "closeLabel": "Guardar o bilhete da Norma",
+    "choice": {
+      "approved": {
+        "label": "RASGAR O BILHETE",
+        "result": "Você rasgou o endereço em pedaços pequenos. Ninguém vai aparecer na oficina hoje."
+      },
+      "denied": {
+        "label": "LIGAR PARA A DELEGACIA",
+        "result": "O escrivão anotou o endereço, agradeceu e perguntou seu nome. Você disse. A recompensa sai no fechamento.",
+        "income": {
+          "label": "Recompensa pela pista",
+          "amount": 150
+        }
+      },
+      "unanswered": "approved"
+    }
+  },
+  {
+    "caseId": "day13-frankie-notebook",
+    "day": 13,
+    "at": "14:30",
+    "requires": [
+      {
+        "caseId": "day4-frankie-returns",
+        "verdicts": [
+          "approved",
+          "denied"
+        ]
+      },
+      {
+        "caseId": "day3-frankie-reyes",
+        "verdicts": [
+          "approved"
+        ]
+      }
+    ],
+    "title": "UMA CADERNETA DE CORRIDAS",
+    "lines": [
+      "Faço ponto na porta do seu prédio agora. Ontem levei o Sr. Vance e um sujeito de capa que não cabia no banco.",
+      "Falaram de comprar a Rua das Engrenagens. A minha rua. Anotei o dia, a hora e o endereço.",
+      "Fica com a caderneta, que no meu carro ela não está segura. Frankie."
+    ],
+    "closeLabel": "Guardar o recado do Frankie",
+    "choice": {
+      "approved": {
+        "label": "GUARDAR A CADERNETA",
+        "result": "A caderneta foi para o fundo da gaveta, embaixo das cláusulas vencidas. Ninguém procura nada lá."
+      },
+      "denied": {
+        "label": "DEVOLVER",
+        "result": "\"Entendi. Você tem filha.\" Ele guardou a caderneta e não insistiu."
+      },
+      "unanswered": "denied"
+    }
+  },
+  {
+    "caseId": "day14-reporter",
+    "day": 14,
+    "title": "BILHETE DOBRADO NO FORMULÁRIO",
+    "lines": [
+      "Perito — sou Vera Lins, da redação.",
+      "A Metro Collateral compra os terrenos destruídos pelo Mecha-Doom por metade do preço, antes mesmo de os escombros esfriarem.",
+      "Preciso de alguém lá dentro. Guarde este bilhete como sinal de que posso contar com você — ou passe na fragmentadora antes que o Sr. Vance veja."
+    ],
+    "closeLabel": "Guardar o bilhete da repórter",
+    "choice": {
+      "approved": {
+        "label": "GUARDAR PROVA",
+        "result": "Você dobrou o bilhete no fundo da gaveta. Vera Lins vai saber quando aparecer no guichê."
+      },
+      "denied": {
+        "label": "FRAGMENTAR",
+        "result": "TSSSSSH! O bilhete virou confete na fragmentadora. O Sr. Vance nunca vai saber que ele esteve aqui."
+      },
+      "unanswered": "denied"
+    }
+  },
+  {
+    "caseId": "day21-receipt",
+    "day": 21,
+    "requires": {
+      "caseId": "day13-norma-note",
+      "verdicts": [
+        "approved"
+      ]
+    },
+    "title": "RECIBO",
+    "lines": [
+      "Uma noite de silêncio. Pago.",
+      "O papel ainda está morno, e as letras foram feitas a solda."
+    ],
+    "closeLabel": "Guardar o recibo"
+  },
+  {
+    "caseId": "day21-welded",
+    "day": 21,
+    "requires": {
+      "caseId": "day13-norma-note",
+      "verdicts": [
+        "denied"
+      ]
+    },
+    "title": "AVISO DA MANUTENÇÃO",
+    "lines": [
+      "Seu balcão amanheceu soldado outra vez. Agora é uma palavra só: NORMA.",
+      "O vidro está inteiro. Ele entrou pela porta.",
+      "Conserto: $40, descontado hoje. Não mexa na letra O, que ainda está quente."
+    ],
+    "closeLabel": "Guardar o aviso da manutenção"
+  },
+  {
+    "caseId": "day27-dossier",
+    "day": 27,
+    "title": "DOSSIÊ CONFIDENCIAL — ESCRITURAS DO CENTRO",
+    "lines": [
+      "As escrituras caíram da pasta do Sr. Vance no corredor. A assinatura dele está ao lado da do Mecha-Doom na compra de quatro quarteirões.",
+      "Vera Lins passa no guichê hoje. Se você vazar o dossiê para ela, a diretoria cai. Se triturar na fragmentadora, o esquema continua de pé."
+    ],
+    "closeLabel": "Guardar o dossiê",
+    "choice": {
+      "approved": {
+        "label": "VAZAR PARA VERA LINS",
+        "result": "Você escondeu as escrituras sob o balcão para entregar à Vera Lins. Não há mais volta."
+      },
+      "denied": {
+        "label": "TRITURAR DOSSIÊ",
+        "result": "TSSSSSH! As escrituras viraram tiras na fragmentadora. O Sr. Vance jamais vai saber que você leu."
+      },
+      "unanswered": "denied"
+    }
+  },
+  {
+    "caseId": "day30-key",
+    "day": 30,
+    "requires": [
+      {
+        "caseId": "day13-norma-note",
+        "verdicts": [
+          "approved"
+        ]
+      },
+      {
+        "caseId": "day29-collector",
+        "verdicts": [
+          "approved"
+        ]
+      }
+    ],
+    "title": "A CHAVE DE UM SEDAN",
+    "lines": [
+      "Norma Reyes passou antes de o guichê abrir. Não trouxe formulário.",
+      "Deixou uma chave no balcão e disse: \"Ele pediu para o senhor guardar. Até ele voltar.\""
+    ],
+    "closeLabel": "Guardar a chave"
+  },
+  {
+    "caseId": "day30-key-mail",
+    "day": 30,
+    "requires": [
+      {
+        "caseId": "day13-norma-note",
+        "verdicts": [
+          "denied"
+        ]
+      },
+      {
+        "caseId": "day29-collector",
+        "verdicts": [
+          "approved"
+        ]
+      }
+    ],
+    "title": "UM ENVELOPE SEM BILHETE",
+    "lines": [
+      "Chegou pelo correio, com o carimbo do presídio feminino.",
+      "Dentro, só a chave de um sedan."
+    ],
+    "closeLabel": "Guardar a chave"
+  },
+  {
+    "caseId": "day30-form",
+    "day": 30,
+    "requires": {
+      "caseId": "day29-shutter",
+      "verdicts": [
+        "approved"
+      ]
+    },
+    "title": "O FORMULÁRIO MC-3309",
+    "lines": [
+      "Amanheceu no balcão, onde passou por baixo da persiana.",
+      "O carimbo do dia 3 continua lá. O espaço ao lado também."
+    ],
+    "closeLabel": "Guardar o formulário"
+  }
+]

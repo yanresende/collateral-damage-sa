@@ -98,7 +98,10 @@ export function findViolatedRules(
   day: GameDay,
   bulletin: Bulletin | null = null,
 ): Rule[] {
-  return getActiveRules(day, bulletin).filter((rule) => isRuleViolated(rule, inspected))
+  const violated = getActiveRules(day, bulletin).filter((rule) => isRuleViolated(rule, inspected))
+  // The settlement is only for covered claims: whatever another clause bars is not settled.
+  const barring = violated.filter(({ verdictOnViolation }) => verdictOnViolation !== 'settlement')
+  return barring.length > 0 ? barring : violated
 }
 
 /** Judges a case again by the rules in force when its client was called. */

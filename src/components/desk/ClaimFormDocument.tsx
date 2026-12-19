@@ -4,6 +4,8 @@ import type { ClaimCase, IdCard } from '../../types/game'
 import { formatDate, formatMoney } from '../format'
 import { box, getClaimantPortraitUrl, getPiece, px } from '../office'
 import { OfficeText, PieceArt } from '../OfficeSprite'
+import { useGameStore } from '../../store/gameStore'
+import { StampImprint } from './StampImprint'
 
 const INK = '#2e261c'
 const LABEL = '#6a5a40'
@@ -124,6 +126,7 @@ export function ClaimFormDocument({ claimCase }: { claimCase: ClaimCase }) {
   const { incident } = form
   const { file, width, height } = getPiece('formulario')
   const claimedSuper = supers.find(({ id }) => id === form.claimedSuperId)
+  const oldStamp = useGameStore(({ storyVerdicts }) => form.oldStampFrom && storyVerdicts[form.oldStampFrom])
 
   return (
     <article className="relative text-page-ink" style={{ width: px(width), height: px(height) }}>
@@ -207,6 +210,7 @@ export function ClaimFormDocument({ claimCase }: { claimCase: ClaimCase }) {
           Assinatura do segurado
         </OfficeText>
       </footer>
+      {oldStamp && <StampImprint verdict={oldStamp} citedCode={null} x={79} y={88} isOld />}
     </article>
   )
 }

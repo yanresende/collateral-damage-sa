@@ -9,6 +9,7 @@ import type {
   StoryVerdicts,
 } from '../types/game'
 import { getBribeIncome, isAudited } from './bribe'
+import { getNoteIncome } from './deskNotes'
 import { getFamilyRequests, toExpense } from './family'
 import { isMet } from './story'
 
@@ -21,10 +22,17 @@ export function getDayConfig(day: GameDay): DayConfig {
 /** The bills of the day, with the requests from home last. */
 export function getDueExpenses(day: number, verdicts: StoryVerdicts = {}): Expense[] {
   return [
-    ...economy.expenses.filter(
-      ({ everyDays, fromDay = 1, toDay = Infinity, requires }) =>
-        day >= fromDay && day <= toDay && day % everyDays === 0 && isMet(requires, verdicts),
-    ),
+    ...economy.expenses
+      .filter(
+        ({ everyDays, fromDay = 1, toDay = Infinity, requires }) =>
+          day >= fromDay && day <= toDay && day % everyDays === 0 && isMet(requires, verdicts),
+      )
+      .map((expense) => {
+        const { waiver } = expense
+        return waiver?.day === day && isMet(waiver.requires, verdicts)
+          ? { ...expense, label: waiver.label, amount: 0 }
+          : expense
+      }),
     ...getFamilyRequests(day).map(toExpense),
   ]
 }
@@ -63,6 +71,8 @@ export function buildDayReport(
   const freeErrors = isAudited(day, verdicts) ? 0 : economy.freeErrorsPerDay
   const fines = Math.max(0, errorCount - freeErrors) * economy.errorFine
   const bribe = getBribeIncome(day, verdicts)
+  const noteIncome = getNoteIncome(day, verdicts)
+  const noteTotal = noteIncome.reduce((total, { amount }) => total + amount, 0)
   const isPrevented = ({ preventedBy }: Expense) =>
     preventedBy !== undefined && ownedItems.includes(preventedBy)
   const dueExpenses = getDueExpenses(day, verdicts)
@@ -87,8 +97,18 @@ export function buildDayReport(
     paidExpenses,
     preventedExpenses: dueExpenses.filter(isPrevented),
     bribe,
+    noteIncome,
     balanceBefore,
     balanceAfter:
-      balanceBefore + casePay + extraPay + fraudBonus + settlementBonus + quotaBonus + bribe - fines - expenseTotal,
+      balanceBefore +
+      casePay +
+      extraPay +
+      fraudBonus +
+      settlementBonus +
+      quotaBonus +
+      bribe +
+      noteTotal -
+      fines -
+      expenseTotal,
   }
 }

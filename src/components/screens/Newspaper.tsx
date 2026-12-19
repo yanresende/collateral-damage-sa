@@ -14,6 +14,8 @@ interface NewspaperProps {
 
 export function Newspaper({ date, stories, smallPrint }: NewspaperProps) {
   const [lead, ...others] = stories
+  /** Three stories only fit with everything closer together. */
+  const isFull = others.length > 1
 
   return (
     <article className="flex h-[38rem] w-[40rem] flex-col bg-[#e4e0d4] p-7 text-ink paper-shadow">
@@ -25,28 +27,28 @@ export function Newspaper({ date, stories, smallPrint }: NewspaperProps) {
           <span>$1</span>
         </p>
       </header>
-      <section className="mt-5">
+      <section className={isFull ? 'mt-3' : 'mt-4'}>
         <h1 className="font-pixel text-lg leading-normal">{lead.headline}</h1>
-        <div className="mt-3 flex gap-5">
+        <div className={`flex gap-5 ${isFull ? 'mt-2' : 'mt-3'}`}>
           {lead.claimant && (
-            <figure className="w-40 shrink-0">
-              <div className="flex h-36 justify-center bg-[#8f8b80] grayscale">
+            <figure className={`shrink-0 ${isFull ? 'w-28' : 'w-40'}`}>
+              <div className={`flex justify-center bg-[#8f8b80] grayscale ${isFull ? 'h-28' : 'h-36'}`}>
                 <ClaimantPortrait claimant={lead.claimant} />
               </div>
               <figcaption className="mt-1 text-base leading-none">{lead.claimant.name}</figcaption>
             </figure>
           )}
-          <p className="text-2xl leading-tight">{lead.body}</p>
+          <p className={`leading-tight ${isFull ? 'text-xl' : 'text-2xl'}`}>{lead.body}</p>
         </div>
       </section>
       {others.map(({ headline, body }) => (
-        <section key={headline} className="mt-5 border-t-[0.125rem] border-ink pt-4">
+        <section key={headline} className={`border-t-[0.125rem] border-ink ${isFull ? 'mt-3 pt-3' : 'mt-4 pt-3'}`}>
           <h2 className="font-pixel text-xs leading-normal">{headline}</h2>
-          <p className="mt-2 text-xl leading-tight">{body}</p>
+          <p className={`text-xl leading-tight ${isFull ? 'mt-1.5' : 'mt-2'}`}>{body}</p>
         </section>
       ))}
       {smallPrint && (
-        <footer className="mt-auto grid grid-cols-2 gap-5 border-t-[0.25rem] border-double border-ink pt-3">
+        <footer className="mt-auto grid grid-cols-2 gap-5 border-t-[0.25rem] border-double border-ink pt-2">
           {[
             [pressData.notesTitle, smallPrint.note],
             [pressData.classifiedsTitle, smallPrint.classified],

@@ -1,7 +1,10 @@
-import { dossier, endingsData } from '../data'
+import { endingsData } from '../data'
 import type { CampaignEnding, CampaignEndingId, StoryVerdicts } from '../types/game'
 import { isBribeKept } from './bribe'
 import { getPublicMood } from './morale'
+
+/** The note of day 27, in deskNotes.json. */
+const DOSSIER = 'day27-dossier'
 
 /**
  * Resolves which of the 4 definitive GDD campaign routes the player reached at the end of day 30:
@@ -11,7 +14,7 @@ import { getPublicMood } from './morale'
  * 4. Funcionário do Mês (`employee`): served the manual and the company.
  */
 export function resolveEnding(verdicts: StoryVerdicts, publicMorale: number): CampaignEndingId {
-  if (verdicts[dossier.caseId] === 'approved') return 'whistleblower'
+  if (verdicts[DOSSIER] === 'approved') return 'whistleblower'
   if (isBribeKept(verdicts)) return 'corrupt'
   if (getPublicMood(publicMorale) === 'loved') return 'guardian'
   return 'employee'

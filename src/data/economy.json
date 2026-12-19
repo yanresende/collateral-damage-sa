@@ -37,7 +37,26 @@
       "amount": 20,
       "everyDays": 1,
       "fromDay": 4,
-      "isOptional": false
+      "isOptional": false,
+      "waiver": {
+        "day": 25,
+        "label": "Transporte: por conta do Frankie",
+        "requires": [
+          {
+            "caseId": "day4-frankie-returns",
+            "verdicts": [
+              "approved",
+              "denied"
+            ]
+          },
+          {
+            "caseId": "day3-frankie-reyes",
+            "verdicts": [
+              "approved"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "collector-visit",
@@ -53,6 +72,21 @@
         "verdicts": [
           "denied",
           "fraud"
+        ]
+      }
+    },
+    {
+      "id": "collector-norma",
+      "label": "Seu guichê, soldado com a palavra NORMA",
+      "amount": 40,
+      "everyDays": 1,
+      "fromDay": 21,
+      "toDay": 21,
+      "isOptional": false,
+      "requires": {
+        "caseId": "day13-norma-note",
+        "verdicts": [
+          "denied"
         ]
       }
     },

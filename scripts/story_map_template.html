@@ -43,11 +43,11 @@
   .root img { width: 104px; height: 118px; }
   .root::after { content: ''; position: absolute; left: 100%; top: calc(50% - 1px); width: 22px; height: 3px; background: var(--line); }
   .branches { display: grid; }
-  .branch { position: relative; padding: 10px 0; display: flex; align-items: stretch; gap: 28px; }
+  .branch { position: relative; padding: 10px 0; display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px 28px; }
   /* The fork: a trunk cut at the middle of the first and last branch, and one arm for each. */
   .branch::before { content: ''; position: absolute; left: -22px; top: 0; bottom: 0; width: 3px; background: var(--line); }
-  .branch:first-child::before { top: 50%; }
-  .branch:last-child::before { bottom: 50%; }
+  .branch:first-child::before { top: var(--arm, 50%); }
+  .branch:last-child::before { bottom: calc(100% - var(--arm, 50%)); }
   .branch > * { position: relative; }
   .branch > *::before { content: ''; position: absolute; right: 100%; top: calc(50% - 1px); height: 3px; width: 28px; background: var(--line); }
   .branch > :first-child::before { width: 22px; }
@@ -56,7 +56,7 @@
   .stamp { width: 100%; background: var(--paper); border: 3px solid var(--ink-of); color: var(--ink-of); font-weight: 700; font-size: 14px; padding: 7px 8px; }
   .stamp:hover { background: #fff; }
   .stamp[aria-pressed=true] { background: var(--ink-of); color: #fff; }
-  .step { flex: 1 1 0; min-width: 0; max-width: 350px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+  .step { flex: 1 1 180px; max-width: 350px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
   .effect { font-size: 14px; line-height: 1.35; display: flex; flex-direction: column; gap: 4px; }
   button.effect:hover, .visit:hover { background: #fff; }
   .effect b { font-size: 15px; line-height: 1.25; overflow-wrap: break-word; }
@@ -96,6 +96,7 @@
   dialog p { margin: 10px 0; }
   dialog li { margin-bottom: 8px; }
   dialog ul { padding: 0; list-style: none; }
+  dialog h4 { margin: 18px 0 8px; clear: both; }
   .tag { font-weight: 700; color: var(--ink-of); }
 
   @media (max-width: 1100px) {
@@ -120,7 +121,7 @@
 
 <header>
   <h1>Mapa da história</h1>
-  <p>Cada carimbo abre um caminho. Clique nos carimbos para montar uma partida: o que não acontece nela fica apagado, e a barra mostra os finais ainda possíveis. Clique em um personagem para ver o caso inteiro.</p>
+  <p>Cada carimbo abre um caminho. Clique nos carimbos para montar uma partida: o que não acontece nela fica apagado, e a barra mostra os finais ainda possíveis. Clique em um personagem para ver o caso inteiro, com todas as falas.</p>
 </header>
 <div class="bar"><div>
   <span id="status" role="status"></span><span id="goals"></span>
@@ -216,6 +217,12 @@ function openCase(id) {
   const tag = (verdict) => h('span', { className: 'tag', style: `--ink-of: var(--${verdict})` }, STAMPS[verdict])
   const asked = item.requires
   const headlines = Object.entries(item.headlines)
+  const { greeting, statements, reactions } = item.dialogue
+  const lines = (...all) => h('ul', {}, ...all.map((line) => h('li', {}, `“${line}”`)))
+  const stampsOf = ({ caseId, verdicts }) =>
+    data.notes[caseId]
+      ? `no dia ${data.notes[caseId].day} você escolheu ${verdicts.map((verdict) => data.notes[caseId].answers[verdict]).join(' ou ')}`
+      : `${data.cases[caseId].name} (dia ${data.cases[caseId].day}) recebeu ${verdicts.map((verdict) => STAMPS[verdict]).join(' ou ')}`
   const dialog = document.getElementById('details')
   dialog.replaceChildren(
     ...[
@@ -226,14 +233,33 @@ function openCase(id) {
       h('p', {}, `Pede ${item.amount}, contra ${item.super}. ${item.text}`),
       asked &&
         h('p', {}, h('b', {}, 'Só aparece se: '),
-          `${data.cases[asked.caseId].name} (dia ${data.cases[asked.caseId].day}) recebeu ${asked.verdicts.map((verdict) => STAMPS[verdict]).join(' ou ')}.`),
+          `${stampsOf(asked)}.`),
       h('p', {}, h('b', {}, 'Pelo manual: '), tag(item.manual), item.clauses.length ? ` (${item.clauses.join(', ')})` : ''),
+      h('h4', {}, 'A conversa no guichê'),
+      ...(item.variants.length
+        ? [
+            ...item.variants.flatMap((variant) => [
+              h('b', {}, `Ao chegar, se ${stampsOf(variant.requires)}:`),
+              lines(variant.greeting, variant.statement),
+            ]),
+            h('b', {}, 'Depois, em todos os casos:'),
+            lines(...statements),
+          ]
+        : [lines(greeting, ...statements)]),
+      ...item.extra.flatMap(({ text, requires }) => [h('b', {}, `E ainda, se ${stampsOf(requires)}:`), lines(text)]),
+      h('b', {}, 'Ao receber o carimbo:'),
+      h('ul', {}, ...Object.keys(STAMPS).filter((verdict) => reactions[verdict]).map((verdict) =>
+        h('li', {}, tag(verdict), ` “${reactions[verdict]}”`))),
+      item.panic && h('p', {}, h('b', {}, 'Botão de pânico: '), item.panic),
+      h('h4', {}, 'Consequência'),
       h('b', {}, headlines.length ? 'No jornal do dia seguinte:' : 'Não sai no jornal.'),
       h('ul', {}, ...headlines.map(([verdict, headline]) => h('li', {}, tag(verdict), ` ${headline}`))),
       h('button', { className: 'stamp', style: '--ink-of: var(--ink)', onclick: () => dialog.close() }, 'Fechar'),
     ].filter(Boolean),
   )
   dialog.showModal()
+  // Opening focuses the button at the end, which scrolls a long conversation down.
+  dialog.scrollTop = 0
 }
 
 function effectCard(effect) {
@@ -245,7 +271,7 @@ function effectCard(effect) {
       h('small', {}, effect.text ?? item.text))
   }
   return h('div', { className: 'card effect soft' }, day,
-    effect.kind === 'news' ? h('small', {}, 'No jornal') : null,
+    effect.kind === 'news' ? h('small', {}, 'No jornal') : effect.kind === 'note' ? h('small', {}, 'Na sua mesa') : null,
     h('b', {}, effect.title),
     effect.text ? h('small', {}, effect.text) : null)
 }
@@ -271,9 +297,20 @@ for (const thread of data.threads) {
     fadeUnless(branch, thread.caseId, verdicts)
     return branch
   })
-  document.getElementById('threads').append(
-    h('div', { className: 'thread' }, root, h('div', { className: 'branches' }, ...branches)))
+  const row = h('div', { className: 'thread' }, root, h('div', { className: 'branches' }, ...branches))
+  for (const { caseId, verdicts } of thread.asks ?? []) fadeUnless(root, caseId, verdicts)
+  document.getElementById('threads').append(row)
 }
+
+/** A long branch breaks into lines, so the trunk ends at the stamp, not at the middle. */
+function alignTrunks() {
+  for (const branch of document.querySelectorAll('.branch')) {
+    const { offsetTop, offsetHeight } = branch.firstElementChild
+    branch.style.setProperty('--arm', `${offsetTop + offsetHeight / 2}px`)
+  }
+}
+window.addEventListener('resize', alignTrunks)
+document.fonts.ready.then(alignTrunks)
 
 const question = (order, day, title, text, ...answers) =>
   h('div', { className: 'card question asks', style: `--order: ${order}` },

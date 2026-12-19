@@ -37,7 +37,24 @@ flowchart TD
 
     D3{"Dia 3: sedan do Frankie, dilema do laser"}
     D3 -->|"Aprovado"| F1["Dia 4: Frankie volta e entrega um golpista. Dia 5: o Piro-Maníaco queima o carro do Sr. Vance"]
-    D3 -->|"Negado ou fraude"| F2["Frankie vira O COBRADOR. Dia 4: vem a irmã, Norma. Dia 5: ele ataca o seu guichê e o carro do Sr. Vance"]
+    D3 -->|"Negado ou fraude"| F2["Frankie vira O COBRADOR. Dia 4: vem a irmã, Norma. Dia 5: ele ataca o seu guichê e o carro do Sr. Vance. Dia 10: ele começa a pagar quem você negou"]
+    F1 --> D13B{"Dia 13: a caderneta do Frankie (não vem se você o acusou de fraude no dia 4)"}
+    D13B -->|"Guardar"| B21A["A caderneta fica na gaveta"]
+    D13B -->|"Devolver"| B21B["Dia 21: a Rua das Engrenagens é vendida"]
+    B21A --> D29B{"Dia 29: no apagão, o farol do amigo ilumina o guichê"}
+    B21B --> D29B
+    D29B -->|"Aprovado, acordo ou negado"| B30A["O farol fica aceso até as 17:00"]
+    D29B -->|"Fraude"| B30B["O farol apaga"]
+    F2 --> D13A{"Dia 13: o bilhete da Norma diz onde ele dorme"}
+    D13A -->|"Ligar para a delegacia"| N1["150 dólares. Dia 14: Norma é presa. Dia 21: seu guichê é soldado com o nome dela"]
+    D13A -->|"Rasgar"| N2["Dia 21: ele atrasa o Mecha-Doom e deixa um recibo"]
+    N1 --> D29A{"Dia 29: O Cobrador traz o mesmo formulário do dia 3"}
+    N2 --> D29A
+    D29A -->|"Aprovado"| A30A["Dia 30: ele se entrega, e chega a chave de um sedan"]
+    D29A -->|"Acordo"| A30B["Dia 30: o farol visita a concorrência"]
+    D29A -->|"Negado"| A30C["Dia 30: O Cobrador aceita aprendizes"]
+    D29A -->|"Fraude"| A30D["Dia 30: quarenta pessoas na delegacia, com recibos"]
+    D29A -->|"Botão de Pânico"| A30E["Dia 30: o formulário amanhece no balcão, sem carimbo"]
 
     D6{"Dia 6: robô do Mecha-Doom"}
     D6 -->|"Aprovado"| M7A["Dia 7: o robô consertado pisa na banca do Seu Zé"]
@@ -95,14 +112,14 @@ O final ainda muda em três detalhes:
 | --- | --- | --- | --- |
 | 1 | Primeiro dia de trabalho. | Seu Zé, com a banca congelada pelo Zero Absoluto. | Formulário, manual, Inspecionar |
 | 2 | Chegam os golpistas. | Valdir Trambique, com teia de lã. | Foto, lupa, catálogo, FRAUDE |
-| 3 | A diretoria decide que laser barato é desgaste urbano. | Frankie Reyes, honesto, com o sedan cortado pelo Capitão Cometa. Pelo manual, é negado. | Mapa, 4-B, plantão da TV |
+| 3 | A diretoria decide que laser barato é desgaste urbano. | Frankie Reyes, o primeiro cliente do dia, honesto, com o sedan cortado pelo Capitão Cometa. Pelo manual, é negado. | Mapa, 4-B, plantão da TV |
 | 4 | A Ponte do Cais cai e o transporte fica caro. | Frankie ou a irmã, Norma. Seu Zé, pisoteado pelo Mecha-Doom. | 5-A, loja |
 | 5 | Fim da experiência. | Valdir, com fogo de celofane. Sr. Vance pede $38.000, acima do limite. | Piro-Maníaco, O Cobrador |
 | 6 | Um vilão pede seguro, e o manual não tem nada contra. | Mecha-Doom, pela perna do robô. Pelo manual, é aprovado. | |
 | 7 | Vilão agora precisa de apólice. | Seu Zé de novo, ou o capanga Jurandir. | 6-A |
 | 8 | Aniversário da Bia. O empresário do Cometa deixa $120 para você não pagar a florista. | Celeste Amaral, com tudo certo. | Suborno |
 | 9 | A TV apaga do mapa um ataque que o Cometa fez. | O próprio Capitão Cometa, e Osvaldo, o taxista que estava lá. Pelo manual, Osvaldo é fraude. | |
-| 10 | A empresa inventa o "acordo amigável". | Dona Lurdes, a sogra, e Seu Zé, que com metade não reabre. | ACORDO, 7-A |
+| 10 | A empresa inventa o "acordo amigável". O Cobrador, se existir, paga alguém que você negou. | Dona Lurdes, a sogra, e Seu Zé, que com metade não reabre. | ACORDO, 7-A |
 
 ### Ato 2: As Rachaduras
 
@@ -110,10 +127,10 @@ O final ainda muda em três detalhes:
 | --- | --- | --- | --- |
 | 11 | Auditoria surpresa: todo erro é multado. | Celso, auditor disfarçado, sem assinatura. Valdir, com gelo de isopor. | |
 | 12 | Uma heroína sem registro salva uma rua. | Helena, com a vitrine atravessada pela Dama Espectral. | Luz UV, 8-A |
-| 13 | A delegacia ganha música de espera. | Ademir, com o B.O. da cantina. | Telefone, 9-A |
+| 13 | A delegacia ganha música de espera. À tarde, chega o bilhete da Norma ou a caderneta do Frankie. | Ademir, com o B.O. da cantina. | Telefone, 9-A |
 | 14 | Vera Lins deixa um bilhete: guardar ou fragmentar. | Vera Lins, com tudo certo. | Fragmentadora |
 | 15 | Um vilão imita qualquer um. | O Mímico, com o RG de outra pessoa. | RG, 10-A |
-| 16 | Conhecidos voltam. | Marquinhos, seu irmão, $2.500 acima do limite. Celeste, grata ou magoada. | |
+| 16 | Conhecidos voltam. | Marquinhos, seu irmão, $2.500 acima do limite. Celeste, grata ou magoada. Se você negou os dois, ela conta quem pagou a barraca. | |
 | 17 | Alguém cobra caro por anões de jardim. | Gilson, com valor inflado. | Tabela, 11-A |
 | 18 | Heróis na fila, sem máscara. | Pedro, que obviamente é o Aracno-Vigia. Pelo manual, é negado. Valdir, com gosma de marca-texto. | |
 | 19 | Golpe da mesma van. | Waldemar, com apólice já paga. | Arquivo, 12-A |
@@ -123,16 +140,25 @@ O final ainda muda em três detalhes:
 
 | Dia | O que acontece | Quem vem | Novidade |
 | --- | --- | --- | --- |
-| 21 | Guerra aberta. A Zona Portuária perde a cobertura. | Dona Marlene, da lanchonete do cais. | 13-A |
+| 21 | Guerra aberta. A Zona Portuária perde a cobertura. O Cobrador responde ao que você fez no dia 13. | Dona Marlene, da lanchonete do cais. | 13-A |
 | 22 | Um herói envelhece carros em segundos. | Otávio, com o carro zero enferrujado. Valdir, com ferrugem de páprica. | Cronos, 14-A |
 | 23 | Disputa de cota entre guichês. | Cláudio, do Guichê 2, que esqueceu de assinar. | |
 | 24 | Papéis que brilham no escuro. | Bruna, com a oficina contaminada. | Doutor Isótopo |
-| 25 | Fila de três quarteirões. | Severino, com a casa partida ao meio. Valdir, com a câmera torta. | Terremoto |
+| 25 | Fila de três quarteirões. O Frankie amigo paga o transporte. | Severino, com a casa partida ao meio. Valdir, com a câmera torta. | Terremoto |
 | 26 | Quem suspirou na fila é negado. | Kenji, que respirou fundo. | 15-A, só hoje |
 | 27 | As escrituras do Sr. Vance caem na sua mesa: vazar ou triturar. | Vera Lins, com tudo certo. | Decide o final |
 | 28 | A seguradora pede indenização a si mesma. | Sr. Vance, $24.500, acima do limite. Valdir, e desta vez é verdade. Pelo manual, é aprovado. | |
-| 29 | Apagão e o último ataque. | Mecha-Doom, com robô fora da apólice. | Sala escura |
+| 29 | Apagão e o último ataque. No fim da tarde, um farol acende na frente do vidro. | Mecha-Doom, com robô fora da apólice. Frankie, como O Cobrador ou como amigo. Pelo manual, é negado nos dois casos. | Sala escura |
 | 30 | Silêncio depois da batalha. | Seu Zé, que aceita o que você carimbar. | Final |
+
+### O arco do Frankie
+
+O carimbo do dia 3 decide quem está atrás do farol no dia 29.
+
+- **O Cobrador (negado ou fraude):** ele rouba da seguradora e paga quem você negou. No dia 13, a Norma pede que você não conte onde ele está. No dia 29, ele não quebra nada: põe no balcão o formulário do dia 3, com o seu carimbo antigo. O raio foi no dia 15, e a cláusula 4-B é do dia 16. A última fala muda se você entregou a Norma, e ganha mais uma se o carimbo foi FRAUDE.
+- **O amigo (aprovado):** vira motorista na porta do prédio, ouve o Sr. Vance falar em comprar a rua dele e oferece a caderneta com a prova. No dia 25, paga o seu transporte. No dia 29, encosta o carro para iluminar o guichê e pede pelos mesmos $14.500.
+- **Se você o aprovou no dia 3 e o acusou de fraude no dia 4:** não há caderneta nem corrida de graça, mas ele ainda vem no dia 29.
+- **Sem resposta no dia 13:** vale como rasgar o bilhete da Norma, ou devolver a caderneta.
 
 ### O arco do Valdir
 
@@ -148,11 +174,11 @@ Valdir Trambique vem sete vezes: dias 2, 5, 11, 18, 22, 25 e 28. As seis primeir
 Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opinião pública ou do calendário. Bons pontos para pedir mudanças:
 
 1. **Bilhete da Vera Lins (dia 14):** guardar ou fragmentar só muda a etiqueta no calendário. O dossiê do dia 27 aparece do mesmo jeito, e a fala dela não muda.
-2. **O Cobrador:** depois do dia 5, Frankie não volta como personagem nem tem desfecho.
-3. **Botão de Pânico (dias 20 e 29):** apertar ou não dá no mesmo.
+2. **A caderneta do Frankie (dia 13):** guardar só evita a notícia do dia 21. Vai virar prova para a Vera Lins, na parte 3 do roteiro novo.
+3. **Botão de Pânico com o Mecha-Doom (dias 20 e 29):** apertar ou não dá no mesmo. Com O Cobrador, encerra a visita.
 4. **Seu Zé:** os carimbos dos dias 4, 7 e 10 não mudam a visita do dia 30.
 5. **Sr. Vance:** negar o pedido dele, nos dias 5 e 28, não traz represália.
-6. **Dias 10 a 26:** nenhuma visita depende do que você decidiu, menos a da Celeste, no dia 16, e as do Valdir.
+6. **Dias 10 a 26:** só as visitas da Celeste, no dia 16, e as do Valdir dependem do que você decidiu.
 7. **Funcionário do Mês** é o final de quem não fez mais nada. Dá para chegar nele com a cidade contra e muitos erros.
 8. **Opinião pública:** só gera notícia própria nos dias 2 a 4 e no final.
 9. **Família:** não há pedidos depois do dia 14.
@@ -452,6 +478,7 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 - **Só aparece se:** Celeste Amaral (dia 8) recebeu NEGADO ou FRAUDE.
 - **Pedido:** $5.800, contra O Mímico. Depois de fechar a loja, montei uma barraca de flores. O Mímico derrubou tudo. Vamos ver se hoje o manual vale.
 - **Pelo manual:** APROVADO
+- **Fala a mais, se Frankie Reyes (dia 3) recebeu NEGADO ou FRAUDE:** "A barraca, quem pagou foi um moço com um farol no rosto. Pediu para eu assinar um recibo. Foi mais educado que vocês."
 - **APROVADO:** "EX-FLORISTA RECOMEÇA EM BARRACA APÓS FINALMENTE RECEBER SEGURO"
 - **NEGADO:** "CELESTE AMARAL É NEGADA PELA SEGUNDA VEZ EM DEZ DIAS"
 - **FRAUDE:** "FLORISTA É LEVADA À DELEGACIA NOVAMENTE POR ERRO DO GUICHÊ"
@@ -656,6 +683,34 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 - **FRAUDE:** "MECHA-DOOM É PRESO NO SAGUÃO DURANTE O APAGÃO"
 - **ACORDO:** "ACORDO NO APAGÃO PERMITE FUGA PARCIAL DO SINDICATO"
 
+### Dia 29: Frankie Reyes, O Cobrador
+
+`day29-collector`
+
+- **Só aparece se:** Frankie Reyes (dia 3) recebeu NEGADO ou FRAUDE.
+- **Pedido:** $14.500, contra Capitão Cometa. O Capitão Cometa errou o alvo durante uma perseguição. O raio cortou meu sedan ao meio, estacionado na porta de casa.
+- **Pelo manual:** NEGADO (4-B)
+- **Fala a mais, se no dia 13 você escolheu RASGAR O BILHETE:** "Eu paguei onze pessoas. Faltou uma."
+- **Fala a mais, se no dia 13 você escolheu LIGAR PARA A DELEGACIA:** "Eu ia pedir só o carro. Agora também quero a minha irmã."
+- **Fala a mais, se Frankie Reyes (dia 3) recebeu FRAUDE:** "O carro eu já refiz. O que eu não consegui consertar foi a palavra."
+- **Botão de pânico:** O formulário passou por baixo da persiana, sem carimbo.
+- **APROVADO:** "O COBRADOR SE ENTREGA COM UM RECIBO NA MÃO"
+- **NEGADO:** "O COBRADOR "ACEITA APRENDIZES", DIZ CARTAZ SOLDADO EM POSTE"
+- **FRAUDE:** "QUARENTA PESSOAS FAZEM FILA NA DELEGACIA, CADA UMA COM UM RECIBO"
+- **ACORDO:** "FAROL VISITA DOIS GUICHÊS DA CONCORRÊNCIA NA MESMA NOITE"
+
+### Dia 29: Frankie Reyes, Motorista particular
+
+`day29-frankie-headlight`
+
+- **Só aparece se:** Frankie Reyes (dia 3) recebeu APROVADO.
+- **Pedido:** $14.500, contra Mecha-Doom. O Mecha-Doom fugiu da seguradora por cima da traseira do meu sedan, parado na porta. O farol ainda funciona.
+- **Pelo manual:** NEGADO (5-A)
+- **APROVADO:** "MOTORISTA ILUMINA SEGURADORA NO APAGÃO E GANHA CARRO INTEIRO"
+- **NEGADO:** "SEDAN AMASSADO ILUMINA GUICHÊ ATÉ O FIM DO EXPEDIENTE"
+- **FRAUDE:** "FAROL SE APAGA NA PORTA DA METRO COLLATERAL"
+- **ACORDO:** "MEIO SEDAN NOVO VOLTA ÀS RUAS DO CENTRO"
+
 ### Dia 30: Seu Zé da Banca, Jornaleiro
 
 `day30-ze-final`
@@ -666,5 +721,71 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 - **NEGADO:** "PRAÇA DA MATRIZ SE DESPEDE DA BANCA DO SEU ZÉ NO DIA 30"
 - **FRAUDE:** "SEU ZÉ ENCERRA O MÊS EM ENGANO POLICIAL NA PRAÇA DA MATRIZ"
 - **ACORDO:** "SEU ZÉ FECHA ACORDO NO DIA 30 E PROMETE REABRIR NA SEGUNDA"
+
+### Dia 13, na sua mesa: BILHETE DE NORMA REYES
+
+`day13-norma-note`
+
+> Ele dorme na oficina da Rua das Engrenagens, 45. Está com febre e não me deixa levar ao hospital. O senhor sabe o nome dele. Eu sei que sabe. Não estou pedindo dinheiro, estou pedindo que não conte. Norma Reyes.
+
+- **RASGAR O BILHETE:** Você rasgou o endereço em pedaços pequenos. Ninguém vai aparecer na oficina hoje. Vale também sem resposta.
+- **LIGAR PARA A DELEGACIA:** O escrivão anotou o endereço, agradeceu e perguntou seu nome. Você disse. A recompensa sai no fechamento. +$150 no fechamento.
+
+### Dia 13, na sua mesa: UMA CADERNETA DE CORRIDAS
+
+`day13-frankie-notebook`
+
+> Faço ponto na porta do seu prédio agora. Ontem levei o Sr. Vance e um sujeito de capa que não cabia no banco. Falaram de comprar a Rua das Engrenagens. A minha rua. Anotei o dia, a hora e o endereço. Fica com a caderneta, que no meu carro ela não está segura. Frankie.
+
+- **GUARDAR A CADERNETA:** A caderneta foi para o fundo da gaveta, embaixo das cláusulas vencidas. Ninguém procura nada lá.
+- **DEVOLVER:** "Entendi. Você tem filha." Ele guardou a caderneta e não insistiu. Vale também sem resposta.
+
+### Dia 14, na sua mesa: BILHETE DOBRADO NO FORMULÁRIO
+
+`day14-reporter`
+
+> Perito — sou Vera Lins, da redação. A Metro Collateral compra os terrenos destruídos pelo Mecha-Doom por metade do preço, antes mesmo de os escombros esfriarem. Preciso de alguém lá dentro. Guarde este bilhete como sinal de que posso contar com você — ou passe na fragmentadora antes que o Sr. Vance veja.
+
+- **GUARDAR PROVA:** Você dobrou o bilhete no fundo da gaveta. Vera Lins vai saber quando aparecer no guichê.
+- **FRAGMENTAR:** TSSSSSH! O bilhete virou confete na fragmentadora. O Sr. Vance nunca vai saber que ele esteve aqui. Vale também sem resposta.
+
+### Dia 21, na sua mesa: RECIBO
+
+`day21-receipt`
+
+> Uma noite de silêncio. Pago. O papel ainda está morno, e as letras foram feitas a solda.
+
+### Dia 21, na sua mesa: AVISO DA MANUTENÇÃO
+
+`day21-welded`
+
+> Seu balcão amanheceu soldado outra vez. Agora é uma palavra só: NORMA. O vidro está inteiro. Ele entrou pela porta. Conserto: $40, descontado hoje. Não mexa na letra O, que ainda está quente.
+
+### Dia 27, na sua mesa: DOSSIÊ CONFIDENCIAL — ESCRITURAS DO CENTRO
+
+`day27-dossier`
+
+> As escrituras caíram da pasta do Sr. Vance no corredor. A assinatura dele está ao lado da do Mecha-Doom na compra de quatro quarteirões. Vera Lins passa no guichê hoje. Se você vazar o dossiê para ela, a diretoria cai. Se triturar na fragmentadora, o esquema continua de pé.
+
+- **VAZAR PARA VERA LINS:** Você escondeu as escrituras sob o balcão para entregar à Vera Lins. Não há mais volta.
+- **TRITURAR DOSSIÊ:** TSSSSSH! As escrituras viraram tiras na fragmentadora. O Sr. Vance jamais vai saber que você leu. Vale também sem resposta.
+
+### Dia 30, na sua mesa: A CHAVE DE UM SEDAN
+
+`day30-key`
+
+> Norma Reyes passou antes de o guichê abrir. Não trouxe formulário. Deixou uma chave no balcão e disse: "Ele pediu para o senhor guardar. Até ele voltar."
+
+### Dia 30, na sua mesa: UM ENVELOPE SEM BILHETE
+
+`day30-key-mail`
+
+> Chegou pelo correio, com o carimbo do presídio feminino. Dentro, só a chave de um sedan.
+
+### Dia 30, na sua mesa: O FORMULÁRIO MC-3309
+
+`day30-form`
+
+> Amanheceu no balcão, onde passou por baixo da persiana. O carimbo do dia 3 continua lá. O espaço ao lado também.
 
 <!-- FIM -->

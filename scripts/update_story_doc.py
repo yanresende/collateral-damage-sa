@@ -23,7 +23,7 @@ def money(amount):
     return f'${amount:,}'.replace(',', '.')
 
 
-def describe(case, cases, codes, supers):
+def describe(case, cases, notes, codes, supers):
     form = case['form']
     clauses = ', '.join(codes[rule] for rule in case['violatedRuleIds'])
     verdict = STAMPS[case['expectedVerdict']] + (f' ({clauses})' if clauses else '')
@@ -41,6 +41,17 @@ def describe(case, cases, codes, supers):
         f"- **Pedido:** {money(form['claimedAmount'])}, contra {supers[form['claimedSuperId']]}. {form['description']}",
         f'- **Pelo manual:** {verdict}',
     ]
+    for line in case.get('extraStatements', []):
+        asked = line['requires']
+        if asked['caseId'] in notes:
+            reason = ' ou '.join(notes[asked['caseId']]['choice'][verdict]['label'] for verdict in asked['verdicts'])
+            reason = f"no dia {notes[asked['caseId']]['day']} você escolheu {reason}"
+        else:
+            stamps = ' ou '.join(STAMPS[verdict] for verdict in asked['verdicts'])
+            reason = f"{cases[asked['caseId']]['claimant']['name']} (dia {cases[asked['caseId']]['day']}) recebeu {stamps}"
+        lines.append(f"- **Fala a mais, se {reason}:** \"{line['text']}\"")
+    if 'panic' in case:
+        lines.append(f"- **Botão de pânico:** {case['panic']['text']}")
     for variant in case.get('variants', []):
         asked = cases[variant['requires']['caseId']]
         stamps = ' ou '.join(STAMPS[verdict] for verdict in variant['requires']['verdicts'])
@@ -54,12 +65,28 @@ def describe(case, cases, codes, supers):
     return '\n'.join(lines)
 
 
+def describe_note(note):
+    lines = [f"### Dia {note['day']}, na sua mesa: {note['title']}", '', f"`{note['caseId']}`", '', '> ' + ' '.join(note['lines'])]
+    if 'choice' in note:
+        choice = note['choice']
+        lines.append('')
+        for verdict in ('approved', 'denied'):
+            answer = choice[verdict]
+            income = f" +{money(answer['income']['amount'])} no fechamento." if 'income' in answer else ''
+            default = ' Vale também sem resposta.' if choice['unanswered'] == verdict else ''
+            lines.append(f"- **{answer['label']}:** {answer['result']}{income}{default}")
+    return '\n'.join(lines)
+
+
 def main():
     all_cases = load('fixedCases.json')
     cases = {case['id']: case for case in all_cases}
+    notes = {note['caseId']: note for note in load('deskNotes.json')}
     codes = {rule['id']: rule['code'] for rule in load('rules.json')}
     supers = {entry['id']: entry['name'] for entry in load('heroes.json')}
-    section = '\n\n'.join(describe(case, cases, codes, supers) for case in all_cases)
+    section = '\n\n'.join(
+        [describe(case, cases, notes, codes, supers) for case in all_cases] + [describe_note(note) for note in notes.values()]
+    )
 
     text = DOC.read_text(encoding='utf-8')
     before, rest = text.split(START)

@@ -11,9 +11,11 @@ interface StampImprintProps {
   y: number
   /** Where the stamp being held would land. */
   isPreview?: boolean
+  /** Given on another day: smaller, faded, and it does not land again. */
+  isOld?: boolean
 }
 
-export function StampImprint({ verdict, citedCode, x, y, isPreview = false }: StampImprintProps) {
+export function StampImprint({ verdict, citedCode, x, y, isPreview = false, isOld = false }: StampImprintProps) {
   const { label, ink } = VERDICT_STYLES[verdict]
 
   return (
@@ -24,8 +26,8 @@ export function StampImprint({ verdict, citedCode, x, y, isPreview = false }: St
       style={{ left: `${x}%`, top: `${y}%` }}
     >
       <motion.p
-        initial={isPreview ? false : { scale: 1.8, opacity: 0, rotate: -8 }}
-        animate={{ scale: 1, opacity: isPreview ? 0.6 : 0.85, rotate: -8 }}
+        initial={isPreview || isOld ? false : { scale: 1.8, opacity: 0, rotate: -8 }}
+        animate={{ scale: 1, opacity: isOld ? 0.45 : isPreview ? 0.6 : 0.85, rotate: -8 }}
         transition={{ duration: 0.12, ease: 'easeIn' }}
         className="font-display whitespace-nowrap"
         style={{
@@ -34,7 +36,7 @@ export function StampImprint({ verdict, citedCode, x, y, isPreview = false }: St
           outline: `${px(3)} solid ${ink}`,
           outlineOffset: px(5),
           padding: `${px(6)} ${px(20)}`,
-          fontSize: px(76),
+          fontSize: px(isOld ? 42 : 76),
           lineHeight: 1,
         }}
       >
