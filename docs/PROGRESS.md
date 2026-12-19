@@ -140,3 +140,4 @@
 - **2026-12-19 (Claude Code):** arco do Cobrador até o dia 30, nos dois caminhos: bilhete da Norma ou caderneta do Frankie, farol no apagão, o formulário do dia 3 de volta e Botão de Pânico que encerra a visita. Jornal com três notícias deixou de cortar a última linha. Bateria E2E rodada junto com a entrada seguinte.
 - **2026-12-19 (Claude Code):** confiança da Vera Lins: três de quatro sinais trazem o dossiê do dia 27, e só com ele há o final Denunciante. 131 testes de unidade, 37 E2E e `npm run build` sem erros.
 - **2026-12-19 (Claude Code):** dia 30 cobra o mês: o Seu Zé vem com presente, vem como sempre ou não vem, e a janela mostra na última noite quem foi ajudado. 136 testes de unidade, 37 E2E e `npm run build` sem erros.
+- **2026-12-19 (Claude Code):** os últimos botões viraram objetos da sala: caixa de fichas, tabela no suporte, telefone de disco, luminária UV e botão de inspecionar. 136 testes de unidade, 37 E2E e `npm run build` sem erros.
