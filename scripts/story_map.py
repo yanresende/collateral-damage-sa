@@ -15,6 +15,10 @@ OUTPUT = Path('docs/mapa-da-historia.html')
 PORTRAIT_FILES = {'claimant-marlene-prado': 'dona_marlene'}
 # Ends its story: nothing on the booth depends on it, but the notes of day 30 do.
 COLLECTOR = 'day29-collector'
+# The reporter's note, the dossier that decides the ending, and the trust between them (trust.json).
+REPORTER = 'day14-vera-lins'
+DOSSIER = 'day27-dossier'
+TRUST_VISIT = 'day27-vera-dossier'
 VERDICTS = ['approved', 'settlement', 'denied', 'fraud']
 TITLES = {
     'day1-ze-da-banca': 'A banca congelada',
@@ -23,6 +27,7 @@ TITLES = {
     'day6-mecha-doom': 'O robô gigante',
     'day8-celeste-amaral': 'A floricultura',
     COLLECTOR: 'O mesmo formulário',
+    REPORTER: 'O carro da repórter',
     'day5-valdir-fire': 'O fogo de celofane',
     'day11-valdir-ice': 'O gelo de isopor',
     'day18-valdir-ghost': 'A gosma de marca-texto',
@@ -136,6 +141,17 @@ def effects(case_id, verdict, data):
         for variant in story.get('variants', [])
         if follows(variant, case_id, verdict)
     ]
+    found += [
+        {
+            'kind': 'sign',
+            'day': data['cases_by_id'][TRUST_VISIT]['day'],
+            'title': 'A Vera Lins confia mais em você',
+            'text': f"É um dos {len(data['trust']['signs'])} sinais. Com {data['trust']['needed']}, ela traz a chave do arquivo.",
+        }
+        for sign in data['trust']['signs']
+        for condition in sign['anyOf']
+        if condition['caseId'] == case_id and verdict in condition['verdicts']
+    ]
     return sorted(found, key=lambda effect: effect['day'])
 
 
@@ -159,6 +175,24 @@ def note_thread(note, data):
         'text': ' '.join(note['lines']),
         'asks': conditions(note),
         'branches': branches,
+    }
+
+
+def trust_thread(data):
+    """Not a choice: the sum of four of them."""
+    trust = data['trust']
+    return {
+        'caseId': trust['caseId'],
+        'day': data['cases_by_id'][TRUST_VISIT]['day'],
+        'title': 'A confiança da Vera Lins',
+        'text': f"Ninguém pergunta: ela conta {trust['needed']} de {len(trust['signs'])} sinais. "
+        + '; '.join(sign['label'] for sign in trust['signs'])
+        + '.',
+        'isDerived': True,
+        'branches': [
+            {'verdicts': ['approved'], 'label': 'ELA CONFIA', 'cards': effects(trust['caseId'], 'approved', data)},
+            {'verdicts': ['denied'], 'label': 'ELA NÃO CONFIA', 'cards': effects(trust['caseId'], 'denied', data)},
+        ],
     }
 
 
@@ -197,7 +231,7 @@ def bribe_thread(data):
         'title': 'O envelope pardo',
         'text': f"O empresário do Capitão Cometa deixa {money(bribe['amount'])} para você não pagar a florista Celeste.",
         'branches': [
-            {'verdicts': ['denied'], 'label': 'DEVOLVER', 'cards': []},
+            {'verdicts': ['denied'], 'label': 'DEVOLVER', 'cards': effects(bribe['caseId'], 'denied', data)},
             {
                 'verdicts': ['approved'],
                 'label': 'GUARDAR, SEM SER DESCOBERTO',
@@ -246,7 +280,9 @@ def build():
         'shop': load('shop.json'),
         'bribe': load('bribe.json'),
         'notes': load('deskNotes.json'),
+        'trust': load('trust.json'),
     }
+    data['cases_by_id'] = {case['id']: case for case in data['cases']}
     codes = {rule['id']: rule['code'] for rule in load('rules.json')}
     supers = {entry['id']: entry['name'] for entry in data['supers']}
     asked = {
@@ -255,10 +291,11 @@ def build():
         for entry in [case, *case.get('variants', [])]
         for condition in conditions(entry)
     }
-    threads = [case_thread(case, data) for case in data['cases'] if case['id'] in asked or case['id'] == COLLECTOR]
+    threads = [case_thread(case, data) for case in data['cases'] if case['id'] in asked or case['id'] in (COLLECTOR, REPORTER)]
     threads.append(bribe_thread(data))
-    # The reporter's note and the dossier have their own place, next to the endings.
-    threads += [note_thread(note, data) for note in data['notes'] if 'choice' in note and 'requires' in note]
+    threads.append(trust_thread(data))
+    # The dossier has its own place, next to the endings.
+    threads += [note_thread(note, data) for note in data['notes'] if 'choice' in note and note['caseId'] != DOSSIER]
     # The envelope comes before the florist it is about.
     threads.sort(key=lambda thread: (thread['day'], thread['caseId'] != data['bribe']['caseId']))
     page = {
@@ -273,6 +310,7 @@ def build():
             for note in data['notes']
             if 'choice' in note
         },
+        'trust': data['trust'],
         'bribe': {'caseId': data['bribe']['caseId'], 'targetCaseId': data['bribe']['targetCaseId']},
         'endings': load('endings.json'),
         'lovedFrom': load('morale.json')['lovedFrom'],

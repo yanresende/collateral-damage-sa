@@ -35,6 +35,7 @@ Lista de tudo o que existe no jogo **hoje**, para consultar e pedir mudanças. P
 | 2.12 | Cliente da história que lembra | O último carimbo muda a próxima visita: fala de chegada, valor, roupa e um detalhe da foto. Hoje, o Valdir (dias 5 a 28), a Celeste (dia 16) e o Frankie (dia 29). |
 | 2.13 | Papéis que chegam sozinhos | Bilhetes da história caem na mesa, na abertura ou no meio do turno, e ficam até serem guardados. Alguns pedem uma escolha (dias 13, 14 e 27). Sem resposta até o fechamento, vale uma escolha padrão. |
 | 2.14 | Formulário já carimbado | No dia 29, o papel do Cobrador ainda traz, apagado, o carimbo que você deu no dia 3. |
+| 2.15 | Confiança da Vera Lins | Conta quatro sinais, dos dias 8, 13 e 14, e nunca aparece na tela. Com três, o dossiê do dia 27 chega. Sem ele, não há final Denunciante. |
 
 ## 3. Carimbos
 

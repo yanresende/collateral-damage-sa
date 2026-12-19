@@ -1,6 +1,6 @@
 # Roteiro novo: escolhas que duram até o fim
 
-**Partes 1 e 2 prontas. As partes 3 e 4 são proposta** e esperam a aprovação do autor. O que existe hoje está em `HISTORIA.md`.
+**Partes 1, 2 e 3 prontas. A parte 4 é proposta** e espera a aprovação do autor. O que existe hoje está em `HISTORIA.md`.
 
 Quatro partes: o arco do Cobrador, o golpista que sempre volta, a confiança da Vera Lins e o dia 30. Valores em dinheiro são sugestões, a conferir no balanceamento.
 
@@ -8,7 +8,7 @@ Quatro partes: o arco do Cobrador, o golpista que sempre volta, a confiança da 
 
 # 1. O arco do Cobrador
 
-> **Já está no jogo** (D-073). O que vale hoje está em `docs/HISTORIA.md`. Falta só a caderneta virar prova para a Vera Lins, que é da parte 3.
+> **Já está no jogo** (D-073). O que vale hoje está em `docs/HISTORIA.md`.
 
 **A ideia:** o Cobrador não é um vilão que destrói. Ele **paga quem você negou**. Rouba da seguradora e entrega o dinheiro às pessoas honestas que saíram do guichê sem nada. Faz o seu trabalho, do jeito que deveria ser feito, e a polícia o procura por isso.
 
@@ -194,6 +194,8 @@ O carimbo do dia 28 decide o fim dele no jornal do dia 29 e no dia 30:
 ---
 
 # 3. Denunciante: um final conquistado
+
+> **Já está no jogo** (D-074). O que vale hoje está em `docs/HISTORIA.md`.
 
 Hoje, um clique no dia 27 decide tudo. Na proposta, o dossiê só chega a quem a Vera Lins aprendeu a confiar. São quatro sinais, e é preciso ter **três**:
 

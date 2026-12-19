@@ -12,6 +12,9 @@ DATA = Path('src/data')
 DOC = Path('docs/HISTORIA.md')
 START = '<!-- GERADO: não edite à mão, rode scripts/update_story_doc.py -->'
 END = '<!-- FIM -->'
+TRUST = 'vera-trust'
+BRIBE = 'day8-bribe'
+SHUTTER = 'day29-shutter'
 STAMPS = {'approved': 'APROVADO', 'denied': 'NEGADO', 'fraud': 'FRAUDE', 'settlement': 'ACORDO'}
 
 
@@ -21,6 +24,26 @@ def load(name):
 
 def money(amount):
     return f'${amount:,}'.replace(',', '.')
+
+
+def explain(asked, cases, notes):
+    """The conditions in words. Several of them must all be met."""
+    reasons = []
+    for condition in asked if isinstance(asked, list) else [asked]:
+        case_id, verdicts = condition['caseId'], condition['verdicts']
+        if case_id == TRUST:
+            reasons.append('a Vera Lins confia em você' if 'approved' in verdicts else 'a Vera Lins não confia em você')
+        elif case_id in notes:
+            labels = ' ou '.join(notes[case_id]['choice'][verdict]['label'] for verdict in verdicts)
+            reasons.append(f"no dia {notes[case_id]['day']} você escolheu {labels}")
+        elif case_id == BRIBE:
+            reasons.append('você devolveu o envelope do dia 8' if verdicts == ['denied'] else 'você guardou o envelope do dia 8')
+        elif case_id == SHUTTER:
+            reasons.append('no dia 29 você apertou o Botão de Pânico')
+        else:
+            stamps = ' ou '.join(STAMPS[verdict] for verdict in verdicts)
+            reasons.append(f"{cases[case_id]['claimant']['name']} (dia {cases[case_id]['day']}) recebeu {stamps}")
+    return ' e '.join(reasons)
 
 
 def describe(case, cases, notes, codes, supers):
@@ -34,30 +57,19 @@ def describe(case, cases, notes, codes, supers):
         '',
     ]
     if 'requires' in case:
-        asked = cases[case['requires']['caseId']]
-        stamps = ' ou '.join(STAMPS[verdict] for verdict in case['requires']['verdicts'])
-        lines.append(f"- **Só aparece se:** {asked['claimant']['name']} (dia {asked['day']}) recebeu {stamps}.")
+        lines.append(f"- **Só aparece se:** {explain(case['requires'], cases, notes)}.")
     lines += [
         f"- **Pedido:** {money(form['claimedAmount'])}, contra {supers[form['claimedSuperId']]}. {form['description']}",
         f'- **Pelo manual:** {verdict}',
     ]
     for line in case.get('extraStatements', []):
-        asked = line['requires']
-        if asked['caseId'] in notes:
-            reason = ' ou '.join(notes[asked['caseId']]['choice'][verdict]['label'] for verdict in asked['verdicts'])
-            reason = f"no dia {notes[asked['caseId']]['day']} você escolheu {reason}"
-        else:
-            stamps = ' ou '.join(STAMPS[verdict] for verdict in asked['verdicts'])
-            reason = f"{cases[asked['caseId']]['claimant']['name']} (dia {cases[asked['caseId']]['day']}) recebeu {stamps}"
-        lines.append(f"- **Fala a mais, se {reason}:** \"{line['text']}\"")
+        lines.append(f"- **Fala a mais, se {explain(line['requires'], cases, notes)}:** \"{line['text']}\"")
     if 'panic' in case:
         lines.append(f"- **Botão de pânico:** {case['panic']['text']}")
     for variant in case.get('variants', []):
-        asked = cases[variant['requires']['caseId']]
-        stamps = ' ou '.join(STAMPS[verdict] for verdict in variant['requires']['verdicts'])
         amount = money(variant.get('claimedAmount', form['claimedAmount']))
         extra = f" Na foto: {variant['hotspot']['description']}" if 'hotspot' in variant else ''
-        lines.append(f"- **Se no dia {asked['day']} recebeu {stamps}:** \"{variant['greeting']}\" Pede {amount}.{extra}")
+        lines.append(f"- **Se {explain(variant['requires'], cases, notes)}:** \"{variant['greeting']}\" \"{variant['statement']}\" Pede {amount}.{extra}")
     for verdict_id, outcome in case['outcomes'].items():
         lines.append(f"- **{STAMPS[verdict_id]}:** \"{outcome['newspaper']['headline']}\"")
     if not case['outcomes']:
@@ -65,8 +77,12 @@ def describe(case, cases, notes, codes, supers):
     return '\n'.join(lines)
 
 
-def describe_note(note):
+def describe_note(note, cases, notes):
     lines = [f"### Dia {note['day']}, na sua mesa: {note['title']}", '', f"`{note['caseId']}`", '', '> ' + ' '.join(note['lines'])]
+    if 'requires' in note:
+        lines += ['', f"- **Só aparece se:** {explain(note['requires'], cases, notes)}."]
+    for line in note.get('extraLines', []):
+        lines.append(f"- **Linha a mais, se {explain(line['requires'], cases, notes)}:** \"{line['text']}\"")
     if 'choice' in note:
         choice = note['choice']
         lines.append('')
@@ -85,7 +101,7 @@ def main():
     codes = {rule['id']: rule['code'] for rule in load('rules.json')}
     supers = {entry['id']: entry['name'] for entry in load('heroes.json')}
     section = '\n\n'.join(
-        [describe(case, cases, notes, codes, supers) for case in all_cases] + [describe_note(note) for note in notes.values()]
+        [describe(case, cases, notes, codes, supers) for case in all_cases] + [describe_note(note, cases, notes) for note in notes.values()]
     )
 
     text = DOC.read_text(encoding='utf-8')

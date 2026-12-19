@@ -147,7 +147,6 @@
       <span><i class="key"></i>Só muda o jornal e a opinião da cidade</span>
     </p>
     <div id="acts"></div>
-    <p class="after">No dia 14 há mais uma escolha: guardar ou fragmentar o bilhete da Vera Lins. Hoje ela só muda o nome do ramo no calendário.</p>
   </section>
 </main>
 <dialog id="details"></dialog>
@@ -174,8 +173,19 @@ function h(tag, props = {}, ...children) {
 }
 const portrait = (id) => h('img', { src: data.portraits[id], alt: '' })
 
+/** Same rule as src/engine/story.ts, but undefined while the choices made still allow both. */
+function trustSoFar() {
+  const signs = data.trust.signs.map(({ anyOf }) => {
+    const made = anyOf.filter(({ caseId }) => verdictOf(caseId))
+    return made.length ? made.some(({ caseId, verdicts }) => verdicts.includes(verdictOf(caseId))) : undefined
+  })
+  if (signs.filter((sign) => sign).length >= data.trust.needed) return 'approved'
+  if (signs.filter((sign) => sign !== false).length < data.trust.needed) return 'denied'
+}
+
 /** Paying the florist always gives the envelope away. */
 function verdictOf(id) {
+  if (id === data.trust.caseId) return trustSoFar()
   const isGivenAway =
     id === BRIBE && choices[BRIBE] === 'approved' && choices[data.bribe.targetCaseId] === 'approved'
   return isGivenAway ? 'fraud' : choices[id]
@@ -190,7 +200,9 @@ function resolveEnding(dossier, bribe, opinion) {
 function possibleEndings() {
   const open = (id, all) => (choices[id] ? [choices[id]] : all)
   const found = new Set()
-  for (const dossier of open(DOSSIER, ['approved', 'denied']))
+  // Without her trust, the dossier never comes.
+  const dossiers = trustSoFar() === 'denied' ? ['denied'] : open(DOSSIER, ['approved', 'denied'])
+  for (const dossier of dossiers)
     for (const bribe of open(BRIBE, ['approved', 'denied']))
       for (const opinion of open(OPINION, ['loved', 'other'])) found.add(resolveEnding(dossier, bribe, opinion))
   return found
@@ -219,8 +231,13 @@ function openCase(id) {
   const headlines = Object.entries(item.headlines)
   const { greeting, statements, reactions } = item.dialogue
   const lines = (...all) => h('ul', {}, ...all.map((line) => h('li', {}, `“${line}”`)))
-  const stampsOf = ({ caseId, verdicts }) =>
-    data.notes[caseId]
+  const stampsOf = (asked) => [asked].flat().map(conditionOf).join(' e ')
+  const conditionOf = ({ caseId, verdicts }) =>
+    caseId === data.trust.caseId
+      ? `a Vera Lins ${verdicts.includes('approved') ? 'confia' : 'não confia'} em você`
+      : caseId === BRIBE
+      ? `você ${verdicts.includes('denied') ? 'devolveu' : 'guardou'} o envelope do dia 8`
+      : data.notes[caseId]
       ? `no dia ${data.notes[caseId].day} você escolheu ${verdicts.map((verdict) => data.notes[caseId].answers[verdict]).join(' ou ')}`
       : `${data.cases[caseId].name} (dia ${data.cases[caseId].day}) recebeu ${verdicts.map((verdict) => STAMPS[verdict]).join(' ou ')}`
   const dialog = document.getElementById('details')
@@ -288,10 +305,13 @@ for (const thread of data.threads) {
     h('span', {}, h('span', { className: 'day' }, `Dia ${thread.day}`), h('h3', {}, thread.title)),
     h('span', { className: 'sub' }, item ? `${item.name}, ${item.amount}. Pelo manual: ${STAMPS[item.manual]}.` : thread.text))
   if (item) root.onclick = () => openCase(thread.caseId)
+  const choiceLabel = (verdict, label) =>
+    h('span', { className: 'stamp', style: `--ink-of: var(--${verdict}); text-align: center` }, label)
   const branches = thread.branches.map(({ verdicts, label, hint, cards }) => {
     const branch = h('div', { className: 'branch' },
       h('div', { className: 'choice' },
-        ...verdicts.map((verdict) => stampButton(thread.caseId, verdict, label ?? STAMPS[verdict])),
+        ...verdicts.map((verdict) =>
+          thread.isDerived ? choiceLabel(verdict, label) : stampButton(thread.caseId, verdict, label ?? STAMPS[verdict])),
         hint ? h('small', {}, hint) : null),
       ...(cards.length ? daySteps(cards) : [h('span', { className: 'nothing' }, 'Nada acontece.')]))
     fadeUnless(branch, thread.caseId, verdicts)
@@ -329,7 +349,7 @@ painters.push(() => {
   bribeState.textContent = !verdict ? 'Ainda não escolhido.' : verdict === 'denied' ? 'Não, devolveu.' : 'Sim, guardou.'
 })
 document.getElementById('finals').append(
-  question(1, 'Dia 27', 'Vazou o dossiê?', 'As escrituras provam que o Sr. Vance e o Mecha-Doom compram juntos os quarteirões destruídos.',
+  question(1, 'Dia 27', 'Vazou o dossiê?', 'Só chega a quem tem a confiança da Vera Lins. As escrituras provam que o Sr. Vance e o Mecha-Doom compram juntos os quarteirões destruídos.',
     stampButton(DOSSIER, 'approved', 'VAZAR PARA VERA LINS'), stampButton(DOSSIER, 'denied', 'TRITURAR')),
   question(3, 'Dia 8', 'Guardou o envelope?', 'Vale a escolha do envelope pardo, descoberto ou não.', bribeState),
   question(5, 'Dia 30', 'A cidade está a favor?', `A opinião pública precisa terminar em ${data.lovedFrom} ou mais, de 100. Sobe quando você paga gente honesta.`,

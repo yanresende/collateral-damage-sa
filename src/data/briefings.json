@@ -566,13 +566,28 @@
         }
       ],
       "memo": [
-        "Perdi uma pasta confidencial no corredor hoje cedo. Se aparecer alguma escritura na sua mesa, TRITURE IMEDIATAMENTE na fragmentadora.",
+        "Alguém copiou a chave do meu arquivo. Se aparecer alguma escritura na sua mesa, TRITURE IMEDIATAMENTE na fragmentadora.",
         "Não leia, não copie e não converse com jornalistas."
       ]
     },
     {
       "day": 28,
       "stories": [
+        {
+          "headline": "VERA LINS RECEBE UM DOCUMENTO E MANDA CHAMAR UM TABELIÃO",
+          "body": "A repórter não diz de quem veio. O tabelião confirmou duas assinaturas e pediu para não ser citado. A edição extra sai no fim do mês.",
+          "requires": { "caseId": "day27-dossier", "verdicts": ["approved"] }
+        },
+        {
+          "headline": "EDIÇÃO EXTRA É ADIADA: A ESCRITURA NÃO APARECEU",
+          "body": "Vera Lins tinha tudo, menos a prova. A Metro Collateral desejou sorte e comprou uma fragmentadora maior.",
+          "requires": { "caseId": "day27-dossier", "verdicts": ["denied"] }
+        },
+        {
+          "headline": "EDIÇÃO EXTRA É CANCELADA POR FALTA DE FONTE",
+          "body": "Vera Lins procurou alguém de confiança dentro da Metro Collateral. \"Passei um mês olhando\", disse ela. \"Não achei.\"",
+          "requires": { "caseId": "vera-trust", "verdicts": ["denied"] }
+        },
         {
           "headline": "METRO COLLATERAL ENTRA NA PRÓPRIA FILA PARA PEDIR INDENIZAÇÃO",
           "body": "Após o saguão da sede rachar durante um combate, a seguradora abriu sinistro contra si mesma. Advogados estudam se a empresa pode processar o próprio carimbo."

@@ -13,6 +13,7 @@ import type {
   ManualEntry,
   MoraleConfig,
   DeskNote,
+  TrustConfig,
   Rule,
   ShiftConfig,
   ShopItem,
@@ -35,6 +36,7 @@ import fixedCasesJson from './fixedCases.json'
 import heroesJson from './heroes.json'
 import moraleJson from './morale.json'
 import deskNotesJson from './deskNotes.json'
+import trustJson from './trust.json'
 import manualGuideJson from './manualGuide.json'
 import rulesJson from './rules.json'
 import inspectionJson from './inspection.json'
@@ -53,6 +55,7 @@ export const fixedCases = fixedCasesJson as ClaimCase[]
 export const days = daysJson as DayConfig[]
 export const bribe = bribeJson as BribeData
 export const deskNotes = deskNotesJson as DeskNote[]
+export const trust = trustJson as TrustConfig
 export const briefings = briefingsJson as Briefings
 export const districts = districtsJson as District[]
 export const moraleConfig = moraleJson as MoraleConfig

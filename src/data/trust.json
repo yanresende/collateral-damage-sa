@@ -1,0 +1,25 @@
+{
+  "caseId": "vera-trust",
+  "needed": 3,
+  "signs": [
+    {
+      "label": "Devolver o envelope do empresário do Cometa (dia 8)",
+      "anyOf": [{ "caseId": "day8-bribe", "verdicts": ["denied"] }]
+    },
+    {
+      "label": "Guardar o bilhete dela (dia 14)",
+      "anyOf": [{ "caseId": "day14-reporter", "verdicts": ["approved"] }]
+    },
+    {
+      "label": "Aprovar o pedido dela, que está todo certo (dia 14)",
+      "anyOf": [{ "caseId": "day14-vera-lins", "verdicts": ["approved"] }]
+    },
+    {
+      "label": "Proteger o Frankie: guardar a caderneta ou rasgar o bilhete da Norma (dia 13)",
+      "anyOf": [
+        { "caseId": "day13-frankie-notebook", "verdicts": ["approved"] },
+        { "caseId": "day13-norma-note", "verdicts": ["approved"] }
+      ]
+    }
+  ]
+}

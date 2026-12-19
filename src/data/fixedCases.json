@@ -4938,7 +4938,7 @@
         "district": "Centro",
         "address": "Praça da Matriz, 10"
       },
-      "description": "O Titã de Ferro derrubou meu carro de reportagem na praça. Tudo limpo — vim buscar a última peça do quebra-cabeça.",
+      "description": "O Titã de Ferro caiu em cima do meu carro de reportagem na praça. Pediu desculpas e um autógrafo.",
       "idCard": {
         "rgNumber": "RG-71.410-4",
         "name": "Vera Lins",
@@ -4982,19 +4982,52 @@
       "note": "Herói bloqueou destroços."
     },
     "dialogue": {
-      "greeting": "Chegou a hora, perito. As escrituras do Centro caíram na sua mesa hoje.",
+      "greeting": "Boa tarde. Vera Lins, de novo.",
       "statements": [
-        "Meu pedido do carro está 100% dentro do manual: $6.500, assinado, RG e mapa conferidos.",
-        "Se você vazou o dossiê para mim, a manchete sai amanhã e o esquema do Sr. Vance desmorona.",
-        "Se triturou na fragmentadora... eu entendo. Você tem família para sustentar."
+        "O pedido do carro está dentro do manual: $6.500, assinado, com RG. Pode conferir."
       ],
       "reactions": {
-        "approved": "Obrigada. Agora a cidade inteira vai saber a verdade.",
+        "approved": "Obrigada. Isso também vai para o caderno.",
         "denied": "Negado sem cláusula nenhuma? A diretoria deve estar orgulhosa.",
         "fraud": "Fraude? Você sabe muito bem quem é o verdadeiro golpista neste prédio.",
         "settlement": "Seis mil e quinhentos não entra em acordo. Mas o recado foi dado."
       }
     },
+    "variants": [
+      {
+        "requires": { "caseId": "vera-trust", "verdicts": ["approved"] },
+        "greeting": "Boa tarde. A chave serviu? Não responda. Só carimbe.",
+        "statement": "Procurei alguém aqui dentro o mês inteiro. Você nem sabia que era uma entrevista."
+      },
+      {
+        "requires": { "caseId": "vera-trust", "verdicts": ["denied"] },
+        "greeting": "Boa tarde. Hoje é só o carro.",
+        "statement": "Eu tinha uma coisa para lhe entregar. Mudei de ideia."
+      }
+    ],
+    "extraStatements": [
+      {
+        "requires": [
+          { "caseId": "vera-trust", "verdicts": ["approved"] },
+          { "caseId": "day8-bribe", "verdicts": ["denied"] }
+        ],
+        "text": "O empresário do Cometa reclama de um perito que devolve envelope. Fui ver quem era."
+      },
+      {
+        "requires": [
+          { "caseId": "vera-trust", "verdicts": ["approved"] },
+          { "caseId": "day13-norma-note", "verdicts": ["approved"] }
+        ],
+        "text": "A Norma Reyes me contou do bilhete. Naquela noite, ninguém apareceu na oficina."
+      },
+      {
+        "requires": [
+          { "caseId": "vera-trust", "verdicts": ["approved"] },
+          { "caseId": "day13-frankie-notebook", "verdicts": ["approved"] }
+        ],
+        "text": "O Frankie me disse com quem ficou a caderneta. Boa gaveta."
+      }
+    ],
     "truth": {
       "isLegitimate": true,
       "actualSuperId": "iron-titan"
@@ -5005,15 +5038,15 @@
     "outcomes": {
       "approved": {
         "newspaper": {
-          "headline": "BOMBA NA REDAÇÃO: VERA LINS FECHA EDIÇÃO ESPECIAL SOBRE A METRO COLLATERAL",
-          "body": "A jornalista agradeceu a uma \"fonte corajosa atrás do vidro\". A diretoria entrou em reunião fechada até a madrugada."
+          "headline": "SEGURADORA PAGA CARRO DE REPÓRTER E PEDE RECIBO EM TRÊS VIAS",
+          "body": "Vera Lins assinou as três e ficou com uma cópia de cada. A diretoria quer saber para quê."
         },
         "villainOriginId": null
       },
       "denied": {
         "newspaper": {
           "headline": "SEGURADORA BARRA REPÓRTER PELA SEGUNDA VEZ E AUMENTA SUSPEITAS",
-          "body": "Vera Lins prometeu publicar tudo o que tem nos próximos três dias."
+          "body": "Vera Lins emoldurou o segundo carimbo ao lado do primeiro."
         },
         "villainOriginId": null
       },
@@ -5026,8 +5059,8 @@
       },
       "settlement": {
         "newspaper": {
-          "headline": "ACORDO INDEVIDO COM REPÓRTER NÃO IMPEDE AVANÇO DA INVESTIGAÇÃO",
-          "body": "A edição especial sobre os terrenos do Centro segue confirmada para o fim da semana."
+          "headline": "SEGURADORA OFERECE DESCONTO INDEVIDO À REPÓRTER, OUTRA VEZ",
+          "body": "Vera Lins recusou e perguntou se o prédio também estava em promoção."
         },
         "villainOriginId": null
       }

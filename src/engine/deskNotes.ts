@@ -5,7 +5,12 @@ import { isMet } from './story'
 
 /** The notes of the day that fit the story so far. */
 const getDayNotes = (day: GameDay, verdicts: StoryVerdicts): DeskNote[] =>
-  deskNotes.filter((note) => note.day === day && isMet(note.requires, verdicts))
+  deskNotes
+    .filter((note) => note.day === day && isMet(note.requires, verdicts))
+    .map(({ extraLines = [], ...note }) => ({
+      ...note,
+      lines: [...note.lines, ...extraLines.filter(({ requires }) => isMet(requires, verdicts)).map(({ text }) => text)],
+    }))
 
 /** The notes that have landed by `clock`, in minutes after opening. */
 export const getLandedNotes = (day: GameDay, verdicts: StoryVerdicts, clock: number): DeskNote[] =>

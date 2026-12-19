@@ -81,7 +81,7 @@ for (const random of [0.1, 0.42, 0.87]) {
       if (day === 24) await expect(page.getByText('RADIAÇÃO DO DOUTOR ISÓTOPO É NEGADA COMO TERRORISMO')).toBeVisible()
       if (day === 25) await expect(page.getByText('FILA DO TERREMOTO TERMINA EM CHUVA DE CARIMBOS 5-A')).toBeVisible()
       if (day === 26) await expect(page.getByText('FOTÓGRAFO PERDE SEGURO POR RESPIRAR ALTO NA FILA')).toBeVisible()
-      if (day === 27) await expect(page.getByText('BOMBA NA REDAÇÃO: VERA LINS FECHA EDIÇÃO ESPECIAL SOBRE A METRO COLLATERAL')).toBeVisible()
+      if (day === 27) await expect(page.getByText('VERA LINS RECEBE UM DOCUMENTO')).toBeVisible()
       if (day === 28) await expect(page.getByText('PERITO NEGA PEDIDO DA PRÓPRIA SEGURADORA CITANDO A SEÇÃO 1-B')).toBeVisible()
       if (day === 29) await expect(page.getByText('PERITO BARRA MECHA-DOOM NO ESCURO E VANGUARDA PRENDE O VILÃO NA SAÍDA')).toBeVisible()
       await expectPhotoInFrame(page)

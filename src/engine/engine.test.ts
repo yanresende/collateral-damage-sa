@@ -7,7 +7,7 @@ import { getLandedNotes, settleNotes } from './deskNotes'
 import { getIncidentLog } from './incidents'
 import { getDayEdition, getFinalEdition } from './newspaper'
 import { getCasesOnMap, isClosingTime } from './shift'
-import { getKnownSupers, isMet } from './story'
+import { getKnownSupers, isMet, isTrusted } from './story'
 import { evaluateDecision, findViolatedRules, getExpectedVerdict } from './rules'
 
 const [ze, fakeWeb, frankie] = fixedCases
@@ -294,6 +294,57 @@ describe('case generator', () => {
   })
 })
 
+describe('the trust of Vera Lins', () => {
+  const SIGNS: StoryVerdicts[] = [
+    { 'day8-bribe': 'denied' },
+    { 'day14-reporter': 'approved' },
+    { 'day14-vera-lins': 'approved' },
+    { 'day13-norma-note': 'approved' },
+  ]
+  const ALL_SIGNS: StoryVerdicts = Object.assign({}, ...SIGNS)
+  const without = (index: number): StoryVerdicts => Object.assign({}, ...SIGNS.filter((_, sign) => sign !== index))
+  const dossier = (verdicts: StoryVerdicts) => getLandedNotes(27, verdicts, 0)
+  const vera = (verdicts: StoryVerdicts) => getVisits(27, verdicts)[0].claimCase
+  const headlines = (verdicts: StoryVerdicts) =>
+    getDayEdition(28, [], 'neutral', verdicts).map(({ headline }) => headline).join()
+
+  it('takes any three of the four signs, and Frankie counts once', () => {
+    expect(isTrusted({})).toBe(false)
+    expect(isTrusted(ALL_SIGNS)).toBe(true)
+    for (const index of SIGNS.keys()) expect(isTrusted(without(index))).toBe(true)
+    for (const sign of SIGNS) expect(isTrusted(sign)).toBe(false)
+    expect(isTrusted({ ...SIGNS[0], ...SIGNS[1] })).toBe(false)
+    expect(isTrusted({ ...SIGNS[0], ...SIGNS[3], 'day13-frankie-notebook': 'approved' })).toBe(false)
+    expect(isTrusted({ ...without(3), 'day8-bribe': 'fraud' })).toBe(false)
+    expect(isTrusted({ ...without(0), 'day8-bribe': 'approved' })).toBe(true)
+  })
+
+  it('brings the dossier only to who earned it', () => {
+    expect(dossier(ALL_SIGNS).map(({ caseId }) => caseId)).toEqual(['day27-dossier'])
+    expect(dossier(SIGNS[0])).toEqual([])
+    expect(settleNotes(27, SIGNS[0])).not.toHaveProperty('day27-dossier')
+    const withNotebook = { ...without(3), 'day13-frankie-notebook': 'approved' } as const
+    expect(dossier(withNotebook)[0].lines.join()).toContain('A caderneta do Frankie')
+    expect(dossier(ALL_SIGNS)[0].lines.join()).not.toContain('A caderneta do Frankie')
+  })
+
+  it('changes what she says, but never the stamp', () => {
+    expect(vera(ALL_SIGNS).dialogue.statements.join()).toContain('entrevista')
+    expect(vera(ALL_SIGNS).dialogue.statements.join()).toContain('Norma Reyes')
+    expect(vera(SIGNS[0]).dialogue.statements).toEqual([
+      'Eu tinha uma coisa para lhe entregar. Mudei de ideia.',
+      expect.any(String),
+    ])
+    expect(vera(ALL_SIGNS).form).toEqual(vera(SIGNS[0]).form)
+  })
+
+  it('tells on day 28 what became of the special edition, once', () => {
+    expect(headlines({ ...ALL_SIGNS, 'day27-dossier': 'approved' })).toMatch(/^VERA LINS RECEBE[^,]*,METRO/)
+    expect(headlines({ ...ALL_SIGNS, 'day27-dossier': 'denied' })).toMatch(/^EDIÇÃO EXTRA É ADIADA[^,]*,METRO/)
+    expect(headlines(SIGNS[0])).toMatch(/^EDIÇÃO EXTRA É CANCELADA[^,]*,METRO/)
+  })
+})
+
 describe('the arc of O Cobrador', () => {
   const HUNTED: StoryVerdicts = { ...BY_THE_MANUAL, 'day4-norma-reyes': 'approved' }
   const CALLED: StoryVerdicts = { ...HUNTED, 'day13-norma-note': 'denied' }
@@ -436,7 +487,8 @@ describe('newspaper', () => {
         const headlines = edition.map(({ headline }) => headline)
         const stories = briefings.days[day - 1].stories
         expect(stories.filter(({ headline }) => headlines.includes(headline)).length).toBe(
-          day >= 4 ? 1 : stories.length,
+          // Day 28 also tells what became of the special edition.
+          day === 28 ? 2 : day >= 4 ? 1 : stories.length,
         )
       }
     }

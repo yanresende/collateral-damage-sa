@@ -699,3 +699,15 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - **Dia 10 cheio:** o jornal já tinha três notícias. Com O Cobrador na história, a dele toma o lugar da do acordo e a cita no fim. Com três notícias, a página fica mais apertada, para caber.
 - Quem aprovou o Frankie no dia 3 e o acusou no dia 4 não recebe a caderneta nem a corrida de graça. O roteiro não previa esse caso.
 - `SAVE_VERSION` não mudou: partida salva abre, mas quem passou do dia 13 não tem a resposta do bilhete, e O Cobrador fala menos no dia 29.
+
+## D-074 — A confiança da Vera Lins (2026-12-19)
+
+**Decisão do autor:** programar a parte 3 de `docs/ROTEIRO-NOVO.md`. O dossiê do dia 27, e com ele o final Denunciante, só chega a quem deu três de quatro sinais.
+
+- Os sinais e o mínimo ficam em `src/data/trust.json`. Guardar a caderneta e rasgar o bilhete da Norma são o mesmo sinal, porque cada partida só tem um dos dois.
+- A confiança não é gravada: `isTrusted`, em `src/engine/story.ts`, a calcula dos carimbos. Qualquer `requires` a consulta como se fosse um caso, com o id `vera-trust`: `approved` confia, `denied` não.
+- O dossiê deixou de cair de uma pasta no corredor. Agora é a Vera Lins quem manda a chave do arquivo; por isso ela precisa confiar.
+- Papel da mesa ganhou `extraLines`: uma linha a mais quando a história combina.
+- A fala e a notícia do dia 28 sobre o carro dela não falam mais do dossiê, porque valem nos dois casos. O destino da edição extra é uma notícia à parte.
+- O jogo nunca explica a conta. Quem joga pelo manual, devolve o envelope e guarda o bilhete tem a confiança.
+- `SAVE_VERSION` não mudou: a conta usa carimbos que já eram gravados.

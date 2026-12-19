@@ -834,6 +834,15 @@ export interface NoteAnswer {
 }
 
 /** A paper that lands on the desk by itself. With a choice, it waits for the answer. */
+/** Whether the reporter trusts the inspector (trust.json). Conditions ask for it by `caseId`. */
+export interface TrustConfig {
+  /** Never stored: `approved` with enough signs, `denied` without. */
+  caseId: string
+  needed: number
+  /** Each one counts once, if any of its conditions is met. */
+  signs: { label: string; anyOf: StoryCondition[] }[]
+}
+
 export interface DeskNote {
   /** Not a case: the answer is kept in `StoryVerdicts` under this id. */
   caseId: string
@@ -843,6 +852,8 @@ export interface DeskNote {
   requires?: StoryRequirement
   title: string
   lines: string[]
+  /** Added after `lines` when the story fits. */
+  extraLines?: { requires: StoryRequirement; text: string }[]
   closeLabel: string
   choice?: {
     approved: NoteAnswer

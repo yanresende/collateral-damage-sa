@@ -1,8 +1,19 @@
-import { supers } from '../data'
-import type { ClaimCase, GameDay, StoryRequirement, StoryVerdicts, Super } from '../types/game'
+import { supers, trust } from '../data'
+import type { ClaimCase, GameDay, StoryCondition, StoryRequirement, StoryVerdicts, Super } from '../types/game'
+
+const isStamped = ({ caseId, verdicts: accepted }: StoryCondition, verdicts: StoryVerdicts) =>
+  accepted.includes(verdicts[caseId])
+
+/** Whether the reporter saw enough signs that she can count on the inspector. */
+export const isTrusted = (verdicts: StoryVerdicts): boolean =>
+  trust.signs.filter(({ anyOf }) => anyOf.some((sign) => isStamped(sign, verdicts))).length >= trust.needed
 
 export function isMet(required: StoryRequirement | undefined, verdicts: StoryVerdicts): boolean {
-  return [required ?? []].flat().every((condition) => condition.verdicts.includes(verdicts[condition.caseId]))
+  return [required ?? []].flat().every((condition) =>
+    condition.caseId === trust.caseId
+      ? condition.verdicts.includes(isTrusted(verdicts) ? 'approved' : 'denied')
+      : isStamped(condition, verdicts),
+  )
 }
 
 /** The visit as the story shaped it: the client remembers the last stamp. */

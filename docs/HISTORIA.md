@@ -69,7 +69,14 @@ flowchart TD
     C8 -->|"Aprovado"| C16A["Dia 16: ela volta agradecida"]
     C8 -->|"Negado ou fraude"| C16B["Dia 16: volta com uma barraca de rua, magoada"]
 
-    D27{"Dia 27: dossiê do Sr. Vance"}
+    VT{"Dia 27: a Vera Lins confia em você? Três de quatro sinais"}
+    E0 -.->|"1 sinal"| VT
+    B21A -.->|"1 sinal"| VT
+    N2 -.->|"1 sinal"| VT
+    D14N{"Dia 14: o bilhete da Vera Lins"} -.->|"Guardou: 1 sinal"| VT
+    D14V{"Dia 14: o pedido da Vera Lins"} -.->|"Aprovado: 1 sinal"| VT
+    VT -->|"Sim"| D27{"Ela manda a chave do arquivo: o dossiê do Sr. Vance"}
+    VT -->|"Não: ela só busca o dinheiro do carro"| Q
     OP{"Opinião da cidade no dia 30"}
     D27 ==>|"Vazou"| FD(["FINAL: DENUNCIANTE"])
     D27 -->|"Triturou"| Q{"Guardou o envelope do dia 8?"}
@@ -91,7 +98,7 @@ O jogo confere nesta ordem e fica com o primeiro que servir.
 | Ordem | Final | Como chegar | O que acontece |
 | --- | --- | --- | --- |
 | Antes de tudo | **DESPEJO** | Fechar qualquer dia com saldo negativo | O jogo acaba ali. |
-| 1 | **DENUNCIANTE** | Vazar o dossiê no dia 27 | A diretoria cai e o Sr. Vance é preso. Vale mesmo para quem guardou o envelope. |
+| 1 | **DENUNCIANTE** | Ter a confiança da Vera Lins e vazar o dossiê no dia 27 | A diretoria cai e o Sr. Vance é preso. Quem guardou o envelope ainda chega aqui, se acertar os outros três sinais. |
 | 2 | **CORRUPTO** | Guardar o envelope no dia 8, descoberto ou não | Você some com uma passagem só de ida antes da auditoria federal. |
 | 3 | **ANJO DA GUARDA** | Terminar com a cidade a favor (65 ou mais) | Você é demitido e aplaudido na rua. |
 | 4 | **FUNCIONÁRIO DO MÊS** | Nenhum dos outros | Você é promovido e passa a escrever as letras miúdas. |
@@ -146,7 +153,7 @@ O final ainda muda em três detalhes:
 | 24 | Papéis que brilham no escuro. | Bruna, com a oficina contaminada. | Doutor Isótopo |
 | 25 | Fila de três quarteirões. O Frankie amigo paga o transporte. | Severino, com a casa partida ao meio. Valdir, com a câmera torta. | Terremoto |
 | 26 | Quem suspirou na fila é negado. | Kenji, que respirou fundo. | 15-A, só hoje |
-| 27 | As escrituras do Sr. Vance caem na sua mesa: vazar ou triturar. | Vera Lins, com tudo certo. | Decide o final |
+| 27 | Se a Vera Lins confia em você, ela manda a chave do arquivo do Sr. Vance: vazar ou triturar as escrituras. | Vera Lins, com tudo certo. Com confiança, conta por quê. Sem confiança, mudou de ideia. | Decide o final |
 | 28 | A seguradora pede indenização a si mesma. | Sr. Vance, $24.500, acima do limite. Valdir, e desta vez é verdade. Pelo manual, é aprovado. | |
 | 29 | Apagão e o último ataque. No fim da tarde, um farol acende na frente do vidro. | Mecha-Doom, com robô fora da apólice. Frankie, como O Cobrador ou como amigo. Pelo manual, é negado nos dois casos. | Sala escura |
 | 30 | Silêncio depois da batalha. | Seu Zé, que aceita o que você carimbar. | Final |
@@ -159,6 +166,19 @@ O carimbo do dia 3 decide quem está atrás do farol no dia 29.
 - **O amigo (aprovado):** vira motorista na porta do prédio, ouve o Sr. Vance falar em comprar a rua dele e oferece a caderneta com a prova. No dia 25, paga o seu transporte. No dia 29, encosta o carro para iluminar o guichê e pede pelos mesmos $14.500.
 - **Se você o aprovou no dia 3 e o acusou de fraude no dia 4:** não há caderneta nem corrida de graça, mas ele ainda vem no dia 29.
 - **Sem resposta no dia 13:** vale como rasgar o bilhete da Norma, ou devolver a caderneta.
+
+### A confiança da Vera Lins
+
+São quatro sinais. Com **três ou mais**, o dossiê chega no dia 27, e só com ele existe o final DENUNCIANTE.
+
+1. Devolver o envelope do empresário do Cometa (dia 8).
+2. Guardar o bilhete dela (dia 14). Sem resposta, ele vai para a fragmentadora.
+3. Aprovar o pedido dela, que está todo certo (dia 14).
+4. Proteger o Frankie (dia 13): guardar a caderneta ou rasgar o bilhete da Norma.
+
+- **Com confiança:** ela conta o que viu: o envelope devolvido, a noite em que ninguém foi à oficina, ou a caderneta. Se você guardou a caderneta, ela confirma a data da escritura.
+- **Sem confiança:** "Eu tinha uma coisa para lhe entregar. Mudei de ideia." O jogo não explica. Quem quiser entender volta pelo calendário.
+- **Dia 28:** o jornal conta se a edição extra ganhou um documento, foi adiada ou foi cancelada por falta de fonte.
 
 ### O arco do Valdir
 
@@ -173,15 +193,13 @@ Valdir Trambique vem sete vezes: dias 2, 5, 11, 18, 22, 25 e 28. As seis primeir
 
 Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opinião pública ou do calendário. Bons pontos para pedir mudanças:
 
-1. **Bilhete da Vera Lins (dia 14):** guardar ou fragmentar só muda a etiqueta no calendário. O dossiê do dia 27 aparece do mesmo jeito, e a fala dela não muda.
-2. **A caderneta do Frankie (dia 13):** guardar só evita a notícia do dia 21. Vai virar prova para a Vera Lins, na parte 3 do roteiro novo.
-3. **Botão de Pânico com o Mecha-Doom (dias 20 e 29):** apertar ou não dá no mesmo. Com O Cobrador, encerra a visita.
-4. **Seu Zé:** os carimbos dos dias 4, 7 e 10 não mudam a visita do dia 30.
-5. **Sr. Vance:** negar o pedido dele, nos dias 5 e 28, não traz represália.
-6. **Dias 10 a 26:** só as visitas da Celeste, no dia 16, e as do Valdir dependem do que você decidiu.
-7. **Funcionário do Mês** é o final de quem não fez mais nada. Dá para chegar nele com a cidade contra e muitos erros.
-8. **Opinião pública:** só gera notícia própria nos dias 2 a 4 e no final.
-9. **Família:** não há pedidos depois do dia 14.
+1. **Botão de Pânico com o Mecha-Doom (dias 20 e 29):** apertar ou não dá no mesmo. Com O Cobrador, encerra a visita.
+2. **Seu Zé:** os carimbos dos dias 4, 7 e 10 não mudam a visita do dia 30.
+3. **Sr. Vance:** negar o pedido dele, nos dias 5 e 28, não traz represália.
+4. **Dias 10 a 26:** só as visitas da Celeste, no dia 16, e as do Valdir dependem do que você decidiu.
+5. **Funcionário do Mês** é o final de quem não fez mais nada. Dá para chegar nele com a cidade contra e muitos erros.
+6. **Opinião pública:** só gera notícia própria nos dias 2 a 4 e no final.
+7. **Família:** não há pedidos depois do dia 14.
 
 ## 6. Todos os personagens da história, carimbo por carimbo
 
@@ -266,9 +284,9 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 
 - **Pedido:** $9.900, contra Piro-Maníaco. O Piro-Maníaco tacou fogo azul na minha van, estacionada e cheia de mercadoria de primeira.
 - **Pelo manual:** FRAUDE (2-B, 3-A)
-- **Se no dia 2 recebeu APROVADO:** "Meu sócio! Reinvesti tudo no negócio." Pede $11.900. Na foto: Há um refletor novo. A etiqueta diz "Trambique Produções".
-- **Se no dia 2 recebeu NEGADO:** "Negado uma vez, mas não duas. Estudei." Pede $9.900. Na foto: Um bilhete colado na calçada: "desta vez, SEM LÃ".
-- **Se no dia 2 recebeu FRAUDE:** "Saí hoje de manhã. Vim direto. Olha o carinho." Pede $7.000. Na foto: O pano no chão é um lençol listrado. No canto: "propriedade da delegacia".
+- **Se Valdir Trambique (dia 2) recebeu APROVADO:** "Meu sócio! Reinvesti tudo no negócio." "Os $12.800 da teia? Viraram equipamento. Digo, viraram uma van." Pede $11.900. Na foto: Há um refletor novo. A etiqueta diz "Trambique Produções".
+- **Se Valdir Trambique (dia 2) recebeu NEGADO:** "Negado uma vez, mas não duas. Estudei." "Você implicou com a lã. Pode procurar: não tem um fio de lã aqui." Pede $9.900. Na foto: Um bilhete colado na calçada: "desta vez, SEM LÃ".
+- **Se Valdir Trambique (dia 2) recebeu FRAUDE:** "Saí hoje de manhã. Vim direto. Olha o carinho." "Três dias de cadeia por causa de uma fita adesiva. Desta vez usei grampo." Pede $7.000. Na foto: O pano no chão é um lençol listrado. No canto: "propriedade da delegacia".
 - **APROVADO:** "FOGO DE CELOFANE RENDE CHEQUE DA METRO COLLATERAL"
 - **NEGADO:** "VAN "EM CHAMAS" É VISTA RODANDO NORMALMENTE NO CAIS"
 - **FRAUDE:** "PERITO APAGA INCÊNDIO DE PAPEL COM UM CARIMBO"
@@ -396,9 +414,9 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 
 - **Pedido:** $4.800, contra Zero Absoluto. O Zero Absoluto congelou meu carrinho de sorvete. Ficou gelado demais para vender.
 - **Pelo manual:** FRAUDE (2-B)
-- **Se no dia 5 recebeu APROVADO ou ACORDO:** "Meu sócio! A empresa cresceu: temos crachá." Pede $5.900. Na foto: O refletor tem outra etiqueta: "pago pela Metro Collateral".
-- **Se no dia 5 recebeu NEGADO:** "Voltei. Li o manual. Corrigi tudo, menos o principal." Pede $4.800. Na foto: Um bilhete no muro: "conferir: celofane NÃO".
-- **Se no dia 5 recebeu FRAUDE:** "A comida de lá é melhor que a da cantina daqui." Pede $2.400. Na foto: O fundo é um lençol listrado, com marca de grade passada a ferro.
+- **Se Valdir Trambique (dia 5) recebeu APROVADO ou ACORDO:** "Meu sócio! A empresa cresceu: temos crachá." "O fogo rendeu bem. Diversifiquei para o frio." Pede $5.900. Na foto: O refletor tem outra etiqueta: "pago pela Metro Collateral".
+- **Se Valdir Trambique (dia 5) recebeu NEGADO:** "Voltei. Li o manual. Corrigi tudo, menos o principal." "Celofane nunca mais. Aprendi. Gelo não precisa de grampo." Pede $4.800. Na foto: Um bilhete no muro: "conferir: celofane NÃO".
+- **Se Valdir Trambique (dia 5) recebeu FRAUDE:** "A comida de lá é melhor que a da cantina daqui." "Dividi a cela com um auditor. Ele me ensinou muito." Pede $2.400. Na foto: O fundo é um lençol listrado, com marca de grade passada a ferro.
 - **APROVADO:** "CARRINHO DE SORVETE CONGELADO É PAGO; SORVETE, NUNCA VISTO"
 - **NEGADO:** "SORVETEIRO RECLAMA DE FRIEZA NO GUICHÊ"
 - **FRAUDE:** "POLÍCIA APREENDE QUARENTA QUILOS DE ISOPOR"
@@ -512,9 +530,9 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 
 - **Pedido:** $9.600, contra Dama Espectral. A Dama Espectral atravessou a estátua do meu avô. Ficou cheia de gosma invisível. Não dá para ver, mas é muita.
 - **Pelo manual:** FRAUDE (2-B, 8-A)
-- **Se no dia 11 recebeu APROVADO ou ACORDO:** "Meu sócio! Agora temos departamento de efeitos." Pede $11.900. Na foto: O refletor agora tem uma cadeira de diretor do lado.
-- **Se no dia 11 recebeu NEGADO:** "Você venceu o gelo. Então vim com algo que não se vê." Pede $9.600. Na foto: Um bilhete na calçada: "gelo derrete. isopor não. ANOTAR".
-- **Se no dia 11 recebeu FRAUDE:** "Já tenho escova de dentes na delegacia." Pede $5.200. Na foto: Há um lençol listrado dobrado no chão, com um número de preso.
+- **Se Valdir Trambique (dia 11) recebeu APROVADO ou ACORDO:** "Meu sócio! Agora temos departamento de efeitos." "Contratei o Valter com carteira assinada. Ele mesmo assinou." Pede $11.900. Na foto: O refletor agora tem uma cadeira de diretor do lado.
+- **Se Valdir Trambique (dia 11) recebeu NEGADO:** "Você venceu o gelo. Então vim com algo que não se vê." "Desta vez a prova é invisível. Quero ver achar defeito." Pede $9.600. Na foto: Um bilhete na calçada: "gelo derrete. isopor não. ANOTAR".
+- **Se Valdir Trambique (dia 11) recebeu FRAUDE:** "Já tenho escova de dentes na delegacia." "O escrivão mandou lembrança. Ele disse "até quinta"." Pede $5.200. Na foto: Há um lençol listrado dobrado no chão, com um número de preso.
 - **APROVADO:** "SEGURADORA PAGA POR GOSMA QUE NINGUÉM VIU"
 - **NEGADO:** "HERDEIRO DE ESTÁTUA PÚBLICA SAI SEM INDENIZAÇÃO"
 - **FRAUDE:** "LUZ UV REVELA RECADO DE GOLPISTA PARA O PRÓPRIO PRIMO"
@@ -570,9 +588,9 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 
 - **Pedido:** $11.000, contra Cronos. O Cronos olhou para o meu carro zero e ele envelheceu trinta anos. Agora é antigo, mas sem o charme.
 - **Pelo manual:** FRAUDE (2-B)
-- **Se no dia 18 recebeu APROVADO ou ACORDO:** "Meu sócio! Pensei em colocar você no contrato." Pede $11.900. Na foto: Há dois refletores e uma placa: "Silêncio, gravando".
-- **Se no dia 18 recebeu NEGADO:** "Você negou até o que não dava para ver. Respeito." Pede $11.000. Na foto: Um bilhete no muro: "NÃO escrever para o Valter na prova".
-- **Se no dia 18 recebeu FRAUDE:** "Voltei. A cela tem o meu nome na porta agora." Pede $10.100. Na foto: O fundo é um lençol listrado, com risquinhos contando os dias.
+- **Se Valdir Trambique (dia 18) recebeu APROVADO ou ACORDO:** "Meu sócio! Pensei em colocar você no contrato." "O tempo é dinheiro. O Cronos que o diga." Pede $11.900. Na foto: Há dois refletores e uma placa: "Silêncio, gravando".
+- **Se Valdir Trambique (dia 18) recebeu NEGADO:** "Você negou até o que não dava para ver. Respeito." "Sem recado para o Valter desta vez. Pode passar a luz roxa." Pede $11.000. Na foto: Um bilhete no muro: "NÃO escrever para o Valter na prova".
+- **Se Valdir Trambique (dia 18) recebeu FRAUDE:** "Voltei. A cela tem o meu nome na porta agora." "Na cadeia o tempo não passa. Aí tive a ideia." Pede $10.100. Na foto: O fundo é um lençol listrado, com risquinhos contando os dias.
 - **APROVADO:** "CARRO ENVELHECIDO PELO CRONOS ATRAI CÃES DO BAIRRO"
 - **NEGADO:** ""ANTIGUIDADE" DE TRÊS SEMANAS FICA SEM SEGURO"
 - **FRAUDE:** "GOLPE DA PÁPRICA ACABA EM ALMOÇO NA DELEGACIA"
@@ -617,9 +635,9 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 
 - **Pedido:** $10.800, contra Terremoto. O Terremoto entortou minha casa inteira. Olha a foto: nada está reto.
 - **Pelo manual:** FRAUDE (2-B, 5-A)
-- **Se no dia 22 recebeu APROVADO ou ACORDO:** "Meu sócio! Já escolhi a cor do nosso iate." Pede $11.900. Na foto: O refletor está ligado. É meio-dia.
-- **Se no dia 22 recebeu NEGADO:** "Sem comida na prova. Prometi à minha mãe." Pede $10.800. Na foto: Um bilhete no chão: "páprica dá fome. EVITAR".
-- **Se no dia 22 recebeu FRAUDE:** "O delegado pediu para eu variar. Variei." Pede $8.500. Na foto: O tapete da casa é um lençol listrado da delegacia.
+- **Se Valdir Trambique (dia 22) recebeu APROVADO ou ACORDO:** "Meu sócio! Já escolhi a cor do nosso iate." "Comprei até um tripé. O Valter ainda não sabe usar." Pede $11.900. Na foto: O refletor está ligado. É meio-dia.
+- **Se Valdir Trambique (dia 22) recebeu NEGADO:** "Sem comida na prova. Prometi à minha mãe." "Você reprovou lã, fogo, gelo... Terremoto ninguém cola com fita." Pede $10.800. Na foto: Um bilhete no chão: "páprica dá fome. EVITAR".
+- **Se Valdir Trambique (dia 22) recebeu FRAUDE:** "O delegado pediu para eu variar. Variei." "Fiz amizade com o carcereiro. Ele torce por mim." Pede $8.500. Na foto: O tapete da casa é um lençol listrado da delegacia.
 - **APROVADO:** "CASA TORTA É INDENIZADA E ENDIREITA SOZINHA À TARDE"
 - **NEGADO:** "DONO DE CASA TORTA É AVISADO DE QUE A CASA ESTÁ RETA"
 - **FRAUDE:** "GOLPISTA QUE ENTORTOU A CÂMERA VAI PRESO EM LINHA RETA"
@@ -640,12 +658,17 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 
 `day27-vera-dossier`
 
-- **Pedido:** $6.500, contra Titã de Ferro. O Titã de Ferro derrubou meu carro de reportagem na praça. Tudo limpo — vim buscar a última peça do quebra-cabeça.
+- **Pedido:** $6.500, contra Titã de Ferro. O Titã de Ferro caiu em cima do meu carro de reportagem na praça. Pediu desculpas e um autógrafo.
 - **Pelo manual:** APROVADO
-- **APROVADO:** "BOMBA NA REDAÇÃO: VERA LINS FECHA EDIÇÃO ESPECIAL SOBRE A METRO COLLATERAL"
+- **Fala a mais, se a Vera Lins confia em você e você devolveu o envelope do dia 8:** "O empresário do Cometa reclama de um perito que devolve envelope. Fui ver quem era."
+- **Fala a mais, se a Vera Lins confia em você e no dia 13 você escolheu RASGAR O BILHETE:** "A Norma Reyes me contou do bilhete. Naquela noite, ninguém apareceu na oficina."
+- **Fala a mais, se a Vera Lins confia em você e no dia 13 você escolheu GUARDAR A CADERNETA:** "O Frankie me disse com quem ficou a caderneta. Boa gaveta."
+- **Se a Vera Lins confia em você:** "Boa tarde. A chave serviu? Não responda. Só carimbe." "Procurei alguém aqui dentro o mês inteiro. Você nem sabia que era uma entrevista." Pede $6.500.
+- **Se a Vera Lins não confia em você:** "Boa tarde. Hoje é só o carro." "Eu tinha uma coisa para lhe entregar. Mudei de ideia." Pede $6.500.
+- **APROVADO:** "SEGURADORA PAGA CARRO DE REPÓRTER E PEDE RECIBO EM TRÊS VIAS"
 - **NEGADO:** "SEGURADORA BARRA REPÓRTER PELA SEGUNDA VEZ E AUMENTA SUSPEITAS"
 - **FRAUDE:** "TENTATIVA DE INTIMIDAÇÃO NO GUICHÊ VIRA MANCHETE DE PRIMEIRA PÁGINA"
-- **ACORDO:** "ACORDO INDEVIDO COM REPÓRTER NÃO IMPEDE AVANÇO DA INVESTIGAÇÃO"
+- **ACORDO:** "SEGURADORA OFERECE DESCONTO INDEVIDO À REPÓRTER, OUTRA VEZ"
 
 ### Dia 28: Sr. Vance, Diretor da Metro Collateral
 
@@ -664,9 +687,9 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 
 - **Pedido:** $3.200, contra Titã de Ferro. O Titã de Ferro errou um soco e acertou meu carro. Depois o poste caiu em cima. Eu estava comprando pão.
 - **Pelo manual:** APROVADO
-- **Se no dia 25 recebeu APROVADO ou ACORDO:** "Não me chame de sócio hoje." Pede $3.200.
-- **Se no dia 25 recebeu NEGADO:** "Não li o manual desta vez. Não precisou." Pede $3.200.
-- **Se no dia 25 recebeu FRAUDE:** "Eu tinha acabado de sair. Fui comprar pão." Pede $3.200.
+- **Se Valdir Trambique (dia 25) recebeu APROVADO ou ACORDO:** "Não me chame de sócio hoje." "Vendi os refletores. Não quis usar nada disso aqui." Pede $3.200.
+- **Se Valdir Trambique (dia 25) recebeu NEGADO:** "Não li o manual desta vez. Não precisou." "Você sempre achou o defeito. Procura. Por favor, procura." Pede $3.200.
+- **Se Valdir Trambique (dia 25) recebeu FRAUDE:** "Eu tinha acabado de sair. Fui comprar pão." "Cinco minutos de liberdade, e cai um poste." Pede $3.200.
 - **APROVADO:** "VALDIR TRAMBIQUE DIZ A VERDADE E ABRE LOJA DE FOTOGRAFIA"
 - **NEGADO:** "VENDE-SE POSTE, USADO, COM MARCA DE TITÃ"
 - **FRAUDE:** "GOLPISTA É PRESO PELO ÚNICO CRIME QUE NÃO COMETEU"
@@ -728,6 +751,8 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 
 > Ele dorme na oficina da Rua das Engrenagens, 45. Está com febre e não me deixa levar ao hospital. O senhor sabe o nome dele. Eu sei que sabe. Não estou pedindo dinheiro, estou pedindo que não conte. Norma Reyes.
 
+- **Só aparece se:** Frankie Reyes (dia 3) recebeu NEGADO ou FRAUDE.
+
 - **RASGAR O BILHETE:** Você rasgou o endereço em pedaços pequenos. Ninguém vai aparecer na oficina hoje. Vale também sem resposta.
 - **LIGAR PARA A DELEGACIA:** O escrivão anotou o endereço, agradeceu e perguntou seu nome. Você disse. A recompensa sai no fechamento. +$150 no fechamento.
 
@@ -736,6 +761,8 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 `day13-frankie-notebook`
 
 > Faço ponto na porta do seu prédio agora. Ontem levei o Sr. Vance e um sujeito de capa que não cabia no banco. Falaram de comprar a Rua das Engrenagens. A minha rua. Anotei o dia, a hora e o endereço. Fica com a caderneta, que no meu carro ela não está segura. Frankie.
+
+- **Só aparece se:** Frankie Reyes (dia 4) recebeu APROVADO ou NEGADO e Frankie Reyes (dia 3) recebeu APROVADO.
 
 - **GUARDAR A CADERNETA:** A caderneta foi para o fundo da gaveta, embaixo das cláusulas vencidas. Ninguém procura nada lá.
 - **DEVOLVER:** "Entendi. Você tem filha." Ele guardou a caderneta e não insistiu. Vale também sem resposta.
@@ -746,7 +773,7 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 
 > Perito — sou Vera Lins, da redação. A Metro Collateral compra os terrenos destruídos pelo Mecha-Doom por metade do preço, antes mesmo de os escombros esfriarem. Preciso de alguém lá dentro. Guarde este bilhete como sinal de que posso contar com você — ou passe na fragmentadora antes que o Sr. Vance veja.
 
-- **GUARDAR PROVA:** Você dobrou o bilhete no fundo da gaveta. Vera Lins vai saber quando aparecer no guichê.
+- **GUARDAR PROVA:** Você dobrou o bilhete no fundo da gaveta. Ela vai se lembrar disso.
 - **FRAGMENTAR:** TSSSSSH! O bilhete virou confete na fragmentadora. O Sr. Vance nunca vai saber que ele esteve aqui. Vale também sem resposta.
 
 ### Dia 21, na sua mesa: RECIBO
@@ -755,17 +782,24 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 
 > Uma noite de silêncio. Pago. O papel ainda está morno, e as letras foram feitas a solda.
 
+- **Só aparece se:** no dia 13 você escolheu RASGAR O BILHETE.
+
 ### Dia 21, na sua mesa: AVISO DA MANUTENÇÃO
 
 `day21-welded`
 
 > Seu balcão amanheceu soldado outra vez. Agora é uma palavra só: NORMA. O vidro está inteiro. Ele entrou pela porta. Conserto: $40, descontado hoje. Não mexa na letra O, que ainda está quente.
 
-### Dia 27, na sua mesa: DOSSIÊ CONFIDENCIAL — ESCRITURAS DO CENTRO
+- **Só aparece se:** no dia 13 você escolheu LIGAR PARA A DELEGACIA.
+
+### Dia 27, na sua mesa: ESCRITURAS DO CENTRO
 
 `day27-dossier`
 
-> As escrituras caíram da pasta do Sr. Vance no corredor. A assinatura dele está ao lado da do Mecha-Doom na compra de quatro quarteirões. Vera Lins passa no guichê hoje. Se você vazar o dossiê para ela, a diretoria cai. Se triturar na fragmentadora, o esquema continua de pé.
+> Um envelope da Vera Lins, com uma chave: "É do arquivo do Sr. Vance. Eu não passo da recepção. Você passa." A chave serviu. Na compra de quatro quarteirões, a assinatura dele está ao lado da do Mecha-Doom. Ela vem ao guichê hoje. Se você vazar o dossiê, a diretoria cai. Se triturar, o esquema continua de pé.
+
+- **Só aparece se:** a Vera Lins confia em você.
+- **Linha a mais, se no dia 13 você escolheu GUARDAR A CADERNETA:** "A caderneta do Frankie traz o mesmo dia, a mesma hora e a mesma rua."
 
 - **VAZAR PARA VERA LINS:** Você escondeu as escrituras sob o balcão para entregar à Vera Lins. Não há mais volta.
 - **TRITURAR DOSSIÊ:** TSSSSSH! As escrituras viraram tiras na fragmentadora. O Sr. Vance jamais vai saber que você leu. Vale também sem resposta.
@@ -776,16 +810,22 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 
 > Norma Reyes passou antes de o guichê abrir. Não trouxe formulário. Deixou uma chave no balcão e disse: "Ele pediu para o senhor guardar. Até ele voltar."
 
+- **Só aparece se:** no dia 13 você escolheu RASGAR O BILHETE e Frankie Reyes (dia 29) recebeu APROVADO.
+
 ### Dia 30, na sua mesa: UM ENVELOPE SEM BILHETE
 
 `day30-key-mail`
 
 > Chegou pelo correio, com o carimbo do presídio feminino. Dentro, só a chave de um sedan.
 
+- **Só aparece se:** no dia 13 você escolheu LIGAR PARA A DELEGACIA e Frankie Reyes (dia 29) recebeu APROVADO.
+
 ### Dia 30, na sua mesa: O FORMULÁRIO MC-3309
 
 `day30-form`
 
 > Amanheceu no balcão, onde passou por baixo da persiana. O carimbo do dia 3 continua lá. O espaço ao lado também.
+
+- **Só aparece se:** no dia 29 você apertou o Botão de Pânico.
 
 <!-- FIM -->
