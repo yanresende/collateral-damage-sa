@@ -61,7 +61,7 @@ export function ShiftScreen() {
         <OfficeSprite id="parede" />
         <OfficeSprite id="mesa" />
         <Booth isPaused={isPaused} />
-        <StreetWindow />
+        <StreetWindow isPaused={isPaused} />
         <CrtTv />
         <CorkBoard />
         <OfficeSprite id="abajur" />

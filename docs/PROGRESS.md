@@ -42,6 +42,7 @@
 - [ ] **17. Ícones viram objetos da sala**: balcão com papéis, mapa, microfone e manual pronto (D-064; aguarda teste do autor). Falta: luminária UV, telefone, arquivo, tabela, fichário e botão de inspecionar
 - [x] **18. Aviso de erro só com o próximo cliente** (D-067; aguarda teste do autor)
 - [x] **19. Cliente chega e sai andando, e se cala na pausa** (D-068; aguarda teste do autor)
+- [x] **20. Placa da rua quebrada de um jeito por dia** (D-069; aguarda teste do autor)
 
 ### Tela inicial (`tela/COMECE-AQUI.md`, D-065)
 

@@ -1,11 +1,12 @@
 import { AnimatePresence, motion, MotionConfig, type Variants } from 'framer-motion'
-import { useEffect, useState, type CSSProperties } from 'react'
+import type { CSSProperties } from 'react'
 import { isClosingTime } from '../../engine/shift'
-import { getQueue, HERO_VISIT_CLIENT, isArrest } from '../../engine/street'
+import { getQueue, isArrest } from '../../engine/street'
 import { selectLastDismissedIndex, selectWaitingClients, useGameStore } from '../../store/gameStore'
 import { box, getPiece, getSpriteUrl, px, type OfficePieceId } from '../office'
 import { OfficeSprite } from '../OfficeSprite'
 import { getDaylight, getWindowLights } from './daylight'
+import { useStreetSign } from './useStreetSign'
 
 const STREET = getPiece('rua_fundo')
 /** The office door, on the left of the street, relative to it. */
@@ -142,85 +143,6 @@ function Arrest() {
   )
 }
 
-type HeroVisit = 'before' | 'now' | 'after'
-
-const HERO_DELAY_MS = 2500
-const HERO_SECONDS = 2.4
-/** When the hero reaches the sign, as a fraction of the visit. */
-const HIT = 0.45
-/** Height of the board in the sprite of the torn sign; the post is below it. */
-const BOARD_HEIGHT = 63
-
-/** Once a day the hero swings by and tears the street sign off its post. */
-function HeroVisit() {
-  const [visit, setVisit] = useState<HeroVisit>('before')
-  const isTime = useGameStore((state) => state.caseIndex >= HERO_VISIT_CLIENT)
-
-  useEffect(() => {
-    if (!isTime) return
-    const start = setTimeout(() => setVisit('now'), HERO_DELAY_MS)
-    const end = setTimeout(() => setVisit('after'), HERO_DELAY_MS + HERO_SECONDS * 1000)
-    return () => {
-      clearTimeout(start)
-      clearTimeout(end)
-    }
-  }, [isTime])
-
-  const sign = getPiece('placa_arrancada')
-  const isTorn = visit !== 'before'
-
-  return (
-    <>
-      <StreetSprite
-        id="placa_arrancada"
-        style={{ clipPath: `inset(${px(BOARD_HEIGHT)} 0 0 0)` }}
-      />
-      <motion.img
-        data-street="sign"
-        data-torn={isTorn}
-        src={getSpriteUrl(sign.file)}
-        alt=""
-        draggable={false}
-        className="max-w-none"
-        initial={false}
-        animate={
-          isTorn
-            ? {
-                // Hit, thrown up as drawn in the art, and dropped on the sidewalk.
-                x: [px(0), px(0), px(-4), px(-18)],
-                y: [px(12), px(12), px(-30), px(93)],
-                rotate: [-13, -13, 0, 12],
-              }
-            : { x: px(0), y: px(12), rotate: -13 }
-        }
-        transition={{ duration: HERO_SECONDS, times: [0, HIT, 0.62, 0.9] }}
-        style={{
-          ...streetBox('placa_arrancada'),
-          clipPath: `inset(0 0 ${px(sign.height - BOARD_HEIGHT)} 0)`,
-          transformOrigin: `50% ${px(28)}`,
-        }}
-      />
-      {visit === 'now' && (
-        <motion.img
-          data-street="hero"
-          src={getSpriteUrl(getPiece('heroi_aracno_vigia').file)}
-          alt=""
-          draggable={false}
-          className="max-w-none"
-          initial={{ x: px(-330), y: px(-120), rotate: 25 }}
-          animate={{
-            x: [px(-330), px(-130), px(30), px(40), px(250)],
-            y: [px(-120), px(40), px(45), px(40), px(-190)],
-            rotate: [25, 12, 0, 0, -20],
-          }}
-          transition={{ duration: HERO_SECONDS, times: [0, 0.25, HIT, 0.6, 1], ease: 'linear' }}
-          style={streetBox('heroi_aracno_vigia')}
-        />
-      )}
-    </>
-  )
-}
-
 /** The afternoon goes by over everything on the street, and the windows light up. */
 function Daylight() {
   const clock = useGameStore((state) => state.clock)
@@ -252,7 +174,8 @@ function Daylight() {
 }
 
 /** The street behind the booth. Everything in it is scenery: no event changes the game. */
-export function StreetWindow() {
+export function StreetWindow({ isPaused }: { isPaused: boolean }) {
+  const sign = useStreetSign(isPaused)
   return (
     <MotionConfig reducedMotion="user">
       <div
@@ -261,11 +184,12 @@ export function StreetWindow() {
       >
         <StreetSprite id="rua_fundo" />
         <Queue />
-        <HeroVisit />
+        {sign.film}
         <Arrest />
         <Daylight />
       </div>
       <OfficeSprite id="janela_vidro_e_caixilho" />
+      {sign.label}
     </MotionConfig>
   )
 }

@@ -1,7 +1,7 @@
 import type { CaseResult } from '../types/game'
 
-/** The hero flies by while this client (zero-based) is at the booth, once a day. */
-export const HERO_VISIT_CLIENT = 1
+/** Someone breaks the street sign while this client (zero-based) is at the booth, once a day. */
+export const SIGN_BREAKS_CLIENT = 1
 
 /** People waiting outside, by the order in which they will be called today. */
 export function getQueue(caseIndex: number, waiting: number): number[] {

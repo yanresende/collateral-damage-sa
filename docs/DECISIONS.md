@@ -637,3 +637,13 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - Quem carrega uma partida salva encontra o cliente já no lugar. Com `prefers-reduced-motion`, ele troca sem andar.
 - A pausa congela a fala e a voz no ponto em que estavam (`DialogueBox.tsx`). Na volta, a fala continua de onde parou.
 - O último cliente do dia não é visto saindo: a tela passa direto para o fechamento.
+
+## D-069 — A placa da rua que nunca dura (2026-12-19)
+
+**Decisão do autor:** a placa é uma piada que volta todo dia. Ela diz "NÃO QUEBRE", amanhece com um reforço novo e é quebrada de um jeito diferente por um herói ou vilão. Nenhum reforço funciona. No dia 30 ela diz "PODE QUEBRAR", e aí ninguém quer. Substitui a visita fixa do herói de D-028.
+
+- Cada dia é um filme de 40 quadros, em `src/assets/office/rua/placa/dia_NN.png`. O primeiro quadro é a placa de manhã; o último, como ela fica até o fim do dia. `scripts/draw_street_signs.py` tem uma função por dia, e `street_sign_parts.py`, a placa, os supers e os efeitos.
+- O reforço e o desfecho de cada dia ficam em `src/data/streetSigns.json` e aparecem ao passar o mouse na placa.
+- O filme toca uma vez, com o segundo cliente no guichê, e congela na pausa (`useStreetSign.tsx`). Quem carrega uma partida salva depois disso encontra a placa já quebrada. Com `prefers-reduced-motion`, ela troca sem animação.
+- É só cenário: não muda regra, dinheiro nem história. Os supers só aparecem a partir do dia em que entram no catálogo. A exceção é o Aracno-Vigia no dia 1, que já passava na rua.
+- O Cobrador fica de fora, porque só existe em parte das partidas.

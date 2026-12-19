@@ -1,20 +1,26 @@
 import { expect, test } from '@playwright/test'
 import { callNext, closeDay, inspectClient, playDay, stampForm, startGame, openBooth } from './inspector.ts'
 
-test('the line never ends, and the hero tears the sign off once a day', async ({ page }) => {
+test('the line never ends, and the sign is broken once a day', async ({ page }) => {
   await startGame(page, 0.42)
   await openBooth(page)
   const queue = page.locator('[data-street="queue"]')
   const sign = page.locator('[data-street="sign"]')
   await expect(queue).toHaveCount(4)
-  await expect(sign).toHaveAttribute('data-torn', 'false')
+  await expect(sign).toHaveAttribute('data-state', 'standing')
+  await expect(page.getByRole('img', { name: 'Agora ninguém quebra.' })).toBeVisible()
 
   await stampForm(page, await inspectClient(page, 1))
   await callNext(page)
   await expect(queue).toHaveCount(4)
-  await expect(page.locator('[data-street="hero"]')).toBeVisible()
-  await expect(page.locator('[data-street="hero"]')).toHaveCount(0)
-  await expect(sign).toHaveAttribute('data-torn', 'true')
+  await expect(sign).toHaveAttribute('data-state', 'breaking')
+  // The film waits for who pauses the game.
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(4500)
+  await expect(sign).toHaveAttribute('data-state', 'breaking')
+  await page.getByRole('button', { name: 'CONTINUAR', exact: true }).click()
+  await expect(sign).toHaveAttribute('data-state', 'broken')
+  await expect(page.getByRole('img', { name: 'O Aracno-Vigia fez a curva.' })).toBeVisible()
 })
 
 test('the police take a caught swindler away when the next client is called', async ({ page }) => {

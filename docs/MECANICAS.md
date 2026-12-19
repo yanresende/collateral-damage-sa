@@ -93,12 +93,48 @@ Lista de tudo o que existe no jogo **hoje**, para consultar e pedir mudanças. P
 | --- | --- | --- |
 | 6.1 | Relógio | A hora em número, na barra do topo. Amarelo no normal, azul com café, vermelho a partir das 16:30. |
 | 6.2 | Anoitecer | A rua escurece a partir das 13:00 e as janelas dos prédios acendem. |
-| 6.3 | Janela | Fila na calçada, viatura quando um golpista é flagrado e um herói que passa uma vez por dia. Só cenário. |
+| 6.3 | Janela | Fila na calçada, viatura quando um golpista é flagrado e a placa que alguém quebra todo dia. Só cenário. |
 | 6.4 | Plantão da TV | Do dia 3 em diante, um por dia entre 11:00 e 14:00. Muda uma regra até o fim do turno, a partir do cliente seguinte. |
 | 6.5 | Apagão | No dia 29 a sala fica escura e a luz segue o cursor. |
 | 6.6 | Mural | Calendário, recado do chefe e o desenho da Bia, que muda conforme a família. |
+| 6.7 | Placa da rua | Diz "NÃO QUEBRE". Cada dia ganha um reforço novo e é quebrada por um super diferente, com o segundo cliente no guichê. Passar o mouse conta o que tentaram ou o que aconteceu. Só cenário. |
 
 Tipos de plantão: licença de um herói suspensa (P-1), 4-B suspensa, limite da 1-B reduzido para $12.000 (dia 5), ataque novo no mapa, ataque do Cometa apagado do mapa (dia 9) e zona de guerra que muda de bairro (dia 22 em diante).
+
+### Placa da rua, dia a dia
+
+| Dia | Reforço | Como termina |
+| --- | --- | --- |
+| 1 | Placa nova. Agora ninguém quebra. | O Aracno-Vigia fez a curva. A placa não. |
+| 2 | Parafusos novos. Os bons. | O Capitão Cometa cortou o poste. Os parafusos estão ótimos. |
+| 3 | Corrente e cadeado. | O Zero Absoluto esfarelou a placa. O cadeado continua trancado. |
+| 4 | Poste três vezes mais grosso. | O Titã de Ferro só queria se encostar um pouco. |
+| 5 | Escoras de madeira de lei. | O Piro-Maníaco agradece a lenha. |
+| 6 | Base de concreto armado. | O robô do Mecha-Doom pisou e nem percebeu. |
+| 7 | Mola na base: bateu, voltou. | Voltou no Titã de Ferro. Depois foi embora. |
+| 8 | Cartaz de fã, para o Cometa ter pena. | O Capitão Cometa deu autógrafo. Com os olhos. |
+| 9 | Cerquinha branca em volta. | O Aracno-Vigia levou a placa, a cerca e a raiz. |
+| 10 | Guarda-sol contra destroços. | O Titã de Ferro jogou um carro. O guarda-sol passa bem. |
+| 11 | Câmera de segurança 24 horas. | A câmera filmou tudo. O Piro-Maníaco pediu uma cópia. |
+| 12 | Tinta neon, para ninguém esbarrar. | A Dama Espectral atravessou a placa. A placa também passou para o outro lado. |
+| 13 | Alarme de última geração. | O Zero Absoluto congelou o barulho. A placa foi junto. |
+| 14 | Uma placa reserva logo atrás. | A serra do Mecha-Doom fez as duas pelo preço de uma. |
+| 15 | Policial de papelão de plantão. | A placa era o Mímico. O policial não desconfiou. |
+| 16 | Colchões em volta, contra impacto. | O Titã de Ferro tirou um cochilo. |
+| 17 | Caixa de vidro à prova de balas. | O raio do Cometa entrou e não achou a saída. O vidro está intacto. |
+| 18 | Base magnética. Não sai do lugar. | O Mecha-Doom é de ferro. Ninguém tinha pensado nisso. |
+| 19 | Âncora de navio. | O Aracno-Vigia fez um estilingue. A âncora ficou. |
+| 20 | Chapas de aço de cofre. | O Piro-Maníaco estreou o lança-chamas. |
+| 21 | Sacos de areia, padrão zona de guerra. | A bomba do Mecha-Doom veio devagar. Sobrou um saco. |
+| 22 | Esculpida em pedra. Dura mil anos. | O Cronos fez os mil anos passarem em dois segundos. |
+| 23 | Balões, para ficar fora do alcance. | O Capitão Cometa adora tiro ao alvo. |
+| 24 | Placa de chumbo, contra radiação. | O Doutor Isótopo deu pernas à placa. Ela pediu demissão. |
+| 25 | Amortecedores contra terremoto. | Funcionaram. O Terremoto afundou a placa perfeitamente nivelada. |
+| 26 | Toda a cola da cidade. | A Dama Espectral suspirou na calçada. |
+| 27 | Uma tonelada de concreto. | O Titã de Ferro procurava um haltere. |
+| 28 | Robô-guarda com mira automática. | O Mecha-Doom trocou o alvo do robô. |
+| 29 | Luzinhas, para ser vista no apagão. | O Piro-Maníaco achou que era festa e trouxe os fogos. |
+| 30 | O pessoal da manutenção desistiu. | Ninguém quis quebrar. Ela caiu sozinha. |
 
 ## 7. Dinheiro
 

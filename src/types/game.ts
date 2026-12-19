@@ -1,3 +1,12 @@
+/** The gag of the street sign on one day. Its film is `rua/placa/dia_NN.png`. */
+export interface StreetSign {
+  day: GameDay
+  /** What was tried this time, so that nobody breaks it. */
+  fix: string
+  /** Who broke it, and how. */
+  broken: string
+}
+
 export type GameDay =
   | 1
   | 2

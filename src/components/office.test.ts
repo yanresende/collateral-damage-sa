@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { caseTemplates, fixedCases, supers } from '../data'
-import { getClaimantPortraitUrl, getSuperPortraitUrl } from './office'
+import { caseTemplates, days, fixedCases, streetSigns, supers } from '../data'
+import { getClaimantPortraitUrl, getSpriteUrl, getSuperPortraitUrl } from './office'
 import { hasScene } from './tools/photoScenes'
 
 describe('portraits', () => {
@@ -31,6 +31,16 @@ describe('portraits', () => {
 
   it('has art for every super', () => {
     for (const { portraitId } of supers) expect(getSuperPortraitUrl(portraitId), portraitId).toBeTruthy()
+  })
+})
+
+describe('street sign', () => {
+  it('breaks in a different way every day, each with its film', () => {
+    expect(streetSigns.map(({ day }) => day)).toEqual(days.map(({ day }) => day))
+    for (const { day } of streetSigns) {
+      expect(getSpriteUrl(`rua/placa/dia_${String(day).padStart(2, '0')}.png`), `day ${day}`).toBeTruthy()
+    }
+    expect(new Set(streetSigns.flatMap(({ fix, broken }) => [fix, broken])).size).toBe(days.length * 2)
   })
 })
 

@@ -15,6 +15,7 @@ import type {
   Rule,
   ShiftConfig,
   ShopItem,
+  StreetSign,
   Super,
   FamilyData,
 } from '../types/game'
@@ -38,6 +39,7 @@ import rulesJson from './rules.json'
 import inspectionJson from './inspection.json'
 import shiftJson from './shift.json'
 import shopJson from './shop.json'
+import streetSignsJson from './streetSigns.json'
 
 // JSON imports widen literals to `string`, hence the assertions (see D-003).
 export const bulletinsData = bulletinsJson as BulletinsData
@@ -59,5 +61,6 @@ export const familyData = familyJson as FamilyData
 export const inspectionLines: Record<string, { question: string; replies: string[] }> =
   inspectionJson
 export const shiftConfig = shiftJson as ShiftConfig
+export const streetSigns = streetSignsJson as StreetSign[]
 export const shopItems = shopJson as ShopItem[]
 export const caseTemplates = caseTemplatesJson as CaseTemplates

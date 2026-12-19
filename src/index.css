@@ -95,6 +95,13 @@
   }
 }
 
+/* Runs the film of the street sign, one step per frame. */
+@keyframes street-sign {
+  to {
+    background-position: 100% 0;
+  }
+}
+
 @keyframes office-blink {
   50% {
     opacity: 0;
