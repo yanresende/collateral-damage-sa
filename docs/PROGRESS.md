@@ -40,6 +40,7 @@
 - [x] **15. Ajustes do teste do autor**: feições depois do carimbo, falas que contam, modo Inspecionar, relógio e fim de tarde, prévia do carimbo, economia mais apertada, loja no dia 4 e causador trocado como NEGADO (D-056 a D-062; aguarda teste do autor)
 - [x] **16. Documentos do autor**: `docs/MECANICAS.md` (tudo que o jogo tem) e `docs/HISTORIA.md` (roteiro, mapa de decisões, finais e pontas soltas), a manter atualizados (D-063)
 - [ ] **17. Ícones viram objetos da sala**: balcão com papéis, mapa, microfone e manual pronto (D-064; aguarda teste do autor). Falta: luminária UV, telefone, arquivo, tabela, fichário e botão de inspecionar
+- [x] **18. Aviso de erro só com o próximo cliente** (D-067; aguarda teste do autor)
 
 ### Tela inicial (`tela/COMECE-AQUI.md`, D-065)
 
@@ -124,3 +125,4 @@
 - **2026-12-19 (Claude Code):** calendário com uma página por ato: os 30 dias e 6 ramos cabem na tela. 114 testes de unidade, os E2E do calendário e do menu e `npm run build` sem erros.
 - **2026-12-19 (Claude Code):** tela inicial, etapa 3: barras de volume e mudo dentro do painel. 114 testes de unidade, 33 E2E e `npm run build` sem erros. Na bateria completa, uma campanha de 30 dias (semente 0.1) parou no dia 23, com a mensagem da inspeção presa na tela; repetida sozinha, passou. Causa não confirmada.
 - **2026-12-19 (Claude Code):** tela inicial, etapa 4: chuva, fumaça, fogo, luzes e herói animados, e tudo parado para quem pede menos movimento. 114 testes de unidade, 34 E2E e `npm run build` sem erros.
+- **2026-12-19 (Claude Code):** o bilhete de erro chega só quando o próximo cliente é chamado, ou no fechamento; cota, eficiência, alarme e polícia também esperam. 114 testes de unidade, 34 E2E e `npm run build` sem erros.

@@ -23,7 +23,7 @@ Lista de tudo o que existe no jogo **hoje**, para consultar e pedir mudanças. P
 | --- | --- | --- |
 | 2.1 | Fila sem fim | Atenda quantos conseguir. Clientes sorteados entram entre os da história, que têm hora marcada. |
 | 2.2 | Clientes que voltam | Rostos novos vêm primeiro. Depois os antigos voltam e lembram de você, inclusive quem foi preso. |
-| 2.3 | Falas automáticas | O cliente fala sozinho, em balões curtos, e a fala anterior some. Clicar no balão apressa. |
+| 2.3 | Falas automáticas | O cliente fala sozinho, em balões curtos, e a fala anterior some. Clicar no balão apressa. Na pausa, ele se cala, e depois continua de onde parou. |
 | 2.4 | Transcrição | O microfone do balcão mostra tudo o que foi dito. As luzes dele acendem enquanto há cliente para julgar. |
 | 2.5 | Depoimento | Cada cliente sorteado afirma 3 fatos do formulário: data, hora, bairro, endereço, causador ou valor. **Um em cada três clientes erra um deles.** Honesto e golpista erram igual. |
 | 2.6 | Contestar a fala | Pagar (APROVADO ou ACORDO) sem apontar a fala errada conta como erro. Apontada, o cliente corrige e o caso segue normal. Para negar ou acusar de fraude não é preciso contestar. |
@@ -31,6 +31,7 @@ Lista de tudo o que existe no jogo **hoje**, para consultar e pedir mudanças. P
 | 2.8 | Feições | NEGADO deixa o cliente triste e FRAUDE, zangado. APROVADO e ACORDO mantêm o rosto de chegada. |
 | 2.9 | Papéis na mesa | Arraste e empilhe os documentos. Os do cliente voltam para ele antes do próximo. |
 | 2.10 | Balcão | À esquerda da mesa. Em cima, os papéis que o cliente deixou. Nos vãos, mapa, microfone e manual. Na prateleira, interfone, café, lupa e catálogo. Clique ou puxe para usar; solte sobre o balcão, ou clique no lugar vazio, para guardar. O nome aparece ao passar o mouse, e o que é novo no dia pisca até o primeiro uso. |
+| 2.11 | Chegada e saída | O cliente atendido sai andando do guichê, e só então o próximo entra. Ele deixa os papéis e começa a falar ao chegar ao vidro. |
 
 ## 3. Carimbos
 

@@ -4,6 +4,8 @@ import { playSound } from '../../audio/sounds'
 import type { ClaimCase, Verdict } from '../../types/game'
 import { box, getPiece, getSpriteUrl, px } from '../office'
 import { OfficeSprite, OfficeText, PieceArt } from '../OfficeSprite'
+import { getArrivalSeconds } from '../booth/walk'
+import { useGameStore } from '../../store/gameStore'
 import { PhotoScene } from '../tools/PhotoScene'
 import { VERDICT_STYLES } from '../verdicts'
 import { usePull } from './usePull'
@@ -95,9 +97,14 @@ function ClientPapers({ claimCase, ...tray }: DocumentTrayProps & { claimCase: C
   const { verdict, onDesk, isReturned, onToggle, onPull } = tray
   const photo = getPiece('polaroid_miniatura')
 
+  // The papers come when the client is at the glass.
+  const arrival = useGameStore((state) => getArrivalSeconds(state.caseIndex))
+  const delay = isReturned ? 0 : arrival
+
   useEffect(() => {
-    playSound('paper')
-  }, [isReturned])
+    const timer = setTimeout(() => playSound('paper'), delay * 1000)
+    return () => clearTimeout(timer)
+  }, [delay])
 
   const paperProps = (id: ClientPaperId) => ({
     isOnDesk: onDesk.includes(id),
@@ -111,7 +118,7 @@ function ClientPapers({ claimCase, ...tray }: DocumentTrayProps & { claimCase: C
       inert={isReturned}
       initial={{ y: '-100%' }}
       animate={{ y: isReturned ? '-100%' : 0 }}
-      transition={{ duration: 0.35, ease: isReturned ? 'easeIn' : 'easeOut' }}
+      transition={{ delay, duration: 0.35, ease: isReturned ? 'easeIn' : 'easeOut' }}
     >
       <TrayPaper
         label="Formulário do cliente"

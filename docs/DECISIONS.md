@@ -627,3 +627,13 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - Nada mais entrega o erro antes: cota e eficiência só contam quem já saiu (`selectLastDismissedIndex`), o alarme toca em todo carimbo de FRAUDE, e a polícia só leva o golpista depois da chamada.
 - As reações ao carimbo continuam diferentes para honestos e golpistas, e ainda podem dar uma pista.
 - Regras, multas e dinheiro não mudaram. O carimbo continua definitivo (D-014).
+
+## D-068 — O cliente chega e sai andando, e a pausa cala todos (2026-12-19)
+
+**Decisão do autor:** o cliente não some nem aparece de repente, e para de falar quando o jogo é pausado.
+
+- Ao chamar o próximo, quem estava no guichê sai pela direita, o lado da porta (0,6 s), e só então o outro entra (0,8 s). Os tempos ficam em `src/components/booth/walk.ts`.
+- Nome, primeira fala e papéis esperam o cliente chegar ao vidro. O relógio do turno não espera.
+- Quem carrega uma partida salva encontra o cliente já no lugar. Com `prefers-reduced-motion`, ele troca sem andar.
+- A pausa congela a fala e a voz no ponto em que estavam (`DialogueBox.tsx`). Na volta, a fala continua de onde parou.
+- O último cliente do dia não é visto saindo: a tela passa direto para o fechamento.

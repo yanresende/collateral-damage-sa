@@ -1,11 +1,12 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { useEffect, useEffectEvent } from 'react'
+import { useEffect, useEffectEvent, useLayoutEffect, useRef } from 'react'
 import { speak, stopSpeaking } from '../../audio/speech'
 import { getSpokenLines } from '../../engine/testimony'
 import { useConversation } from '../../store/conversation'
 import { useGameStore } from '../../store/gameStore'
 import type { ClaimCase, Verdict } from '../../types/game'
 import { box, px } from '../office'
+import { getArrivalSeconds } from './walk'
 
 /** Two bubbles fit in the booth only when both lines are short. */
 const MAX_PAIR_LENGTH = 64
@@ -17,12 +18,15 @@ interface DialogueBoxProps {
   claimCase: ClaimCase
   /** Set once the case is stamped; the claimant then reacts. */
   verdict: Verdict | null
+  /** The client stops in the middle of the line, and goes on from there. */
+  isPaused: boolean
 }
 
 /** The client talks without being asked. Mount with `key={claimCase.id}`. */
-export function DialogueBox({ claimCase, verdict }: DialogueBoxProps) {
-  const { spoken, focus, start, advance } = useConversation()
+export function DialogueBox({ claimCase, verdict, isPaused }: DialogueBoxProps) {
+  const { spoken, focus, start, arrive, advance } = useConversation()
   const challenge = useGameStore((state) => state.challenges.at(-1))
+  const caseIndex = useGameStore((state) => state.caseIndex)
   const { claimant, dialogue } = claimCase
   const lines = getSpokenLines(dialogue)
 
@@ -42,22 +46,37 @@ export function DialogueBox({ claimCase, verdict }: DialogueBoxProps) {
   const current = bubbles.at(-1)
   const isInspector = !verdict && focus === 'question'
 
-  useEffect(() => start(), [start])
+  const isArriving = focus === 'arriving' && !verdict
+  const moment = current?.key ?? focus
+  /** How long the current moment has lasted, not counting pauses. */
+  const elapsed = useRef({ moment, ms: 0 })
 
-  const talk = useEffectEvent(() => {
+  // Before the first paint, which would show where the last client stopped.
+  useLayoutEffect(() => start(), [start])
+
+  /** Goes on with the current moment, `ms` after its beginning. */
+  const talk = useEffectEvent((ms: number) => {
+    if (isArriving) return setTimeout(arrive, getArrivalSeconds(caseIndex) * 1000 - ms)
     if (!current) return
-    // The greeting waits for the intercom; the reaction waits for the stamp.
-    speak(isInspector ? 'inspector' : claimant.portraitId, current.text, current.key === 'line-0' || verdict ? 600 : 0)
+    // The reaction waits for the stamp.
+    speak(isInspector ? 'inspector' : claimant.portraitId, current.text, verdict ? 600 : 0, ms)
     if (verdict) return
-    return setTimeout(() => advance(lines.length), getSpeechMs(current.text))
+    return setTimeout(() => advance(lines.length), getSpeechMs(current.text) - ms)
   })
   useEffect(() => {
-    const timer = talk()
+    if (isPaused) return
+    if (elapsed.current.moment !== moment) elapsed.current = { moment, ms: 0 }
+    const before = elapsed.current.ms
+    const startedAt = performance.now()
+    const timer = talk(before)
     return () => {
       clearTimeout(timer)
       stopSpeaking()
+      elapsed.current = { moment, ms: before + performance.now() - startedAt }
     }
-  }, [current?.key])
+  }, [moment, isPaused])
+
+  if (isArriving) return null
 
   return (
     <section aria-label="Diálogo">

@@ -1,5 +1,12 @@
+import { motion } from 'framer-motion'
 import type { Claimant, ClientMood } from '../../types/game'
-import { getClaimantPortraitUrl, pieceBox } from '../office'
+import { box, getClaimantPortraitUrl, getPiece, px } from '../office'
+import { ENTER_SECONDS, LEAVE_SECONDS } from './walk'
+
+/** Past the right edge of the glass, on the side of the office door. */
+const OUTSIDE = px(getPiece('guiche_vidro_e_bancada').width)
+/** Steps only go down, so that the bottom of the portrait never shows. */
+const STEPS = [px(0), px(9), px(0), px(9), px(0)]
 
 interface ClaimantPortraitProps {
   claimant: Claimant
@@ -19,11 +26,18 @@ export function ClaimantPortrait({ claimant, mood = null }: ClaimantPortraitProp
   )
 }
 
-/** The client behind the glass of the booth. Every portrait has the size of Dona Marlene's. */
+/** The client behind the glass, walking in from the door and back to it. Every portrait has the size of Dona Marlene's. */
 export function BoothPortrait({ claimant, mood }: ClaimantPortraitProps) {
   return (
-    <div data-inspect="face" style={pieceBox('dona_marlene')}>
+    <motion.div
+      data-inspect="face"
+      className="pointer-events-auto"
+      initial={{ x: OUTSIDE }}
+      animate={{ x: px(0), y: STEPS, transition: { duration: ENTER_SECONDS, ease: 'linear' } }}
+      exit={{ x: OUTSIDE, y: STEPS, transition: { duration: LEAVE_SECONDS, ease: 'linear' } }}
+      style={box(0, 0, getPiece('dona_marlene').width, getPiece('dona_marlene').height)}
+    >
       <ClaimantPortrait claimant={claimant} mood={mood} />
-    </div>
+    </motion.div>
   )
 }
