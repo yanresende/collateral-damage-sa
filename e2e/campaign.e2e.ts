@@ -47,7 +47,10 @@ for (const random of [0.1, 0.42, 0.87]) {
     for (const day of DAYS) {
       // In one of the runs, the player gives Norma away.
       const callsPrecinct = random === 0.87
-      expect(await playDay(page, { day, callsPrecinct })).toBe(0)
+      // In another, the player apologizes to the boss.
+      const apologizes = random === 0.1
+      expect(await playDay(page, { day, callsPrecinct, apologizes })).toBe(0)
+      if (day === 6) await expect(page.getByText(apologizes ? 'Moldura do seu pedido' : 'Aluguel da sua cadeira')).toBeVisible()
       if (day === 13) await expect(page.getByText('Recompensa pela pista')).toHaveCount(callsPrecinct ? 1 : 0)
       if (day === 21) await expect(page.getByText('soldado com a palavra NORMA')).toHaveCount(callsPrecinct ? 1 : 0)
       if (day === 2) await expect(page.getByText('Vence amanhã')).toBeVisible()

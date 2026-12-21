@@ -383,16 +383,18 @@ interface DayOptions {
   keepsEnvelope?: boolean
   /** Whether to give Norma Reyes away on day 13. */
   callsPrecinct?: boolean
+  /** Whether to sign the apology to the boss on day 6. */
+  apologizes?: boolean
 }
 
 /** Answers the papers that landed on the desk, and puts them away. */
-async function answerNotes(page: Page, callsPrecinct: boolean) {
+async function answerNotes(page: Page, denied: string[]) {
   for (const { title, closeLabel, choice, caseId } of deskNotes) {
     const note = page.getByRole('article', { name: title, exact: true })
     if (!(await note.isVisible())) continue
     if (choice) {
-      const answer = caseId === 'day13-norma-note' && callsPrecinct ? choice.denied : choice.approved
-      await note.getByRole('button', { name: answer.label }).click()
+      const answer = denied.includes(caseId) ? choice.denied : choice.approved
+      await note.getByRole('button', { name: answer.label, exact: true }).click()
       await expect(note.getByText(answer.result)).toBeVisible()
     }
     await note.getByRole('button', { name: closeLabel }).click()
@@ -400,7 +402,9 @@ async function answerNotes(page: Page, callsPrecinct: boolean) {
 }
 
 /** Plays from the newspaper to the closing screen. Returns how many technical errors were made. */
-export async function playDay(page: Page, { day, override, keepsEnvelope = false, callsPrecinct = false }: DayOptions): Promise<number> {
+export async function playDay(page: Page, { day, override, keepsEnvelope = false, callsPrecinct = false, apologizes = false }: DayOptions): Promise<number> {
+  /** The notes answered with the second button. */
+  const deniedNotes = [...(callsPrecinct ? ['day13-norma-note'] : []), ...(apologizes ? [] : ['day6-vance-apology'])]
   await openBooth(page)
   const envelope = page.getByRole('article', { name: 'ENVELOPE PARDO' })
   if (await envelope.isVisible()) {
@@ -416,7 +420,7 @@ export async function playDay(page: Page, { day, override, keepsEnvelope = false
   const clients = day === 29 ? CLIENTS_PER_DAY + 1 : CLIENTS_PER_DAY
   for (let client = 1; client <= clients; client++) {
     bulletin = aired
-    await answerNotes(page, callsPrecinct)
+    await answerNotes(page, deniedNotes)
     const claimant = await page.getByRole('region', { name: 'Diálogo' }).getByRole('heading').innerText()
     const panicButton = page.getByRole('button', { name: 'BOTÃO DE PÂNICO — BAIXAR PERSIANA' })
     // On O Cobrador, the shutter would end the visit.

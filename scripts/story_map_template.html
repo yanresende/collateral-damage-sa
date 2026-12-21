@@ -309,7 +309,7 @@ function effectCard(effect) {
       h('small', {}, effect.text ?? item.text))
   }
   return h('div', { className: 'card effect soft' }, day,
-    effect.kind === 'news' ? h('small', {}, 'No jornal') : effect.kind === 'note' ? h('small', {}, 'Na sua mesa') : null,
+    effect.kind === 'news' ? h('small', {}, 'No jornal') : effect.kind === 'memo' ? h('small', {}, 'No memorando') : effect.kind === 'note' ? h('small', {}, 'Na sua mesa') : null,
     h('b', {}, effect.title),
     effect.text ? h('small', {}, effect.text) : null)
 }

@@ -42,6 +42,14 @@
     "newspaper": {
       "headline": "METRO COLLATERAL BATE RECORDE HISTÓRICO DE LUCRO APÓS GUERRA URBANA",
       "body": "A diretoria atribuiu o resultado a um perito exemplar que aplicou cada cláusula sem hesitar. A placa de Funcionário do Mês já foi parafusada na parede."
+    },
+    "variant": {
+      "requires": [
+        { "caseId": "vance-grudge", "verdicts": ["denied", "fraud"] },
+        { "caseId": "day28-metro-collateral-claim", "verdicts": ["denied", "fraud"] }
+      ],
+      "epilogue": "O Sr. Vance passou o mês procurando um motivo para demitir você. Só achou dois formulários barrados, os dois dele. Pelo regulamento, quem barra a diretoria duas vezes vira Supervisor de Exclusões. Ele escreveu o regulamento também.",
+      "body": "A placa de Funcionário do Mês foi parafusada na parede pelo próprio Sr. Vance, que errou o prego três vezes. O anúncio da vaga do Guichê 1 saiu do mural da copa."
     }
   }
 }

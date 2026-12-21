@@ -1,5 +1,35 @@
 [
   {
+    "caseId": "day6-vance-apology",
+    "day": 6,
+    "requires": { "caseId": "vance-grudge", "verdicts": ["denied", "fraud"] },
+    "title": "TERMO DE RECONSIDERAÇÃO",
+    "lines": [
+      "Prezado perito: ontem, por zelo, neguei o pedido do Sr. Vance. Peço desculpas a ele, à diretoria e ao carro.",
+      "Com a sua assinatura, o pedido dele é pago hoje. O termo vai para a recepção, em moldura de $10, por sua conta.",
+      "Sem a assinatura, a cadeira do guichê passa a ser cobrada: $5 por dia, até o dia 10."
+    ],
+    "extraLines": [
+      {
+        "requires": { "caseId": "vance-grudge", "verdicts": ["fraud"] },
+        "text": "O carimbo FRAUDE também: $15, no dia 10. Quem usa contra a diretoria, aluga."
+      }
+    ],
+    "closeLabel": "Guardar o termo",
+    "choice": {
+      "approved": {
+        "label": "ASSINAR",
+        "result": "Você assinou. A moldura já estava pronta, com o seu nome gravado.",
+        "publicOpinion": -6
+      },
+      "denied": {
+        "label": "NÃO ASSINAR",
+        "result": "Você devolveu o termo em branco. Meia hora depois, havia uma etiqueta de preço na sua cadeira."
+      },
+      "unanswered": "denied"
+    }
+  },
+  {
     "caseId": "day13-norma-note",
     "day": 13,
     "at": "14:30",
@@ -154,6 +184,18 @@
       },
       "unanswered": "denied"
     }
+  },
+  {
+    "caseId": "day29-job-ad",
+    "day": 29,
+    "at": "10:00",
+    "requires": { "caseId": "day28-metro-collateral-claim", "verdicts": ["denied", "fraud"] },
+    "title": "VAGA: GUICHÊ 1",
+    "lines": [
+      "Procura-se perito. Início assim que o atual sair. Exige-se letra bonita e nenhuma opinião sobre mármore.",
+      "Escrito embaixo, a caneta: \"Estava no mural da copa. Ele me perguntou se eu queria a sua caneca. Eu disse que não. Cláudio, Guichê 2.\""
+    ],
+    "closeLabel": "Guardar o anúncio"
   },
   {
     "caseId": "day30-ze-paper",

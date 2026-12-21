@@ -1,5 +1,6 @@
-import { bribe } from '../data'
+import { bribe, economy } from '../data'
 import type { GameDay, StoryVerdicts } from '../types/game'
+import { isMet } from './story'
 
 /** Whether the player kept the envelope, found out or not. */
 export const isBribeKept = (verdicts: StoryVerdicts): boolean =>
@@ -29,9 +30,6 @@ export function isFoundAtShop(
 
 export const markFound = (verdicts: StoryVerdicts): StoryVerdicts => ({ ...verdicts, [bribe.caseId]: 'fraud' })
 
-/** Day 11 is a surprise company-wide audit; day 9 is audited if the bribe was found out. */
-export const SURPRISE_AUDIT_DAY: GameDay = 11
-
-/** Under audit, even the first error is fined. */
+/** Under audit, even the first error is fined. The days are in economy.json, but for the one of the bribe. */
 export const isAudited = (day: GameDay, verdicts: StoryVerdicts): boolean =>
-  day === SURPRISE_AUDIT_DAY || (day === bribe.auditDay && verdicts[bribe.caseId] === 'fraud')
+  economy.audits.some((audit) => audit.day === day && isMet(audit.requires, verdicts)) || (day === bribe.auditDay && verdicts[bribe.caseId] === 'fraud')

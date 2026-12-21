@@ -3,11 +3,12 @@ import { briefings, caseTemplates, days, districts, fixedCases, lastDay, rules, 
 import type { CaseResult, ClaimCase, GameDay, StoryVerdicts, Verdict } from '../types/game'
 import { drawClient, getVisits, LINE_LENGTH, nameSwindler, rememberClients, type RunHistory } from './caseGenerator'
 import { buildDayReport, getDueExpenses } from './economy'
+import { isAudited } from './bribe'
 import { getLandedNotes, settleNotes } from './deskNotes'
 import { getIncidentLog } from './incidents'
 import { getCampaignEnding } from './endings'
 import { getLastNight, getZeMonth } from './lastDay'
-import { getDayEdition, getFinalEdition } from './newspaper'
+import { getDayEdition, getFinalEdition, getMemo } from './newspaper'
 import { getCasesOnMap, isClosingTime } from './shift'
 import { getKnownSupers, isMet, isTrusted } from './story'
 import { evaluateDecision, findViolatedRules, getExpectedVerdict } from './rules'
@@ -480,6 +481,69 @@ describe('the arc of O Cobrador', () => {
         )
         expect(getDayEdition(day, yesterday, 'loved', verdicts).length, `day ${day}`).toBeLessThanOrEqual(3)
       }
+  })
+})
+
+describe('the grudge of the Sr. Vance', () => {
+  const VISITS = ['day5-vance-collector', 'day5-vance-pyro']
+  const bills = (day: GameDay, verdicts: StoryVerdicts) =>
+    getDueExpenses(day, verdicts)
+      .filter(({ id }) => /chair|frame|fraud-stamp/.test(id))
+      .map(({ id, amount }) => `${id} ${amount}`)
+  const notes = (day: GameDay, verdicts: StoryVerdicts) =>
+    getLandedNotes(day, verdicts, 480).map(({ caseId }) => caseId)
+  const greeting = (verdicts: StoryVerdicts) =>
+    getVisits(28, verdicts).find(({ claimCase }) => claimCase.id === 'day28-metro-collateral-claim')!.claimCase.dialogue
+      .greeting
+
+  it('comes whichever villain burned the car, and only when he was turned down', () => {
+    for (const visit of VISITS) {
+      expect(notes(6, { [visit]: 'approved' })).toEqual([])
+      expect(notes(6, { [visit]: 'denied' })).toEqual(['day6-vance-apology'])
+      expect(getLandedNotes(6, { [visit]: 'denied' }, 0)[0].lines).toHaveLength(3)
+      expect(getLandedNotes(6, { [visit]: 'fraud' }, 0)[0].lines).toHaveLength(4)
+      expect(getMemo(6, { [visit]: 'approved' })).toHaveLength(3)
+      expect(getMemo(6, { [visit]: 'denied' })).toHaveLength(3)
+    }
+    expect(getMemo(6, {})).toHaveLength(2)
+    expect(notes(6, {})).toEqual([])
+  })
+
+  it('charges for the chair until day 10, or for the frame once', () => {
+    const [visit] = VISITS
+    const proud = settleNotes(6, { [visit]: 'denied' })
+    expect(proud['day6-vance-apology']).toBe('denied')
+    expect([5, 6, 10, 11].map((day) => bills(day as GameDay, proud))).toEqual([[], ['chair-rent 5'], ['chair-rent 5'], []])
+    expect(bills(10, { ...proud, [visit]: 'fraud' })).toEqual(['chair-rent 5', 'fraud-stamp-rent 15'])
+    const sorry: StoryVerdicts = { [visit]: 'fraud', 'day6-vance-apology': 'approved' }
+    expect([6, 7].map((day) => bills(day as GameDay, sorry))).toEqual([['apology-frame 10'], []])
+  })
+
+  it('is what he talks about on day 28', () => {
+    const greetings = [
+      {},
+      { 'day5-vance-pyro': 'approved' },
+      { 'day5-vance-pyro': 'denied', 'day6-vance-apology': 'approved' },
+      { 'day5-vance-pyro': 'denied', 'day6-vance-apology': 'denied' },
+    ].map((verdicts) => greeting(verdicts as StoryVerdicts))
+    expect(new Set(greetings).size).toBe(4)
+  })
+
+  it('audits day 29 and offers the job to somebody else, if he is turned down again', () => {
+    const claim = 'day28-metro-collateral-claim'
+    for (const verdict of ['denied', 'fraud'] as const) {
+      expect(isAudited(29, { [claim]: verdict })).toBe(true)
+      expect(notes(29, { [claim]: verdict })).toEqual(['day29-job-ad'])
+    }
+    expect(isAudited(29, { [claim]: 'approved' })).toBe(false)
+    expect(notes(29, { [claim]: 'approved' })).toEqual([])
+    expect([isAudited(11, {}), isAudited(10, {}), isAudited(30, { [claim]: 'denied' })]).toEqual([true, false, false])
+  })
+
+  it('makes him promote the inspector against his will', () => {
+    const twice: StoryVerdicts = { 'day5-vance-collector': 'denied', 'day28-metro-collateral-claim': 'denied', 'day8-bribe': 'denied' }
+    expect(getCampaignEnding(twice, 50).epilogue).toContain('dois formulários barrados')
+    expect(getCampaignEnding({ ...twice, 'day5-vance-collector': 'approved' }, 50).epilogue).not.toContain('barrados')
   })
 })
 

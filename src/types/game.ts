@@ -771,6 +771,8 @@ export interface EconomyConfig {
   errorFine: number
   /** Errors per day that only yield a warning. */
   freeErrorsPerDay: number
+  /** Days when even the first error is fined. The bribe has its own (bribe.json). */
+  audits: { day: GameDay; requires?: StoryRequirement }[]
   expenses: Expense[]
 }
 
@@ -837,6 +839,8 @@ export interface NoteAnswer {
   /** Printed on the note after the answer. */
   result: string
   income?: NoteIncome
+  /** How much the city likes or dislikes the answer. */
+  publicOpinion?: number
 }
 
 /** A paper that lands on the desk by itself. With a choice, it waits for the answer. */
@@ -847,6 +851,13 @@ export interface TrustConfig {
   needed: number
   /** Each one counts once, if any of its conditions is met. */
   signs: { label: string; anyOf: StoryCondition[] }[]
+}
+
+/** What the boss got on day 5 (grudge.json), whichever villain burned his car. Conditions ask for it by `caseId`. */
+export interface GrudgeConfig {
+  /** Never stored: the stamp of whichever visit happened. */
+  caseId: string
+  visits: string[]
 }
 
 /** Someone who may come to the street on the last night. */

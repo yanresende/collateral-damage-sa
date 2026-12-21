@@ -2528,6 +2528,12 @@
   {
     "id": "day14-vera-lins",
     "day": 14,
+    "extraStatements": [
+      {
+        "text": "Soube da cadeira. O senhor barrou o próprio chefe e não pediu desculpas. Foi por isso que o bilhete veio para esta mesa.",
+        "requires": { "caseId": "day6-vance-apology", "verdicts": ["denied"] }
+      }
+    ],
     "claimant": {
       "name": "Vera Lins",
       "occupation": "Repórter investigativa",
@@ -5069,6 +5075,23 @@
   {
     "id": "day28-metro-collateral-claim",
     "day": 28,
+    "variants": [
+      {
+        "requires": { "caseId": "vance-grudge", "verdicts": ["approved"] },
+        "greeting": "Bom dia. Vim buscar o segundo cheque.",
+        "statement": "Do primeiro o senhor entendeu rápido. Hoje o cliente sou eu outra vez, mas em forma de prédio."
+      },
+      {
+        "requires": { "caseId": "day6-vance-apology", "verdicts": ["approved"] },
+        "greeting": "Bom dia. Passei agora pelo seu pedido de desculpas. A moldura ficou ótima.",
+        "statement": "Tem espaço para outra ao lado. Vim representando a própria empresa."
+      },
+      {
+        "requires": { "caseId": "day6-vance-apology", "verdicts": ["denied"] },
+        "greeting": "Bom dia. A cadeira continua confortável?",
+        "statement": "Já cobrei o assento. Ainda não cobrei o encosto. Vim representando a própria empresa."
+      }
+    ],
     "claimant": {
       "name": "Sr. Vance",
       "occupation": "Diretor da Metro Collateral",

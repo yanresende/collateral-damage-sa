@@ -19,11 +19,16 @@ COLLECTOR = 'day29-collector'
 REPORTER = 'day14-vera-lins'
 DOSSIER = 'day27-dossier'
 TRUST_VISIT = 'day27-vera-dossier'
+# Not asked about by any case either, only by the memo, the audit and the note of day 29.
+BUILDING = 'day28-metro-collateral-claim'
 VERDICTS = ['approved', 'settlement', 'denied', 'fraud']
 TITLES = {
     'day1-ze-da-banca': 'A banca congelada',
     'day2-fake-web': 'A teia de lã',
     'day3-frankie-reyes': 'O sedan cortado ao meio',
+    'day5-vance-collector': 'O importado do chefe',
+    'day5-vance-pyro': 'O importado do chefe',
+    BUILDING: 'O prédio contra o prédio',
     'day6-mecha-doom': 'O robô gigante',
     'day8-celeste-amaral': 'A floricultura',
     COLLECTOR: 'O mesmo formulário',
@@ -48,6 +53,10 @@ def load(name):
     return json.loads((DATA / name).read_text(encoding='utf-8'))
 
 
+# Two visits on day 5, one for each villain, asked about by a single id (grudge.json).
+GRUDGE = load('grudge.json')
+
+
 def money(amount):
     return f'${amount:,}'.replace(',', '.')
 
@@ -61,10 +70,29 @@ def conditions(entry):
     return asked if isinstance(asked, list) else [asked]
 
 
+def told(entry):
+    """The conditions with the first of the two visits of day 5 in place of the id of the grudge."""
+    return [
+        {**condition, 'caseId': GRUDGE['visits'][0]} if condition['caseId'] == GRUDGE['caseId'] else condition
+        for condition in conditions(entry)
+    ]
+
+
+def ruled_out_by(entry):
+    """The conditions, with one for each of the two visits of day 5."""
+    return [
+        {**condition, 'caseId': case_id}
+        for condition in conditions(entry)
+        for case_id in (GRUDGE['visits'] if condition['caseId'] == GRUDGE['caseId'] else [condition['caseId']])
+    ]
+
+
 def follows(entry, case_id, verdict):
     """Whether this content exists because of this stamp. With several conditions, the last one decides."""
     asked = conditions(entry)
-    return bool(asked) and asked[-1]['caseId'] == case_id and verdict in asked[-1]['verdicts']
+    if not asked or verdict not in asked[-1]['verdicts']:
+        return False
+    return asked[-1]['caseId'] == case_id or (asked[-1]['caseId'] == GRUDGE['caseId'] and case_id in GRUDGE['visits'])
 
 
 def bill_effect(bill, shop):
@@ -83,6 +111,18 @@ def effects(case_id, verdict, data):
         for index, day in enumerate(data['briefings']['days'])
         for story in day['stories']
         if follows(story, case_id, verdict)
+    ]
+    found += [
+        {'kind': 'memo', 'day': index + 1, 'title': 'O Sr. Vance escreve', 'text': line['text']}
+        for index, day in enumerate(data['briefings']['days'])
+        for line in day['memo']
+        # Those of the bribe have several conditions, and are told in its own thread.
+        if isinstance(line, dict) and len(conditions(line)) == 1 and follows(line, case_id, verdict)
+    ]
+    found += [
+        {'kind': 'memo', 'day': audit['day'], 'title': 'O dia inteiro sob auditoria', 'text': 'Todo erro é multado, até o primeiro.'}
+        for audit in data['economy']['audits']
+        if follows(audit, case_id, verdict)
     ]
     found += [
         {
@@ -191,6 +231,8 @@ def note_thread(note, data):
         cards = effects(note['caseId'], verdict, data)
         if income:
             cards.insert(0, {'kind': 'money', 'day': note['day'], 'title': f"+{money(income['amount'])} no fechamento", 'text': ''})
+        if answer.get('publicOpinion', 0) < 0:
+            cards.insert(0, {'kind': 'sign', 'day': note['day'], 'title': 'A cidade não gosta', 'text': ''})
         branch = {'verdicts': [verdict], 'label': answer['label'], 'cards': cards}
         if note['choice']['unanswered'] == verdict:
             branch['hint'] = 'Também vale se você não responder até o fim do turno.'
@@ -200,7 +242,7 @@ def note_thread(note, data):
         'day': note['day'],
         'title': note['title'],
         'text': ' '.join(note['lines']),
-        'asks': conditions(note),
+        'asks': ruled_out_by(note),
         'branches': branches,
     }
 
@@ -316,7 +358,8 @@ def describe(case, codes, supers):
         'requires': case.get('requires'),
         'dialogue': case['dialogue'],
         'variants': [
-            {key: variant[key] for key in ('requires', 'greeting', 'statement')} for variant in case.get('variants', [])
+            {'requires': told(variant), 'greeting': variant['greeting'], 'statement': variant['statement']}
+            for variant in case.get('variants', [])
         ],
         'extra': case.get('extraStatements', []),
         'panic': case.get('panic', {}).get('text'),
@@ -342,10 +385,10 @@ def build():
         condition['caseId']
         for case in data['cases']
         for entry in [case, *case.get('variants', [])]
-        for condition in conditions(entry)
+        for condition in ruled_out_by(entry)
     }
     people = data['last_day']['street']['people']
-    remembered = {COLLECTOR, REPORTER, *data['last_day']['ze']['visits'], *(visit for person in people for visit in person['visits'])}
+    remembered = {COLLECTOR, REPORTER, BUILDING, *data['last_day']['ze']['visits'], *(visit for person in people for visit in person['visits'])}
     threads = [case_thread(case, data) for case in data['cases'] if case['id'] in asked or case['id'] in remembered]
     threads.append(bribe_thread(data))
     threads += [trust_thread(data), ze_thread(data)]

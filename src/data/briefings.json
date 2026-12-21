@@ -118,7 +118,15 @@
       ],
       "memo": [
         "Hoje é sábado. A cidade não descansa, então você também não.",
-        "Lembrete: o manual vale para todos os segurados. Todos. Infelizmente."
+        "Lembrete: o manual vale para todos os segurados. Todos. Infelizmente.",
+        {
+          "text": "Ontem o senhor usou a 1-B contra quem escreveu a 1-B. Há um papel na sua mesa. Leia com carinho.",
+          "requires": { "caseId": "vance-grudge", "verdicts": ["denied", "fraud"] }
+        },
+        {
+          "text": "Meu importado já está na funilaria. Vejo no senhor um futuro de supervisor. Distante, mas um futuro.",
+          "requires": { "caseId": "vance-grudge", "verdicts": ["approved"] }
+        }
       ]
     },
     {
@@ -293,7 +301,11 @@
       ],
       "memo": [
         "Fechamento da quinzena. A diretoria está satisfeita com os custos, mas quer ver o caixa ainda mais magro.",
-        "Entrou o carimbo ACORDO na sua gaveta. Para pedidos cobertos acima de $12.000, ninguém recebe inteiro: ofereça 30%, 40% ou 50%. Fechar em 30% rende bônus no bolso. A cidade que se acostume."
+        "Entrou o carimbo ACORDO na sua gaveta. Para pedidos cobertos acima de $12.000, ninguém recebe inteiro: ofereça 30%, 40% ou 50%. Fechar em 30% rende bônus no bolso. A cidade que se acostume.",
+        {
+          "text": "Amanhã sua cadeira volta a ser gratuita. A contabilidade descobriu que cobrar custava mais do que rendia.",
+          "requires": { "caseId": "day6-vance-apology", "verdicts": ["denied"] }
+        }
       ]
     },
     {
@@ -608,7 +620,15 @@
       ],
       "memo": [
         "Sem energia hoje. A luz da mesa foi junto, mas a lupa e o foco do cursor ainda iluminam o papel.",
-        "O Mecha-Doom ameaçou voltar para acertar as contas. Mantenha a mão perto do Botão de Pânico."
+        "O Mecha-Doom ameaçou voltar para acertar as contas. Mantenha a mão perto do Botão de Pânico.",
+        {
+          "text": "O senhor barrou o prédio em que trabalha. Hoje trabalha nele sob auditoria: todo erro é multado, inclusive o primeiro. No escuro.",
+          "requires": { "caseId": "day28-metro-collateral-claim", "verdicts": ["denied", "fraud"] }
+        },
+        {
+          "text": "O mármore novo chega na quinta. O conselho agradece a quem não leu a 1-B em voz alta.",
+          "requires": { "caseId": "day28-metro-collateral-claim", "verdicts": ["approved"] }
+        }
       ]
     },
     {

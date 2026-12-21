@@ -735,3 +735,17 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - O "fichário" da lista de D-064 não correspondia a nenhuma outra ferramenta: é a caixa de fichas do arquivo.
 - A aba CARIMBOS continua como veio no pacote de arte do autor.
 - As posições foram escritas à mão em `officeLayout.json`: rodar `prepare_office_sprites.py` as apaga.
+
+## D-077 — A represália do Sr. Vance (2026-12-21)
+
+**Decisão:** barrar o chefe, nos dias 5 e 28, passa a ter preço. O autor pediu a represália; os textos e os valores foram escolhidos aqui e podem mudar.
+
+- **Uma só pergunta para duas visitas:** a do dia 5 existe em duas versões, uma por vilão. `src/data/grudge.json` lista as duas, e qualquer `requires` pergunta pelo id `vance-grudge`. Como a confiança da Vera Lins (D-074), não é gravado.
+- **Dia 6:** o pedido de desculpas é um papel da mesa (`day6-vance-apology`). Resposta de papel ganhou `publicOpinion`, que muda a opinião da cidade na hora. Assinar custa 6 pontos, o que ela tinha dado por barrar o chefe.
+- **Contas:** $10 pela moldura, ou $5 por dia pela cadeira, dos dias 6 a 10. O manual manda negar o Sr. Vance, então a conta cai em quem joga certo e precisa ser pequena. O aluguel do carimbo FRAUDE ($15) só vem no dia 10: cobrado desde o dia 6, quebrava quem atende devagar.
+- **Simulação,** 25 partidas com 6 clientes por dia, pelo manual, pagando tudo: ninguém quebra, assinando ou não. Quem acusa o chefe de FRAUDE, que é um erro, perde também a cota, e 3 de 25 quebram.
+- **Auditorias:** os dias saíram do código para `audits`, em `economy.json`. A do suborno continua em `bribe.json`.
+- **Final:** FUNCIONÁRIO DO MÊS tem outro texto para quem barrou o Sr. Vance nas duas vezes.
+- ACORDO no dia 28 não traz represália: ele recebe metade.
+- O mapa da história agora mostra também os memorandos e as auditorias que dependem de um carimbo.
+- `SAVE_VERSION` não mudou: partida salva abre. Quem já passou do dia 6 não recebe o papel nem as contas.

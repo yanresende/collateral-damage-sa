@@ -1,4 +1,4 @@
-import { lastDay, supers, trust } from '../data'
+import { grudge, lastDay, supers, trust } from '../data'
 import type { ClaimCase, GameDay, StoryCondition, StoryRequirement, StoryVerdicts, Super, Verdict } from '../types/game'
 import { getZeMonth } from './lastDay'
 
@@ -10,17 +10,18 @@ export const isTrusted = (verdicts: StoryVerdicts): boolean =>
   trust.signs.filter(({ anyOf }) => anyOf.some((sign) => isStamped(sign, verdicts))).length >= trust.needed
 
 /** Answers that no stamp gives alone: they sum up several of them. */
-const SUMMARIES: Record<string, (verdicts: StoryVerdicts) => Verdict> = {
+const SUMMARIES: Record<string, (verdicts: StoryVerdicts) => Verdict | undefined> = {
   [trust.caseId]: (verdicts) => (isTrusted(verdicts) ? 'approved' : 'denied'),
   [lastDay.ze.caseId]: getZeMonth,
+  [grudge.caseId]: (verdicts) => grudge.visits.map((caseId) => verdicts[caseId]).find(Boolean),
 }
 
 export function isMet(required: StoryRequirement | undefined, verdicts: StoryVerdicts): boolean {
-  return [required ?? []].flat().every((condition) =>
-    condition.caseId in SUMMARIES
-      ? condition.verdicts.includes(SUMMARIES[condition.caseId](verdicts))
-      : isStamped(condition, verdicts),
-  )
+  return [required ?? []].flat().every((condition) => {
+    if (!(condition.caseId in SUMMARIES)) return isStamped(condition, verdicts)
+    const summary = SUMMARIES[condition.caseId](verdicts)
+    return summary !== undefined && condition.verdicts.includes(summary)
+  })
 }
 
 /** The visit as the story shaped it: the client remembers the last stamp. */

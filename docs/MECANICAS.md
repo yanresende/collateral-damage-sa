@@ -33,7 +33,7 @@ Lista de tudo o que existe no jogo **hoje**, para consultar e pedir mudanças. P
 | 2.10 | Balcão | À esquerda da mesa. Em cima, os papéis que o cliente deixou. Nos vãos, mapa, microfone e manual. Na prateleira, interfone, café, lupa e catálogo. Clique ou puxe para usar; solte sobre o balcão, ou clique no lugar vazio, para guardar. O nome aparece ao passar o mouse, e o que é novo no dia pisca até o primeiro uso. |
 | 2.11 | Chegada e saída | O cliente atendido sai andando do guichê, e só então o próximo entra. Ele deixa os papéis e começa a falar ao chegar ao vidro. |
 | 2.12 | Cliente da história que lembra | O último carimbo muda a próxima visita: fala de chegada, valor, roupa e um detalhe da foto. Hoje, o Valdir (dias 5 a 28), a Celeste (dia 16) e o Frankie (dia 29). |
-| 2.13 | Papéis que chegam sozinhos | Bilhetes da história caem na mesa, na abertura ou no meio do turno, e ficam até serem guardados. Alguns pedem uma escolha (dias 13, 14 e 27). Sem resposta até o fechamento, vale uma escolha padrão. |
+| 2.13 | Papéis que chegam sozinhos | Bilhetes da história caem na mesa, na abertura ou no meio do turno, e ficam até serem guardados. Alguns pedem uma escolha (dias 6, 13, 14 e 27). Sem resposta até o fechamento, vale uma escolha padrão. |
 | 2.14 | Formulário já carimbado | No dia 29, o papel do Cobrador ainda traz, apagado, o carimbo que você deu no dia 3. |
 | 2.15 | Confiança da Vera Lins | Conta quatro sinais, dos dias 8, 13 e 14, e nunca aparece na tela. Com três, o dossiê do dia 27 chega. Sem ele, não há final Denunciante. |
 
@@ -154,12 +154,12 @@ Tipos de plantão: licença de um herói suspensa (P-1), 4-B suspensa, limite da
 | 7.5 | Bônus por fraude flagrada | $15, só nas 2 primeiras do dia |
 | 7.6 | Bônus por acordo de 30% | $5 |
 | 7.7 | Multa por erro | $10. O primeiro erro do dia é só aviso. |
-| 7.8 | Dia de auditoria | Todo erro é multado, inclusive o primeiro. Dia 11 sempre, e dia 9 se o suborno for descoberto. |
+| 7.8 | Dia de auditoria | Todo erro é multado, inclusive o primeiro. Dia 11 sempre, dia 9 se o suborno for descoberto e dia 29 se você barrou o Sr. Vance no dia 28. |
 | 7.9 | Cota | 5 acertos nos dias 1 a 3, e 6 do dia 4 em diante |
 | 7.10 | Aluguel e comida | $40 e $20 por dia |
 | 7.11 | Transporte | $20 por dia, do dia 4 em diante |
 | 7.12 | Seguro residencial | $35 a cada 3 dias, opcional. Muda só uma notícia no final. |
-| 7.13 | Dinheiro da história | Recompensa de $150 por entregar O Cobrador (dia 13) e conserto de $40 depois disso (dia 21, nem o vidro blindado evita). O Frankie amigo paga o transporte do dia 25. |
+| 7.13 | Dinheiro da história | Recompensa de $150 por entregar O Cobrador (dia 13) e conserto de $40 depois disso (dia 21, nem o vidro blindado evita). O Frankie amigo paga o transporte do dia 25. Quem barra o Sr. Vance no dia 5 paga $10 pela moldura do pedido de desculpas ou, se não assinar, $5 por dia pela cadeira, dos dias 6 a 10 (mais $15 no dia 10 se usou FRAUDE). |
 | 7.14 | Saldo negativo | Despejo e fim de jogo |
 
 ## 8. Loja (a partir da noite do dia 4)

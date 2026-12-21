@@ -9,6 +9,10 @@
   "errorFine": 10,
   "freeErrorsPerDay": 1,
   "shopOpensOnDay": 4,
+  "audits": [
+    { "day": 11 },
+    { "day": 29, "requires": { "caseId": "day28-metro-collateral-claim", "verdicts": ["denied", "fraud"] } }
+  ],
   "expenses": [
     {
       "id": "rent",
@@ -104,6 +108,39 @@
           "fraud"
         ]
       }
+    },
+    {
+      "id": "apology-frame",
+      "label": "Moldura do seu pedido de desculpas",
+      "amount": 10,
+      "everyDays": 1,
+      "fromDay": 6,
+      "toDay": 6,
+      "isOptional": false,
+      "requires": { "caseId": "day6-vance-apology", "verdicts": ["approved"] }
+    },
+    {
+      "id": "chair-rent",
+      "label": "Aluguel da sua cadeira",
+      "amount": 5,
+      "everyDays": 1,
+      "fromDay": 6,
+      "toDay": 10,
+      "isOptional": false,
+      "requires": { "caseId": "day6-vance-apology", "verdicts": ["denied"] }
+    },
+    {
+      "id": "fraud-stamp-rent",
+      "label": "Aluguel do carimbo FRAUDE",
+      "amount": 15,
+      "everyDays": 1,
+      "fromDay": 10,
+      "toDay": 10,
+      "isOptional": false,
+      "requires": [
+        { "caseId": "day6-vance-apology", "verdicts": ["denied"] },
+        { "caseId": "vance-grudge", "verdicts": ["fraud"] }
+      ]
     }
   ]
 }

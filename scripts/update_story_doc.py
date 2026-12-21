@@ -21,6 +21,7 @@ ZE_MONTH = {
 }
 BRIBE = 'day8-bribe'
 SHUTTER = 'day29-shutter'
+GRUDGE = story_map.GRUDGE['caseId']
 STAMPS = {'approved': 'APROVADO', 'denied': 'NEGADO', 'fraud': 'FRAUDE', 'settlement': 'ACORDO'}
 
 
@@ -46,6 +47,8 @@ def explain(asked, cases, notes):
             reasons.append(f"no dia {notes[case_id]['day']} você escolheu {labels}")
         elif case_id == BRIBE:
             reasons.append('você devolveu o envelope do dia 8' if verdicts == ['denied'] else 'você guardou o envelope do dia 8')
+        elif case_id == GRUDGE:
+            reasons.append(f"o Sr. Vance (dia 5) recebeu {' ou '.join(STAMPS[verdict] for verdict in verdicts)}")
         elif case_id == SHUTTER:
             reasons.append('no dia 29 você apertou o Botão de Pânico')
         else:

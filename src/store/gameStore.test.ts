@@ -364,6 +364,19 @@ describe('an empty booth', () => {
   })
 })
 
+describe('the apology of day 6', () => {
+  it('disappoints the city when signed, and only then', () => {
+    for (const [answer, morale] of [['approved', 44], ['denied', 50]] as const) {
+      game().startGame(42)
+      useGameStore.setState({ phase: 'shift', day: 6, publicMorale: 50, storyVerdicts: { 'day5-vance-pyro': 'denied' } })
+      game().answerNote('day6-vance-apology', answer)
+      game().answerNote('day6-vance-apology', 'approved')
+      expect(game().publicMorale).toBe(morale)
+      expect(game().storyVerdicts['day6-vance-apology']).toBe(answer)
+    }
+  })
+})
+
 describe('the envelope of day 8', () => {
   /** Plays by the manual up to the shift of day 8, with money to spare. */
   function reachDay8() {

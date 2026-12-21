@@ -376,10 +376,13 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
   },
 
   answerNote: (caseId, answer) => {
-    const { phase, day, storyVerdicts, clock, cases } = get()
+    const { phase, day, storyVerdicts, clock, cases, publicMorale } = get()
     const note = getLandedNotes(day, storyVerdicts, clock, cases).find((landed) => landed.caseId === caseId)
     if (phase !== 'shift' || !note?.choice || storyVerdicts[caseId]) return
-    set({ storyVerdicts: { ...storyVerdicts, [caseId]: answer } })
+    set({
+      storyVerdicts: { ...storyVerdicts, [caseId]: answer },
+      publicMorale: applyMorale(publicMorale, note.choice[answer].publicOpinion ?? 0),
+    })
   },
 
   triggerPanicShutter: () => {

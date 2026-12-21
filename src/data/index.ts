@@ -21,6 +21,7 @@ import type {
   StreetSign,
   Super,
   FamilyData,
+  GrudgeConfig,
 } from '../types/game'
 import calendarJson from './calendar.json'
 import bulletinsJson from './bulletins.json'
@@ -38,6 +39,7 @@ import heroesJson from './heroes.json'
 import moraleJson from './morale.json'
 import deskNotesJson from './deskNotes.json'
 import trustJson from './trust.json'
+import grudgeJson from './grudge.json'
 import lastDayJson from './lastDay.json'
 import manualGuideJson from './manualGuide.json'
 import rulesJson from './rules.json'
@@ -58,6 +60,7 @@ export const days = daysJson as DayConfig[]
 export const bribe = bribeJson as BribeData
 export const deskNotes = deskNotesJson as DeskNote[]
 export const trust = trustJson as TrustConfig
+export const grudge: GrudgeConfig = grudgeJson
 export const lastDay: LastDayConfig = lastDayJson
 export const briefings = briefingsJson as Briefings
 export const districts = districtsJson as District[]

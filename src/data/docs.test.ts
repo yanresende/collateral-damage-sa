@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import story from '../../docs/HISTORIA.md?raw'
 import storyMap from '../../docs/mapa-da-historia.html?raw'
 import mechanics from '../../docs/MECANICAS.md?raw'
-import { deskNotes, economy, endingsData, fixedCases, manualGuide, rules, shopItems } from '.'
+import { deskNotes, economy, endingsData, fixedCases, grudge, manualGuide, rules, shopItems } from '.'
 
 const missingFrom = (doc: string, texts: string[]) => texts.filter((text) => !doc.includes(text))
 
@@ -53,7 +53,8 @@ describe('documents', () => {
         ),
       })
       for (const { caseId } of [requires ?? [], ...variants.map((variant) => variant.requires)].flat()) {
-        expect(threads).toContainEqual(expect.objectContaining({ caseId }))
+        for (const visit of caseId === grudge.caseId ? grudge.visits : [caseId])
+          expect(threads).toContainEqual(expect.objectContaining({ caseId: visit }))
       }
     }
   })

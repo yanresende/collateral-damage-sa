@@ -56,6 +56,17 @@ flowchart TD
     D29A -->|"Fraude"| A30D["Dia 30: quarenta pessoas na delegacia, com recibos"]
     D29A -->|"Botão de Pânico"| A30E["Dia 30: o formulário amanhece no balcão, sem carimbo"]
 
+    D5V{"Dia 5: o importado do Sr. Vance, acima do limite"}
+    D5V -->|"Aprovado"| V6A["Dia 6: ele elogia você no memorando. Dia 28: vem buscar o segundo cheque"]
+    D5V -->|"Negado ou fraude"| V6B{"Dia 6: o pedido de desculpas que ele escreveu por você"}
+    V6B -->|"Assinar"| V6C["Ele recebe os 38.000 dólares. Moldura de 10 dólares por sua conta, e a cidade não gosta"]
+    V6B -->|"Não assinar"| V6D["Sua cadeira é alugada até o dia 10. Dia 14: a Vera Lins soube"]
+    V6A --> D28V{"Dia 28: a seguradora pede indenização a si mesma"}
+    V6C --> D28V
+    V6D --> D28V
+    D28V -->|"Aprovado ou acordo"| V29A["Sem represália"]
+    D28V -->|"Negado ou fraude"| V29B["Dia 29: auditoria no escuro, e a sua vaga anunciada no mural"]
+
     D6{"Dia 6: robô do Mecha-Doom"}
     D6 -->|"Aprovado"| M7A["Dia 7: o robô consertado pisa na banca do Seu Zé"]
     D6 -->|"Negado ou fraude"| M7B["Dia 7: vem o capanga dele"]
@@ -113,11 +124,12 @@ O jogo confere nesta ordem e fica com o primeiro que servir.
 
 Antes do final, com o guichê fechado, a janela mostra na rua quem você ajudou (veja "O último dia").
 
-O final ainda muda em três detalhes:
+O final ainda muda em quatro detalhes:
 
 - **Família:** não recusou nada (a Bia pendura seu crachá na geladeira), dividida (guardam seu prato no forno) ou recusou mais do que pagou (a Bia para de desenhar você).
 - **Seguro residencial:** quem deixou de pagar vira notícia, dormindo de casaco sem janela.
 - **Último dia:** a notícia do Seu Zé, conforme o carimbo do dia 30. Se ele não veio, "BANCA DA PRAÇA DA MATRIZ NÃO ABRE MAIS", e o final ANJO DA GUARDA deixa de citá-lo: só a esquina da banca fica vazia.
+- **Sr. Vance:** quem o barrou nos dias 5 e 28 e chega a FUNCIONÁRIO DO MÊS é promovido contra a vontade dele, pelo regulamento que ele mesmo escreveu.
 
 ## 4. Roteiro dia a dia
 
@@ -132,7 +144,7 @@ O final ainda muda em três detalhes:
 | 3 | A diretoria decide que laser barato é desgaste urbano. | Frankie Reyes, o primeiro cliente do dia, honesto, com o sedan cortado pelo Capitão Cometa. Pelo manual, é negado. | Mapa, 4-B, plantão da TV |
 | 4 | A Ponte do Cais cai e o transporte fica caro. | Frankie ou a irmã, Norma. Seu Zé, pisoteado pelo Mecha-Doom. | 5-A, loja |
 | 5 | Fim da experiência. | Valdir, com fogo de celofane. Sr. Vance pede $38.000, acima do limite. | Piro-Maníaco, O Cobrador |
-| 6 | Um vilão pede seguro, e o manual não tem nada contra. | Mecha-Doom, pela perna do robô. Pelo manual, é aprovado. | |
+| 6 | Um vilão pede seguro, e o manual não tem nada contra. Se você barrou o Sr. Vance, há um pedido de desculpas para assinar. | Mecha-Doom, pela perna do robô. Pelo manual, é aprovado. | |
 | 7 | Vilão agora precisa de apólice. | Seu Zé de novo, ou o capanga Jurandir. | 6-A |
 | 8 | Aniversário da Bia. O empresário do Cometa deixa $120 para você não pagar a florista. | Celeste Amaral, com tudo certo. | Suborno |
 | 9 | A TV apaga do mapa um ataque que o Cometa fez. | O próprio Capitão Cometa, e Osvaldo, o taxista que estava lá. Pelo manual, Osvaldo é fraude. | |
@@ -165,7 +177,7 @@ O final ainda muda em três detalhes:
 | 26 | Quem suspirou na fila é negado. | Kenji, que respirou fundo. | 15-A, só hoje |
 | 27 | Se a Vera Lins confia em você, ela manda a chave do arquivo do Sr. Vance: vazar ou triturar as escrituras. | Vera Lins, com tudo certo. Com confiança, conta por quê. Sem confiança, mudou de ideia. | Decide o final |
 | 28 | A seguradora pede indenização a si mesma. | Sr. Vance, $24.500, acima do limite. Valdir, e desta vez é verdade. Pelo manual, é aprovado. | |
-| 29 | Apagão e o último ataque. No fim da tarde, um farol acende na frente do vidro. | Mecha-Doom, com robô fora da apólice. Frankie, como O Cobrador ou como amigo. Pelo manual, é negado nos dois casos. | Sala escura |
+| 29 | Apagão e o último ataque. Se você barrou o Sr. Vance no dia 28, é também dia de auditoria. No fim da tarde, um farol acende na frente do vidro. | Mecha-Doom, com robô fora da apólice. Frankie, como O Cobrador ou como amigo. Pelo manual, é negado nos dois casos. | Sala escura |
 | 30 | Silêncio depois da batalha. | Seu Zé, que aceita o que você carimbar, ou ninguém. | A rua na última noite, final |
 
 ### O arco do Frankie
@@ -176,6 +188,18 @@ O carimbo do dia 3 decide quem está atrás do farol no dia 29.
 - **O amigo (aprovado):** vira motorista na porta do prédio, ouve o Sr. Vance falar em comprar a rua dele e oferece a caderneta com a prova. No dia 25, paga o seu transporte. No dia 29, encosta o carro para iluminar o guichê e pede pelos mesmos $14.500.
 - **Se você o aprovou no dia 3 e o acusou de fraude no dia 4:** não há caderneta nem corrida de graça, mas ele ainda vem no dia 29.
 - **Sem resposta no dia 13:** vale como rasgar o bilhete da Norma, ou devolver a caderneta.
+
+### A represália do Sr. Vance
+
+O chefe pede duas vezes, e nas duas o manual manda negar. Quem obedece ao manual paga por isso.
+
+- **Dia 5, aprovado:** nenhuma cobrança. Um elogio no memorando do dia 6, e no dia 28 ele vem "buscar o segundo cheque".
+- **Dia 5, negado ou fraude:** no dia 6, há na mesa um pedido de desculpas já escrito em seu nome.
+  - **ASSINAR:** ele recebe os $38.000, você paga $10 pela moldura do termo, e a cidade perde um pouco da simpatia (6 pontos).
+  - **NÃO ASSINAR:** a sua cadeira é cobrada, $5 por dia, do dia 6 ao 10. Se o carimbo foi FRAUDE, o carimbo também é alugado: $15, no dia 10. No dia 14, a Vera Lins conta que foi por isso que o bilhete veio para você.
+  - Sem resposta, vale NÃO ASSINAR.
+- **Dia 28:** a chegada dele lembra o que houve: o cheque, a moldura ou a cadeira.
+- **Dia 28, negado ou fraude:** o dia 29, o do apagão, é sob auditoria: todo erro é multado. Às 10:00 chega um recorte com a sua vaga anunciada, que o Cláudio, do Guichê 2, tirou do mural.
 
 ### A confiança da Vera Lins
 
@@ -219,11 +243,10 @@ Valdir Trambique vem sete vezes: dias 2, 5, 11, 18, 22, 25 e 28. As seis primeir
 Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opinião pública ou do calendário. Bons pontos para pedir mudanças:
 
 1. **Botão de Pânico com o Mecha-Doom (dias 20 e 29):** apertar ou não dá no mesmo. Com O Cobrador, encerra a visita.
-2. **Sr. Vance:** negar o pedido dele, nos dias 5 e 28, não traz represália.
-3. **Helena, Dona Marlene, Severino e Pedro:** pagar ou negar só aparece na rua da última noite.
-4. **Funcionário do Mês** é o final de quem não fez mais nada. Dá para chegar nele com a cidade contra e muitos erros.
-5. **Opinião pública:** só gera notícia própria nos dias 2 a 4 e no final.
-6. **Família:** não há pedidos depois do dia 14.
+2. **Helena, Dona Marlene, Severino e Pedro:** pagar ou negar só aparece na rua da última noite.
+3. **Funcionário do Mês** é o final de quem não fez mais nada. Dá para chegar nele com a cidade contra e muitos erros.
+4. **Opinião pública:** só gera notícia própria nos dias 2 a 4 e no final.
+5. **Família:** não há pedidos depois do dia 14.
 
 ## 6. Todos os personagens da história, carimbo por carimbo
 
@@ -474,6 +497,7 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 
 - **Pedido:** $7.200, contra Titã de Ferro. O Titã de Ferro amassou meu carro enquanto eu fotografava uma reunião perto dos escombros. Tudo registrado em B.O.
 - **Pelo manual:** APROVADO
+- **Fala a mais, se no dia 6 você escolheu NÃO ASSINAR:** "Soube da cadeira. O senhor barrou o próprio chefe e não pediu desculpas. Foi por isso que o bilhete veio para esta mesa."
 - **APROVADO:** "VERA LINS PROMETE SÉRIE DE REPORTAGENS SOBRE A METRO COLLATERAL"
 - **NEGADO:** "SEGURADORA NEGA PEDIDO DE REPÓRTER QUE A INVESTIGA"
 - **FRAUDE:** "REPÓRTER É DETIDA NO GUICHÊ E SOLTA COM PEDIDO DE DESCULPAS"
@@ -700,6 +724,9 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 
 - **Pedido:** $24.500, contra Titã de Ferro. O Titã de Ferro rachou a fachada da própria Metro Collateral Insurance. Exigimos indenização de nós mesmos imediatamente.
 - **Pelo manual:** NEGADO (1-B)
+- **Se o Sr. Vance (dia 5) recebeu APROVADO:** "Bom dia. Vim buscar o segundo cheque." "Do primeiro o senhor entendeu rápido. Hoje o cliente sou eu outra vez, mas em forma de prédio." Pede $24.500.
+- **Se no dia 6 você escolheu ASSINAR:** "Bom dia. Passei agora pelo seu pedido de desculpas. A moldura ficou ótima." "Tem espaço para outra ao lado. Vim representando a própria empresa." Pede $24.500.
+- **Se no dia 6 você escolheu NÃO ASSINAR:** "Bom dia. A cadeira continua confortável?" "Já cobrei o assento. Ainda não cobrei o encosto. Vim representando a própria empresa." Pede $24.500.
 - **APROVADO:** "METRO COLLATERAL PAGA $24.500 A SI MESMA ACIMA DO LIMITE"
 - **NEGADO:** "PERITO NEGA PEDIDO DA PRÓPRIA SEGURADORA CITANDO A SEÇÃO 1-B"
 - **FRAUDE:** "SEGURADORA ACUSA A SI MESMA DE FRAUDE NO PRÓPRIO GUICHÊ"
@@ -771,6 +798,18 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 - **FRAUDE:** "SEU ZÉ ENCERRA O MÊS EM ENGANO POLICIAL NA PRAÇA DA MATRIZ"
 - **ACORDO:** "SEU ZÉ FECHA ACORDO NO DIA 30 E PROMETE REABRIR NA SEGUNDA"
 
+### Dia 6, na sua mesa: TERMO DE RECONSIDERAÇÃO
+
+`day6-vance-apology`
+
+> Prezado perito: ontem, por zelo, neguei o pedido do Sr. Vance. Peço desculpas a ele, à diretoria e ao carro. Com a sua assinatura, o pedido dele é pago hoje. O termo vai para a recepção, em moldura de $10, por sua conta. Sem a assinatura, a cadeira do guichê passa a ser cobrada: $5 por dia, até o dia 10.
+
+- **Só aparece se:** o Sr. Vance (dia 5) recebeu NEGADO ou FRAUDE.
+- **Linha a mais, se o Sr. Vance (dia 5) recebeu FRAUDE:** "O carimbo FRAUDE também: $15, no dia 10. Quem usa contra a diretoria, aluga."
+
+- **ASSINAR:** Você assinou. A moldura já estava pronta, com o seu nome gravado.
+- **NÃO ASSINAR:** Você devolveu o termo em branco. Meia hora depois, havia uma etiqueta de preço na sua cadeira. Vale também sem resposta.
+
 ### Dia 13, na sua mesa: BILHETE DE NORMA REYES
 
 `day13-norma-note`
@@ -829,6 +868,14 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 
 - **VAZAR PARA VERA LINS:** Você escondeu as escrituras sob o balcão para entregar à Vera Lins. Não há mais volta.
 - **TRITURAR DOSSIÊ:** TSSSSSH! As escrituras viraram tiras na fragmentadora. O Sr. Vance jamais vai saber que você leu. Vale também sem resposta.
+
+### Dia 29, na sua mesa: VAGA: GUICHÊ 1
+
+`day29-job-ad`
+
+> Procura-se perito. Início assim que o atual sair. Exige-se letra bonita e nenhuma opinião sobre mármore. Escrito embaixo, a caneta: "Estava no mural da copa. Ele me perguntou se eu queria a sua caneca. Eu disse que não. Cláudio, Guichê 2."
+
+- **Só aparece se:** Sr. Vance (dia 28) recebeu NEGADO ou FRAUDE.
 
 ### Dia 30, na sua mesa: "O CARIMBO QUE LIA ATÉ O FIM"
 
