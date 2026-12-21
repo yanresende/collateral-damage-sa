@@ -15,6 +15,7 @@ import type {
   DeskNote,
   TrustConfig,
   LastDayConfig,
+  OfficeAttack,
   Rule,
   ShiftConfig,
   ShopItem,
@@ -43,6 +44,7 @@ import trustJson from './trust.json'
 import disciplineJson from './discipline.json'
 import grudgeJson from './grudge.json'
 import lastDayJson from './lastDay.json'
+import officeAttackJson from './officeAttack.json'
 import manualGuideJson from './manualGuide.json'
 import rulesJson from './rules.json'
 import inspectionJson from './inspection.json'
@@ -65,6 +67,7 @@ export const trust = trustJson as TrustConfig
 export const discipline: DisciplineConfig = disciplineJson
 export const grudge: GrudgeConfig = grudgeJson
 export const lastDay: LastDayConfig = lastDayJson
+export const officeAttack = officeAttackJson as OfficeAttack
 export const briefings = briefingsJson as Briefings
 export const districts = districtsJson as District[]
 export const moraleConfig = moraleJson as MoraleConfig

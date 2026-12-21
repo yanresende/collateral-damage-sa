@@ -829,3 +829,16 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - Quem paga tudo, sem desmarcar nada, ainda quebra com facilidade a 6 ou 7 clientes por dia. O aperto continua, mas deixa saída.
 - O ritmo de 1 minuto por cliente continua sendo suposição.
 - `SAVE_VERSION` não mudou: partida salva continua com o saldo que tinha.
+
+## D-084 — O Cobrador ataca o guichê (2026-12-21)
+
+**Decisão:** o autor pediu o final prematuro do GDD, o ataque ao escritório por um vilão criado pelo jogador. Quando, o texto e o nome foram escolhidos aqui e podem mudar.
+
+- **Quem:** O Cobrador, o único vilão que nasce de um carimbo do jogador.
+- **Quando:** no fechamento do dia 29, para quem entregou a Norma no dia 13 e negou ou acusou O Cobrador no dia 29. É o caminho mais cruel com ele, e a fala dele no dia 29 já avisa: "Agora também quero a minha irmã."
+- **A conversa do dia 29 continua sem luta,** como o autor decidiu em D-073. O ataque acontece de noite, fora da tela, e é contado na folha do final.
+- **O Botão de Pânico** na visita dele evita o ataque, porque ele sai sem carimbo.
+- **Vem antes do despejo e da demissão:** sem escritório, não há aluguel nem advertência.
+- **Nada gravado:** o final sai dos carimbos, por `isAttacked` (`src/engine/officeAttack.ts`). Textos em `src/data/officeAttack.json`.
+- O calendário tem agora oito finais, e a folha ainda cabe na tela.
+- `SAVE_VERSION` não mudou.

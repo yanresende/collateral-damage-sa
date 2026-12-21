@@ -418,6 +418,7 @@ def build():
         'bribe': {'caseId': data['bribe']['caseId'], 'targetCaseId': data['bribe']['targetCaseId']},
         'endings': load('endings.json'),
         'discipline': load('discipline.json'),
+        'officeAttack': load('officeAttack.json'),
         'lovedFrom': load('morale.json')['lovedFrom'],
         'portraits': {
             portrait: image(OFFICE / 'cliente' / f'{PORTRAIT_FILES.get(portrait, portrait)}.png')

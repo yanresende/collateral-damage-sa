@@ -30,7 +30,7 @@ test('replays day 3 from the calendar, and keeps both ways of the story', async 
   await page.getByRole('button', { name: 'CALENDÁRIO' }).click()
   await expect(calendar.getByRole('row', { name: /Frankie negado/ }).getByRole('button')).toHaveCount(4)
   await expect(calendar.getByRole('row', { name: /Frankie aprovado \(atual\)/ })).toBeVisible()
-  await expect(calendar.getByText('???')).toHaveCount(7)
+  await expect(calendar.getByText('???')).toHaveCount(8)
 })
 
 test('opens the calendar after an eviction, with the ending marked', async ({ page }) => {
@@ -76,7 +76,7 @@ test('fits the 30 days and 6 branches, each morning within reach', async ({ page
     }))
     saved.calendar.currentId = 1
     saved.calendar.nextId = 7
-    saved.calendar.endingsSeen = ['evicted', 'fired', 'whistleblower', 'corrupt', 'guardian', 'employee', 'expired']
+    saved.calendar.endingsSeen = ['evicted', 'fired', 'attacked', 'whistleblower', 'corrupt', 'guardian', 'employee', 'expired']
     localStorage.setItem(key, JSON.stringify(saved))
   })
   await page.reload()

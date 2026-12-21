@@ -1,0 +1,10 @@
+{
+  "day": 29,
+  "requires": [
+    { "caseId": "day13-norma-note", "verdicts": ["denied"] },
+    { "caseId": "day29-collector", "verdicts": ["denied", "fraud"] }
+  ],
+  "title": "SINISTRO NO GUICHÊ 1",
+  "text": "Na noite do dia 29, um farol atravessou o vidro. De manhã não havia balcão, cadeira nem carimbo. Só o formulário do dia 3, soldado na parede, com o seu carimbo.",
+  "note": "Ninguém se feriu. A Metro Collateral negou o seu pedido: dano causado por vilão criado pelo próprio perito não tem cobertura."
+}

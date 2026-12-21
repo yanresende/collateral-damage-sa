@@ -106,6 +106,22 @@ describe('game store', () => {
     expect(close(30, 500)[0]).toBe('last_night')
   })
 
+  it('ends the game the night O Cobrador comes for the office, on the cruelest way only', () => {
+    const close = (verdicts: Record<string, 'approved' | 'denied' | 'fraud'>, balance = 500) => {
+      game().startGame(1)
+      useGameStore.setState({ phase: 'closing', day: 29, balance, storyVerdicts: verdicts, results: [] })
+      game().closeDay()
+      return [game().phase, getEarlyEnding(game())]
+    }
+    const turnedIn = { 'day13-norma-note': 'denied' } as const
+    expect(close({ ...turnedIn, 'day29-collector': 'fraud' })).toEqual(['game_over', 'attacked'])
+    expect(close({ ...turnedIn, 'day29-collector': 'denied' }, -500)).toEqual(['game_over', 'attacked'])
+    expect(close({ ...turnedIn, 'day29-collector': 'approved' })[0]).not.toBe('game_over')
+    expect(close({ 'day13-norma-note': 'approved', 'day29-collector': 'denied' })[0]).not.toBe('game_over')
+    // The shutter sends him away unstamped.
+    expect(close({ ...turnedIn, 'day29-shutter': 'approved' })[0]).not.toBe('game_over')
+  })
+
   it('ignores locked stamps, double stamps and early dismissal', () => {
     game().decide({ verdict: 'approved' })
     expect(game().results).toHaveLength(0)

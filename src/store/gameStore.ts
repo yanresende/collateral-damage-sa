@@ -10,6 +10,7 @@ import {
 } from '../engine/caseGenerator'
 import { getHomeAnswers, getLandedNotes, settleNotes } from '../engine/deskNotes'
 import { isFired } from '../engine/discipline'
+import { isAttacked } from '../engine/officeAttack'
 import { buildDayReport, getDayConfig } from '../engine/economy'
 import { applyMorale, forgetOvernight, getMoraleChange, getPublicMood } from '../engine/morale'
 import { findDiscrepancy, getContested } from '../engine/inspection'
@@ -346,7 +347,8 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
       previousResults: state.results,
     }
 
-    if (report.balanceAfter < 0) set({ ...closed, phase: 'game_over' })
+    if (isAttacked(state.day, storyVerdicts)) set({ ...closed, phase: 'game_over' })
+    else if (report.balanceAfter < 0) set({ ...closed, phase: 'game_over' })
     else if (!getNextDay(state.day)) set({ ...closed, phase: 'last_night' })
     else if (isFired(closed.reports)) set({ ...closed, phase: 'game_over' })
     else if (isShopOpen(state.day)) set({ ...closed, phase: 'shop' })

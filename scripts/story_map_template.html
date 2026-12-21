@@ -140,6 +140,7 @@
     <div class="finals" id="finals"></div>
     <p class="evicted"><b>DESPEJO:</b> fechar qualquer dia com saldo negativo acaba o jogo ali mesmo, antes de todas as perguntas.</p>
     <p class="evicted"><b>DEMISSÃO:</b> <span id="fired"></span></p>
+    <p class="evicted"><b>ATAQUE AO GUICHÊ:</b> na noite do dia 29, O Cobrador destrói o guichê e o jogo acaba, se você entregou a Norma no dia 13 e o negou ou acusou de fraude no dia 29. O Botão de Pânico na visita dele evita o ataque. <span id="attacked"></span></p>
   </section>
   <section>
     <h2>Os 30 dias</h2>
@@ -387,6 +388,7 @@ document.getElementById('finals').append(
     h('h3', {}, 'Nenhum "sim"'), h('span', { className: 'sub' }, 'O mês acabou, e o emprego também.')),
   endingCard('expired', 10, 'Então'),
 )
+document.getElementById('attacked').textContent = `"${data.officeAttack.text}"`
 document.getElementById('fired').textContent = `a ${data.discipline.warningsToFire}ª advertência na pasta acaba o jogo no fechamento do dia, menos no dia 30. Um dia com ${data.discipline.errorsFrom} erros ou mais, se forem um terço dos carimbos, rende uma. Um dia sem erro, com a cota cumprida, rasga uma.`
 
 const forks = new Set(data.threads.map(({ caseId }) => caseId))

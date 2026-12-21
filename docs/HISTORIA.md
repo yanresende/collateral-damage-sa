@@ -53,6 +53,7 @@ flowchart TD
     D29A -->|"Aprovado"| A30A["Dia 30: ele se entrega, e chega a chave de um sedan"]
     D29A -->|"Acordo"| A30B["Dia 30: o farol visita a concorrência"]
     D29A -->|"Negado"| A30C["Dia 30: O Cobrador aceita aprendizes"]
+    N1 -.->|"E no dia 29, negado ou fraude"| ATK["Noite do dia 29: O Cobrador destrói o guichê. Fim de jogo"]
     D29A -->|"Fraude"| A30D["Dia 30: quarenta pessoas na delegacia, com recibos"]
     D29A -->|"Botão de Pânico"| A30E["Dia 30: o formulário amanhece no balcão, sem carimbo"]
 
@@ -214,7 +215,7 @@ O final ainda muda em quatro detalhes:
 
 O carimbo do dia 3 decide quem está atrás do farol no dia 29.
 
-- **O Cobrador (negado ou fraude):** ele rouba da seguradora e paga quem você negou. No dia 13, a Norma pede que você não conte onde ele está. No dia 29, ele não quebra nada: põe no balcão o formulário do dia 3, com o seu carimbo antigo. O raio foi no dia 15, e a cláusula 4-B é do dia 16. A última fala muda se você entregou a Norma, e ganha mais uma se o carimbo foi FRAUDE.
+- **O Cobrador (negado ou fraude):** ele rouba da seguradora e paga quem você negou. No dia 13, a Norma pede que você não conte onde ele está. No dia 29, ele não quebra nada: põe no balcão o formulário do dia 3, com o seu carimbo antigo. O raio foi no dia 15, e a cláusula 4-B é do dia 16. A última fala muda se você entregou a Norma, e ganha mais uma se o carimbo foi FRAUDE. Quem entregou a Norma e o nega ou acusa de novo não vê o dia 30: naquela noite, o farol atravessa o vidro, e o jogo acaba no final **SINISTRO NO GUICHÊ 1**. A conversa continua sem luta; o ataque só é contado. Baixar a persiana na visita dele evita o ataque.
 - **O amigo (aprovado):** vira motorista na porta do prédio, ouve o Sr. Vance falar em comprar a rua dele e oferece a caderneta com a prova. No dia 25, paga o seu transporte. No dia 29, encosta o carro para iluminar o guichê e pede pelos mesmos $14.500.
 - **Se você o aprovou no dia 3 e o acusou de fraude no dia 4:** não há caderneta nem corrida de graça, mas ele ainda vem no dia 29.
 - **Sem resposta no dia 13:** vale como rasgar o bilhete da Norma, ou devolver a caderneta.

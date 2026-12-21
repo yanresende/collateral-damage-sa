@@ -8,7 +8,7 @@ import { formatDate } from '../format'
 import { PrimaryButton } from '../PrimaryButton'
 import { SecondaryButton } from '../SecondaryButton'
 
-const ENDINGS: EndingId[] = ['evicted', 'fired', 'whistleblower', 'corrupt', 'guardian', 'employee', 'expired']
+const ENDINGS: EndingId[] = ['evicted', 'fired', 'attacked', 'whistleblower', 'corrupt', 'guardian', 'employee', 'expired']
 
 /** The 30 days do not fit side by side, so the calendar has one page per act. */
 const DAYS_PER_ACT = 10
@@ -118,7 +118,7 @@ export function CalendarPanel({ onClose }: { onClose: () => void }) {
                     )}
                   </td>
                 ))}
-                <td className={`pl-3 text-xl leading-none ${ending?.id === 'evicted' || ending?.id === 'fired' ? 'text-denied' : ''}`}>
+                <td className={`pl-3 text-xl leading-none ${ending?.id === 'evicted' || ending?.id === 'fired' || ending?.id === 'attacked' ? 'text-denied' : ''}`}>
                   {ending && `${calendarText.endings[ending.id]}, dia ${ending.day}`}
                 </td>
               </tr>

@@ -65,6 +65,12 @@ for (const random of [0.1, 0.42, 0.87]) {
       if (day === 2) await expect(page.getByText('Vence amanhã')).toBeVisible()
       if (day === 5) await expect(page.getByText('soldado pelo Cobrador')).toBeVisible()
       await closeDay(page, day === 30 ? `Celeste Amaral ${isCold ? '' : 'Dona Marlene Severino Mota '}Valdir Trambique` : undefined)
+      // Whoever gave Norma away and denies O Cobrador again loses the office that night.
+      if (callsPrecinct && day === 29) {
+        await expect(page.getByRole('heading', { name: 'SINISTRO NO GUICHÊ 1' })).toBeVisible()
+        expect(pageErrors).toEqual([])
+        return
+      }
       if (day === 5) await expect(page.getByText('SEGURADORA NEGA PEDIDO DO PRÓPRIO DIRETOR')).toBeVisible()
       // Paying the robot is right by the manual, and the robot steps on Seu Zé.
       if (day === 6) await expect(page.getByText('SEGURADORA PAGA O ROBÔ DO MECHA-DOOM')).toBeVisible()

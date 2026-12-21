@@ -658,7 +658,17 @@ export interface ScheduledBulletin {
 export type CampaignEndingId = 'whistleblower' | 'corrupt' | 'guardian' | 'employee' | 'expired'
 
 /** How a game can end: evicted early, or one of the 4 definitive campaign routes. */
-export type EndingId = 'evicted' | 'fired' | CampaignEndingId
+export type EndingId = 'evicted' | 'fired' | 'attacked' | CampaignEndingId
+
+/** The villain made by the inspector comes for the office: an early ending. */
+export interface OfficeAttack {
+  /** Closing this day, with the story met, ends the game. */
+  day: GameDay
+  requires: StoryRequirement
+  title: string
+  text: string
+  note: string
+}
 
 export interface CampaignEnding {
   id: CampaignEndingId

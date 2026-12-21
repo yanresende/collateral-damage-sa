@@ -53,6 +53,7 @@
 - [x] **27. Pedidos de casa até o dia 29**: dez pedidos novos, dois deles conforme a história (D-081; aguarda teste do autor)
 - [x] **28. Notícias da opinião pública até o dia 30**: uma a favor e uma contra por dia (D-082; aguarda teste do autor)
 - [x] **29. Economia menos apertada**: saldo inicial de $80 e $11 por acerto até a cota (D-083; aguarda teste do autor)
+- [x] **30. Ataque ao guichê**: O Cobrador destrói o escritório na noite do dia 29, no caminho mais cruel (D-084; aguarda teste do autor)
 
 ### Tela inicial (`tela/COMECE-AQUI.md`, D-065)
 
@@ -155,3 +156,4 @@
 - **2026-12-21 (Claude Code):** pedidos de casa nos dias 15, 17, 19, 21, 22, 24, 25, 27 e 29; o do Marquinhos e a fechadura dependem da história. 157 testes de unidade, 37 E2E e `npm run build` sem erros.
 - **2026-12-21 (Claude Code):** notícias da opinião pública do dia 5 ao 30, a favor e contra. 158 testes de unidade, 37 E2E e `npm run build` sem erros.
 - **2026-12-21 (Claude Code):** economia: saldo inicial de $80 e $11 por acerto até a cota; quem atende 7 clientes por dia com 90% de acerto deixou de quebrar na simulação. 158 testes de unidade, 37 E2E e `npm run build` sem erros.
+- **2026-12-21 (Claude Code):** final prematuro Ataque ao guichê: O Cobrador destrói o escritório na noite do dia 29 se a Norma foi entregue e ele foi negado de novo. 159 testes de unidade, 37 E2E e `npm run build` sem erros.

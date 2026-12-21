@@ -469,7 +469,7 @@ export async function closeDay(page: Page, street?: string) {
     await page.getByRole('button', { name: 'APAGAR A LUZ' }).click()
   }
   const shop = page.getByRole('heading', { name: 'MATERIAL DE ESCRITÓRIO' })
-  const ending = page.getByRole('heading', { name: /FINAL:|ORDEM DE DESPEJO/ })
+  const ending = page.getByRole('heading', { name: /FINAL:|ORDEM DE DESPEJO|SINISTRO NO GUICHÊ/ })
   // The first days have no shop.
   const newspaper = page.getByRole('button', { name: 'ABRIR GUICHÊ' })
   await expect(shop.or(ending).or(newspaper).first()).toBeVisible()

@@ -1,4 +1,5 @@
 import { resolveEnding } from '../engine/endings'
+import { isAttacked } from '../engine/officeAttack'
 import type { EndingId, GameDay, StoryVerdicts } from '../types/game'
 import type { GameState } from './gameStore'
 import { SAVE_VERSION } from './savedGame'
@@ -102,8 +103,9 @@ const toMorning = (game: GameState): GameState => ({
   results: [],
 })
 
-/** Without money to pay the bills, eviction comes first. */
-export const getEarlyEnding = ({ balance }: GameState): 'evicted' | 'fired' => (balance < 0 ? 'evicted' : 'fired')
+/** The attack ends everything; without money to pay the bills, eviction comes next. */
+export const getEarlyEnding = ({ day, balance, storyVerdicts }: GameState): 'attacked' | 'evicted' | 'fired' =>
+  isAttacked(day, storyVerdicts) ? 'attacked' : balance < 0 ? 'evicted' : 'fired'
 
 /** Keeps track of the game: each morning, each stamp on the story and the ending. */
 export function trackCalendar(next: GameState, previous: GameState) {
