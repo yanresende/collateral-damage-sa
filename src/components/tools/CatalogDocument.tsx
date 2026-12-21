@@ -14,6 +14,8 @@ const AFFILIATION_LABELS: Record<Affiliation, string> = {
 }
 
 const ENTRIES_PER_PAGE = 2
+/** Names longer than this get a smaller font, beside the team. */
+const LONG_NAME = 16
 const ENTRY_TOP = 72
 const ENTRY_HEIGHT = 188
 
@@ -43,7 +45,11 @@ function CatalogEntry({ entry, y }: { entry: Super; y: number }) {
       </div>
       <div style={{ ...box(156, y - 4, 456), fontSize: px(22), lineHeight: px(22) }}>
         <div className="flex items-baseline justify-between whitespace-nowrap">
-          <h3 className="font-display" style={{ fontSize: px(32), lineHeight: px(32) }}>
+          {/* A long name shrinks, so it never runs into the team. */}
+          <h3
+            className="font-display"
+            style={{ fontSize: px(entry.name.length > LONG_NAME ? 26 : 32), lineHeight: px(32) }}
+          >
             {entry.name}
           </h3>
           <p className={entry.alignment === 'hero' ? 'text-[#2f6b8a]' : 'text-page-red'}>

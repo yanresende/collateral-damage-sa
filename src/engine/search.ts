@@ -27,6 +27,10 @@ const DAMAGE_WORDS: Record<Super['damageType'], string> = {
   aging: 'ferrugem tempo envelhecimento cronos',
   radiation: 'radiacao verde isotopo uv',
   seismic: 'terremoto rachadura desabamento',
+  electric: 'raio eletrico choque queimadura fios voltagem',
+  phoenix: 'fogo chama laranja fuligem penas fenix',
+  shadow: 'sombra vidro cacos furto recorte',
+  acid: 'acido corrosao verde derretido furo'
 }
 
 /** Lower case and no accents, so that "titã" and "TITA" are the same. */

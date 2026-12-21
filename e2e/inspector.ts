@@ -447,6 +447,8 @@ export async function playDay(page: Page, { day, override, keepsEnvelope = false
       errors++
       await notice.getByRole('button', { name: 'Guardar o aviso de erro' }).click()
     }
+    // The shutter costs an hour: the shift may end before the usual count.
+    if (await page.getByRole('heading', { name: `FECHAMENTO DO DIA ${day}` }).isVisible()) break
   }
 
   await expect(page.getByRole('heading', { name: `FECHAMENTO DO DIA ${day}` })).toBeVisible()

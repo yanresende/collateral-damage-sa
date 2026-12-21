@@ -423,6 +423,117 @@ def draw_earthquake():
     save(image, "earthquake")
 
 
+def draw_voltage():
+    """Voltagem: a young hero in a blue suit, hair standing up with static, a bolt on the chest."""
+    image, draw = new_portrait("#1e2a4a", "#26365c")
+    suit, suit_dark, bolt, spark = "#2f6fd6", "#1d4a99", "#ffe24a", "#bfe8ff"
+    skin, shade = "#e8b48c", "#c48c66"
+
+    draw.polygon([(1, 37), (4, 28), (11, 25), (24, 25), (31, 28), (34, 37)], fill=suit)
+    draw.polygon([(24, 25), (31, 28), (34, 37), (25, 37)], fill=suit_dark)
+    # The bolt on the chest.
+    draw.polygon([(19, 27), (14, 32), (17, 32), (15, 37), (21, 31), (18, 31)], fill=bolt)
+    draw.rectangle((14, 22, 21, 26), fill=shade)
+    draw.rectangle((10, 10, 25, 23), fill=skin)
+    draw.rectangle((23, 10, 25, 23), fill=shade)
+    # Hair in spikes, full of static.
+    for x, top in ((9, 3), (12, 0), (16, 2), (20, 0), (24, 2), (27, 5)):
+        draw.polygon([(x - 2, 11), (x, top), (x + 2, 11)], fill="#f2e6a0")
+    draw.rectangle((9, 8, 26, 11), fill="#f2e6a0")
+    for x, y in ((5, 6), (30, 3), (31, 14), (4, 17)):
+        draw.line((x, y, x + 2, y + 2), fill=spark)
+    # Goggles pushed up, eyes crackling.
+    draw.rectangle((10, 13, 25, 16), fill="#14213d")
+    for x in (11, 19):
+        draw.rectangle((x, 14, x + 4, 15), fill=spark)
+    # A grin, a little too sure of itself.
+    draw.line((13, 20, 22, 20), fill="#7a3a2a")
+    draw.line((22, 20, 23, 19), fill="#7a3a2a")
+    save(image, "voltage")
+
+
+def draw_urban_phoenix():
+    """Fênix Urbana: a hero of the block, with hair like a flame and a scarf of embers."""
+    image, draw = new_portrait("#4a1e14", "#5c2a1a")
+    jacket, jacket_dark, flame, ember, light = "#c2451f", "#8a2c12", "#f2842a", "#ffc94a", "#fff4c8"
+    skin, shade = "#b97a52", "#94603e"
+
+    # Wings of fire behind her.
+    draw.polygon([(0, 30), (2, 14), (9, 22), (8, 30)], fill=flame)
+    draw.polygon([(35, 30), (33, 14), (26, 22), (27, 30)], fill=flame)
+    draw.polygon([(1, 30), (3, 19), (7, 25)], fill=ember)
+    draw.polygon([(34, 30), (32, 19), (28, 25)], fill=ember)
+    draw.polygon([(1, 37), (4, 28), (11, 25), (24, 25), (31, 28), (34, 37)], fill=jacket)
+    draw.polygon([(24, 25), (31, 28), (34, 37), (25, 37)], fill=jacket_dark)
+    # A scarf of embers.
+    draw.rectangle((11, 24, 24, 27), fill=ember)
+    draw.line((12, 25, 23, 25), fill=light)
+    draw.rectangle((10, 9, 25, 23), fill=skin)
+    draw.rectangle((23, 9, 25, 23), fill=shade)
+    # Hair rising like a flame.
+    draw.polygon([(8, 12), (10, 4), (14, 7), (17, 0), (20, 6), (24, 2), (27, 12)], fill=flame)
+    draw.polygon([(11, 10), (14, 9), (17, 3), (20, 9), (23, 6), (24, 10)], fill=ember)
+    # Calm eyes, a half smile.
+    draw.rectangle((12, 14, 15, 15), fill="#2a1408")
+    draw.rectangle((20, 14, 23, 15), fill="#2a1408")
+    draw.point((14, 14), fill=light)
+    draw.point((22, 14), fill=light)
+    draw.line((15, 20, 21, 20), fill="#6a2a1a")
+    draw.point((21, 19), fill="#6a2a1a")
+    save(image, "urban-phoenix")
+
+
+def draw_shadow_mistress():
+    """Mestra das Sombras: a hooded thief, only the eyes and a smile out of the dark."""
+    image, draw = new_portrait("#120e1c", "#1c1630")
+    cloak, cloak_light, violet, glass = "#2a2040", "#3d3060", "#9a6ad8", "#bfefff"
+
+    draw.polygon([(1, 37), (3, 26), (10, 22), (25, 22), (32, 26), (34, 37)], fill=cloak)
+    draw.line((3, 26, 10, 22), fill=cloak_light)
+    # The hood, deep and pointed.
+    draw.polygon([(7, 27), (8, 10), (17, 1), (27, 10), (28, 27)], fill=cloak)
+    draw.line((17, 1, 8, 10), fill=cloak_light)
+    draw.polygon([(11, 25), (11, 12), (17, 7), (24, 12), (24, 25)], fill="#06040a")
+    # Eyes and a smile.
+    draw.rectangle((13, 15, 15, 16), fill=violet)
+    draw.rectangle((20, 15, 22, 16), fill=violet)
+    draw.point((14, 15), fill="#f0e6ff")
+    draw.point((21, 15), fill="#f0e6ff")
+    draw.line((14, 21, 21, 21), fill="#d8c8f0")
+    draw.point((13, 20), fill="#d8c8f0")
+    draw.point((22, 20), fill="#d8c8f0")
+    # A shard of glass in the hand.
+    draw.polygon([(28, 33), (31, 26), (32, 34)], fill=glass)
+    draw.line((31, 26, 32, 34), fill="#ffffff")
+    save(image, "shadow-mistress")
+
+
+def draw_living_acid():
+    """Ácido Vivo: a man melting into green, in what is left of a lab coat."""
+    image, draw = new_portrait("#14240e", "#1e3416")
+    goo, goo_light, goo_dark, coat, coat_dark = "#4fd14a", "#b6ff8a", "#2a7a26", "#d8d4c4", "#9a9682"
+
+    draw.polygon([(1, 37), (4, 28), (11, 25), (24, 25), (31, 28), (34, 37)], fill=coat)
+    draw.polygon([(24, 25), (31, 28), (34, 37), (25, 37)], fill=coat_dark)
+    # Holes eaten in the coat.
+    for x, y in ((6, 32), (27, 30), (12, 35)):
+        draw.ellipse((x, y, x + 3, y + 2), fill=goo_dark)
+    draw.polygon([(14, 25), (17, 34), (21, 25)], fill=goo)
+    # A head of green goo, dripping.
+    draw.ellipse((8, 4, 27, 25), fill=goo)
+    draw.ellipse((10, 5, 18, 12), fill=goo_light)
+    for x, length in ((10, 5), (15, 3), (23, 6), (26, 4)):
+        draw.line((x, 22, x, 22 + length), fill=goo)
+        draw.point((x, 23 + length), fill=goo_light)
+    # Dark eyes and a sour mouth.
+    draw.ellipse((11, 12, 15, 16), fill="#0e1a0a")
+    draw.ellipse((20, 12, 24, 16), fill="#0e1a0a")
+    draw.point((12, 13), fill="#eaffd8")
+    draw.point((21, 13), fill="#eaffd8")
+    draw.arc((13, 18, 22, 24), 200, 340, fill="#0e1a0a")
+    save(image, "living-acid")
+
+
 def crop_arachno_vigil():
     sheet = Image.open(OFFICE / "papeis" / "catalogo_supers.png").convert("RGB")
     save(sheet.crop((12, 24, 12 + SIZE[0], 24 + SIZE[1])), "arachno-vigil")
@@ -441,4 +552,8 @@ if __name__ == "__main__":
     draw_chronos()
     draw_dr_isotope()
     draw_earthquake()
+    draw_voltage()
+    draw_urban_phoenix()
+    draw_shadow_mistress()
+    draw_living_acid()
     crop_arachno_vigil()

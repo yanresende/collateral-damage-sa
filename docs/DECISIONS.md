@@ -842,3 +842,23 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - **Nada gravado:** o final sai dos carimbos, por `isAttacked` (`src/engine/officeAttack.ts`). Textos em `src/data/officeAttack.json`.
 - O calendário tem agora oito finais, e a folha ainda cabe na tela.
 - `SAVE_VERSION` não mudou.
+
+## D-085 — Os quatro supers que faltavam (2026-12-21)
+
+**Decisão:** o autor pediu os supers do GDD que faltavam. Os dias, as marcas e os textos foram escolhidos aqui e podem mudar.
+
+| Super | Lado | Entra no dia | Marca verdadeira | Fraude |
+| --- | --- | --- | --- | --- |
+| Voltagem | Herói, Vanguarda | 11 | Queimadura em forma de raio e fios fritos, sem chama | Raio desenhado a carvão, cabo de bateria |
+| Fênix Urbana | Heroína, independente | 14 | Chama laranja em forma de asa e fuligem em penas | Papelão pintado, carvão de churrasco, isqueiro |
+| Mestra das Sombras | Vilã, Sindicato | 16 | Recorte liso e cacos sem marca de impacto | Tijolo nos cacos, pé de cabra, buraco de pancada |
+| Ácido Vivo | Vilão, independente | 19 | Metal derretido em gotas verdes e pingos que furam o chão | Tinta verde que não fura, pilha vazando |
+
+- **Ato 2:** os quatro entram nos dias 11 a 19, que não tinham super novo. O Ato 3 já tem Cronos, Isótopo e Terremoto.
+- **Só no sorteio:** nenhum caso fixo usa os quatro, e nenhuma cláusula nova foi criada. A Mestra das Sombras cai na 5-A, como os outros do Sindicato.
+- **Fênix contra Piro-Maníaco:** os dois deixam fogo, um laranja e outro azul, como o GDD pede. A fuligem da Fênix assenta em penas; a cinza preta comum continua sendo fraude.
+- **Lugares nas fotos:** cada tipo de dano novo usa os lugares de um parecido em cada objeto (`damageSpots`): o raio, os do laser; a Fênix, os do fogo; a Mestra, os do impacto; o ácido, os do Cronos.
+- **Ficou de fora:** a Polaroid manchada pelo Ácido Vivo e o Voltagem que age sem registro, citados no GDD. Os dois mexeriam nas provas e pedem regra própria.
+- **Catálogo:** nome com mais de 16 letras fica com letra menor, para não encostar na equipe.
+- Retratos em `scripts/draw_super_portraits.py`; marcas em `damageMarks.ts`.
+- `SAVE_VERSION` não mudou: a fila salva continua a mesma, e os supers novos só aparecem nos clientes sorteados depois.

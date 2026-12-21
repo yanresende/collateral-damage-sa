@@ -750,6 +750,192 @@ export const DAMAGE_MARKS: Record<DamageMarkId, Sprite> = {
     ],
     palette: { R: '#b54632' },
   },
+  // Voltagem: a burn shaped like a bolt, with a blue rim, and wiring fried from inside.
+  'lightning-scorch': {
+    rows: [
+      '.....KKBB.',
+      '....KKYB..',
+      '...KKYB...',
+      '..KKYYKKB.',
+      '.KKKKYYB..',
+      '....KYB...',
+      '...KYB....',
+      '..KYB.....',
+      '.KB.......',
+    ],
+    palette: { K: '#1d1a1a', Y: '#fff27a', B: '#5ab8ff' },
+  },
+  'fried-sparks': {
+    rows: [
+      'Y...B...Y',
+      '.Y..B..Y.',
+      '..KKKKK..',
+      'BBKRKRKBB',
+      '..KKKKK..',
+      '.Y..B..Y.',
+    ],
+    palette: { K: '#2a2422', R: '#c9572a', Y: '#fff27a', B: '#8fd4ff' },
+  },
+  'drawn-bolt': {
+    rows: [
+      '....KK..',
+      '...KK...',
+      '..KKKK..',
+      '....KK..',
+      '...KK...',
+      '..KK....',
+    ],
+    palette: { K: '#3a3a3a' },
+  },
+  'jumper-cable': {
+    rows: [
+      'RR........',
+      'RRR.......',
+      '..RR......',
+      '...RRRRR..',
+      '.......RRR',
+      '........KK',
+    ],
+    palette: { R: '#c42a2a', K: '#2b2b2b' },
+  },
+  // Fênix Urbana: an orange flame shaped like an open wing, and soot settled as feathers.
+  'wing-flame': {
+    rows: [
+      'O..........',
+      'OO.....O...',
+      '.OOO..OOO..',
+      '.OYOOOOYOO.',
+      '..OYYYYYOOO',
+      '...OYWYO...',
+      '....OYO....',
+    ],
+    palette: { O: '#f2842a', Y: '#ffc94a', W: '#fff4c8' },
+  },
+  'feather-soot': {
+    rows: [
+      '.K...K...K.',
+      'KOK.KOK.KOK',
+      '.K...K...K.',
+      '.K...K...K.',
+    ],
+    palette: { K: '#2e2420', O: '#f2842a' },
+  },
+  'painted-flame': {
+    rows: [
+      'TTTTTTTTT',
+      'T..O.O..T',
+      'T.OOOOO.T',
+      'T.OOOOO.T',
+      'TTTTTTTTT',
+    ],
+    palette: { T: '#a8835a', O: '#f2842a' },
+  },
+  'bbq-charcoal': {
+    rows: [
+      '.KK..K.KK.',
+      'KKKK.KKKK.',
+      '.KK.KK.KK.',
+      'WWWWWWWWWW',
+    ],
+    palette: { K: '#1e1e1e', W: '#c8b99a' },
+  },
+  'lighter-burns': {
+    rows: [
+      'K...K...',
+      '..K...K.',
+      'K...K...',
+    ],
+    palette: { K: '#3a2416' },
+  },
+  // Mestra das Sombras: a clean cut, as if the shadow took the piece, and shards with no impact.
+  'shadow-cut': {
+    rows: [
+      'PPPPPPPPP',
+      'PKKKKKKKP',
+      'PKKKKKKKP',
+      'PKKKKKKKP',
+      'PPPPPPPPP',
+    ],
+    palette: { P: '#5a3a7a', K: '#0d0a14' },
+  },
+  'glass-shards': {
+    rows: [
+      '..C....W.',
+      '.CW..C...',
+      '....CW..C',
+      'W.C.....W',
+    ],
+    palette: { C: '#9fd8e8', W: '#eafaff' },
+  },
+  'thrown-brick': {
+    rows: [
+      '.C..RRRR.',
+      'C...RRRR.',
+      '...C...C.',
+    ],
+    palette: { R: '#a8432e', C: '#9fd8e8' },
+  },
+  'crowbar-dent': {
+    rows: [
+      'RRRRRR..',
+      '.....RR.',
+      '..DDD.R.',
+      '.DDDDD..',
+    ],
+    palette: { R: '#b02a2a', D: '#4a4a4a' },
+  },
+  'smash-hole': {
+    rows: [
+      'D...D...D',
+      '.D.KKK.D.',
+      '..KKKKK..',
+      'DDKKKKKDD',
+      '..KKKKK..',
+      '.D.KKK.D.',
+      'D...D...D',
+    ],
+    palette: { K: '#141414', D: '#6a6a6a' },
+  },
+  // Ácido Vivo: metal melted into green drops, and drops that ate holes in the floor.
+  'acid-corrosion': {
+    rows: [
+      '.GGGGGGGG.',
+      'GLLGKKGLLG',
+      'GLKKKKKKLG',
+      '.GLKKKKLG.',
+      '..G.GG.G..',
+      '..G..G....',
+      '.....G....',
+    ],
+    palette: { G: '#4fd14a', L: '#b6ff8a', K: '#2a3a1e' },
+  },
+  'acid-drip': {
+    rows: [
+      'G..G...G.',
+      'K..K...K.',
+      '.G...G...',
+      '.K...K...',
+    ],
+    palette: { G: '#4fd14a', K: '#1a1a1a' },
+  },
+  'green-paint': {
+    rows: [
+      '.GGGGGG..',
+      'GGGGGGGG.',
+      '.GGGGGGG.',
+      '..GG..G..',
+    ],
+    palette: { G: '#3fa83a' },
+  },
+  'burst-battery': {
+    rows: [
+      '.YY.....',
+      'KKKKKK..',
+      'KRRRRKGG',
+      'KKKKKK.G',
+    ],
+    palette: { K: '#2b2b2b', R: '#c8a23a', Y: '#d9d9d9', G: '#7fd46a' },
+  },
   ...TRAMBIQUE_MARKS,
 }
 
@@ -767,4 +953,8 @@ export const CATALOG_MARKS: Record<DamageType, DamageMarkId[]> = {
   aging: ['rapid-rust', 'time-dust'],
   radiation: ['radiation-glow', 'hazard-ring'],
   seismic: ['quake-fissure', 'rubble-pile'],
+  electric: ['lightning-scorch', 'fried-sparks'],
+  phoenix: ['wing-flame', 'feather-soot'],
+  shadow: ['shadow-cut', 'glass-shards'],
+  acid: ['acid-corrosion', 'acid-drip'],
 }

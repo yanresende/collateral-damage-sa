@@ -261,5 +261,89 @@
     "catalogNote": "Sindicato da Fissura (Seção 5-A). Rachadura pintada ou tijolo solto empilhado é fraude.",
     "portraitId": "super-earthquake",
     "unlockDay": 25
+  },
+  {
+    "id": "voltage",
+    "name": "Voltagem",
+    "alignment": "hero",
+    "affiliation": "vanguard",
+    "tagline": "Dois milhões de volts e nenhuma paciência.",
+    "damageType": "electric",
+    "visualSignatures": [
+      {
+        "id": "voltage-lightning-scorch",
+        "description": "Queimadura em forma de raio, com a borda azulada."
+      },
+      {
+        "id": "voltage-fried-wires",
+        "description": "Fios derretidos por dentro, sem sinal de chama."
+      }
+    ],
+    "catalogNote": "Raio queimado e fios fritos, sem chama. Raio desenhado ou cabo de bateria é fraude.",
+    "portraitId": "super-voltage",
+    "unlockDay": 11
+  },
+  {
+    "id": "urban-phoenix",
+    "name": "Fênix Urbana",
+    "alignment": "hero",
+    "affiliation": "independent",
+    "tagline": "Renasce das cinzas. Deixa as cinzas para você.",
+    "damageType": "phoenix",
+    "visualSignatures": [
+      {
+        "id": "phoenix-orange-flame",
+        "description": "Chama alaranjada, em forma de asa aberta."
+      },
+      {
+        "id": "phoenix-feather-soot",
+        "description": "Fuligem densa assentada em forma de penas."
+      }
+    ],
+    "catalogNote": "Chama laranja e fuligem em penas. Fogo azul é do Piro-Maníaco. Carvão é fraude.",
+    "portraitId": "super-urban-phoenix",
+    "unlockDay": 14
+  },
+  {
+    "id": "shadow-mistress",
+    "name": "Mestra das Sombras",
+    "alignment": "villain",
+    "affiliation": "syndicate",
+    "tagline": "Entra sem bater. Sai sem quebrar. Leva tudo.",
+    "damageType": "shadow",
+    "visualSignatures": [
+      {
+        "id": "shadow-clean-cut",
+        "description": "Recorte liso, como se a sombra levasse o pedaço."
+      },
+      {
+        "id": "shadow-glass-shards",
+        "description": "Cacos de vidro no chão, sem nenhuma marca de impacto."
+      }
+    ],
+    "catalogNote": "Sindicato da Fissura (Seção 5-A). Tijolo ou pé de cabra no meio dos cacos é fraude.",
+    "portraitId": "super-shadow-mistress",
+    "unlockDay": 16
+  },
+  {
+    "id": "living-acid",
+    "name": "Ácido Vivo",
+    "alignment": "villain",
+    "affiliation": "independent",
+    "tagline": "Derrete o que toca. Inclusive as provas.",
+    "damageType": "acid",
+    "visualSignatures": [
+      {
+        "id": "acid-green-corrosion",
+        "description": "Metal derretido em gotas verdes, ainda borbulhando."
+      },
+      {
+        "id": "acid-drip-holes",
+        "description": "Pingos verdes que furaram o chão."
+      }
+    ],
+    "catalogNote": "Independente: não é do Sindicato. Tinta verde que não fura o metal é fraude.",
+    "portraitId": "super-living-acid",
+    "unlockDay": 19
   }
 ]

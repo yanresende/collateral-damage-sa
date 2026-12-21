@@ -62,6 +62,14 @@ export type DamageType =
   | 'radiation'
   /** Terremoto's ground fissures and collapse. */
   | 'seismic'
+  /** Voltagem's lightning-shaped burns and fried wiring. */
+  | 'electric'
+  /** Fênix Urbana's orange wing flames and feather soot. */
+  | 'phoenix'
+  /** Mestra das Sombras's clean cuts and shards without impact. */
+  | 'shadow'
+  /** Ácido Vivo's green corrosion. */
+  | 'acid'
 
 // --- Story ---
 
@@ -293,6 +301,24 @@ export type DamageMarkId =
   | 'rubble-pile'
   | 'painted-crack'
   | 'loose-bricks'
+  | 'lightning-scorch'
+  | 'fried-sparks'
+  | 'drawn-bolt'
+  | 'jumper-cable'
+  | 'wing-flame'
+  | 'feather-soot'
+  | 'painted-flame'
+  | 'bbq-charcoal'
+  | 'lighter-burns'
+  | 'shadow-cut'
+  | 'glass-shards'
+  | 'thrown-brick'
+  | 'crowbar-dent'
+  | 'smash-hole'
+  | 'acid-corrosion'
+  | 'acid-drip'
+  | 'green-paint'
+  | 'burst-battery'
   | 'pole-straight'
   | 'pole-leaning'
   | 'pole-tilted'

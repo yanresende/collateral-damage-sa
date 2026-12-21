@@ -185,15 +185,15 @@ O final ainda muda em quatro detalhes:
 
 | Dia | O que acontece | Quem vem | Novidade |
 | --- | --- | --- | --- |
-| 11 | Auditoria surpresa: todo erro é multado. | Celso, auditor disfarçado, sem assinatura. Valdir, com gelo de isopor. | |
+| 11 | Auditoria surpresa: todo erro é multado. | Celso, auditor disfarçado, sem assinatura. Valdir, com gelo de isopor. | Voltagem no catálogo |
 | 12 | Uma heroína sem registro salva uma rua. | Helena, com a vitrine atravessada pela Dama Espectral. | Luz UV, 8-A |
 | 13 | A delegacia ganha música de espera. À tarde, chega o bilhete da Norma ou a caderneta do Frankie. | Ademir, com o B.O. da cantina. | Telefone, 9-A |
-| 14 | Vera Lins deixa um bilhete: guardar ou fragmentar. | Vera Lins, com tudo certo. | Fragmentadora |
+| 14 | Vera Lins deixa um bilhete: guardar ou fragmentar. | Vera Lins, com tudo certo. | Fragmentadora, Fênix Urbana no catálogo |
 | 15 | Um vilão imita qualquer um. | O Mímico, com o RG de outra pessoa. | RG, 10-A |
-| 16 | Conhecidos voltam. | Marquinhos, seu irmão, $2.500 acima do limite. Celeste, grata ou magoada. Se você negou os dois, ela conta quem pagou a barraca. | |
+| 16 | Conhecidos voltam. | Marquinhos, seu irmão, $2.500 acima do limite. Celeste, grata ou magoada. Se você negou os dois, ela conta quem pagou a barraca. | Mestra das Sombras no catálogo |
 | 17 | Alguém cobra caro por anões de jardim. Se você triturou o bilhete do dia 14 e pagou a Helena, ela o devolve colado. | Gilson, com valor inflado. | Tabela, 11-A |
 | 18 | Heróis na fila, sem máscara. | Pedro, que obviamente é o Aracno-Vigia. Pelo manual, é negado. Valdir, com gosma de marca-texto. | |
-| 19 | Golpe da mesma van. | Waldemar, com apólice já paga. | Arquivo, 12-A |
+| 19 | Golpe da mesma van. | Waldemar, com apólice já paga. | Arquivo, 12-A, Ácido Vivo no catálogo |
 | 20 | O Mecha-Doom invade o guichê e insinua que o Sr. Vance compra o que ele derruba. Baixar a persiana antes do carimbo custa uma hora. Sem ela, quem não paga o vilão por inteiro paga o conserto do balcão, ou a Helena paga. | Mecha-Doom, ferido em assalto. | Botão de Pânico |
 
 ### Ato 3: Dano Total

@@ -188,6 +188,20 @@ describe('case generator', () => {
     }
   })
 
+  it('brings the last four supers of the GDD, each on its day', () => {
+    const known = (day: GameDay) => getKnownSupers(day, {}).map(({ id }) => id)
+    const arrivals = { voltage: 11, 'urban-phoenix': 14, 'shadow-mistress': 16, 'living-acid': 19 }
+    for (const [id, day] of Object.entries(arrivals)) {
+      expect(known((day - 1) as GameDay)).not.toContain(id)
+      expect(known(day as GameDay)).toContain(id)
+    }
+    // A Syndicate villain is only claimed against where the 5-A applies.
+    const claims = SEEDS.flatMap((seed) => drawLine(20, seed, {}, 12))
+    for (const claim of claims.filter(({ form }) => form.claimedSuperId === 'shadow-mistress')) {
+      expect(claim.violatedRuleIds).toContain('5-A')
+    }
+  })
+
   it('makes every case solvable with the day tools, with a single possible verdict', () => {
     for (const seed of SEEDS) {
       for (const { day, stamps, tools } of days) {

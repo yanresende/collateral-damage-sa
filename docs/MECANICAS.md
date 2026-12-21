@@ -82,7 +82,7 @@ Lista de tudo o que existe no jogo **hoje**, para consultar e pedir mudanças. P
 | 5.2 | Manual | Dia 1 | Uma página por cláusula, com abas. |
 | 5.3 | Interfone | Dia 1 | Chama o próximo cliente. |
 | 5.4 | Foto (Polaroid) e Lupa | Dia 2 | A lupa descreve cada detalhe do dano. |
-| 5.5 | Catálogo de supers | Dia 2 | Marcas, equipe e tipo de dano de cada super. |
+| 5.5 | Catálogo de supers | Dia 2 | Marcas, equipe e tipo de dano de cada super. Começa com quatro e chega a dezesseis: Titã de Ferro (dia 4), Piro-Maníaco (5), Voltagem (11), Dama Espectral (12), Fênix Urbana (14), O Mímico (15), Mestra das Sombras (16), Ácido Vivo (19), Cronos (22), Doutor Isótopo (24) e Terremoto (25). O Cobrador entra no dia 5, só se existir. Nomes longos ficam com letra menor. |
 | 5.6 | Mapa de Incidentes | Dia 3 | O que aconteceu em cada bairro, com data, hora e super. |
 | 5.7 | Apólice de vilão | Dia 7 | Bens declarados e atividade na hora, grampeados no formulário. |
 | 5.8 | Luz UV | Dia 12 | Luminária no fundo da mesa. Mostra marcas invisíveis, como ectoplasma e radiação. |
@@ -211,4 +211,4 @@ Golpista não mexe na opinião. Vilões, o Sr. Vance e alguns personagens têm v
 
 ## 12. No GDD, mas ainda não feito
 
-Voltagem, Fênix Urbana, Mestra das Sombras e Ácido Vivo; estresse e terapia; carimbo rápido, fundo falso na gaveta e lupa com UV na loja; final por ataque ao escritório; medidor de conspiração.
+Estresse e terapia; carimbo rápido, fundo falso na gaveta e lupa com UV na loja; medidor de conspiração.
