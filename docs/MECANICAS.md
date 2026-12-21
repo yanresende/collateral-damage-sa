@@ -147,8 +147,8 @@ Tipos de plantão: licença de um herói suspensa (P-1), 4-B suspensa, limite da
 
 | Nº | Item | Valor |
 | --- | --- | --- |
-| 7.1 | Saldo inicial | $40 |
-| 7.2 | Acerto até a cota | $10 |
+| 7.1 | Saldo inicial | $80 |
+| 7.2 | Acerto até a cota | $11 |
 | 7.3 | Acerto além da cota | $1 |
 | 7.4 | Bônus por cumprir a cota | $35 |
 | 7.5 | Bônus por fraude flagrada | $15, só nas 2 primeiras do dia |
@@ -188,7 +188,7 @@ Vai de 0 a 100 e começa em 50. A cidade julga se foi **justo**, não se seguiu 
 | 9.6 | Acordo certo de 30%, 40% ou 50% | -2, 0 ou +2 |
 | 9.7 | Acordo quando o certo era aprovar, ou negar | -4, ou +4 |
 
-Golpista não mexe na opinião. Vilões, o Sr. Vance e alguns personagens têm valores próprios. Com 65 ou mais a cidade está **a favor**; com 30 ou menos, **contra**. Isso muda cumprimentos, notícias dos dias 2 a 4 e o final.
+Golpista não mexe na opinião. Vilões, o Sr. Vance e alguns personagens têm valores próprios. Com 65 ou mais a cidade está **a favor**; com 30 ou menos, **contra**. Isso muda cumprimentos, o final e uma notícia por dia, do dia 2 ao 30, a favor ou contra. A notícia só entra quando a página do jornal tem lugar, o que acontece em cerca de metade dos dias. Com a cidade dividida, não há notícia.
 
 ## 10. Família
 

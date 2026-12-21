@@ -720,12 +720,12 @@ describe('economy', () => {
 
   it('pays a perfect day 1', () => {
     const report = buildDayReport(1, Array(5).fill(result(true)), 40)
-    expect(report).toMatchObject({ casePay: 50, quotaBonus: 35, fines: 0, balanceAfter: 65 })
+    expect(report).toMatchObject({ casePay: 55, quotaBonus: 35, fines: 0, balanceAfter: 70 })
   })
 
   it('pays little past the quota, and only the first frauds', () => {
     const report = buildDayReport(2, Array(18).fill(result(true, 'fraud')), 0)
-    expect(report).toMatchObject({ casePay: 50, extraCount: 13, extraPay: 13, fraudBonus: 30 })
+    expect(report).toMatchObject({ casePay: 55, extraCount: 13, extraPay: 13, fraudBonus: 30 })
   })
 
   it('warns on the first error and fines from the second', () => {

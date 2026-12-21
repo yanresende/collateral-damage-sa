@@ -1,6 +1,6 @@
 {
-  "startingBalance": 40,
-  "payPerCorrectCase": 10,
+  "startingBalance": 80,
+  "payPerCorrectCase": 11,
   "payPerExtraCase": 1,
   "fraudBonus": 15,
   "fraudBonusesPerDay": 2,

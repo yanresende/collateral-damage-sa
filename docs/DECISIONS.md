@@ -550,6 +550,8 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 
 ## D-059 — Menos dinheiro no começo, loja no dia 4 (2026-12-18)
 
+> Saldo inicial e pagamento por acerto: **mudados por D-083**.
+
 **Decisão:** atender muita gente ajuda, mas não enriquece.
 
 - Até a cota, cada acerto paga $10; além dela, $1 (`payPerExtraCase`). Só as 2 primeiras fraudes do dia rendem bônus (`fraudBonusesPerDay`). O bônus da cota subiu de $25 para $35, para quem só cumpre a cota não quebrar.
@@ -799,3 +801,31 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - **Humor da casa:** com mais pedidos, o fim do mês pesa tanto quanto o começo no desenho da Bia e na frase do final.
 - **Simulação,** 20 partidas por estilo, pagando tudo: com 10 clientes por dia e 90% de acerto, ninguém quebra e o saldo final médio cai de $719 para $380. Com 6 ou 7 clientes por dia e 90% de acerto, metade ou mais quebra, mas já quebrava antes, entre os dias 3 e 11, por não cumprir a cota. Os pedidos novos quase não mudam isso.
 - `SAVE_VERSION` não mudou.
+
+## D-082 — A cidade fala do perito o mês inteiro (2026-12-21)
+
+**Decisão:** o autor pediu notícias da opinião pública depois do dia 4. Os textos foram escritos aqui e podem mudar.
+
+- **Só dados:** `morale.json` ganhou, para cada dia de 5 a 30, uma notícia a favor e uma contra. O código de D-034 já as procurava pelo dia.
+- **Só quando há lugar:** o jornal comporta 3 notícias, e as da história vêm primeiro. Numa partida pelo manual, sobra lugar em 13 dos 26 dias. Por isso há uma notícia por dia, e não um baralho: um baralho repetiria em dias próximos.
+- Cidade dividida não gera notícia, como antes.
+- As notícias falam da cidade, e não de um caso, para não contradizer a história de nenhum ramo.
+
+## D-083 — Economia menos apertada (2026-12-21)
+
+**Decisão:** o autor pediu para ajustar a economia. O saldo inicial passa de $40 para $80, e o acerto até a cota, de $10 para $11. O resto de D-059 fica.
+
+- **O problema:** cumprindo a cota, o dia rendia cerca de $95, e as contas fixas somam cerca de $92. Quem atendia 7 clientes por dia com 90% de acerto perdia a cota em 1 de cada 7 dias e costumava quebrar entre os dias 5 e 10, antes de ter reserva.
+- **O que não funcionou:** baixar a cota para 5 piorou, porque acima dela cada acerto paga só $1. Só baratear o transporte ou só aumentar o saldo inicial ajudou pouco.
+- **Simulação,** 14 partidas por estilo, com um jogador que desmarca os pedidos de casa e o seguro quando o saldo do dia ficaria abaixo de $30:
+
+| Ritmo e acerto | Antes: quebram | Antes: saldo final | Agora: quebram | Agora: saldo final |
+| --- | --- | --- | --- | --- |
+| 6 por dia, 90% | 11 | $45 | 6 | $69 |
+| 7 por dia, 90% | 4 | $133 | 0 | $301 |
+| 8 por dia, 90% | 1 | $275 | 0 | $499 |
+| 10 por dia, 95% | 0 | $479 | 0 | $712 |
+
+- Quem paga tudo, sem desmarcar nada, ainda quebra com facilidade a 6 ou 7 clientes por dia. O aperto continua, mas deixa saída.
+- O ritmo de 1 minuto por cliente continua sendo suposição.
+- `SAVE_VERSION` não mudou: partida salva continua com o saldo que tinha.

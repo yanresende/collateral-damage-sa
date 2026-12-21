@@ -55,6 +55,14 @@ describe('public morale', () => {
 })
 
 describe('reactions of the city', () => {
+  it('has news about the inspector for every morning from day 2, never repeated', () => {
+    expect(moraleConfig.stories.map(({ day }) => day)).toEqual(Array.from({ length: 29 }, (_, index) => index + 2))
+    const headlines = moraleConfig.stories.flatMap(({ loved, hated }) => [loved.headline, hated.headline])
+    expect(new Set(headlines).size).toBe(headlines.length)
+    // Printed only when the page has room for it.
+    expect(getDayEdition(7, [], 'hated').map(({ headline }) => headline)).toContain(moraleConfig.stories[5].hated.headline)
+  })
+
   it('changes only what the drawn clients say, never the cases', () => {
     const draw = (mood?: PublicMood) => [0, 1, 2, 3].map((turn) => drawClient(2, 42, turn, { mood }))
     const strip = (cases: ClaimCase[]) => cases.map((claim) => ({ ...claim, dialogue: null }))

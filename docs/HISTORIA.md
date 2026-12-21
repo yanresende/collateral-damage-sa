@@ -290,7 +290,7 @@ Valdir Trambique vem sete vezes: dias 2, 5, 11, 18, 22, 25 e 28. As seis primeir
 
 Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opinião pública ou do calendário. Bons pontos para pedir mudanças:
 
-1. **Opinião pública:** só gera notícia própria nos dias 2 a 4 e no final.
+Nenhuma conhecida no momento.
 
 ## 6. Todos os personagens da história, carimbo por carimbo
 
