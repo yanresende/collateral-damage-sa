@@ -194,7 +194,7 @@ Golpista não mexe na opinião. Vilões, o Sr. Vance e alguns personagens têm v
 
 | Nº | Mecânica | Como funciona |
 | --- | --- | --- |
-| 10.1 | Pedidos de casa | 11 pedidos entre os dias 2 e 14, de $5 a $30. Pagar ou não é escolha sua. |
+| 10.1 | Pedidos de casa | Um ou dois pedidos em 20 dos 30 dias, de $5 a $30. Pagar ou não é escolha sua. Alguns dependem da história: o do Marquinhos no dia 17 muda com o carimbo dele no dia 16, e a fechadura do dia 24 só é pedida se O Cobrador existe. |
 | 10.2 | Resposta | Na manhã seguinte chega um bilhete contando o que aconteceu. |
 | 10.3 | Humor | Não recusou nada: carinhosa. Recusou mais do que pagou: distante. No meio: dividida. Muda o desenho da Bia e a última frase do final. |
 

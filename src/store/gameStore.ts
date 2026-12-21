@@ -337,7 +337,7 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
     const closed = {
       storyVerdicts,
       familyChoices: {
-        ...recordChoices(state.familyChoices, state.day, skippedExpenseIds),
+        ...recordChoices(state.familyChoices, state.day, skippedExpenseIds, state.storyVerdicts),
         ...getHomeAnswers(state.day, storyVerdicts),
       },
       publicMorale: forgetOvernight(state.publicMorale),

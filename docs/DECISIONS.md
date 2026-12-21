@@ -788,3 +788,14 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - O vidro blindado evita as duas contas, e a Helena continua pagando o balcão de quem a ajudou. Com o vidro, apertar só custa tempo.
 - O memorando do dia 20 e o do dia 29 avisam do preço das duas escolhas.
 - `SAVE_VERSION` não mudou: quem está no meio do dia 20 com o vilão no guichê só não vê a persiana, se já a tinha baixado.
+
+## D-081 — Pedidos de casa até o fim do mês (2026-12-21)
+
+**Decisão:** o autor pediu pedidos da família depois do dia 14. Os textos e os valores foram escolhidos aqui e podem mudar.
+
+- **Dez pedidos,** um por dia, nos dias 15, 17, 19, 21, 22, 24, 25, 27 e 29, de $10 a $25. Os dias com papel de casa na mesa (23, 26 e 28) e o 20, com o Mecha-Doom, ficaram sem pedido.
+- **Pedido com condição:** `FamilyRequest` ganhou `requires`, como as contas. No dia 17, o Marquinhos pede um advogado se foi negado no dia 16, ou a placa da loja se foi pago. A fechadura do dia 24 só vem se O Cobrador existe.
+- A resposta da manhã vem só do que foi pedido: `getReplies` olha as escolhas, não a condição.
+- **Humor da casa:** com mais pedidos, o fim do mês pesa tanto quanto o começo no desenho da Bia e na frase do final.
+- **Simulação,** 20 partidas por estilo, pagando tudo: com 10 clientes por dia e 90% de acerto, ninguém quebra e o saldo final médio cai de $719 para $380. Com 6 ou 7 clientes por dia e 90% de acerto, metade ou mais quebra, mas já quebrava antes, entre os dias 3 e 11, por não cumprir a cota. Os pedidos novos quase não mudam isso.
+- `SAVE_VERSION` não mudou.

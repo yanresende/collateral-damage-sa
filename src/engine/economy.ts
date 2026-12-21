@@ -31,7 +31,7 @@ export function getDueExpenses(day: number, verdicts: StoryVerdicts = {}): Expen
         const waiver = expense.waivers?.find((entry) => entry.day === day && isMet(entry.requires, verdicts))
         return waiver ? { ...expense, label: waiver.label, amount: 0 } : expense
       }),
-    ...getFamilyRequests(day).map(toExpense),
+    ...getFamilyRequests(day, verdicts).map(toExpense),
   ]
 }
 

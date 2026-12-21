@@ -187,6 +187,147 @@
         "paid": "A Bia estreou de zagueira. Não passou ninguém. O juiz pediu para ela parar de gritar \"cláusula 1-A\" na área.",
         "refused": "A Bia jogou com uma camiseta branca pintada à mão. Escreveu \"NEGADO\" nas costas e virou capitã do time."
       }
+    },
+    {
+      "id": "reading-glasses",
+      "day": 15,
+      "label": "Óculos de leitura (sua mãe)",
+      "amount": 20,
+      "from": "Mãe",
+      "ask": "Filho, não consigo mais ler a cartela do bingo. Os óculos custam $20. A letra é pequena como a das suas cláusulas.",
+      "replies": {
+        "paid": "Com os óculos novos, ganhei duas no bingo. Também li o contrato do meu plano de saúde. Devolvi os óculos à caixa por um dia.",
+        "refused": "Pedi para a vizinha ler a cartela. Ela marcou os números dela. Ganhou um liquidificador."
+      }
+    },
+    {
+      "id": "brother-lawyer",
+      "day": 17,
+      "label": "Advogado do Marquinhos (seu irmão)",
+      "amount": 25,
+      "from": "Marquinhos",
+      "requires": {
+        "caseId": "day16-marquinhos",
+        "verdicts": [
+          "denied",
+          "fraud"
+        ]
+      },
+      "ask": "Mano, sem ressentimento. Só preciso de $25 para um advogado recorrer da sua negativa. Ele cobra barato porque também foi negado por você.",
+      "replies": {
+        "paid": "O advogado leu a 1-B e devolveu metade do dinheiro. O Marquinhos usou a outra metade para imprimir cartões: \"consultor de sinistros\".",
+        "refused": "O Marquinhos recorreu sozinho, de terno emprestado. Perdeu, mas o juiz elogiou a gravata."
+      }
+    },
+    {
+      "id": "brother-shop",
+      "day": 17,
+      "label": "Placa da loja do Marquinhos (seu irmão)",
+      "amount": 15,
+      "from": "Marquinhos",
+      "requires": {
+        "caseId": "day16-marquinhos",
+        "verdicts": [
+          "approved",
+          "settlement"
+        ]
+      },
+      "ask": "Mano, com o dinheiro do seguro abri a loja. Falta a placa: $15. Vai ter o seu nome embaixo, em letra miúda, como você gosta.",
+      "replies": {
+        "paid": "A placa ficou pronta: \"MARQUINHOS & IRMÃO\". O irmão é você. A loja vende guarda-chuva à prova de laser, agora com garantia.",
+        "refused": "O Marquinhos pintou a placa à mão. O Capitão Cometa pousou em cima dela no mesmo dia. Agora é ponto turístico."
+      }
+    },
+    {
+      "id": "school-photo",
+      "day": 19,
+      "label": "Foto da turma (Bia)",
+      "amount": 10,
+      "from": "Bia",
+      "ask": "Pai, a foto da turma custa $10. O fotógrafo jurou que não é Polaroid montada. Eu passo a lupa mesmo assim.",
+      "replies": {
+        "paid": "A Bia passou a lupa na foto da turma e achou o Aracno-Vigia pendurado no fundo. O fotógrafo cobrou mais $2 pelo herói.",
+        "refused": "A Bia desenhou a turma inteira. Ficou parecida. O professor ficou mais bonito do que é, e ela tirou nota dez."
+      }
+    },
+    {
+      "id": "radio-repair",
+      "day": 21,
+      "label": "Conserto do rádio (dona Lurdes)",
+      "amount": 15,
+      "from": "Dona Lurdes",
+      "ask": "O meu rádio só pega o plantão da guerra. Quero de volta a novela. São $15. Pago com juros de 1961, que eram melhores.",
+      "replies": {
+        "paid": "O rádio voltou a pegar a novela. A dona Lurdes ligou para contar o capítulo inteiro. Você chegou no fim.",
+        "refused": "A dona Lurdes ouve a guerra pelo rádio e narra para o prédio inteiro. Já tem fã-clube na portaria."
+      }
+    },
+    {
+      "id": "bia-watch",
+      "day": 22,
+      "label": "Relógio de pulso (Bia)",
+      "amount": 15,
+      "from": "Bia",
+      "ask": "Pai, o Cronos para o tempo. Eu só quero um relógio para saber quanto falta para o recreio. É $15. Os ponteiros brilham.",
+      "replies": {
+        "paid": "A Bia confere o relógio a cada minuto. Disse que o recreio dura menos do que a sua cota.",
+        "refused": "A Bia desenhou um relógio no pulso, de caneta. Marca sempre a hora de você chegar. Nunca acerta."
+      }
+    },
+    {
+      "id": "door-lock",
+      "day": 24,
+      "label": "Fechadura nova (sua mãe)",
+      "amount": 20,
+      "from": "Mãe",
+      "requires": {
+        "caseId": "day3-frankie-reyes",
+        "verdicts": [
+          "denied",
+          "fraud"
+        ]
+      },
+      "ask": "Dizem na rua que o Cobrador visita a casa de quem trabalha em seguradora. A fechadura nova custa $20. A velha abre com um grampo da Bia.",
+      "replies": {
+        "paid": "Trocamos a fechadura. Ninguém tentou entrar. Mas de noite alguém deixou um recibo embaixo da porta, de $0,00.",
+        "refused": "Ficamos com a fechadura velha e uma cadeira encostada na porta. A Bia dorme de capacete, por via das dúvidas."
+      }
+    },
+    {
+      "id": "new-dishes",
+      "day": 25,
+      "label": "Louça nova (sua mãe)",
+      "amount": 20,
+      "from": "Mãe",
+      "ask": "O Terremoto passou no bairro. Não sobrou um prato. Os novos custam $20. Seu seguro residencial não cobre louça, eu li.",
+      "replies": {
+        "paid": "Pratos novos, de plástico. Sua mãe diz que é \"à prova de Sindicato\". A Bia testou jogando um. Era.",
+        "refused": "Estamos comendo na tampa das panelas. A Bia diz que é um restaurante chique e cobra gorjeta."
+      }
+    },
+    {
+      "id": "school-play",
+      "day": 27,
+      "label": "Fantasia da peça da escola (Bia)",
+      "amount": 15,
+      "from": "Bia",
+      "ask": "Pai, na peça da escola eu sou a perita que salva a cidade. Preciso de $15 para o terno e o carimbo de mentira. O carimbo é o mais importante.",
+      "replies": {
+        "paid": "A Bia carimbou o vilão da peça com NEGADO e a plateia levantou. A professora pediu para ela não carimbar o diretor.",
+        "refused": "A Bia fez a fantasia com um paletó seu e um carimbo de batata. Ficou com a sua cara. A plateia riu, ela não."
+      }
+    },
+    {
+      "id": "blackout-candles",
+      "day": 29,
+      "label": "Velas e pilhas para o apagão (sua mãe)",
+      "amount": 10,
+      "from": "Mãe",
+      "ask": "O apagão chegou aqui. Velas e pilhas custam $10. A Bia quer usar a lanterna UV de novo, eu prefiro ver os degraus.",
+      "replies": {
+        "paid": "Passamos a noite à luz de vela. A Bia contou histórias de terror sobre o Sr. Vance. Sua mãe riu mais do que devia.",
+        "refused": "Ficamos no escuro. A Bia ligou a lanterna UV e achou rastro da Dama Espectral na cozinha. Ninguém dormiu."
+      }
     }
   ],
   "endings": {

@@ -1060,6 +1060,8 @@ export interface FamilyRequest {
   label: string
   amount: number
   from: string
+  /** Asked only when the story got here. */
+  requires?: StoryRequirement
   /** The note that comes with the bill. */
   ask: string
   /** The note on the next morning. */

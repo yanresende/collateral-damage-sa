@@ -50,6 +50,7 @@
 - [x] **24. Os quatro que sumiam**: Helena, Pedro, Dona Marlene e Severino voltam conforme o carimbo, com quatro escolhas novas na mesa (D-078; aguarda teste do autor)
 - [x] **25. Demissão por erros demais**: advertências, demissão no meio da campanha, promoção só com 85% de acertos e o final Contrato não renovado (D-079; aguarda teste do autor)
 - [x] **26. Botão de Pânico com o Mecha-Doom**: a persiana custa uma hora, e sem ela o vilão quebra o vidro (D-080; aguarda teste do autor)
+- [x] **27. Pedidos de casa até o dia 29**: dez pedidos novos, dois deles conforme a história (D-081; aguarda teste do autor)
 
 ### Tela inicial (`tela/COMECE-AQUI.md`, D-065)
 
@@ -149,3 +150,4 @@
 - **2026-12-21 (Claude Code):** Helena, Pedro, Dona Marlene e Severino deixam de sumir: bilhete colado, ônibus da Bia, terreno do cais, família na escada e página da portaria. 146 testes de unidade, 37 E2E e `npm run build` sem erros.
 - **2026-12-21 (Claude Code):** advertências, demissão, promoção só com 85% de acertos e final Contrato não renovado. 154 testes de unidade, 37 E2E e `npm run build` sem erros.
 - **2026-12-21 (Claude Code):** Botão de Pânico com o Mecha-Doom nos dias 20 e 29: a persiana desce pela metade e custa uma hora; sem ela, contrariar o vilão custa o balcão ou um curativo. 156 testes de unidade, 37 E2E e `npm run build` sem erros.
+- **2026-12-21 (Claude Code):** pedidos de casa nos dias 15, 17, 19, 21, 22, 24, 25, 27 e 29; o do Marquinhos e a fechadura dependem da história. 157 testes de unidade, 37 E2E e `npm run build` sem erros.

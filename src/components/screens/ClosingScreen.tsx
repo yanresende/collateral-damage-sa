@@ -67,7 +67,7 @@ export function ClosingScreen() {
   )
   const bills = dueExpenses.filter(({ id }) => !isFamilyRequest(id))
   const homeBills = dueExpenses.filter(({ id }) => isFamilyRequest(id))
-  const requests = getFamilyRequests(day)
+  const requests = getFamilyRequests(day, verdicts)
   const upcoming = getUpcomingExpenses(day)
   const isBroke = report.balanceAfter < 0
   const pastReports = useGameStore((state) => state.reports)

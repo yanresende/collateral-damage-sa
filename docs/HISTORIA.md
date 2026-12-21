@@ -155,6 +155,7 @@ Antes do final, com o guichê fechado, a janela mostra na rua quem você ajudou 
 
 O final ainda muda em quatro detalhes:
 
+- **Pedidos de casa depois do dia 14:** óculos da sua mãe (15), o Marquinhos (17: advogado contra a sua negativa, ou a placa da loja que o seguro pagou), foto da turma (19), rádio da dona Lurdes (21), relógio da Bia (22), fechadura contra O Cobrador (24, só se ele existe), louça depois do Terremoto (25), fantasia de perita da Bia (27) e velas do apagão (29).
 - **Família:** não recusou nada (a Bia pendura seu crachá na geladeira), dividida (guardam seu prato no forno) ou recusou mais do que pagou (a Bia para de desenhar você).
 - **Seguro residencial:** quem deixou de pagar vira notícia, dormindo de casaco sem janela.
 - **Último dia:** a notícia do Seu Zé, conforme o carimbo do dia 30. Se ele não veio, "BANCA DA PRAÇA DA MATRIZ NÃO ABRE MAIS", e o final ANJO DA GUARDA deixa de citá-lo: só a esquina da banca fica vazia.
@@ -290,7 +291,6 @@ Valdir Trambique vem sete vezes: dias 2, 5, 11, 18, 22, 25 e 28. As seis primeir
 Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opinião pública ou do calendário. Bons pontos para pedir mudanças:
 
 1. **Opinião pública:** só gera notícia própria nos dias 2 a 4 e no final.
-2. **Família:** não há pedidos de dinheiro depois do dia 14, só a escada do dia 26.
 
 ## 6. Todos os personagens da história, carimbo por carimbo
 

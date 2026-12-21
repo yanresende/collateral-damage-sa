@@ -1,4 +1,5 @@
 import { familyData } from '../data'
+import { isMet } from './story'
 import type {
   Expense,
   FamilyChoice,
@@ -6,6 +7,7 @@ import type {
   FamilyMood,
   FamilyRequest,
   HomeNote,
+  StoryVerdicts,
 } from '../types/game'
 
 export type FamilyChoices = Record<string, FamilyChoice>
@@ -15,8 +17,9 @@ const HOME = 'Mãe'
 
 const DRAWINGS: Record<FamilyMood, FamilyDrawing> = { warm: 'cape', mixed: 'desk', cold: 'rain' }
 
-export const getFamilyRequests = (day: number): FamilyRequest[] =>
-  familyData.requests.filter((request) => request.day === day)
+/** What home asks on this day. Some asks depend on the story. */
+export const getFamilyRequests = (day: number, verdicts: StoryVerdicts = {}): FamilyRequest[] =>
+  familyData.requests.filter((request) => request.day === day && isMet(request.requires, verdicts))
 
 export const isFamilyRequest = (id: string): boolean =>
   familyData.requests.some((request) => request.id === id)
@@ -36,8 +39,9 @@ export function recordChoices(
   choices: FamilyChoices,
   day: number,
   skippedIds: string[],
+  verdicts: StoryVerdicts = {},
 ): FamilyChoices {
-  const today = getFamilyRequests(day)
+  const today = getFamilyRequests(day, verdicts)
   if (today.length === 0) return choices
   return {
     ...choices,
@@ -59,8 +63,9 @@ export const getDrawing = (choices: FamilyChoices): FamilyDrawing =>
   DRAWINGS[getFamilyMood(choices)]
 
 /** The answers to the requests of a day, as they come home the morning after. */
+/** Only what was asked has an answer: the choices tell. */
 export const getReplies = (day: number, choices: FamilyChoices): HomeNote[] =>
-  getFamilyRequests(day).flatMap(({ id, replies }) =>
+  familyData.requests.filter((request) => request.day === day).flatMap(({ id, replies }) =>
     choices[id] ? [{ from: HOME, text: replies[choices[id]] }] : [],
   )
 
