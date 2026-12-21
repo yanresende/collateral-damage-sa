@@ -149,6 +149,50 @@ def draw_shop_pictures(terminal):
     computer.alpha_composite(terminal, (1, 6))
     computer.save(SHOP / "search-terminal.png")
 
+    # A drawer pulled out, with the false bottom lifted and an envelope under it.
+    drawer = picture()
+    draw = ImageDraw.Draw(drawer)
+    draw.polygon([(8, 20), (63, 20), (67, 38), (4, 38)], fill=OUTLINE)
+    draw.polygon([(10, 21), (61, 21), (64, 36), (7, 36)], fill="#6b4224")
+    draw.rectangle((7, 30, 64, 36), fill="#8a5a32")
+    draw.rectangle((31, 32, 40, 34), fill="#c9a66a")
+    draw.rectangle((14, 22, 50, 28), fill="#b98a4a")
+    draw.line((14, 22, 50, 22), fill="#e0c08a")
+    draw.polygon([(18, 23), (46, 23), (32, 27)], fill="#8a6a3a")
+    # The lid of the false bottom, raised.
+    draw.polygon([(12, 6), (56, 2), (58, 7), (14, 12)], fill="#4e2e16")
+    draw.line((12, 6, 56, 2), fill="#8a5a32")
+    draw.line((14, 12, 13, 21), fill="#4e2e16")
+    drawer.save(SHOP / "false-bottom.png")
+
+    # A round stand with the four stamps of the game, one for each ink.
+    rotary = picture()
+    draw = ImageDraw.Draw(rotary)
+    draw.ellipse((14, 30, 58, 40), fill=OUTLINE)
+    draw.ellipse((15, 30, 57, 38), fill="#5a5f66")
+    draw.rectangle((34, 10, 38, 33), fill="#3b4146")
+    draw.ellipse((26, 4, 46, 12), fill="#79838a")
+    for x, ink in ((17, "#3e8a4c"), (27, "#b8322a"), (41, "#6b2a8a"), (51, "#c9932a")):
+        draw.rectangle((x + 1, 14, x + 3, 26), fill="#8a5a32")
+        draw.ellipse((x - 1, 6, x + 5, 14), fill="#a8732f")
+        draw.rectangle((x - 2, 26, x + 6, 30), fill=ink)
+        draw.line((x - 2, 26, x + 6, 26), fill="#f1ead2")
+    rotary.save(SHOP / "rotary-stamp.png")
+
+    # The magnifier of the shelf, with a violet lens that glows.
+    lens = picture()
+    draw = ImageDraw.Draw(lens)
+    draw.line((44, 26, 62, 40), fill=OUTLINE, width=6)
+    draw.line((44, 26, 61, 39), fill="#5a3a20", width=4)
+    draw.ellipse((10, 2, 48, 38), fill=OUTLINE)
+    draw.ellipse((12, 4, 46, 36), fill="#9aa3a9")
+    draw.ellipse((15, 7, 43, 33), fill="#3a1d6e")
+    draw.ellipse((18, 10, 40, 30), fill="#6a3ad8")
+    draw.ellipse((21, 12, 29, 19), fill="#c8a8ff")
+    for x, y in ((33, 24), (36, 18), (25, 27)):
+        draw.point((x, y), fill="#7dff7a")
+    lens.save(SHOP / "uv-magnifier.png")
+
 
 if __name__ == "__main__":
     SHOP.mkdir(exist_ok=True)

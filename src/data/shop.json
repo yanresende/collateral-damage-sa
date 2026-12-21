@@ -1,5 +1,12 @@
 [
   {
+    "id": "false-bottom",
+    "name": "Fundo falso na gaveta",
+    "price": 80,
+    "description": "Esconde o dinheiro que não devia estar ali. Se você gastar na loja algo que não sabe explicar, ninguém pergunta de onde veio.",
+    "tagline": "Vem com um segundo fundo falso, por garantia."
+  },
+  {
     "id": "cork-notes",
     "name": "Quadro organizado",
     "price": 90,
@@ -7,11 +14,25 @@
     "tagline": "Seis cores. Nenhuma delas combina."
   },
   {
+    "id": "rotary-stamp",
+    "name": "Carimbo giratório",
+    "price": 110,
+    "description": "Os carimbos ficam na mesa o dia inteiro. A gaveta não fecha mais depois de carimbar.",
+    "tagline": "Gira para o lado certo, quase sempre."
+  },
+  {
     "id": "coffee",
     "name": "Café da firma",
     "price": 120,
     "description": "Uma xícara por dia. Por dois minutos, o relógio da parede anda na metade da velocidade.",
     "tagline": "Não recomendado por médicos, nem por quem já provou."
+  },
+  {
+    "id": "uv-magnifier",
+    "name": "Lupa com luz UV",
+    "price": 130,
+    "description": "A lupa já mostra o que só a luz ultravioleta revela, sem acender outra lâmpada.",
+    "tagline": "Também acha manchas que você preferia não ver."
   },
   {
     "id": "armored-glass",

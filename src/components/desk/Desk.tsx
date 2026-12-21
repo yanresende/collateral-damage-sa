@@ -129,7 +129,10 @@ export function Desk() {
   const [stack, setStack] = useState<DocumentId[]>([])
   const [openTools, setOpenTools] = useState<ToggleToolId[]>(['manual'])
   const [armed, setArmed] = useState<Verdict | null>(null)
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false)
+  const hasRotaryStamp = useGameStore((state) => state.ownedItems.includes('rotary-stamp'))
+  const hasUvMagnifier = useGameStore((state) => state.ownedItems.includes('uv-magnifier'))
+  // With the rotary stamp, the stamps stay out all day.
+  const [isDrawerOpen, setIsDrawerOpen] = useState(hasRotaryStamp)
   /** Papers taken from the tray. Each client's own start there. */
   const [taken, setTaken] = useState<{ caseId: string; papers: ClientPaperId[] } | null>(null)
   const [pull, setPull] = useState<{ paper: CounterPaperId; event: PointerEvent } | null>(null)
@@ -263,7 +266,7 @@ export function Desk() {
       ...place,
       pending: verdict === 'denied' || verdict === 'settlement' ? verdict : undefined,
     })
-    setIsDrawerOpen(false)
+    setIsDrawerOpen(hasRotaryStamp)
     if (verdict === 'denied' || verdict === 'settlement') playSound('stamp-grab')
     else decide({ verdict })
   }
@@ -405,7 +408,7 @@ export function Desk() {
             <PolaroidDocument
               polaroid={claimCase.polaroid}
               isMagnifierOn={openTools.includes('magnifier')}
-              isUvOn={openTools.includes('uv')}
+              isUvOn={openTools.includes('uv') || (hasUvMagnifier && openTools.includes('magnifier'))}
             />
           </DraggableDocument>
         )}

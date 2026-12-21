@@ -862,3 +862,15 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - **Catálogo:** nome com mais de 16 letras fica com letra menor, para não encostar na equipe.
 - Retratos em `scripts/draw_super_portraits.py`; marcas em `damageMarks.ts`.
 - `SAVE_VERSION` não mudou: a fila salva continua a mesma, e os supers novos só aparecem nos clientes sorteados depois.
+
+## D-086 — Três itens novos na loja (2026-12-21)
+
+**Decisão:** o autor pediu os itens do GDD que faltavam na loja. Preços, efeitos e textos foram escolhidos aqui e podem mudar.
+
+- **Fundo falso na gaveta ($80):** quem o comprou antes não é descoberto ao gastar na loja o dinheiro do envelope (D-047). Só vale se já estiver na gaveta: comprado na noite do envelope, com o dinheiro dele, ainda denuncia. A descoberta pela reclamação do empresário continua. O GDD também fala em esconder documentos numa auditoria; o jogo não tem documento para esconder, então ficou de fora.
+- **Carimbo giratório ($110):** o GDD fala em reduzir o tempo de troca de carimbo. Aqui, a gaveta abre com o turno e não fecha depois de carimbar. A aba CARIMBOS ainda a fecha, porque aberta ela cobre parte da mesa.
+- **Lupa com luz UV ($130):** com a lupa ligada, a foto mostra também as marcas que só a Luz UV revela. A Luz UV continua na mesa.
+- **Preços:** abaixo do vidro e do terminal, que mudam mais o jogo. Com a economia de D-083, quem atende 8 clientes por dia termina o mês com cerca de $500, o bastante para alguns itens.
+- **Loja numa folha só:** com sete itens, a folha de duas colunas passava da tela. Agora são quatro colunas, e o saldo, as contas de amanhã e o botão PRÓXIMO DIA ficam na oitava casa.
+- Desenhos em `scripts/draw_shop_items.py`.
+- `SAVE_VERSION` não mudou.

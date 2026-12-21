@@ -782,7 +782,14 @@ export interface Expense {
   preventedBy?: ShopItemId
 }
 
-export type ShopItemId = 'cork-notes' | 'coffee' | 'armored-glass' | 'search-terminal'
+export type ShopItemId =
+  | 'cork-notes'
+  | 'coffee'
+  | 'armored-glass'
+  | 'search-terminal'
+  | 'rotary-stamp'
+  | 'false-bottom'
+  | 'uv-magnifier'
 
 /** Office supplies sold between days. They last for the whole game. */
 export interface ShopItem {

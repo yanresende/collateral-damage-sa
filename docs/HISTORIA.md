@@ -98,7 +98,7 @@ flowchart TD
     D8{"Dia 8: envelope de 120 dólares para não pagar a florista Celeste"}
     D8 -->|"Devolveu"| E0["Nada acontece"]
     D8 -->|"Guardou e aprovou a Celeste"| E1["Descoberto: auditoria no dia 9 e devolução de 240 dólares"]
-    D8 -->|"Guardou e não aprovou"| E2["Só é descoberto se gastar o dinheiro na loja na mesma noite"]
+    D8 -->|"Guardou e não aprovou"| E2["Só é descoberto se gastar o dinheiro na loja na mesma noite, e sem fundo falso na gaveta"]
 
     C8{"Dia 8: floricultura da Celeste"}
     C8 -->|"Aprovado"| C16A["Dia 16: ela volta agradecida"]

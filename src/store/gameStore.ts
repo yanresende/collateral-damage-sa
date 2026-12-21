@@ -362,7 +362,9 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
     set({
       balance: balance - item.price,
       ownedItems: [...ownedItems, id],
-      ...(isFoundAtShop(day, storyVerdicts, balance, item.price) && { storyVerdicts: markFound(storyVerdicts) }),
+      // A false bottom bought before keeps the envelope money out of sight.
+      ...(!ownedItems.includes('false-bottom') &&
+        isFoundAtShop(day, storyVerdicts, balance, item.price) && { storyVerdicts: markFound(storyVerdicts) }),
     })
   },
 

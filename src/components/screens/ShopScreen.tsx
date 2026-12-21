@@ -14,21 +14,21 @@ function ShopCard({ item }: { item: ShopItem }) {
   const isOwned = ownedItems.includes(item.id)
 
   return (
-    <li className="flex flex-col border-[0.125rem] border-paper-dark bg-white/30 p-3">
-      <div className="flex gap-4">
+    <li className="flex flex-col border-[0.125rem] border-paper-dark bg-white/30 p-2.5">
+      <div className="flex gap-3">
         <img
           src={getSpriteUrl(`loja/${item.id}.png`)}
           alt=""
           draggable={false}
-          className="h-[5.5rem] w-[9rem] shrink-0"
+          className="h-[3.67rem] w-[6rem] shrink-0"
         />
         <div className="flex-1">
-          <h2 className="font-display text-3xl leading-none">{item.name}</h2>
-          <p className="mt-1.5 text-lg leading-[1.1] text-page-label">{item.tagline}</p>
+          <h2 className="font-display text-2xl leading-none">{item.name}</h2>
+          <p className="mt-1 text-base leading-[1.05] text-page-label">{item.tagline}</p>
         </div>
       </div>
-      <p className="mt-2.5 flex-1 text-xl leading-[1.15]">{item.description}</p>
-      <div className="mt-2.5 flex items-center justify-between">
+      <p className="mt-2 flex-1 text-lg leading-[1.1]">{item.description}</p>
+      <div className="mt-2 flex items-center justify-between">
         <span className="font-pixel text-base leading-none">{formatMoney(item.price)}</span>
         {isOwned ? (
           <span className="py-3 font-pixel text-xs leading-none text-approved">COMPRADO</span>
@@ -62,38 +62,35 @@ export function ShopScreen() {
   const isRisky = ownedItems.length > 0 && balance < bills
 
   return (
-    <main className="flex h-full items-center justify-center gap-8 bg-wood wood-grain">
+    <main className="flex h-full items-center justify-center bg-wood wood-grain">
       <PaperDrop>
-        <article className="w-[51rem] bg-paper p-7 text-ink paper-shadow">
+        <article className="w-[76rem] bg-paper p-6 text-ink paper-shadow">
           <header className="flex items-end justify-between border-b-[0.1875rem] border-ink pb-4">
             <h1 className="font-pixel text-base leading-none">MATERIAL DE ESCRITÓRIO</h1>
             <p className="text-xl leading-none">A empresa não reembolsa.</p>
           </header>
-          <ul className="mt-4 grid grid-cols-2 gap-4">
+          {/* Seven items and the till fill two rows of four. */}
+          <ul className="mt-4 grid grid-cols-4 gap-3">
             {shopItems.map((item) => (
               <ShopCard key={item.id} item={item} />
             ))}
+            <li className="flex flex-col justify-between gap-3 p-1">
+              <dl className="grid grid-cols-[1fr_auto] gap-y-1 text-2xl leading-tight">
+                <dt>Seu saldo</dt>
+                <dd className="font-bold">{formatMoney(balance)}</dd>
+                <dt>Contas de amanhã</dt>
+                <dd className="text-denied">{formatMoney(-bills)}</dd>
+              </dl>
+              {isRisky && (
+                <p role="status" className="bg-[#f2b8ae] p-2.5 text-lg leading-[1.1]">
+                  Seu saldo não cobre as contas de amanhã. Se o dia render pouco, você será despejado.
+                </p>
+              )}
+              <PrimaryButton onClick={leaveShop}>PRÓXIMO DIA</PrimaryButton>
+            </li>
           </ul>
         </article>
       </PaperDrop>
-      <div className="flex w-[19rem] flex-col items-start gap-8">
-        <PaperDrop delay={0.2}>
-          <dl className="grid w-[19rem] grid-cols-[1fr_auto] gap-y-2 bg-paper p-5 text-2xl leading-tight text-ink paper-shadow">
-            <dt>Seu saldo</dt>
-            <dd className="font-bold">{formatMoney(balance)}</dd>
-            <dt>Contas de amanhã</dt>
-            <dd className="text-denied">{formatMoney(-bills)}</dd>
-          </dl>
-        </PaperDrop>
-        {isRisky && (
-          <PaperDrop>
-            <p role="status" className="bg-[#f2b8ae] p-5 text-2xl leading-tight text-ink paper-shadow">
-              Seu saldo não cobre as contas de amanhã. Se o dia render pouco, você será despejado.
-            </p>
-          </PaperDrop>
-        )}
-        <PrimaryButton onClick={leaveShop}>PRÓXIMO DIA</PrimaryButton>
-      </div>
     </main>
   )
 }

@@ -490,9 +490,19 @@ describe('the envelope of day 8', () => {
     reachDay8()
     game().answerBribe(true)
     playDay(denyingTheFlorist)
-    const [item] = shopItems
+    const item = shopItems.find(({ id }) => id === 'cork-notes')!
     useGameStore.setState({ balance: item.price + bribe.amount - 1 })
     game().buyItem(item.id)
     expect(bribeVerdict()).toBe('fraud')
+  })
+
+  it('is not found out at the shop by who already has a false bottom', () => {
+    reachDay8()
+    game().answerBribe(true)
+    playDay(denyingTheFlorist)
+    const item = shopItems.find(({ id }) => id === 'cork-notes')!
+    useGameStore.setState({ balance: item.price + bribe.amount - 1, ownedItems: ['false-bottom'] })
+    game().buyItem(item.id)
+    expect(bribeVerdict()).toBe('approved')
   })
 })
