@@ -426,8 +426,8 @@ export async function playDay(page: Page, { day, override, keepsEnvelope = false
     await answerNotes(page, day, deniedNotes)
     const claimant = await page.getByRole('region', { name: 'Diálogo' }).getByRole('heading').innerText()
     const panicButton = page.getByRole('button', { name: 'BOTÃO DE PÂNICO — BAIXAR PERSIANA' })
-    // On O Cobrador, the shutter would end the visit.
-    if (claimant !== 'Frankie Reyes' && (await panicButton.isVisible())) {
+    // On O Cobrador, the shutter would end the visit. On day 20 the glass is left open, to break.
+    if (day === 29 && claimant !== 'Frankie Reyes' && (await panicButton.isVisible())) {
       await panicButton.click()
       await expect(page.getByRole('button', { name: 'PERSIANA DE AÇO BAIXADA' })).toBeVisible()
     }

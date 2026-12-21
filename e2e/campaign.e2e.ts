@@ -54,6 +54,8 @@ for (const random of [0.1, 0.42, 0.87]) {
       const denies = isCold ? ['day24-marlene-offer', 'day26-severino-stairs'] : []
       expect(await playDay(page, { day, callsPrecinct, apologizes, denies })).toBe(0)
       if (day === 20) await expect(page.getByText('Conserto do balcão, após o Mecha-Doom')).toBeVisible()
+      // The shutter was lowered in the dark.
+      if (day === 29) await expect(page.getByText('Curativo: o soco do Mecha-Doom no escuro')).toHaveCount(0)
       if (day === 23) await expect(page.getByText('Gesso da Bia')).toBeVisible()
       if (day === 26) await expect(page.getByText('Comida: pastel da Dona Marlene')).toHaveCount(isCold ? 0 : 1)
       if (day === 30) await expect(page.getByText('Quatro pratos a mais')).toHaveCount(isCold ? 0 : 1)
