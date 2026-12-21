@@ -135,10 +135,11 @@
   </section>
   <section>
     <h2>Como sai o final</h2>
-    <p>No dia 30 o jogo faz três perguntas, nesta ordem, e para no primeiro "sim".</p>
+    <p>No dia 30 o jogo faz quatro perguntas, nesta ordem, e para no primeiro "sim".</p>
     <p>Antes disso, com o guichê fechado, a janela mostra na rua quem você ajudou. Quem não ajudou ninguém vê a rua vazia.</p>
     <div class="finals" id="finals"></div>
     <p class="evicted"><b>DESPEJO:</b> fechar qualquer dia com saldo negativo acaba o jogo ali mesmo, antes de todas as perguntas.</p>
+    <p class="evicted"><b>DEMISSÃO:</b> <span id="fired"></span></p>
   </section>
   <section>
     <h2>Os 30 dias</h2>
@@ -158,6 +159,7 @@ const data = JSON.parse(document.getElementById('data').textContent)
 const STAMPS = { approved: 'APROVADO', settlement: 'ACORDO', denied: 'NEGADO', fraud: 'FRAUDE' }
 const DOSSIER = 'day27-dossier'
 const OPINION = 'opinion'
+const RECORD = 'record'
 const BRIBE = data.bribe.caseId
 const choices = {}
 /** Called after every click, to show which parts of the page belong to the chosen path. */
@@ -211,10 +213,11 @@ function verdictOf(id) {
 }
 
 /** Same order as src/engine/endings.ts. */
-function resolveEnding(dossier, bribe, opinion) {
+function resolveEnding(dossier, bribe, opinion, record) {
   if (dossier === 'approved') return 'whistleblower'
   if (bribe !== 'denied') return 'corrupt'
-  return opinion === 'loved' ? 'guardian' : 'employee'
+  if (opinion === 'loved') return 'guardian'
+  return record === 'good' ? 'employee' : 'expired'
 }
 function possibleEndings() {
   const open = (id, all) => (choices[id] ? [choices[id]] : all)
@@ -223,7 +226,8 @@ function possibleEndings() {
   const dossiers = trustSoFar() === 'denied' ? ['denied'] : open(DOSSIER, ['approved', 'denied'])
   for (const dossier of dossiers)
     for (const bribe of open(BRIBE, ['approved', 'denied']))
-      for (const opinion of open(OPINION, ['loved', 'other'])) found.add(resolveEnding(dossier, bribe, opinion))
+      for (const opinion of open(OPINION, ['loved', 'other']))
+        for (const record of open(RECORD, ['good', 'bad'])) found.add(resolveEnding(dossier, bribe, opinion, record))
   return found
 }
 
@@ -375,11 +379,15 @@ document.getElementById('finals').append(
   question(3, 'Dia 8', 'Guardou o envelope?', 'Vale a escolha do envelope pardo, descoberto ou não.', bribeState),
   question(5, 'Dia 30', 'A cidade está a favor?', `A opinião pública precisa terminar em ${data.lovedFrom} ou mais, de 100. Sobe quando você paga gente honesta.`,
     stampButton(OPINION, 'loved', 'A FAVOR'), stampButton(OPINION, 'other', 'DIVIDIDA OU CONTRA')),
-  h('div', { className: 'card question', style: '--order: 7' },
-    h('h3', {}, 'Nenhum "sim"'), h('span', { className: 'sub' }, 'Sobra o final de quem só cumpriu o expediente.')),
+  question(7, 'Dia 30', 'Acertou o bastante?', `Pelo menos ${data.discipline.promotedFrom * 100}% dos carimbos do mês, e menos de ${data.discipline.warningsToFire} advertências na pasta.`,
+    stampButton(RECORD, 'good', 'ACERTOU'), stampButton(RECORD, 'bad', 'ERROU DEMAIS')),
   endingCard('whistleblower', 2, 'Sim'), endingCard('corrupt', 4, 'Sim'),
-  endingCard('guardian', 6, 'Sim'), endingCard('employee', 8, 'Então'),
+  endingCard('guardian', 6, 'Sim'), endingCard('employee', 8, 'Sim'),
+  h('div', { className: 'card question', style: '--order: 9' },
+    h('h3', {}, 'Nenhum "sim"'), h('span', { className: 'sub' }, 'O mês acabou, e o emprego também.')),
+  endingCard('expired', 10, 'Então'),
 )
+document.getElementById('fired').textContent = `a ${data.discipline.warningsToFire}ª advertência na pasta acaba o jogo no fechamento do dia, menos no dia 30. Um dia com ${data.discipline.errorsFrom} erros ou mais, se forem um terço dos carimbos, rende uma. Um dia sem erro, com a cota cumprida, rasga uma.`
 
 const forks = new Set(data.threads.map(({ caseId }) => caseId))
 const ACTS = ['Ato 1: A Rotina', 'Ato 2: As Rachaduras', 'Ato 3: Dano Total']

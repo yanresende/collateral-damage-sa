@@ -749,3 +749,42 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - ACORDO no dia 28 não traz represália: ele recebe metade.
 - O mapa da história agora mostra também os memorandos e as auditorias que dependem de um carimbo.
 - `SAVE_VERSION` não mudou: partida salva abre. Quem já passou do dia 6 não recebe o papel nem as contas.
+
+## D-078 — Os quatro que sumiam (2026-12-21)
+
+**Decisão do autor:** dar consequência a Helena, Pedro, Dona Marlene e Severino. Textos e valores foram escolhidos aqui e podem mudar. O roteiro está em `docs/HISTORIA.md`.
+
+- **Quase só dados:** são papéis da mesa, contas, notícias e uma auditoria, com o `requires` que já existia. Nenhum cliente novo, para não encher os dias.
+- **Quem segue o manual também decide:** negar a Dona Marlene e o Severino leva a uma segunda pergunta, agora sem manual.
+- **`waivers`:** a conta que outra pessoa paga agora aceita várias condições, em lista. A comida do dia 26 tem duas.
+- **`home`:** resposta de papel pode contar como pedido da família, atendido ou recusado. Entra em `familyChoices` no fechamento, e muda o desenho do mural e a frase do final.
+- **Segunda chance:** o bilhete colado vale o mesmo sinal que o do dia 14, e não um quinto (D-074).
+- **Notícias:** o jornal dos dias 23 e 29 já tem três. Por isso o ônibus chega por bilhete, e a página da portaria, pelo memorando.
+- O final ANJO DA GUARDA deixou de citar a Dona Marlene, que pode ter vendido o quiosque.
+- **Simulação,** 25 partidas por estilo, com 6 clientes por dia e contas pagas: ninguém quebra. O saldo final médio é de $461 para quem nega e recusa, $406 para quem nega e depois ajuda, e $356 para quem paga os quatro.
+- `SAVE_VERSION` não mudou: partida salva abre, e só perde os papéis dos dias que já passaram.
+
+## D-079 — Demissão e promoção por acertos (2026-12-21)
+
+**Decisão do autor:** errar demais leva à demissão, e Funcionário do Mês só vem para quem acerta. Números e textos foram escolhidos aqui, ficam em `src/data/discipline.json` e podem mudar. As contas ficam em `src/engine/discipline.ts`.
+
+- **Advertência:** o dia precisa ter 3 erros e um terço dos carimbos errados. Só a contagem puniria quem atende muita gente. Poupar uma ou duas pessoas por dia não rende advertência, para não fechar o caminho do Anjo da Guarda.
+- **Volta atrás:** um dia sem erro, com a cota cumprida, rasga uma.
+- **Sem surpresa:** o fechamento avisa antes de o jogador fechar o dia. Isso não revela erro novo, porque ele já mostra o total de erros.
+- **Nada novo gravado:** advertências saem dos relatórios dos dias, e `game_over` com saldo positivo é demissão. `SAVE_VERSION` não mudou.
+- **Dia 30:** ninguém é demitido. Decidem os finais, e os outros três continuam valendo para quem errou muito.
+- **CONTRATO NÃO RENOVADO** é o quinto final do dia 30: menos de 85% de acertos, ou 3 advertências na pasta.
+- **Simulação,** 25 partidas por nível, pagando tudo e sem contar as escolhas do suborno e do dossiê. Com 10 clientes por dia: 95% de acerto, 25 promovidas; 85%, 10 promovidas, 5 não renovadas e 10 despejadas; 70%, 3 demitidas e 22 despejadas. Quem erra muito costuma quebrar antes: a demissão pega quem tem dinheiro guardado.
+- O calendário tem agora sete finais. Os nomes perderam o prefixo "Final:", para a folha caber na tela.
+
+## D-080 — O Botão de Pânico contra o Mecha-Doom (2026-12-21)
+
+**Decisão:** o autor escolheu dar consequência ao botão, que era só cena nos dias 20 e 29. Valores e textos foram escolhidos aqui e podem mudar.
+
+- **Troca:** baixar a persiana antes do carimbo custa uma hora do turno (`shutter.minutes`, no caso fixo), menos clientes e menos chance de cota. Sem ela, negar, acusar ou fazer acordo com o Mecha-Doom quebra o vidro: o conserto do balcão ($25, dia 20) ou um curativo ($20, dia 29). Pagar por inteiro não quebra nada.
+- **Só antes do carimbo:** depois dele, o botão some. Quem já sabe que vai pagar o vilão não perde a hora à toa.
+- **Gravado em `storyVerdicts`:** `day20-shutter` e `day29-blackout-shutter`, com `approved` (baixou) ou `denied` (carimbou com o vidro aberto). As contas usam o `requires` de sempre. O id `day29-shutter` já era o pânico com O Cobrador.
+- **O atendimento continua:** a persiana cobre o rosto, mas não o balcão, com o texto "Pela fresta". `isHostileAttack` virou `shutter`.
+- O vidro blindado evita as duas contas, e a Helena continua pagando o balcão de quem a ajudou. Com o vidro, apertar só custa tempo.
+- O memorando do dia 20 e o do dia 29 avisam do preço das duas escolhas.
+- `SAVE_VERSION` não mudou: quem está no meio do dia 20 com o vilão no guichê só não vê a persiana, se já a tinha baixado.

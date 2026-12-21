@@ -62,9 +62,11 @@
   "untitled": "Partida",
   "endings": {
     "evicted": "Despejo",
-    "whistleblower": "Final: Denunciante",
-    "corrupt": "Final: Corrupto",
-    "guardian": "Final: Anjo da Guarda",
-    "employee": "Final: Funcionário do Mês"
+    "fired": "Demissão",
+    "whistleblower": "Denunciante",
+    "corrupt": "Corrupto",
+    "guardian": "Anjo da Guarda",
+    "expired": "Contrato não renovado",
+    "employee": "Funcionário do Mês"
   }
 }

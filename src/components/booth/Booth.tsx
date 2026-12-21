@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
-import { selectAbsence, selectCurrentCase, selectShutOut, selectWaitingClients, useGameStore } from '../../store/gameStore'
+import { selectAbsence, selectCurrentCase, selectShutOut, selectShutter, selectWaitingClients, useGameStore } from '../../store/gameStore'
 import { box, getPiece, getSpriteUrl, pieceBox, px } from '../office'
 import { OfficeSprite, OfficeText } from '../OfficeSprite'
 import { VERDICT_MOODS } from '../verdicts'
@@ -13,6 +13,7 @@ export function Booth({ isPaused }: { isPaused: boolean }) {
   const waiting = useGameStore(selectWaitingClients)
   const shutOut = useGameStore(selectShutOut)
   const absence = useGameStore(selectAbsence)
+  const shutter = useGameStore(selectShutter)
 
   return (
     <>
@@ -62,6 +63,31 @@ export function Booth({ isPaused }: { isPaused: boolean }) {
           >
             <span className="bg-[#1d2224]" style={{ padding: `${px(8)} ${px(12)}` }}>
               {shutOut.panic.text}
+            </span>
+          </motion.div>
+        </div>
+      )}
+      {shutter && (
+        <div
+          className="pointer-events-none overflow-clip"
+          style={{ ...pieceBox('guiche_vidro_e_bancada'), zIndex: getPiece('guiche_vidro_e_bancada').z + 1 }}
+        >
+          {/* Lowered over the face, but not to the counter: the papers still pass under it. */}
+          <motion.div
+            role="status"
+            className="flex h-[62%] w-full items-end justify-start font-display text-[#f3ead6]"
+            initial={{ y: '-100%' }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.35, ease: 'easeIn' }}
+            style={{
+              padding: `0 0 ${px(14)} ${px(30)}`,
+              fontSize: px(26),
+              lineHeight: 1.1,
+              background: `repeating-linear-gradient(#5d666b 0 ${px(6)}, #454d52 ${px(6)} ${px(24)}, #2c3236 ${px(24)} ${px(30)})`,
+            }}
+          >
+            <span className="bg-[#1d2224]" style={{ padding: `${px(6)} ${px(10)}` }}>
+              {shutter.text}
             </span>
           </motion.div>
         </div>

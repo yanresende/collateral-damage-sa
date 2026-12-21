@@ -444,8 +444,11 @@ export interface ClaimCase {
   outcomes: Partial<Record<Verdict, CaseOutcome>>
   /** Replaces the usual effect on public morale (see morale.ts). */
   publicOpinion?: Partial<Record<Verdict, number>>
-  /** When true, the panic button appears to lower the steel shutter during this visit. */
-  isHostileAttack?: boolean
+  /**
+   * The panic button lowers the steel shutter before the stamp, and the visit goes on through the
+   * gap. Lowered or not is remembered as `approved` or `denied` under `caseId`; it costs `minutes`.
+   */
+  shutter?: { caseId: string; minutes: number; text: string }
   /**
    * The panic button also ends this visit, with the form unstamped. It is remembered in
    * `StoryVerdicts` under `caseId`, as approved. The text is what the player sees on the shutter.
@@ -652,10 +655,10 @@ export interface ScheduledBulletin {
 // --- Calendar (calendar.json) ---
 
 /** The 4 definitive GDD campaign routes reached at the end of day 30. */
-export type CampaignEndingId = 'whistleblower' | 'corrupt' | 'guardian' | 'employee'
+export type CampaignEndingId = 'whistleblower' | 'corrupt' | 'guardian' | 'employee' | 'expired'
 
 /** How a game can end: evicted early, or one of the 4 definitive campaign routes. */
-export type EndingId = 'evicted' | CampaignEndingId
+export type EndingId = 'evicted' | 'fired' | CampaignEndingId
 
 export interface CampaignEnding {
   id: CampaignEndingId
@@ -737,8 +740,8 @@ export interface Expense {
   toDay?: number
   isOptional: boolean
   requires?: StoryRequirement
-  /** Someone else pays it on this day, if the story got there. */
-  waiver?: { day: GameDay; label: string; requires: StoryRequirement }
+  /** Someone else pays it on that day, if the story got there. The first one that fits counts. */
+  waivers?: { day: GameDay; label: string; requires: StoryRequirement }[]
   /** Not charged to whoever owns this item. */
   preventedBy?: ShopItemId
 }
@@ -841,6 +844,8 @@ export interface NoteAnswer {
   income?: NoteIncome
   /** How much the city likes or dislikes the answer. */
   publicOpinion?: number
+  /** Remembered at home like the answer to one of their requests (see family.ts). */
+  home?: FamilyChoice
 }
 
 /** A paper that lands on the desk by itself. With a choice, it waits for the answer. */
@@ -858,6 +863,26 @@ export interface GrudgeConfig {
   /** Never stored: the stamp of whichever visit happened. */
   caseId: string
   visits: string[]
+}
+
+/** Warnings on file, and what the boss writes about them (discipline.json, discipline.ts). */
+export interface DisciplineConfig {
+  /** A bad day has at least this many errors, and this share of the stamps. */
+  errorsFrom: number
+  errorShareFrom: number
+  warningsToFire: number
+  /** Share of right stamps, over the month, that earns the promotion. */
+  promotedFrom: number
+  memoLine: string
+  closingTitle: string
+  closingText: string
+  closingFinal: string
+  closingRemoved: string
+  firedTitle: string
+  firedText: string
+  firedNote: string
+  /** Replaces the note when the city is in favor. */
+  firedLoved: string
 }
 
 /** Someone who may come to the street on the last night. */

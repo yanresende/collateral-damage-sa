@@ -1,4 +1,8 @@
 import { useState } from 'react'
+import { discipline } from '../../data'
+import { getFiredText } from '../../engine/discipline'
+import { getPublicMood } from '../../engine/morale'
+import { getEarlyEnding } from '../../store/calendar'
 import { useGameStore } from '../../store/gameStore'
 import { formatMoney } from '../format'
 import { PrimaryButton } from '../PrimaryButton'
@@ -9,6 +13,8 @@ import { PaperDrop } from './PaperDrop'
 export function GameOverScreen() {
   const day = useGameStore((state) => state.day)
   const balance = useGameStore((state) => state.balance)
+  const isFired = useGameStore((state) => getEarlyEnding(state) === 'fired')
+  const isLoved = useGameStore((state) => getPublicMood(state.publicMorale) === 'loved')
   const startGame = useGameStore((state) => state.startGame)
   const [isCalendarOpen, setIsCalendarOpen] = useState(false)
 
@@ -16,13 +22,20 @@ export function GameOverScreen() {
     <main className="flex h-full flex-col items-center justify-center gap-12 bg-wall-dark">
       <PaperDrop>
         <article className="w-[38rem] -rotate-1 bg-paper p-10 text-ink paper-shadow">
-          <h1 className="font-pixel text-2xl leading-normal text-denied">ORDEM DE DESPEJO</h1>
+          <h1 className="font-pixel text-2xl leading-normal text-denied">
+            {isFired ? discipline.firedTitle : 'ORDEM DE DESPEJO'}
+          </h1>
           <p className="mt-5 text-3xl leading-tight">
-            Com saldo de {formatMoney(balance)} no dia {day}, você não pagou o aluguel. A Metro
-            Collateral lamenta e já anunciou a vaga.
+            {isFired
+              ? getFiredText(day)
+              : `Com saldo de ${formatMoney(balance)} no dia ${day}, você não pagou o aluguel. A Metro Collateral lamenta e já anunciou a vaga.`}
           </p>
           <p className="mt-5 text-2xl leading-tight">
-            Este imóvel não tem cobertura contra falência do inquilino.
+            {isFired
+              ? isLoved
+                ? discipline.firedLoved
+                : discipline.firedNote
+              : 'Este imóvel não tem cobertura contra falência do inquilino.'}
           </p>
         </article>
       </PaperDrop>

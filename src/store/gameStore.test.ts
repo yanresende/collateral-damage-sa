@@ -3,7 +3,8 @@ import { bribe, days, economy, shopItems } from '../data'
 import { getVisits } from '../engine/caseGenerator'
 import { FACT_FIELDS } from '../engine/inspection'
 import { getMemo } from '../engine/newspaper'
-import type { ClaimCase, Decision, StoryVerdicts } from '../types/game'
+import { evaluateDecision } from '../engine/rules'
+import type { ClaimCase, Decision, GameDay, StoryVerdicts } from '../types/game'
 import {
   selectAbsence,
   selectAiredBulletin,
@@ -11,8 +12,11 @@ import {
   selectCurrentCase,
   selectIsHeadlightOn,
   selectShutOut,
+  selectShutter,
   useGameStore,
+  type GameState,
 } from './gameStore'
+import { getEarlyEnding } from './calendar'
 
 const game = () => useGameStore.getState()
 
@@ -83,6 +87,23 @@ describe('game store', () => {
     playDay(() => ({ verdict: 'denied', citedRuleId: 'nope' }))
     expect(game().phase).toBe('game_over')
     expect(game().balance).toBeLessThan(0)
+  })
+
+  it('fires on the third warning, but never after the last day, and eviction comes first', () => {
+    const bad = { correctCount: 3, errorCount: 3, isQuotaMet: false } as GameState['reports'][number]
+    const close = (day: GameDay, balance: number) => {
+      game().startGame(1)
+      const [client] = game().line
+      const results = Array.from({ length: 3 }, () =>
+        evaluateDecision(client, { verdict: 'denied', citedRuleId: 'nope' }),
+      )
+      useGameStore.setState({ phase: 'closing', day, balance, reports: [bad, bad], results })
+      game().closeDay()
+      return [game().phase, getEarlyEnding(game())]
+    }
+    expect(close(12, 500)).toEqual(['game_over', 'fired'])
+    expect(close(12, 0)).toEqual(['game_over', 'evicted'])
+    expect(close(30, 500)[0]).toBe('last_night')
   })
 
   it('ignores locked stamps, double stamps and early dismissal', () => {
@@ -239,6 +260,30 @@ describe('game store', () => {
     expect(game().cases).toHaveLength(served)
     expect(game().storyVerdicts).toMatchObject({ 'day29-shutter': 'approved' })
     expect(game().storyVerdicts).not.toHaveProperty('day29-collector')
+  })
+
+  it('lowers the shutter before the Mecha-Doom is stamped, at the cost of an hour', () => {
+    const meetMecha = (press: 'before' | 'after' | 'never') => {
+      game().startGame(42)
+      useGameStore.setState({ day: 20, visits: getVisits(20, {}) })
+      game().startShift()
+      game().callNextClient()
+      while (selectCurrentCase(game())!.claimant.name !== 'Mecha-Doom') {
+        wait(60)
+        game().decide(byTheManual(selectCurrentCase(game())!))
+        game().callNextClient()
+      }
+      const clock = game().clock
+      if (press === 'before') game().triggerPanicShutter()
+      game().decide({ verdict: 'denied', citedRuleId: 'villain-policy' })
+      if (press === 'after') game().triggerPanicShutter()
+      return [game().clock - clock, selectShutter(game())?.caseId ?? null, game().storyVerdicts['day20-shutter']]
+    }
+    expect(meetMecha('before')).toEqual([60, 'day20-shutter', 'approved'])
+    // The visit goes on: the stamp still counts.
+    expect(game().results.at(-1)?.isCorrect).toBe(true)
+    expect(meetMecha('after')).toEqual([0, null, 'denied'])
+    expect(meetMecha('never')).toEqual([0, null, 'denied'])
   })
 
   it('keeps or loses the headlight with the stamp', () => {

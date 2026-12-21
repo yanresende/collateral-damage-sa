@@ -8,13 +8,14 @@ import {
   nameSwindler,
   rememberClients,
 } from '../engine/caseGenerator'
-import { getLandedNotes, settleNotes } from '../engine/deskNotes'
+import { getHomeAnswers, getLandedNotes, settleNotes } from '../engine/deskNotes'
+import { isFired } from '../engine/discipline'
 import { buildDayReport, getDayConfig } from '../engine/economy'
 import { applyMorale, forgetOvernight, getMoraleChange, getPublicMood } from '../engine/morale'
 import { findDiscrepancy, getContested } from '../engine/inspection'
 import { evaluateDecision, getActiveRules, reviewCase } from '../engine/rules'
 import { getAiredBulletin, getTickerLine, scheduleBulletin } from '../engine/bulletins'
-import { advanceClock, COFFEE_SECONDS, getDueVisit, isClosingTime } from '../engine/shift'
+import { advanceClock, COFFEE_SECONDS, getDueVisit, isClosingTime, SHIFT_MINUTES } from '../engine/shift'
 import { canBuy, getShopItem, isShopOpen } from '../engine/shop'
 import { recordChoices, type FamilyChoices } from '../engine/family'
 import type {
@@ -43,7 +44,7 @@ export type GamePhase =
   | 'closing'
   /** Bills paid; the player may spend what is left. `day` is still the one that ended. */
   | 'shop'
-  /** Balance fell below zero. */
+  /** Balance fell below zero, or the third warning came (see discipline.ts). */
   | 'game_over'
   /** Last bills paid: the window shows who was helped (see lastDay.ts). */
   | 'last_night'
@@ -284,9 +285,12 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
       villainOriginIds: villainOriginId
         ? [...state.villainOriginIds, villainOriginId]
         : state.villainOriginIds,
-      storyVerdicts: fixedCases.some(({ id }) => id === claimCase.id)
-        ? { ...state.storyVerdicts, [claimCase.id]: decision.verdict }
-        : state.storyVerdicts,
+      storyVerdicts: {
+        ...state.storyVerdicts,
+        ...(fixedCases.some(({ id }) => id === claimCase.id) && { [claimCase.id]: decision.verdict }),
+        // Stamped with the glass open.
+        ...(claimCase.shutter && !state.isShutterDown && { [claimCase.shutter.caseId]: 'denied' as const }),
+      },
       publicMorale: applyMorale(state.publicMorale, getMoraleChange(claimCase, decision)),
     })
   },
@@ -332,7 +336,10 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
     )
     const closed = {
       storyVerdicts,
-      familyChoices: recordChoices(state.familyChoices, state.day, skippedExpenseIds),
+      familyChoices: {
+        ...recordChoices(state.familyChoices, state.day, skippedExpenseIds),
+        ...getHomeAnswers(state.day, storyVerdicts),
+      },
       publicMorale: forgetOvernight(state.publicMorale),
       balance: report.balanceAfter,
       reports: [...state.reports, report],
@@ -341,6 +348,7 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
 
     if (report.balanceAfter < 0) set({ ...closed, phase: 'game_over' })
     else if (!getNextDay(state.day)) set({ ...closed, phase: 'last_night' })
+    else if (isFired(closed.reports)) set({ ...closed, phase: 'game_over' })
     else if (isShopOpen(state.day)) set({ ...closed, phase: 'shop' })
     else set(openNextDay({ ...state, ...closed }))
   },
@@ -388,11 +396,15 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
   triggerPanicShutter: () => {
     const state = get()
     const current = selectCurrentCase(state)
-    if (!current || !(current.isHostileAttack || current.panic) || state.isShutterDown) return
+    if (!current || !(current.shutter || current.panic) || state.isShutterDown) return
     // Once stamped, the client is only leaving.
-    if (current.panic && selectIsCurrentCaseDecided(state)) return
+    if (selectIsCurrentCaseDecided(state)) return
     set({
       isShutterDown: true,
+      ...(current.shutter && {
+        ...moveClock(state, Math.min(SHIFT_MINUTES, state.clock + current.shutter.minutes)),
+        storyVerdicts: { ...state.storyVerdicts, [current.shutter.caseId]: 'approved' },
+      }),
       ...(current.panic && {
         storyVerdicts: { ...state.storyVerdicts, [current.panic.caseId]: 'approved' },
       }),
@@ -429,6 +441,12 @@ useGameStore.subscribe(trackCalendar)
 export function selectShutOut(state: GameState): ClaimCase | null {
   const last = state.phase === 'shift' ? state.cases[state.caseIndex] : undefined
   return last?.panic && state.isShutterDown ? last : null
+}
+
+/** The shutter lowered over a client who stays, while that client is at the booth. */
+export function selectShutter(state: GameState): ClaimCase['shutter'] | null {
+  const current = selectCurrentCase(state)
+  return current?.shutter && state.isShutterDown ? current.shutter : null
 }
 
 /** What the booth shows when whoever was called did not come, until the next one is called. */

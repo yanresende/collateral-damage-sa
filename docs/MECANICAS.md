@@ -4,7 +4,7 @@ Lista de tudo o que existe no jogo **hoje**, para consultar e pedir mudanças. P
 
 - Atualize este arquivo na mesma tarefa que mudar, criar ou tirar uma mecânica (regra em `AGENTS.md`).
 - A história fica em `docs/HISTORIA.md`. O design original, com o que ainda não foi feito, em `docs/GDD.md`.
-- Última atualização: 18/12/2026.
+- Última atualização: 21/12/2026.
 
 ## 1. Ciclo do dia
 
@@ -33,7 +33,7 @@ Lista de tudo o que existe no jogo **hoje**, para consultar e pedir mudanças. P
 | 2.10 | Balcão | À esquerda da mesa. Em cima, os papéis que o cliente deixou. Nos vãos, mapa, microfone e manual. Na prateleira, interfone, café, lupa e catálogo. Clique ou puxe para usar; solte sobre o balcão, ou clique no lugar vazio, para guardar. O nome aparece ao passar o mouse, e o que é novo no dia pisca até o primeiro uso. |
 | 2.11 | Chegada e saída | O cliente atendido sai andando do guichê, e só então o próximo entra. Ele deixa os papéis e começa a falar ao chegar ao vidro. |
 | 2.12 | Cliente da história que lembra | O último carimbo muda a próxima visita: fala de chegada, valor, roupa e um detalhe da foto. Hoje, o Valdir (dias 5 a 28), a Celeste (dia 16) e o Frankie (dia 29). |
-| 2.13 | Papéis que chegam sozinhos | Bilhetes da história caem na mesa, na abertura ou no meio do turno, e ficam até serem guardados. Alguns pedem uma escolha (dias 6, 13, 14 e 27). Sem resposta até o fechamento, vale uma escolha padrão. |
+| 2.13 | Papéis que chegam sozinhos | Bilhetes da história caem na mesa, na abertura ou no meio do turno, e ficam até serem guardados. Alguns pedem uma escolha (dias 6, 13, 14, 17, 24, 26, 27 e 28). Sem resposta até o fechamento, vale uma escolha padrão. |
 | 2.14 | Formulário já carimbado | No dia 29, o papel do Cobrador ainda traz, apagado, o carimbo que você deu no dia 3. |
 | 2.15 | Confiança da Vera Lins | Conta quatro sinais, dos dias 8, 13 e 14, e nunca aparece na tela. Com três, o dossiê do dia 27 chega. Sem ele, não há final Denunciante. |
 
@@ -90,7 +90,7 @@ Lista de tudo o que existe no jogo **hoje**, para consultar e pedir mudanças. P
 | 5.10 | Carteira de Identidade (RG) | Dia 15 | Nome e foto para comparar com quem está no guichê. |
 | 5.11 | Tabela de Preços | Dia 17 | Folha num suporte de latão. Teto de valor de cada bem. Dá para puxar e devolver. |
 | 5.12 | Arquivo de Sinistros | Dia 19 | Caixa de fichas no fundo da mesa. Apólices que já foram pagas. Dá para puxar e devolver. |
-| 5.13 | Botão de Pânico | Dias 20 e 29 | Baixa a persiana de aço. Com o Mecha-Doom é só cena. Com O Cobrador, no dia 29, encerra a visita: o formulário fica sem carimbo, não conta como acerto nem como erro, e volta no dia 30. |
+| 5.13 | Botão de Pânico | Dias 20 e 29 | Baixa a persiana de aço, só antes do carimbo. Com o Mecha-Doom, o atendimento segue pela fresta e o relógio pula uma hora. Sem a persiana, negar, acusar ou fazer acordo com ele custa o conserto do balcão ($25, dia 20) ou um curativo ($20, dia 29); o vidro blindado evita os dois. Com O Cobrador, no dia 29, encerra a visita: o formulário fica sem carimbo, não conta como acerto nem como erro, e volta no dia 30. |
 
 ## 6. Sala e clima
 
@@ -154,13 +154,16 @@ Tipos de plantão: licença de um herói suspensa (P-1), 4-B suspensa, limite da
 | 7.5 | Bônus por fraude flagrada | $15, só nas 2 primeiras do dia |
 | 7.6 | Bônus por acordo de 30% | $5 |
 | 7.7 | Multa por erro | $10. O primeiro erro do dia é só aviso. |
-| 7.8 | Dia de auditoria | Todo erro é multado, inclusive o primeiro. Dia 11 sempre, dia 9 se o suborno for descoberto e dia 29 se você barrou o Sr. Vance no dia 28. |
+| 7.8 | Dia de auditoria | Todo erro é multado, inclusive o primeiro. Dia 11 sempre, dia 9 se o suborno for descoberto e dia 29 se você barrou o Sr. Vance no dia 28 ou mandou a página da portaria ao jornal. |
 | 7.9 | Cota | 5 acertos nos dias 1 a 3, e 6 do dia 4 em diante |
 | 7.10 | Aluguel e comida | $40 e $20 por dia |
 | 7.11 | Transporte | $20 por dia, do dia 4 em diante |
 | 7.12 | Seguro residencial | $35 a cada 3 dias, opcional. Muda só uma notícia no final. |
-| 7.13 | Dinheiro da história | Recompensa de $150 por entregar O Cobrador (dia 13) e conserto de $40 depois disso (dia 21, nem o vidro blindado evita). O Frankie amigo paga o transporte do dia 25. Quem barra o Sr. Vance no dia 5 paga $10 pela moldura do pedido de desculpas ou, se não assinar, $5 por dia pela cadeira, dos dias 6 a 10 (mais $15 no dia 10 se usou FRAUDE). |
+| 7.13 | Dinheiro da história | Recompensa de $150 por entregar O Cobrador (dia 13) e conserto de $40 depois disso (dia 21, nem o vidro blindado evita). O Frankie amigo paga o transporte do dia 25. Quem barra o Sr. Vance no dia 5 paga $10 pela moldura do pedido de desculpas ou, se não assinar, $5 por dia pela cadeira, dos dias 6 a 10 (mais $15 no dia 10 se usou FRAUDE). O balcão quebrado custa $25 no dia 20, e o soco no escuro, $20 no dia 29, para quem contraria o Mecha-Doom sem baixar a persiana. O vidro blindado evita os dois, e a Helena paga o balcão de quem a ajudou. Quem negou o Pedro paga $30 pelo gesso da Bia (dia 23). O gás da Dona Marlene custa $25 (dia 24), e o pastel dela paga a comida do dia 26. Abrir a porta ao Severino custa $10 por dia, dos dias 26 a 30. |
 | 7.14 | Saldo negativo | Despejo e fim de jogo |
+| 7.15 | Advertência | Um dia com 3 erros ou mais, se forem um terço dos carimbos, rende uma. O fechamento avisa, e o memorando da manhã diz quantas há na pasta. Um dia sem erro, com a cota cumprida, rasga uma. |
+| 7.16 | Demissão | A 3ª advertência acaba o jogo no fechamento, até o dia 29. |
+| 7.17 | Promoção | O final Funcionário do Mês exige 85% de acertos no mês e menos de 3 advertências. Abaixo disso, Contrato não renovado. |
 
 ## 8. Loja (a partir da noite do dia 4)
 
@@ -207,4 +210,4 @@ Golpista não mexe na opinião. Vilões, o Sr. Vance e alguns personagens têm v
 
 ## 12. No GDD, mas ainda não feito
 
-Voltagem, Fênix Urbana, Mestra das Sombras e Ácido Vivo; estresse e terapia; carimbo rápido, fundo falso na gaveta e lupa com UV na loja; demissão por excesso de multas; final por ataque ao escritório; medidor de conspiração.
+Voltagem, Fênix Urbana, Mestra das Sombras e Ácido Vivo; estresse e terapia; carimbo rápido, fundo falso na gaveta e lupa com UV na loja; final por ataque ao escritório; medidor de conspiração.

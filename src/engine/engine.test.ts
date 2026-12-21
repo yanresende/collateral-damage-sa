@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { briefings, caseTemplates, days, districts, fixedCases, lastDay, rules, supers } from '../data'
+import { briefings, caseTemplates, days, deskNotes, districts, fixedCases, lastDay, rules, supers } from '../data'
 import type { CaseResult, ClaimCase, GameDay, StoryVerdicts, Verdict } from '../types/game'
 import { drawClient, getVisits, LINE_LENGTH, nameSwindler, rememberClients, type RunHistory } from './caseGenerator'
 import { buildDayReport, getDueExpenses } from './economy'
 import { isAudited } from './bribe'
-import { getLandedNotes, settleNotes } from './deskNotes'
+import { getHomeAnswers, getLandedNotes, settleNotes } from './deskNotes'
 import { getIncidentLog } from './incidents'
 import { getCampaignEnding } from './endings'
 import { getLastNight, getZeMonth } from './lastDay'
@@ -340,7 +340,7 @@ describe('the last day', () => {
   })
 
   it('fills the street with who was paid, unless arrested the last time', () => {
-    const cases = new Set(fixedCases.map(({ id }) => id))
+    const cases = new Set([...fixedCases.map(({ id }) => id), ...deskNotes.map(({ caseId }) => caseId)])
     for (const { visits } of lastDay.street.people) for (const id of visits) expect(cases).toContain(id)
     for (const id of lastDay.ze.visits) expect(cases).toContain(id)
     expect(names({})).toEqual([])
@@ -474,13 +474,88 @@ describe('the arc of O Cobrador', () => {
     expect(titles({ ...CALLED, 'day29-collector': 'approved' })).toEqual(['day30-key-mail'])
     expect(titles({ ...SILENT, 'day29-shutter': 'approved' })).toEqual(['day30-form'])
     expect(titles({ ...SILENT, 'day29-collector': 'denied' })).toEqual([])
-    for (const verdicts of [CALLED, SILENT, { ...FRIEND, 'day13-frankie-notebook': 'denied' as const }])
+    for (const verdicts of [CALLED, SILENT, { ...FRIEND, 'day13-frankie-notebook': 'denied' as const }, { ...CALLED, 'day12-helena-vasconcelos': 'denied' as const, 'day24-marlene-offer': 'denied' as const }])
       for (const { day } of days.slice(1)) {
         const yesterday = getVisits((day - 1) as GameDay, verdicts).map(({ claimCase }) =>
           evaluateDecision(claimCase, { verdict: 'approved' }),
         )
         expect(getDayEdition(day, yesterday, 'loved', verdicts).length, `day ${day}`).toBeLessThanOrEqual(3)
       }
+  })
+})
+
+describe('the four who used to vanish', () => {
+  const [helena, pedro, marlene, severino] = [
+    'day12-helena-vasconcelos',
+    'day18-pedro-soares',
+    'day21-dona-marlene-warzone',
+    'day25-terremoto-mass',
+  ]
+  const notes = (day: GameDay, verdicts: StoryVerdicts) => getLandedNotes(day, verdicts, 480).map(({ caseId }) => caseId)
+  const bill = (day: GameDay, verdicts: StoryVerdicts, id: string) =>
+    getDueExpenses(day, verdicts).find((expense) => expense.id === id)?.amount
+  const headlines = (day: GameDay, verdicts: StoryVerdicts) =>
+    getDayEdition(day, [], 'neutral', verdicts).map(({ headline }) => headline).join()
+
+  it('lets Helena undo the shredder, and repair the counter', () => {
+    const shredded: StoryVerdicts = { 'day14-reporter': 'denied', 'day8-bribe': 'denied', 'day14-vera-lins': 'approved' }
+    expect(notes(17, { ...shredded, [helena]: 'settlement' })).toEqual(['day17-helena-glue'])
+    expect(notes(17, { ...shredded, [helena]: 'denied' })).toEqual([])
+    expect(notes(17, { 'day14-reporter': 'approved', [helena]: 'approved' })).toEqual([])
+    expect(isTrusted(shredded)).toBe(false)
+    expect(isTrusted({ ...shredded, 'day17-helena-glue': 'approved' })).toBe(true)
+    expect(isTrusted({ ...shredded, 'day17-helena-glue': 'denied' })).toBe(false)
+    const punched: StoryVerdicts = { 'day20-shutter': 'denied', 'day20-mecha-attack': 'denied' }
+    expect([bill(20, { ...punched, [helena]: 'approved' }, 'counter-repair'), bill(20, { ...punched, [helena]: 'denied' }, 'counter-repair')]).toEqual([0, 25])
+    expect(headlines(18, { [helena]: 'denied' })).toContain('ATELIÊ')
+    expect(headlines(18, { [helena]: 'approved' })).not.toContain('ATELIÊ')
+  })
+
+  it('breaks the glass only for who stamps against the Mecha-Doom with the shutter up', () => {
+    const glass = (day: GameDay, shutter: Verdict, verdict: Verdict) => {
+      const [id, attack] = day === 20 ? ['counter-repair', 'day20-mecha-attack'] : ['blackout-bandage', 'day29-blackout-attack']
+      return bill(day, { [`day${day}-${day === 20 ? '' : 'blackout-'}shutter`]: shutter, [attack]: verdict }, id)
+    }
+    expect([glass(20, 'denied', 'denied'), glass(20, 'approved', 'denied'), glass(20, 'denied', 'approved')]).toEqual([25, undefined, undefined])
+    expect([glass(29, 'denied', 'fraud'), glass(29, 'approved', 'fraud'), glass(29, 'denied', 'approved')]).toEqual([20, undefined, undefined])
+  })
+
+  it('makes the bus of Bia depend on the motorcycle', () => {
+    expect(notes(23, { [pedro]: 'settlement' })).toEqual(['day23-bia-bus'])
+    expect(notes(23, { [pedro]: 'fraud' })).toEqual(['day23-bia-cast'])
+    expect([bill(23, { [pedro]: 'approved' }, 'bia-cast'), bill(23, { [pedro]: 'denied' }, 'bia-cast')]).toEqual([undefined, 30])
+  })
+
+  it('feeds the house on a Friday to who helped Dona Marlene, sooner or later', () => {
+    const friday = days[25].date
+    expect(new Date(`${friday}T12:00:00Z`).getUTCDay()).toBe(5)
+    const late: StoryVerdicts = { [marlene]: 'denied', 'day24-marlene-offer': 'approved' }
+    expect(notes(24, { [marlene]: 'approved' })).toEqual([])
+    expect(notes(24, { [marlene]: 'denied' })).toEqual(['day24-marlene-offer'])
+    expect(bill(24, late, 'marlene-gas')).toBe(25)
+    expect(notes(26, late)).toEqual(['day26-marlene-gas'])
+    expect(notes(26, { [marlene]: 'approved' })).toEqual(['day26-marlene-friday'])
+    expect([bill(26, late, 'food'), bill(26, { [marlene]: 'approved' }, 'food'), bill(26, { [marlene]: 'denied' }, 'food')]).toEqual([0, 0, 20])
+    const sold = settleNotes(24, { [marlene]: 'fraud' })
+    expect(headlines(25, sold)).toContain('QUIOSQUE')
+    expect(headlines(25, late)).not.toContain('QUIOSQUE')
+    expect([getLastNight(late), getLastNight(sold)].map((people) => people.length)).toEqual([1, 0])
+  })
+
+  it('brings Severino to the stairs of the inspector, or a page against the boss', () => {
+    const open: StoryVerdicts = { [severino]: 'denied', 'day26-severino-stairs': 'approved' }
+    const shut = settleNotes(26, { [severino]: 'denied' })
+    expect([25, 26, 30].map((day) => bill(day as GameDay, open, 'severino-meals'))).toEqual([undefined, 10, 10])
+    expect(bill(26, shut, 'severino-meals')).toBeUndefined()
+    expect(getHomeAnswers(26, open)).toEqual({ 'day26-severino-stairs': 'paid' })
+    expect(getHomeAnswers(26, shut)).toEqual({ 'day26-severino-stairs': 'refused' })
+    expect(notes(28, open)).toEqual(['day28-bia-guests'])
+    expect(notes(28, shut)).toEqual([])
+    expect(getLastNight(open).map(({ name }) => name)).toEqual(['Severino Mota'])
+    expect(notes(28, { [severino]: 'approved' })).toEqual(['day28-severino-log'])
+    expect(isAudited(29, { 'day28-severino-log': 'approved' })).toBe(true)
+    expect(isAudited(29, { 'day28-severino-log': 'denied' })).toBe(false)
+    expect(getMemo(29, { 'day28-severino-log': 'approved' }).join()).toContain('intuição')
   })
 })
 

@@ -1,0 +1,15 @@
+{
+  "errorsFrom": 3,
+  "errorShareFrom": 0.33,
+  "warningsToFire": 3,
+  "promotedFrom": 0.85,
+  "memoLine": "Sua pasta: {count} de {limit} advertências. Um dia sem erro, com a cota cumprida, rasga uma.",
+  "closingTitle": "ADVERTÊNCIA {count} DE {limit}",
+  "closingText": "Hoje: {errors} erros em {total} carimbos. Um dia sem erro, com a cota cumprida, rasga uma. Na {limit}ª, rua.",
+  "closingFinal": "Hoje: {errors} erros em {total} carimbos. A pasta está cheia. Ao fechar o dia, você será demitido.",
+  "closingRemoved": "Dia sem erro. O Sr. Vance rasgou uma advertência. Restam {count}. Ele guardou os pedaços.",
+  "firedTitle": "CARTA DE DEMISSÃO",
+  "firedText": "No dia {day}, você recebeu a {limit}ª advertência. A Metro Collateral agradece os acertos e pede de volta o crachá, o carimbo e a caneca.",
+  "firedNote": "Demissão não tem cobertura. Conferimos o manual, já que alguém precisava.",
+  "firedLoved": "Na calçada, a fila inteira esperava com um bolo. Ninguém lá fora acha que você errou."
+}

@@ -102,6 +102,9 @@ const toMorning = (game: GameState): GameState => ({
   results: [],
 })
 
+/** Without money to pay the bills, eviction comes first. */
+export const getEarlyEnding = ({ balance }: GameState): 'evicted' | 'fired' => (balance < 0 ? 'evicted' : 'fired')
+
 /** Keeps track of the game: each morning, each stamp on the story and the ending. */
 export function trackCalendar(next: GameState, previous: GameState) {
   const isNewMorning =
@@ -111,9 +114,9 @@ export function trackCalendar(next: GameState, previous: GameState) {
     next.phase === previous.phase
       ? null
       : next.phase === 'game_over'
-        ? 'evicted'
+        ? getEarlyEnding(next)
         : next.phase === 'finished'
-          ? resolveEnding(next.storyVerdicts, next.publicMorale)
+          ? resolveEnding(next.storyVerdicts, next.publicMorale, next.reports)
           : null
   if (!isNewMorning && !ending && next.storyVerdicts === previous.storyVerdicts) return
 

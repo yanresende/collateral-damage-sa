@@ -438,6 +438,11 @@
         {
           "headline": "BOATO: HERÓIS ESTARIAM ENTRANDO NA FILA DO SEGURO SEM MÁSCARA",
           "body": "A Vanguarda nega que seus integrantes usem planos civis. Um fotógrafo de moletom vermelho foi visto estacionando uma moto perto da seguradora."
+        },
+        {
+          "headline": "ATELIÊ DA RUA DO RELÓGIO É VENDIDO SEM A VITRINE",
+          "body": "Helena Vasconcelos restaurava móveis ali havia vinte anos. O comprador não quis ver o ateliê por dentro. Só perguntou se o quarteirão inteiro estava à venda.",
+          "requires": { "caseId": "day12-helena-vasconcelos", "verdicts": ["denied", "fraud"] }
         }
       ],
       "memo": [
@@ -468,7 +473,7 @@
       ],
       "memo": [
         "Fim da segunda quinzena. O clima na rua está tenso e recebemos ameaças diretas do Sindicato.",
-        "Se um vilão tentar invadir o guichê hoje, aperte o BOTÃO DE PÂNICO para baixar a persiana de aço e continue o atendimento pela fresta. A cota não para por ameaça."
+        "Se um vilão tentar invadir o guichê hoje, aperte o BOTÃO DE PÂNICO antes de carimbar: a persiana de aço desce e o atendimento continua pela fresta. A segurança leva uma hora para liberar o guichê. Vidro quebrado, o senhor paga."
       ]
     },
     {
@@ -549,6 +554,11 @@
         {
           "headline": "TERREMOTO SACODE O CENTRO E FORMA FILA DE TRÊS QUARTEIRÕES NA SEGURADORA",
           "body": "O vilão do Sindicato derrubou muros e abriu fendas no asfalto. A fila na porta da Metro Collateral deu a volta no prédio."
+        },
+        {
+          "headline": "TERRENO DO QUIOSQUE NO CAIS É VENDIDO POR $2.000",
+          "body": "O comprador é o mesmo dos outros quarteirões. Dona Marlene levou só o tacho. Disse que consultou uma pessoa de confiança antes de assinar.",
+          "requires": { "caseId": "day24-marlene-offer", "verdicts": ["denied"] }
         }
       ],
       "memo": [
@@ -620,7 +630,11 @@
       ],
       "memo": [
         "Sem energia hoje. A luz da mesa foi junto, mas a lupa e o foco do cursor ainda iluminam o papel.",
-        "O Mecha-Doom ameaçou voltar para acertar as contas. Mantenha a mão perto do Botão de Pânico.",
+        "O Mecha-Doom ameaçou voltar para acertar as contas. Mantenha a mão perto do Botão de Pânico. Ele custa uma hora; o vidro custa mais.",
+        {
+          "text": "O jornal publicou uma página do livro da portaria. Tirei o carro por intuição. Também por intuição, o senhor trabalha hoje sob auditoria: todo erro é multado.",
+          "requires": { "caseId": "day28-severino-log", "verdicts": ["approved"] }
+        },
         {
           "text": "O senhor barrou o prédio em que trabalha. Hoje trabalha nele sob auditoria: todo erro é multado, inclusive o primeiro. No escuro.",
           "requires": { "caseId": "day28-metro-collateral-claim", "verdicts": ["denied", "fraud"] }

@@ -1,4 +1,5 @@
 import { rules, shiftConfig } from '../../data'
+import { getMemoWarning } from '../../engine/discipline'
 import { getDayConfig } from '../../engine/economy'
 import { getPublicMood } from '../../engine/morale'
 import { getDayEdition, getMemo, getSmallPrint } from '../../engine/newspaper'
@@ -14,6 +15,7 @@ export function BriefingScreen() {
   const verdicts = useGameStore((state) => state.storyVerdicts)
   const startShift = useGameStore((state) => state.startShift)
   const seed = useGameStore((state) => state.seed)
+  const warning = useGameStore((state) => getMemoWarning(state.reports))
 
   const { date, quota } = getDayConfig(day)
   const stories = getDayEdition(day, previousResults, mood, verdicts)
@@ -28,7 +30,7 @@ export function BriefingScreen() {
           smallPrint={getSmallPrint(day, seed, stories)}
         />
       </PaperDrop>
-      <div className="flex h-[38rem] w-[28rem] flex-col justify-between">
+      <div className="flex h-[38rem] w-[28rem] flex-col justify-between gap-4">
         <PaperDrop delay={0.2}>
           <article className="bg-paper p-6 text-ink paper-shadow">
             <p className="text-lg leading-none">Metro Collateral Insurance</p>
@@ -40,6 +42,7 @@ export function BriefingScreen() {
                 {paragraph}
               </p>
             ))}
+            {warning && <p className="mt-3 text-xl leading-tight text-denied">{warning}</p>}
             {newRules.length > 0 && (
               <h3 className="mt-4 text-xl leading-none text-denied">Cláusulas novas</h3>
             )}

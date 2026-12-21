@@ -97,6 +97,11 @@ describe('calendar', () => {
     expect(loadCalendar()).toMatchObject({ endingsSeen: ['evicted'], branches: [{ ending: null }] })
   })
 
+  it('tells a dismissal from an eviction', () => {
+    useGameStore.setState({ phase: 'game_over', day: 12, balance: 200 })
+    expect(loadCalendar()).toMatchObject({ endingsSeen: ['fired'], branches: [{ ending: { id: 'fired', day: 12 } }] })
+  })
+
   it('names no branch that differs only in the drawn clients', () => {
     expect(getBranchLabel({ [FRANKIE]: 'denied' }, [{ [FRANKIE]: 'denied' }, {}])).toBeNull()
   })

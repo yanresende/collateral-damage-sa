@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { bribe, economy, familyData } from '../../data'
+import { bribe, days, economy, familyData } from '../../data'
+import { getClosingWarning } from '../../engine/discipline'
 import {
   buildDayReport,
   getDayConfig,
@@ -69,6 +70,13 @@ export function ClosingScreen() {
   const requests = getFamilyRequests(day)
   const upcoming = getUpcomingExpenses(day)
   const isBroke = report.balanceAfter < 0
+  const pastReports = useGameStore((state) => state.reports)
+  // Without money for the bills, what comes is the eviction.
+  const warning = isBroke ? null : getClosingWarning([...pastReports, report], day === days.at(-1)?.day)
+
+  // One more paper on the desk: the others shrink, to keep the button on the screen.
+  const isCrowded = isBroke || warning !== null
+  const noteSize = isCrowded ? 'px-4 py-3 text-xl' : 'p-5 text-2xl'
 
   const toggleExpense = (id: string) =>
     setSkippedIds((current) =>
@@ -153,12 +161,20 @@ export function ClosingScreen() {
           </p>
         </article>
       </PaperDrop>
-      <div className="flex w-[22rem] flex-col items-start gap-8">
+      <div className={`flex w-[22rem] flex-col items-start ${isCrowded ? 'gap-4' : 'gap-8'}`}>
         {isBroke && (
           <PaperDrop delay={0.2}>
-            <p className="bg-[#f2b8ae] p-5 text-2xl leading-tight text-ink paper-shadow">
+            <p className={`bg-[#f2b8ae] ${noteSize} leading-tight text-ink paper-shadow`}>
               O dinheiro não cobre as contas. Se fechar o dia assim, você será despejado.
             </p>
+          </PaperDrop>
+        )}
+        {warning && (
+          <PaperDrop delay={0.2}>
+            <div className={`${noteSize} leading-tight text-ink paper-shadow ${warning.title ? 'bg-[#f2b8ae]' : 'bg-[#f3e27a]'}`}>
+              {warning.title && <h2 className="mb-2 font-display text-3xl leading-none text-denied">{warning.title}</h2>}
+              <p>{warning.text}</p>
+            </div>
           </PaperDrop>
         )}
         {requests.length > 0 && (
@@ -188,7 +204,7 @@ export function ClosingScreen() {
         )}
         {bills.some(({ isOptional }) => isOptional) && (
           <PaperDrop delay={0.2}>
-            <p className="bg-[#f3e27a] p-5 text-2xl leading-tight text-ink paper-shadow">
+            <p className={`bg-[#f3e27a] ${noteSize} leading-tight text-ink paper-shadow`}>
               Seu próprio seguro vence hoje. Cancelar economiza, mas deixa o apartamento
               desprotegido.
             </p>
@@ -196,7 +212,7 @@ export function ClosingScreen() {
         )}
         {upcoming.map(({ id, label, amount }) => (
           <PaperDrop key={id} delay={0.2}>
-            <p className="bg-[#f3e27a] p-5 text-2xl leading-tight text-ink paper-shadow">
+            <p className={`bg-[#f3e27a] ${noteSize} leading-tight text-ink paper-shadow`}>
               Vence amanhã:
               <br />
               {label}, {formatMoney(amount)}.

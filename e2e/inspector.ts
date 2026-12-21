@@ -385,11 +385,14 @@ interface DayOptions {
   callsPrecinct?: boolean
   /** Whether to sign the apology to the boss on day 6. */
   apologizes?: boolean
+  /** Other notes to answer with the second button. */
+  denies?: string[]
 }
 
 /** Answers the papers that landed on the desk, and puts them away. */
-async function answerNotes(page: Page, denied: string[]) {
-  for (const { title, closeLabel, choice, caseId } of deskNotes) {
+async function answerNotes(page: Page, today: number, denied: string[]) {
+  // Some titles come back on another day.
+  for (const { title, closeLabel, choice, caseId } of deskNotes.filter(({ day }) => day === today)) {
     const note = page.getByRole('article', { name: title, exact: true })
     if (!(await note.isVisible())) continue
     if (choice) {
@@ -402,9 +405,9 @@ async function answerNotes(page: Page, denied: string[]) {
 }
 
 /** Plays from the newspaper to the closing screen. Returns how many technical errors were made. */
-export async function playDay(page: Page, { day, override, keepsEnvelope = false, callsPrecinct = false, apologizes = false }: DayOptions): Promise<number> {
+export async function playDay(page: Page, { day, override, keepsEnvelope = false, callsPrecinct = false, apologizes = false, denies = [] }: DayOptions): Promise<number> {
   /** The notes answered with the second button. */
-  const deniedNotes = [...(callsPrecinct ? ['day13-norma-note'] : []), ...(apologizes ? [] : ['day6-vance-apology'])]
+  const deniedNotes = [...(callsPrecinct ? ['day13-norma-note'] : []), ...(apologizes ? [] : ['day6-vance-apology']), ...denies]
   await openBooth(page)
   const envelope = page.getByRole('article', { name: 'ENVELOPE PARDO' })
   if (await envelope.isVisible()) {
@@ -420,7 +423,7 @@ export async function playDay(page: Page, { day, override, keepsEnvelope = false
   const clients = day === 29 ? CLIENTS_PER_DAY + 1 : CLIENTS_PER_DAY
   for (let client = 1; client <= clients; client++) {
     bulletin = aired
-    await answerNotes(page, deniedNotes)
+    await answerNotes(page, day, deniedNotes)
     const claimant = await page.getByRole('region', { name: 'Diálogo' }).getByRole('heading').innerText()
     const panicButton = page.getByRole('button', { name: 'BOTÃO DE PÂNICO — BAIXAR PERSIANA' })
     // On O Cobrador, the shutter would end the visit.

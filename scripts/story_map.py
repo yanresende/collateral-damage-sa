@@ -173,9 +173,10 @@ def effects(case_id, verdict, data):
         if follows(note, case_id, verdict)
     ]
     found += [
-        {'kind': 'bill', 'day': bill['waiver']['day'], 'title': bill['waiver']['label'], 'text': 'Custa $0 neste dia.'}
+        {'kind': 'bill', 'day': waiver['day'], 'title': waiver['label'], 'text': 'Custa $0 neste dia.'}
         for bill in data['economy']['expenses']
-        if 'waiver' in bill and follows(bill['waiver'], case_id, verdict)
+        for waiver in bill.get('waivers', [])
+        if follows(waiver, case_id, verdict)
     ]
     found += [
         {
@@ -231,8 +232,12 @@ def note_thread(note, data):
         cards = effects(note['caseId'], verdict, data)
         if income:
             cards.insert(0, {'kind': 'money', 'day': note['day'], 'title': f"+{money(income['amount'])} no fechamento", 'text': ''})
-        if answer.get('publicOpinion', 0) < 0:
-            cards.insert(0, {'kind': 'sign', 'day': note['day'], 'title': 'A cidade não gosta', 'text': ''})
+        opinion = answer.get('publicOpinion', 0)
+        if opinion:
+            cards.insert(0, {'kind': 'sign', 'day': note['day'], 'title': 'A cidade gosta' if opinion > 0 else 'A cidade não gosta', 'text': ''})
+        if 'home' in answer:
+            remembered = 'como um pedido atendido' if answer['home'] == 'paid' else 'como um pedido recusado'
+            cards.insert(0, {'kind': 'sign', 'day': note['day'], 'title': 'A sua família se lembra disto', 'text': f'Conta {remembered}.'})
         branch = {'verdicts': [verdict], 'label': answer['label'], 'cards': cards}
         if note['choice']['unanswered'] == verdict:
             branch['hint'] = 'Também vale se você não responder até o fim do turno.'
@@ -412,6 +417,7 @@ def build():
         'ze': data['last_day']['ze'],
         'bribe': {'caseId': data['bribe']['caseId'], 'targetCaseId': data['bribe']['targetCaseId']},
         'endings': load('endings.json'),
+        'discipline': load('discipline.json'),
         'lovedFrom': load('morale.json')['lovedFrom'],
         'portraits': {
             portrait: image(OFFICE / 'cliente' / f'{PORTRAIT_FILES.get(portrait, portrait)}.png')

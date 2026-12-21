@@ -3683,7 +3683,11 @@
   {
     "id": "day20-mecha-attack",
     "day": 20,
-    "isHostileAttack": true,
+    "shutter": {
+      "caseId": "day20-shutter",
+      "minutes": 60,
+      "text": "Pela fresta"
+    },
     "claimant": {
       "name": "Mecha-Doom",
       "occupation": "Vilão do Sindicato da Fissura",
@@ -5032,6 +5036,13 @@
           { "caseId": "day13-frankie-notebook", "verdicts": ["approved"] }
         ],
         "text": "O Frankie me disse com quem ficou a caderneta. Boa gaveta."
+      },
+      {
+        "requires": [
+          { "caseId": "vera-trust", "verdicts": ["approved"] },
+          { "caseId": "day17-helena-glue", "verdicts": ["approved"] }
+        ],
+        "text": "Meu bilhete passou pela sua fragmentadora e voltou para a gaveta. Papel aprende. Gente também."
       }
     ],
     "truth": {
@@ -5378,7 +5389,11 @@
   {
     "id": "day29-blackout-attack",
     "day": 29,
-    "isHostileAttack": true,
+    "shutter": {
+      "caseId": "day29-blackout-shutter",
+      "minutes": 60,
+      "text": "Pela fresta"
+    },
     "claimant": {
       "name": "Mecha-Doom",
       "occupation": "Vilão do Sindicato da Fissura",

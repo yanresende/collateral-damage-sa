@@ -8,7 +8,7 @@ import { formatDate } from '../format'
 import { PrimaryButton } from '../PrimaryButton'
 import { SecondaryButton } from '../SecondaryButton'
 
-const ENDINGS: EndingId[] = ['evicted', 'whistleblower', 'corrupt', 'guardian', 'employee']
+const ENDINGS: EndingId[] = ['evicted', 'fired', 'whistleblower', 'corrupt', 'guardian', 'employee', 'expired']
 
 /** The 30 days do not fit side by side, so the calendar has one page per act. */
 const DAYS_PER_ACT = 10
@@ -48,7 +48,7 @@ export function CalendarPanel({ onClose }: { onClose: () => void }) {
       aria-label="Calendário"
       className="absolute inset-0 z-50 flex items-center justify-center bg-wood wood-grain"
     >
-      <article className="w-[76rem] bg-paper px-8 py-5 text-ink paper-shadow">
+      <article className="w-[76rem] bg-paper px-8 py-4 text-ink paper-shadow">
         <header className="border-b-[0.1875rem] border-ink pb-3">
           <div className="flex items-center justify-between">
             <h1 className="font-pixel text-xl leading-none text-denied">CALENDÁRIO</h1>
@@ -118,7 +118,7 @@ export function CalendarPanel({ onClose }: { onClose: () => void }) {
                     )}
                   </td>
                 ))}
-                <td className={`pl-3 text-xl leading-none ${ending?.id === 'evicted' ? 'text-denied' : ''}`}>
+                <td className={`pl-3 text-xl leading-none ${ending?.id === 'evicted' || ending?.id === 'fired' ? 'text-denied' : ''}`}>
                   {ending && `${calendarText.endings[ending.id]}, dia ${ending.day}`}
                 </td>
               </tr>
@@ -128,13 +128,13 @@ export function CalendarPanel({ onClose }: { onClose: () => void }) {
 
         <section className="mt-3 border-t-[0.1875rem] border-ink pt-3">
           <h2 className="text-xl leading-none text-page-label">Finais vistos</h2>
-          <ul className="mt-2 flex gap-3">
+          <ul className="mt-2 flex gap-2">
             {ENDINGS.map((id) => {
               const isSeen = calendar.endingsSeen.includes(id)
               return (
                 <li
                   key={id}
-                  className={`flex-1 border-[0.125rem] px-2 py-2 text-center text-xl leading-none ${
+                  className={`flex-1 border-[0.125rem] px-1 py-1 text-center text-xl leading-none ${
                     isSeen ? 'border-ink' : 'border-dashed border-paper-dark text-paper-dark'
                   }`}
                 >
@@ -145,7 +145,7 @@ export function CalendarPanel({ onClose }: { onClose: () => void }) {
           </ul>
         </section>
 
-        <footer className="mt-4 flex min-h-[3.5rem] items-center justify-end gap-5">
+        <footer className="mt-2 flex min-h-[3.5rem] items-center justify-end gap-5">
           {chosen ? (
             <>
               <p className="flex-1 text-xl leading-tight">

@@ -124,6 +124,44 @@
     }
   },
   {
+    "caseId": "day17-helena-glue",
+    "day": 17,
+    "at": "10:00",
+    "requires": [
+      {
+        "caseId": "day14-reporter",
+        "verdicts": [
+          "denied"
+        ]
+      },
+      {
+        "caseId": "day12-helena-vasconcelos",
+        "verdicts": [
+          "approved",
+          "settlement"
+        ]
+      }
+    ],
+    "title": "UM BILHETE COLADO",
+    "lines": [
+      "A Dama Espectral atravessou a sua fragmentadora e me trouxe um saco de tiras. Restauro móveis. Papel é madeira com pressa.",
+      "Não li. Está bem, li. É da Vera Lins, e é para o senhor.",
+      "Colei uma vez. Duas eu cobro. Helena Vasconcelos."
+    ],
+    "closeLabel": "Guardar o recado da Helena",
+    "choice": {
+      "approved": {
+        "label": "FICAR COM O BILHETE",
+        "result": "Você guardou o bilhete no fundo da gaveta. Dá para sentir as emendas com o dedo."
+      },
+      "denied": {
+        "label": "TRITURAR DE NOVO",
+        "result": "TSSSSSH! Desta vez as tiras saíram mais finas. Ninguém vai atravessar a parede por elas."
+      },
+      "unanswered": "denied"
+    }
+  },
+  {
     "caseId": "day21-receipt",
     "day": 21,
     "requires": {
@@ -157,6 +195,154 @@
     "closeLabel": "Guardar o aviso da manutenção"
   },
   {
+    "caseId": "day23-bia-cast",
+    "day": 23,
+    "at": "14:00",
+    "requires": {
+      "caseId": "day18-pedro-soares",
+      "verdicts": [
+        "denied",
+        "fraud"
+      ]
+    },
+    "title": "BILHETE DA SUA MÃE",
+    "lines": [
+      "O Mecha-Doom virou o ônibus da escola. A Bia está bem. Quebrou o braço, e já escolheu a cor do gesso.",
+      "O Aracno-Vigia veio ajudar, mas veio de ônibus também, e o dele parou em todos os pontos.",
+      "Ele pediu desculpas para cada criança. O gesso custa $30."
+    ],
+    "closeLabel": "Guardar o bilhete da mãe"
+  },
+  {
+    "caseId": "day23-bia-bus",
+    "day": 23,
+    "at": "14:00",
+    "requires": {
+      "caseId": "day18-pedro-soares",
+      "verdicts": [
+        "approved",
+        "settlement"
+      ]
+    },
+    "title": "BILHETE DA BIA",
+    "lines": [
+      "PAI! O Mecha-Doom pegou o ônibus da escola e o Aracno-Vigia chegou DE MOTO antes de virar!",
+      "Ninguém se machucou. Só a moto, um pouco.",
+      "Ele tem um fio branco no pulso e perguntou se eu era sua filha. Disse que a moto também é sua. É?"
+    ],
+    "closeLabel": "Guardar o bilhete da Bia"
+  },
+  {
+    "caseId": "day24-marlene-offer",
+    "day": 24,
+    "at": "13:00",
+    "requires": {
+      "caseId": "day21-dona-marlene-warzone",
+      "verdicts": [
+        "denied",
+        "fraud"
+      ]
+    },
+    "title": "RECADO DA DONA MARLENE",
+    "lines": [
+      "Meu filho, um moço de gravata ofereceu $2.000 pelo terreno do quiosque. Disse que em zona de guerra é um favor, e só até hoje.",
+      "Se eu fritar pastel até sexta, não preciso vender. Faltam $25 para o gás.",
+      "Vendo ou não vendo?"
+    ],
+    "extraLines": [
+      {
+        "requires": {
+          "caseId": "day21-dona-marlene-warzone",
+          "verdicts": [
+            "fraud"
+          ]
+        },
+        "text": "O senhor me chamou de golpista, mas é o único que eu conheço que lê contrato."
+      }
+    ],
+    "closeLabel": "Guardar o recado da Dona Marlene",
+    "choice": {
+      "approved": {
+        "label": "EMPRESTAR $25",
+        "result": "Você mandou o dinheiro dentro de um envelope da empresa. Os $25 saem no fechamento."
+      },
+      "denied": {
+        "label": "DIZER PARA VENDER",
+        "result": "\"Está bem, meu filho. Se até o senhor acha.\" Ela assinou no balcão da lanchonete, que não existe mais."
+      },
+      "unanswered": "denied"
+    }
+  },
+  {
+    "caseId": "day26-marlene-friday",
+    "day": 26,
+    "at": "11:00",
+    "requires": {
+      "caseId": "day21-dona-marlene-warzone",
+      "verdicts": [
+        "approved",
+        "settlement"
+      ]
+    },
+    "title": "PASTEL DE SEXTA",
+    "lines": [
+      "Eu disse toda sexta, e hoje é sexta. Seis de queijo. Os outros eu dei para a fila.",
+      "O porteiro está anotando quem suspira. Diga a ele que aquilo era fome.",
+      "O seu almoço e a janta de casa já estão pagos. Marlene."
+    ],
+    "closeLabel": "Guardar o recado do pastel"
+  },
+  {
+    "caseId": "day26-marlene-gas",
+    "day": 26,
+    "at": "11:00",
+    "requires": {
+      "caseId": "day24-marlene-offer",
+      "verdicts": [
+        "approved"
+      ]
+    },
+    "title": "PASTEL DE SEXTA",
+    "lines": [
+      "O gás durou, meu filho. O moço de gravata voltou, e eu vendi para ele. Um pastel. De vento.",
+      "Seus $25 eu pago assim: a comida da sua casa hoje é por minha conta.",
+      "O terreno continua meu. Marlene."
+    ],
+    "closeLabel": "Guardar o recado do pastel"
+  },
+  {
+    "caseId": "day26-severino-stairs",
+    "day": 26,
+    "at": "14:30",
+    "requires": {
+      "caseId": "day25-terremoto-mass",
+      "verdicts": [
+        "denied",
+        "fraud"
+      ]
+    },
+    "title": "BILHETE DA SUA MÃE",
+    "lines": [
+      "Filho, tem uma família na nossa escada. É o porteiro Severino, a mulher, dois meninos e um papel com o seu carimbo.",
+      "Ele não veio reclamar. Não sabia que você morava aqui. Agora sabe.",
+      "Abro a porta? São mais quatro pratos: $10 por dia, até o fim do mês."
+    ],
+    "closeLabel": "Guardar o bilhete da mãe",
+    "choice": {
+      "approved": {
+        "label": "ABRIR A PORTA",
+        "result": "Sua mãe já tinha aberto. O bilhete era para saber se você também abriria.",
+        "home": "paid"
+      },
+      "denied": {
+        "label": "NÃO ABRIR",
+        "result": "Quando você chegar, a escada vai estar vazia e varrida. Ele é porteiro.",
+        "home": "refused"
+      },
+      "unanswered": "denied"
+    }
+  },
+  {
     "caseId": "day27-dossier",
     "day": 27,
     "requires": { "caseId": "vera-trust", "verdicts": ["approved"] },
@@ -184,6 +370,56 @@
       },
       "unanswered": "denied"
     }
+  },
+  {
+    "caseId": "day28-severino-log",
+    "day": 28,
+    "at": "13:00",
+    "requires": {
+      "caseId": "day25-terremoto-mass",
+      "verdicts": [
+        "approved",
+        "settlement"
+      ]
+    },
+    "title": "PÁGINA DO LIVRO DA PORTARIA",
+    "lines": [
+      "Doutor, na noite em que o Titã acertou o seu prédio, eu cobria a folga do porteiro. Anotei tudo, como sempre anoto.",
+      "\"21:00. Sr. Vance manda tirar o carro dele da frente. 21:30. Titã de Ferro cai na fachada.\"",
+      "O senhor cuidou da minha casa. Achei que devia saber da sua. Severino."
+    ],
+    "closeLabel": "Guardar a página do livro",
+    "choice": {
+      "approved": {
+        "label": "MANDAR AO JORNAL",
+        "result": "A página foi para a redação dentro de um pão. Amanhã a cidade lê. O Sr. Vance também.",
+        "publicOpinion": 6
+      },
+      "denied": {
+        "label": "FICAR QUIETO",
+        "result": "Você dobrou a página e pôs no bolso. O carro do Sr. Vance continua sem um arranhão."
+      },
+      "unanswered": "denied"
+    }
+  },
+  {
+    "caseId": "day28-bia-guests",
+    "day": 28,
+    "at": "10:00",
+    "requires": {
+      "caseId": "day26-severino-stairs",
+      "verdicts": [
+        "approved"
+      ]
+    },
+    "title": "BILHETE DA BIA",
+    "picture": "cape",
+    "lines": [
+      "Pai, os meninos do Severino dormem no meu quarto. O menor ronca igual à vovó.",
+      "Desenhei você abrindo a porta. Pus capa porque ficou frio na escada.",
+      "O Severino consertou a campainha. Agora ela toca."
+    ],
+    "closeLabel": "Guardar o desenho da Bia"
   },
   {
     "caseId": "day29-job-ad",

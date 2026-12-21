@@ -28,10 +28,8 @@ export function getDueExpenses(day: number, verdicts: StoryVerdicts = {}): Expen
           day >= fromDay && day <= toDay && day % everyDays === 0 && isMet(requires, verdicts),
       )
       .map((expense) => {
-        const { waiver } = expense
-        return waiver?.day === day && isMet(waiver.requires, verdicts)
-          ? { ...expense, label: waiver.label, amount: 0 }
-          : expense
+        const waiver = expense.waivers?.find((entry) => entry.day === day && isMet(entry.requires, verdicts))
+        return waiver ? { ...expense, label: waiver.label, amount: 0 } : expense
       }),
     ...getFamilyRequests(day).map(toExpense),
   ]

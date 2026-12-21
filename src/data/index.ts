@@ -22,6 +22,7 @@ import type {
   Super,
   FamilyData,
   GrudgeConfig,
+  DisciplineConfig,
 } from '../types/game'
 import calendarJson from './calendar.json'
 import bulletinsJson from './bulletins.json'
@@ -39,6 +40,7 @@ import heroesJson from './heroes.json'
 import moraleJson from './morale.json'
 import deskNotesJson from './deskNotes.json'
 import trustJson from './trust.json'
+import disciplineJson from './discipline.json'
 import grudgeJson from './grudge.json'
 import lastDayJson from './lastDay.json'
 import manualGuideJson from './manualGuide.json'
@@ -60,6 +62,7 @@ export const days = daysJson as DayConfig[]
 export const bribe = bribeJson as BribeData
 export const deskNotes = deskNotesJson as DeskNote[]
 export const trust = trustJson as TrustConfig
+export const discipline: DisciplineConfig = disciplineJson
 export const grudge: GrudgeConfig = grudgeJson
 export const lastDay: LastDayConfig = lastDayJson
 export const briefings = briefingsJson as Briefings

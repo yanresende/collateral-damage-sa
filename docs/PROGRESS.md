@@ -47,6 +47,9 @@
 - [x] **21. Mapa visual da história**: `docs/mapa-da-historia.html`, clicável e gerado dos dados (D-070; aguarda teste do autor)
 - [x] **22. Escolhas que duram até o fim** (`docs/ROTEIRO-NOVO.md`): Valdir em sete visitas (D-071), o arco do Cobrador, nos dois caminhos (D-073), a confiança da Vera Lins (D-074) e o dia 30 (D-075); aguardam teste do autor
 - [x] **23. Represália do Sr. Vance**: o pedido de desculpas do dia 6, o aluguel da cadeira, a auditoria do dia 29 e a promoção a contragosto (D-077; aguarda teste do autor)
+- [x] **24. Os quatro que sumiam**: Helena, Pedro, Dona Marlene e Severino voltam conforme o carimbo, com quatro escolhas novas na mesa (D-078; aguarda teste do autor)
+- [x] **25. Demissão por erros demais**: advertências, demissão no meio da campanha, promoção só com 85% de acertos e o final Contrato não renovado (D-079; aguarda teste do autor)
+- [x] **26. Botão de Pânico com o Mecha-Doom**: a persiana custa uma hora, e sem ela o vilão quebra o vidro (D-080; aguarda teste do autor)
 
 ### Tela inicial (`tela/COMECE-AQUI.md`, D-065)
 
@@ -143,3 +146,6 @@
 - **2026-12-19 (Claude Code):** dia 30 cobra o mês: o Seu Zé vem com presente, vem como sempre ou não vem, e a janela mostra na última noite quem foi ajudado. 136 testes de unidade, 37 E2E e `npm run build` sem erros.
 - **2026-12-19 (Claude Code):** os últimos botões viraram objetos da sala: caixa de fichas, tabela no suporte, telefone de disco, luminária UV e botão de inspecionar. 136 testes de unidade, 37 E2E e `npm run build` sem erros.
 - **2026-12-21 (Claude Code):** represália do Sr. Vance: pedido de desculpas no dia 6, aluguel da cadeira, auditoria no dia 29, vaga anunciada e promoção a contragosto. 142 testes de unidade, 37 E2E e `npm run build` sem erros.
+- **2026-12-21 (Claude Code):** Helena, Pedro, Dona Marlene e Severino deixam de sumir: bilhete colado, ônibus da Bia, terreno do cais, família na escada e página da portaria. 146 testes de unidade, 37 E2E e `npm run build` sem erros.
+- **2026-12-21 (Claude Code):** advertências, demissão, promoção só com 85% de acertos e final Contrato não renovado. 154 testes de unidade, 37 E2E e `npm run build` sem erros.
+- **2026-12-21 (Claude Code):** Botão de Pânico com o Mecha-Doom nos dias 20 e 29: a persiana desce pela metade e custa uma hora; sem ela, contrariar o vilão custa o balcão ou um curativo. 156 testes de unidade, 37 E2E e `npm run build` sem erros.

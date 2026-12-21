@@ -1,5 +1,5 @@
 import { deskNotes } from '../data'
-import type { ClaimCase, DeskNote, GameDay, NoteIncome, StoryVerdicts } from '../types/game'
+import type { ClaimCase, DeskNote, FamilyChoice, GameDay, NoteAnswer, NoteIncome, StoryVerdicts } from '../types/game'
 import { getMinutesAfterOpening } from './shift'
 import { isMet } from './story'
 
@@ -32,10 +32,17 @@ export function settleNotes(day: GameDay, verdicts: StoryVerdicts): StoryVerdict
   return { ...verdicts, ...Object.fromEntries(unanswered) }
 }
 
-/** What the answers given today pay at closing. */
-export const getNoteIncome = (day: GameDay, verdicts: StoryVerdicts): NoteIncome[] =>
+/** The answers given today, by note. */
+const getAnswers = (day: GameDay, verdicts: StoryVerdicts): [string, NoteAnswer][] =>
   getDayNotes(day, verdicts).flatMap(({ caseId, choice }) => {
     const answer = verdicts[caseId]
-    const income = answer === 'approved' || answer === 'denied' ? choice?.[answer].income : undefined
-    return income ? [income] : []
+    return choice && (answer === 'approved' || answer === 'denied') ? [[caseId, choice[answer]] as [string, NoteAnswer]] : []
   })
+
+/** What the answers given today pay at closing. */
+export const getNoteIncome = (day: GameDay, verdicts: StoryVerdicts): NoteIncome[] =>
+  getAnswers(day, verdicts).flatMap(([, { income }]) => income ?? [])
+
+/** The answers given today that the family will remember. */
+export const getHomeAnswers = (day: GameDay, verdicts: StoryVerdicts): Record<string, FamilyChoice> =>
+  Object.fromEntries(getAnswers(day, verdicts).flatMap(([caseId, { home }]) => (home ? [[caseId, home]] : [])))

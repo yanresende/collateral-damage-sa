@@ -23,7 +23,7 @@
     "id": "guardian",
     "title": "ANJO DA GUARDA",
     "subtitle": "Herói sem capa, atrás do balcão",
-    "epilogue": "Você ignorou letras miúdas cruéis para salvar quem realmente precisava. O Sr. Vance o demitiu com uma pilha de avisos vermelhos, mas na saída a rua inteira — Seu Zé, Dona Marlene e dezenas de segurados — esperava para aplaudir. Você nunca usou capa, mas salvou mais gente do que muita gente na Vanguarda.",
+    "epilogue": "Você ignorou letras miúdas cruéis para salvar quem realmente precisava. O Sr. Vance o demitiu com uma pilha de avisos vermelhos, mas na saída a rua inteira — Seu Zé e dezenas de segurados — esperava para aplaudir. Você nunca usou capa, mas salvou mais gente do que muita gente na Vanguarda.",
     "newspaper": {
       "headline": "CIDADE HOMENAGEIA PERITO DEMITIDO POR \"EXCESSO DE HUMANIDADE\"",
       "body": "Moradores fizeram vaquinha e montaram uma banca de café em frente à seguradora. \"Foi o único que leu a nossa história, não só a cláusula\", disse Seu Zé."
@@ -32,6 +32,16 @@
       "requires": { "caseId": "ze-month", "verdicts": ["denied"] },
       "epilogue": "Você ignorou letras miúdas cruéis para salvar quase todo mundo. O Sr. Vance o demitiu com uma pilha de avisos vermelhos, mas na saída a rua inteira esperava para aplaudir. Só a esquina da banca estava vazia. Você nunca usou capa, e sabe o nome de quem faltou.",
       "body": "Moradores fizeram vaquinha e montaram um café em frente à seguradora. \"Foi o único que leu a nossa história, não só a cláusula\", disse uma segurada. A praça segue sem jornaleiro."
+    }
+  },
+  "expired": {
+    "id": "expired",
+    "title": "CONTRATO NÃO RENOVADO",
+    "subtitle": "Nem herói, nem perito",
+    "epilogue": "Erros demais para uma promoção, de menos para um processo. O Sr. Vance decorou o seu nome no dia 30, para escrever no envelope. Você devolveu a cadeira, o crachá e o carimbo. O carimbo estava de cabeça para baixo na gaveta, e ninguém soube dizer desde quando.",
+    "newspaper": {
+      "headline": "METRO COLLATERAL ABRE VAGA PARA PERITO; EXPERIÊNCIA É DISPENSADA",
+      "body": "O anúncio pede alguém que leia o manual até a última página. O anterior, segundo a diretoria, parou no índice. A fila já dá a volta no quarteirão, como sempre."
     }
   },
   "employee": {

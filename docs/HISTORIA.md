@@ -5,7 +5,7 @@ Roteiro do que existe no jogo **hoje**: decisões, rumos e finais. Serve para co
 - Atualize este arquivo na mesma tarefa que mudar a história (regra em `AGENTS.md`).
 - A seção 6 é gerada dos dados. Depois de mexer neles, rode `python scripts/update_story_doc.py`. O mesmo comando refaz o mapa visual.
 - As mecânicas ficam em `docs/MECANICAS.md`.
-- Última atualização: 19/12/2026.
+- Última atualização: 21/12/2026.
 
 ## 1. Resumo
 
@@ -64,12 +64,35 @@ flowchart TD
     V6A --> D28V{"Dia 28: a seguradora pede indenização a si mesma"}
     V6C --> D28V
     V6D --> D28V
-    D28V -->|"Aprovado ou acordo"| V29A["Sem represália"]
-    D28V -->|"Negado ou fraude"| V29B["Dia 29: auditoria no escuro, e a sua vaga anunciada no mural"]
+    D28V -->|"Aprovado ou acordo"| VS29A["Sem represália"]
+    D28V -->|"Negado ou fraude"| VS29B["Dia 29: auditoria no escuro, e a sua vaga anunciada no mural"]
 
     D6{"Dia 6: robô do Mecha-Doom"}
     D6 -->|"Aprovado"| M7A["Dia 7: o robô consertado pisa na banca do Seu Zé"]
     D6 -->|"Negado ou fraude"| M7B["Dia 7: vem o capanga dele"]
+
+    D12{"Dia 12: a vitrine da Helena"}
+    D12 -->|"Aprovado ou acordo"| H17{"Dia 17: se você triturou o bilhete da Vera Lins, a Helena traz ele colado"}
+    D12 -->|"Aprovado ou acordo"| H20["Dia 20: ela conserta o seu balcão de graça"]
+    D12 -->|"Negado ou fraude"| H18["Dia 18: o ateliê é vendido. Dia 20: o balcão custa 25 dólares"]
+
+    D18{"Dia 18: a moto do Pedro"}
+    D18 -->|"Aprovado ou acordo"| P23A["Dia 23: o Aracno-Vigia chega de moto e salva o ônibus da Bia"]
+    D18 -->|"Negado ou fraude"| P23B["Dia 23: ele vem de ônibus, atrasado. A Bia quebra o braço: 30 dólares"]
+
+    D21{"Dia 21: a lanchonete da Dona Marlene"}
+    D21 -->|"Aprovado ou acordo"| M26["Dia 26, sexta: pastel, e a comida do dia é de graça"]
+    D21 -->|"Negado ou fraude"| M24{"Dia 24: ofereceram 2.000 dólares pelo terreno. Ela pergunta se vende"}
+    M24 -->|"Emprestar 25 dólares"| M26
+    M24 -->|"Dizer para vender"| M25["Dia 25: a imobiliária do Sr. Vance fica com o cais"]
+
+    D25{"Dia 25: a casa do Severino"}
+    D25 -->|"Aprovado ou acordo"| S28{"Dia 28: a página do livro da portaria, contra o Sr. Vance"}
+    S28 -->|"Mandar ao jornal"| S29["A cidade gosta. Dia 29: auditoria"]
+    S28 -->|"Ficar quieto"| S30["Nada acontece"]
+    D25 -->|"Negado ou fraude"| S26{"Dia 26: a família dele está na sua escada"}
+    S26 -->|"Abrir a porta"| S27["10 dólares por dia até o fim. Dia 28: a Bia desenha você abrindo a porta"]
+    S26 -->|"Não abrir"| S31["A sua família se lembra disto no final"]
 
     D8{"Dia 8: envelope de 120 dólares para não pagar a florista Celeste"}
     D8 -->|"Devolveu"| E0["Nada acontece"]
@@ -85,6 +108,7 @@ flowchart TD
     B21A -.->|"1 sinal"| VT
     N2 -.->|"1 sinal"| VT
     D14N{"Dia 14: o bilhete da Vera Lins"} -.->|"Guardou: 1 sinal"| VT
+    H17 -.->|"Ficou com ele: 1 sinal, no lugar do dia 14"| VT
     D14V{"Dia 14: o pedido da Vera Lins"} -.->|"Aprovado: 1 sinal"| VT
     VT -->|"Sim"| D27{"Ela manda a chave do arquivo: o dossiê do Sr. Vance"}
     VT -->|"Não: ela só busca o dinheiro do carro"| Q
@@ -105,9 +129,12 @@ flowchart TD
     Q ==>|"Sim"| FC(["FINAL: CORRUPTO"])
     Q -->|"Não"| OP
     OP ==>|"A favor, 65 ou mais"| FA(["FINAL: ANJO DA GUARDA"])
-    OP ==>|"Dividida ou contra"| FF(["FINAL: FUNCIONÁRIO DO MÊS"])
+    OP -->|"Dividida ou contra"| AC{"Acertou 85% dos carimbos?"}
+    AC ==>|"Sim"| FF(["FINAL: FUNCIONÁRIO DO MÊS"])
+    AC ==>|"Não"| FX(["FINAL: CONTRATO NÃO RENOVADO"])
 
     S["Qualquer dia: saldo abaixo de zero"] ==> DE(["FINAL RUIM: DESPEJO"])
+    W["Até o dia 29: terceira advertência"] ==> DM(["FINAL RUIM: DEMISSÃO"])
 ```
 
 ## 3. Os finais
@@ -117,10 +144,12 @@ O jogo confere nesta ordem e fica com o primeiro que servir.
 | Ordem | Final | Como chegar | O que acontece |
 | --- | --- | --- | --- |
 | Antes de tudo | **DESPEJO** | Fechar qualquer dia com saldo negativo | O jogo acaba ali. |
+| Antes de tudo | **DEMISSÃO** | Receber a 3ª advertência, até o dia 29. Dia com 3 erros ou mais, se forem um terço dos carimbos, rende uma. Dia sem erro, com a cota cumprida, rasga uma | O jogo acaba no fechamento. Se a cidade está a favor, a fila espera você na calçada com um bolo. Sem dinheiro para as contas, vale o despejo. |
 | 1 | **DENUNCIANTE** | Ter a confiança da Vera Lins e vazar o dossiê no dia 27 | A diretoria cai e o Sr. Vance é preso. Quem guardou o envelope ainda chega aqui, se acertar os outros três sinais. |
 | 2 | **CORRUPTO** | Guardar o envelope no dia 8, descoberto ou não | Você some com uma passagem só de ida antes da auditoria federal. |
 | 3 | **ANJO DA GUARDA** | Terminar com a cidade a favor (65 ou mais) | Você é demitido e aplaudido na rua. |
-| 4 | **FUNCIONÁRIO DO MÊS** | Nenhum dos outros | Você é promovido e passa a escrever as letras miúdas. |
+| 4 | **FUNCIONÁRIO DO MÊS** | Acertar pelo menos 85% dos carimbos do mês, com menos de 3 advertências na pasta | Você é promovido e passa a escrever as letras miúdas. |
+| 5 | **CONTRATO NÃO RENOVADO** | Nenhum dos outros | O mês acaba, e o emprego também. |
 
 Antes do final, com o guichê fechado, a janela mostra na rua quem você ajudou (veja "O último dia").
 
@@ -160,10 +189,10 @@ O final ainda muda em quatro detalhes:
 | 14 | Vera Lins deixa um bilhete: guardar ou fragmentar. | Vera Lins, com tudo certo. | Fragmentadora |
 | 15 | Um vilão imita qualquer um. | O Mímico, com o RG de outra pessoa. | RG, 10-A |
 | 16 | Conhecidos voltam. | Marquinhos, seu irmão, $2.500 acima do limite. Celeste, grata ou magoada. Se você negou os dois, ela conta quem pagou a barraca. | |
-| 17 | Alguém cobra caro por anões de jardim. | Gilson, com valor inflado. | Tabela, 11-A |
+| 17 | Alguém cobra caro por anões de jardim. Se você triturou o bilhete do dia 14 e pagou a Helena, ela o devolve colado. | Gilson, com valor inflado. | Tabela, 11-A |
 | 18 | Heróis na fila, sem máscara. | Pedro, que obviamente é o Aracno-Vigia. Pelo manual, é negado. Valdir, com gosma de marca-texto. | |
 | 19 | Golpe da mesma van. | Waldemar, com apólice já paga. | Arquivo, 12-A |
-| 20 | O Mecha-Doom invade o guichê e insinua que o Sr. Vance compra o que ele derruba. | Mecha-Doom, ferido em assalto. | Botão de Pânico |
+| 20 | O Mecha-Doom invade o guichê e insinua que o Sr. Vance compra o que ele derruba. Baixar a persiana antes do carimbo custa uma hora. Sem ela, quem não paga o vilão por inteiro paga o conserto do balcão, ou a Helena paga. | Mecha-Doom, ferido em assalto. | Botão de Pânico |
 
 ### Ato 3: Dano Total
 
@@ -171,13 +200,13 @@ O final ainda muda em quatro detalhes:
 | --- | --- | --- | --- |
 | 21 | Guerra aberta. A Zona Portuária perde a cobertura. O Cobrador responde ao que você fez no dia 13. | Dona Marlene, da lanchonete do cais. | 13-A |
 | 22 | Um herói envelhece carros em segundos. | Otávio, com o carro zero enferrujado. Valdir, com ferrugem de páprica. | Cronos, 14-A |
-| 23 | Disputa de cota entre guichês. | Cláudio, do Guichê 2, que esqueceu de assinar. | |
-| 24 | Papéis que brilham no escuro. | Bruna, com a oficina contaminada. | Doutor Isótopo |
+| 23 | Disputa de cota entre guichês. À tarde, o Mecha-Doom vira o ônibus da escola da Bia. | Cláudio, do Guichê 2, que esqueceu de assinar. | |
+| 24 | Papéis que brilham no escuro. Se você negou a Dona Marlene, ela pergunta se vende o terreno. | Bruna, com a oficina contaminada. | Doutor Isótopo |
 | 25 | Fila de três quarteirões. O Frankie amigo paga o transporte. | Severino, com a casa partida ao meio. Valdir, com a câmera torta. | Terremoto |
-| 26 | Quem suspirou na fila é negado. | Kenji, que respirou fundo. | 15-A, só hoje |
+| 26 | Quem suspirou na fila é negado. É sexta: pode chegar pastel. Se você negou o Severino, a família dele está na sua escada. | Kenji, que respirou fundo. | 15-A, só hoje |
 | 27 | Se a Vera Lins confia em você, ela manda a chave do arquivo do Sr. Vance: vazar ou triturar as escrituras. | Vera Lins, com tudo certo. Com confiança, conta por quê. Sem confiança, mudou de ideia. | Decide o final |
-| 28 | A seguradora pede indenização a si mesma. | Sr. Vance, $24.500, acima do limite. Valdir, e desta vez é verdade. Pelo manual, é aprovado. | |
-| 29 | Apagão e o último ataque. Se você barrou o Sr. Vance no dia 28, é também dia de auditoria. No fim da tarde, um farol acende na frente do vidro. | Mecha-Doom, com robô fora da apólice. Frankie, como O Cobrador ou como amigo. Pelo manual, é negado nos dois casos. | Sala escura |
+| 28 | A seguradora pede indenização a si mesma. À tarde, o Severino que você ajudou manda uma página do livro da portaria. | Sr. Vance, $24.500, acima do limite. Valdir, e desta vez é verdade. Pelo manual, é aprovado. | |
+| 29 | Apagão e o último ataque. Se você barrou o Sr. Vance no dia 28, ou mandou a página ao jornal, é também dia de auditoria. No fim da tarde, um farol acende na frente do vidro. | Mecha-Doom, com robô fora da apólice. Frankie, como O Cobrador ou como amigo. Pelo manual, é negado nos dois casos. | Sala escura |
 | 30 | Silêncio depois da batalha. | Seu Zé, que aceita o que você carimbar, ou ninguém. | A rua na última noite, final |
 
 ### O arco do Frankie
@@ -201,12 +230,30 @@ O chefe pede duas vezes, e nas duas o manual manda negar. Quem obedece ao manual
 - **Dia 28:** a chegada dele lembra o que houve: o cheque, a moldura ou a cadeira.
 - **Dia 28, negado ou fraude:** o dia 29, o do apagão, é sob auditoria: todo erro é multado. Às 10:00 chega um recorte com a sua vaga anunciada, que o Cláudio, do Guichê 2, tirou do mural.
 
+### Os quatro que sumiam
+
+Helena, Pedro, Dona Marlene e Severino são honestos, e o manual manda negar os quatro. Ajudar custa um erro na hora e volta depois. Negar também volta.
+
+- **Helena (dia 12).**
+  - Paga: no dia 20, ela conserta de graça o balcão que o Mecha-Doom quebrou ($25 para os outros; o vidro blindado também evita). Se você triturou o bilhete da Vera Lins no dia 14, a Dama Espectral salva as tiras e a Helena cola: no dia 17 você escolhe **FICAR COM O BILHETE** ou **TRITURAR DE NOVO**. Ficar recupera o sinal de confiança perdido.
+  - Negada: no dia 18, o ateliê é vendido a quem está comprando o quarteirão.
+- **Pedro (dia 18).** No dia 23, o Mecha-Doom vira o ônibus da escola da Bia.
+  - Pago: o Aracno-Vigia chega de moto, a tempo. Ninguém se machuca.
+  - Negado: ele chega de ônibus, atrasado. A Bia quebra o braço, e o gesso custa $30.
+- **Dona Marlene (dia 21).**
+  - Paga: no dia 26, uma sexta, ela manda pastel, e a comida do dia sai de graça.
+  - Negada: no dia 24, oferecem $2.000 pelo terreno, e ela pergunta a você. **EMPRESTAR $25** salva o quiosque, traz o pastel do dia 26 e a põe na rua da última noite. **DIZER PARA VENDER** entrega o cais à imobiliária.
+- **Severino (dia 25).**
+  - Pago: no dia 28, ele manda a prova de que o Sr. Vance tirou o carro da frente do prédio meia hora antes do ataque. **MANDAR AO JORNAL** agrada a cidade (6 pontos) e põe o dia 29 sob auditoria. **FICAR QUIETO** não muda nada.
+  - Negado: no dia 26, a família dele está na sua escada. **ABRIR A PORTA** custa $10 por dia até o dia 30, conta como pedido de casa atendido, traz um desenho da Bia no dia 28 e o põe na rua da última noite. **NÃO ABRIR** conta como pedido de casa recusado, e muda a frase da família no final.
+- **Sem resposta:** vale o segundo botão, em todos.
+
 ### A confiança da Vera Lins
 
 São quatro sinais. Com **três ou mais**, o dossiê chega no dia 27, e só com ele existe o final DENUNCIANTE.
 
 1. Devolver o envelope do empresário do Cometa (dia 8).
-2. Guardar o bilhete dela (dia 14). Sem resposta, ele vai para a fragmentadora.
+2. Guardar o bilhete dela (dia 14). Sem resposta, ele vai para a fragmentadora. Vale também ficar com o que a Helena colou, no dia 17.
 3. Aprovar o pedido dela, que está todo certo (dia 14).
 4. Proteger o Frankie (dia 13): guardar a caderneta ou rasgar o bilhete da Norma.
 
@@ -233,7 +280,7 @@ Valdir Trambique vem sete vezes: dias 2, 5, 11, 18, 22, 25 e 28. As seis primeir
 
 **A rua, na última noite.** Pagas as contas, a janela mostra quem você ajudou: Celeste, Helena, Dona Marlene, Severino, Pedro, Frankie e Valdir. Não há texto, nota nem nome.
 
-- Cada um vem se recebeu APROVADO ou ACORDO em alguma visita, e se a última não terminou em FRAUDE.
+- Cada um vem se recebeu APROVADO ou ACORDO em alguma visita, e se a última não terminou em FRAUDE. Emprestar os $25 à Dona Marlene e abrir a porta ao Severino valem como ajuda.
 - O Valdir só conta pelo dia 28, quando disse a verdade.
 - O Cobrador não vem nunca: aprovado no dia 29, ele se entrega à polícia.
 - Quem não ajudou ninguém vê a rua vazia, com a placa caída.
@@ -242,11 +289,8 @@ Valdir Trambique vem sete vezes: dias 2, 5, 11, 18, 22, 25 e 28. As seis primeir
 
 Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opinião pública ou do calendário. Bons pontos para pedir mudanças:
 
-1. **Botão de Pânico com o Mecha-Doom (dias 20 e 29):** apertar ou não dá no mesmo. Com O Cobrador, encerra a visita.
-2. **Helena, Dona Marlene, Severino e Pedro:** pagar ou negar só aparece na rua da última noite.
-3. **Funcionário do Mês** é o final de quem não fez mais nada. Dá para chegar nele com a cidade contra e muitos erros.
-4. **Opinião pública:** só gera notícia própria nos dias 2 a 4 e no final.
-5. **Família:** não há pedidos depois do dia 14.
+1. **Opinião pública:** só gera notícia própria nos dias 2 a 4 e no final.
+2. **Família:** não há pedidos de dinheiro depois do dia 14, só a escada do dia 26.
 
 ## 6. Todos os personagens da história, carimbo por carimbo
 
@@ -711,6 +755,7 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 - **Fala a mais, se a Vera Lins confia em você e você devolveu o envelope do dia 8:** "O empresário do Cometa reclama de um perito que devolve envelope. Fui ver quem era."
 - **Fala a mais, se a Vera Lins confia em você e no dia 13 você escolheu RASGAR O BILHETE:** "A Norma Reyes me contou do bilhete. Naquela noite, ninguém apareceu na oficina."
 - **Fala a mais, se a Vera Lins confia em você e no dia 13 você escolheu GUARDAR A CADERNETA:** "O Frankie me disse com quem ficou a caderneta. Boa gaveta."
+- **Fala a mais, se a Vera Lins confia em você e no dia 17 você escolheu FICAR COM O BILHETE:** "Meu bilhete passou pela sua fragmentadora e voltou para a gaveta. Papel aprende. Gente também."
 - **Se a Vera Lins confia em você:** "Boa tarde. A chave serviu? Não responda. Só carimbe." "Procurei alguém aqui dentro o mês inteiro. Você nem sabia que era uma entrevista." Pede $6.500.
 - **Se a Vera Lins não confia em você:** "Boa tarde. Hoje é só o carro." "Eu tinha uma coisa para lhe entregar. Mudei de ideia." Pede $6.500.
 - **APROVADO:** "SEGURADORA PAGA CARRO DE REPÓRTER E PEDE RECIBO EM TRÊS VIAS"
@@ -841,6 +886,17 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 - **GUARDAR PROVA:** Você dobrou o bilhete no fundo da gaveta. Ela vai se lembrar disso.
 - **FRAGMENTAR:** TSSSSSH! O bilhete virou confete na fragmentadora. O Sr. Vance nunca vai saber que ele esteve aqui. Vale também sem resposta.
 
+### Dia 17, na sua mesa: UM BILHETE COLADO
+
+`day17-helena-glue`
+
+> A Dama Espectral atravessou a sua fragmentadora e me trouxe um saco de tiras. Restauro móveis. Papel é madeira com pressa. Não li. Está bem, li. É da Vera Lins, e é para o senhor. Colei uma vez. Duas eu cobro. Helena Vasconcelos.
+
+- **Só aparece se:** no dia 14 você escolheu FRAGMENTAR e Helena Vasconcelos (dia 12) recebeu APROVADO ou ACORDO.
+
+- **FICAR COM O BILHETE:** Você guardou o bilhete no fundo da gaveta. Dá para sentir as emendas com o dedo.
+- **TRITURAR DE NOVO:** TSSSSSH! Desta vez as tiras saíram mais finas. Ninguém vai atravessar a parede por elas. Vale também sem resposta.
+
 ### Dia 21, na sua mesa: RECIBO
 
 `day21-receipt`
@@ -857,6 +913,61 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 
 - **Só aparece se:** no dia 13 você escolheu LIGAR PARA A DELEGACIA.
 
+### Dia 23, na sua mesa: BILHETE DA SUA MÃE
+
+`day23-bia-cast`
+
+> O Mecha-Doom virou o ônibus da escola. A Bia está bem. Quebrou o braço, e já escolheu a cor do gesso. O Aracno-Vigia veio ajudar, mas veio de ônibus também, e o dele parou em todos os pontos. Ele pediu desculpas para cada criança. O gesso custa $30.
+
+- **Só aparece se:** Pedro Soares (dia 18) recebeu NEGADO ou FRAUDE.
+
+### Dia 23, na sua mesa: BILHETE DA BIA
+
+`day23-bia-bus`
+
+> PAI! O Mecha-Doom pegou o ônibus da escola e o Aracno-Vigia chegou DE MOTO antes de virar! Ninguém se machucou. Só a moto, um pouco. Ele tem um fio branco no pulso e perguntou se eu era sua filha. Disse que a moto também é sua. É?
+
+- **Só aparece se:** Pedro Soares (dia 18) recebeu APROVADO ou ACORDO.
+
+### Dia 24, na sua mesa: RECADO DA DONA MARLENE
+
+`day24-marlene-offer`
+
+> Meu filho, um moço de gravata ofereceu $2.000 pelo terreno do quiosque. Disse que em zona de guerra é um favor, e só até hoje. Se eu fritar pastel até sexta, não preciso vender. Faltam $25 para o gás. Vendo ou não vendo?
+
+- **Só aparece se:** Dona Marlene Prado (dia 21) recebeu NEGADO ou FRAUDE.
+- **Linha a mais, se Dona Marlene Prado (dia 21) recebeu FRAUDE:** "O senhor me chamou de golpista, mas é o único que eu conheço que lê contrato."
+
+- **EMPRESTAR $25:** Você mandou o dinheiro dentro de um envelope da empresa. Os $25 saem no fechamento.
+- **DIZER PARA VENDER:** "Está bem, meu filho. Se até o senhor acha." Ela assinou no balcão da lanchonete, que não existe mais. Vale também sem resposta.
+
+### Dia 26, na sua mesa: PASTEL DE SEXTA
+
+`day26-marlene-friday`
+
+> Eu disse toda sexta, e hoje é sexta. Seis de queijo. Os outros eu dei para a fila. O porteiro está anotando quem suspira. Diga a ele que aquilo era fome. O seu almoço e a janta de casa já estão pagos. Marlene.
+
+- **Só aparece se:** Dona Marlene Prado (dia 21) recebeu APROVADO ou ACORDO.
+
+### Dia 26, na sua mesa: PASTEL DE SEXTA
+
+`day26-marlene-gas`
+
+> O gás durou, meu filho. O moço de gravata voltou, e eu vendi para ele. Um pastel. De vento. Seus $25 eu pago assim: a comida da sua casa hoje é por minha conta. O terreno continua meu. Marlene.
+
+- **Só aparece se:** no dia 24 você escolheu EMPRESTAR $25.
+
+### Dia 26, na sua mesa: BILHETE DA SUA MÃE
+
+`day26-severino-stairs`
+
+> Filho, tem uma família na nossa escada. É o porteiro Severino, a mulher, dois meninos e um papel com o seu carimbo. Ele não veio reclamar. Não sabia que você morava aqui. Agora sabe. Abro a porta? São mais quatro pratos: $10 por dia, até o fim do mês.
+
+- **Só aparece se:** Severino Mota (dia 25) recebeu NEGADO ou FRAUDE.
+
+- **ABRIR A PORTA:** Sua mãe já tinha aberto. O bilhete era para saber se você também abriria.
+- **NÃO ABRIR:** Quando você chegar, a escada vai estar vazia e varrida. Ele é porteiro. Vale também sem resposta.
+
 ### Dia 27, na sua mesa: ESCRITURAS DO CENTRO
 
 `day27-dossier`
@@ -868,6 +979,25 @@ Decisões que hoje **não mudam nada** além da notícia do dia seguinte, da opi
 
 - **VAZAR PARA VERA LINS:** Você escondeu as escrituras sob o balcão para entregar à Vera Lins. Não há mais volta.
 - **TRITURAR DOSSIÊ:** TSSSSSH! As escrituras viraram tiras na fragmentadora. O Sr. Vance jamais vai saber que você leu. Vale também sem resposta.
+
+### Dia 28, na sua mesa: PÁGINA DO LIVRO DA PORTARIA
+
+`day28-severino-log`
+
+> Doutor, na noite em que o Titã acertou o seu prédio, eu cobria a folga do porteiro. Anotei tudo, como sempre anoto. "21:00. Sr. Vance manda tirar o carro dele da frente. 21:30. Titã de Ferro cai na fachada." O senhor cuidou da minha casa. Achei que devia saber da sua. Severino.
+
+- **Só aparece se:** Severino Mota (dia 25) recebeu APROVADO ou ACORDO.
+
+- **MANDAR AO JORNAL:** A página foi para a redação dentro de um pão. Amanhã a cidade lê. O Sr. Vance também.
+- **FICAR QUIETO:** Você dobrou a página e pôs no bolso. O carro do Sr. Vance continua sem um arranhão. Vale também sem resposta.
+
+### Dia 28, na sua mesa: BILHETE DA BIA
+
+`day28-bia-guests`
+
+> Pai, os meninos do Severino dormem no meu quarto. O menor ronca igual à vovó. Desenhei você abrindo a porta. Pus capa porque ficou frio na escada. O Severino consertou a campainha. Agora ela toca.
+
+- **Só aparece se:** no dia 26 você escolheu ABRIR A PORTA.
 
 ### Dia 29, na sua mesa: VAGA: GUICHÊ 1
 

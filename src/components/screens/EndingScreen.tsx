@@ -27,7 +27,7 @@ export function EndingScreen() {
   const storyVerdicts = useGameStore((state) => state.storyVerdicts)
   const publicMorale = useGameStore((state) => state.publicMorale)
   const mood = getPublicMood(publicMorale)
-  const ending = getCampaignEnding(storyVerdicts, publicMorale)
+  const ending = getCampaignEnding(storyVerdicts, publicMorale, reports)
   const home = useGameStore((state) => familyData.endings[getFamilyMood(state.familyChoices)])
   const startGame = useGameStore((state) => state.startGame)
   const [isCalendarOpen, setIsCalendarOpen] = useState(false)

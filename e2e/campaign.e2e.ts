@@ -49,13 +49,20 @@ for (const random of [0.1, 0.42, 0.87]) {
       const callsPrecinct = random === 0.87
       // In another, the player apologizes to the boss.
       const apologizes = random === 0.1
-      expect(await playDay(page, { day, callsPrecinct, apologizes })).toBe(0)
+      // And in the last one, turns away Dona Marlene and Severino for the second time.
+      const isCold = random === 0.42
+      const denies = isCold ? ['day24-marlene-offer', 'day26-severino-stairs'] : []
+      expect(await playDay(page, { day, callsPrecinct, apologizes, denies })).toBe(0)
+      if (day === 20) await expect(page.getByText('Conserto do balcão, após o Mecha-Doom')).toBeVisible()
+      if (day === 23) await expect(page.getByText('Gesso da Bia')).toBeVisible()
+      if (day === 26) await expect(page.getByText('Comida: pastel da Dona Marlene')).toHaveCount(isCold ? 0 : 1)
+      if (day === 30) await expect(page.getByText('Quatro pratos a mais')).toHaveCount(isCold ? 0 : 1)
       if (day === 6) await expect(page.getByText(apologizes ? 'Moldura do seu pedido' : 'Aluguel da sua cadeira')).toBeVisible()
       if (day === 13) await expect(page.getByText('Recompensa pela pista')).toHaveCount(callsPrecinct ? 1 : 0)
       if (day === 21) await expect(page.getByText('soldado com a palavra NORMA')).toHaveCount(callsPrecinct ? 1 : 0)
       if (day === 2) await expect(page.getByText('Vence amanhã')).toBeVisible()
       if (day === 5) await expect(page.getByText('soldado pelo Cobrador')).toBeVisible()
-      await closeDay(page, day === 30 ? 'Celeste Amaral Valdir Trambique' : undefined)
+      await closeDay(page, day === 30 ? `Celeste Amaral ${isCold ? '' : 'Dona Marlene Severino Mota '}Valdir Trambique` : undefined)
       if (day === 5) await expect(page.getByText('SEGURADORA NEGA PEDIDO DO PRÓPRIO DIRETOR')).toBeVisible()
       // Paying the robot is right by the manual, and the robot steps on Seu Zé.
       if (day === 6) await expect(page.getByText('SEGURADORA PAGA O ROBÔ DO MECHA-DOOM')).toBeVisible()
@@ -82,6 +89,8 @@ for (const random of [0.1, 0.42, 0.87]) {
       if (day === 22) await expect(page.getByText('CARRO ZERO ENVELHECIDO EM 2 SEGUNDOS É CLASSIFICADO COMO "DESGASTE NATURAL"')).toBeVisible()
       if (day === 23) await expect(page.getByText('CAMPEÃO DE VELOCIDADE DO GUICHÊ 2 ESQUECE DE ASSINAR O PRÓPRIO FORMULÁRIO')).toBeVisible()
       if (day === 24) await expect(page.getByText('RADIAÇÃO DO DOUTOR ISÓTOPO É NEGADA COMO TERRORISMO')).toBeVisible()
+      if (day === 17) await expect(page.getByText('ATELIÊ DA RUA DO RELÓGIO É VENDIDO')).toBeVisible()
+      if (day === 24) await expect(page.getByText('TERRENO DO QUIOSQUE NO CAIS')).toHaveCount(isCold ? 1 : 0)
       if (day === 25) await expect(page.getByText('FILA DO TERREMOTO TERMINA EM CHUVA DE CARIMBOS 5-A')).toBeVisible()
       if (day === 26) await expect(page.getByText('FOTÓGRAFO PERDE SEGURO POR RESPIRAR ALTO NA FILA')).toBeVisible()
       if (day === 27) await expect(page.getByText('VERA LINS RECEBE UM DOCUMENTO')).toBeVisible()
@@ -108,19 +117,33 @@ for (const random of [0.1, 0.42, 0.87]) {
   })
 }
 
-test('sparing Frankie costs one error, and he comes back with a tip', async ({ page }) => {
+test('each act of mercy costs one error, and comes back', async ({ page }) => {
   test.setTimeout(1_800_000)
   await startGame(page, 0.42)
-  // And pay the boss, who is far above the limit.
-  const spare = (claimant: string, ruling: Ruling): Ruling =>
-    ['Frankie Reyes', 'Sr. Vance'].includes(claimant) ? { stamp: 'APROVADO' } : ruling
+  // By day, since some of them also come as drawn clients.
+  const spared: Record<number, string> = {
+    3: 'Frankie Reyes',
+    5: 'Sr. Vance',
+    12: 'Helena Vasconcelos',
+    18: 'Pedro Soares',
+    21: 'Dona Marlene Prado',
+    25: 'Severino Mota',
+  }
 
   const errors: number[] = []
   for (const day of DAYS) {
-    errors.push(await playDay(page, { day, override: day <= 5 ? spare : undefined }))
+    errors.push(await playDay(page, {
+      day,
+      override: (claimant, ruling) => (spared[day] === claimant ? { stamp: 'APROVADO' } : ruling),
+      // Helena brings it back in one piece.
+      denies: ['day14-reporter'],
+    }))
+    if (day === 20) await expect(page.getByText('Conserto do balcão: por conta da Helena')).toBeVisible()
+    if (day === 23) await expect(page.getByText('Gesso da Bia')).toHaveCount(0)
+    if (day === 26) await expect(page.getByText('Comida: pastel da Dona Marlene')).toBeVisible()
     if (day === 25) await expect(page.getByText('Transporte: por conta do Frankie')).toBeVisible()
     if (day % 3 === 0) await page.getByRole('checkbox', { name: 'Seu seguro residencial' }).uncheck()
-    await closeDay(page, day === 30 ? 'Celeste Amaral Frankie Reyes Valdir Trambique' : undefined)
+    await closeDay(page, day === 30 ? 'Celeste Amaral Helena Vasconcelos Dona Marlene Severino Mota Pedro Soares Frankie Reyes Valdir Trambique' : undefined)
     if (day === 3) {
       await expect(page.getByText('MOTORISTA DA VILA OPERÁRIA VOLTA ÀS RUAS')).toBeVisible()
     }
@@ -132,10 +155,10 @@ test('sparing Frankie costs one error, and he comes back with a tip', async ({ p
   }
 
   expect(errors).toEqual([
-    0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0,
   ])
   const [right, total] = await readCorrect(page)
-  expect(total - right).toBe(2)
+  expect(total - right).toBe(6)
   await expect(page.getByRole('heading', { name: 'FINAL: DENUNCIANTE' })).toBeVisible()
 })
 

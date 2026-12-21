@@ -458,7 +458,7 @@ export function Desk() {
         )}
       </div>
 
-      {(claimCase?.isHostileAttack || (claimCase?.panic && !result)) && (
+      {((claimCase?.shutter && (!result || isShutterDown)) || (claimCase?.panic && !result)) && (
         <button
           type="button"
           onClick={() => {

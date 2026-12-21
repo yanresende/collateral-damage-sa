@@ -7,8 +7,11 @@
       "anyOf": [{ "caseId": "day8-bribe", "verdicts": ["denied"] }]
     },
     {
-      "label": "Guardar o bilhete dela (dia 14)",
-      "anyOf": [{ "caseId": "day14-reporter", "verdicts": ["approved"] }]
+      "label": "Guardar o bilhete dela (dia 14), ou o que a Helena colou (dia 17)",
+      "anyOf": [
+        { "caseId": "day14-reporter", "verdicts": ["approved"] },
+        { "caseId": "day17-helena-glue", "verdicts": ["approved"] }
+      ]
     },
     {
       "label": "Aprovar o pedido dela, que está todo certo (dia 14)",

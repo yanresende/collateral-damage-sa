@@ -11,7 +11,8 @@
   "shopOpensOnDay": 4,
   "audits": [
     { "day": 11 },
-    { "day": 29, "requires": { "caseId": "day28-metro-collateral-claim", "verdicts": ["denied", "fraud"] } }
+    { "day": 29, "requires": { "caseId": "day28-metro-collateral-claim", "verdicts": ["denied", "fraud"] } },
+    { "day": 29, "requires": { "caseId": "day28-severino-log", "verdicts": ["approved"] } }
   ],
   "expenses": [
     {
@@ -26,7 +27,30 @@
       "label": "Comida",
       "amount": 20,
       "everyDays": 1,
-      "isOptional": false
+      "isOptional": false,
+      "waivers": [
+        {
+          "day": 26,
+          "label": "Comida: pastel da Dona Marlene",
+          "requires": {
+            "caseId": "day21-dona-marlene-warzone",
+            "verdicts": [
+              "approved",
+              "settlement"
+            ]
+          }
+        },
+        {
+          "day": 26,
+          "label": "Comida: pastel da Dona Marlene",
+          "requires": {
+            "caseId": "day24-marlene-offer",
+            "verdicts": [
+              "approved"
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "home-insurance",
@@ -42,25 +66,27 @@
       "everyDays": 1,
       "fromDay": 4,
       "isOptional": false,
-      "waiver": {
-        "day": 25,
-        "label": "Transporte: por conta do Frankie",
-        "requires": [
-          {
-            "caseId": "day4-frankie-returns",
-            "verdicts": [
-              "approved",
-              "denied"
-            ]
-          },
-          {
-            "caseId": "day3-frankie-reyes",
-            "verdicts": [
-              "approved"
-            ]
-          }
-        ]
-      }
+      "waivers": [
+        {
+          "day": 25,
+          "label": "Transporte: por conta do Frankie",
+          "requires": [
+            {
+              "caseId": "day4-frankie-returns",
+              "verdicts": [
+                "approved",
+                "denied"
+              ]
+            },
+            {
+              "caseId": "day3-frankie-reyes",
+              "verdicts": [
+                "approved"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "collector-visit",
@@ -141,6 +167,93 @@
         { "caseId": "day6-vance-apology", "verdicts": ["denied"] },
         { "caseId": "vance-grudge", "verdicts": ["fraud"] }
       ]
+    },
+    {
+      "id": "counter-repair",
+      "label": "Conserto do balcão, após o Mecha-Doom",
+      "amount": 25,
+      "everyDays": 1,
+      "fromDay": 20,
+      "toDay": 20,
+      "isOptional": false,
+      "requires": [
+        { "caseId": "day20-shutter", "verdicts": ["denied"] },
+        { "caseId": "day20-mecha-attack", "verdicts": ["denied", "fraud", "settlement"] }
+      ],
+      "preventedBy": "armored-glass",
+      "waivers": [
+        {
+          "day": 20,
+          "label": "Conserto do balcão: por conta da Helena",
+          "requires": {
+            "caseId": "day12-helena-vasconcelos",
+            "verdicts": [
+              "approved",
+              "settlement"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "blackout-bandage",
+      "label": "Curativo: o soco do Mecha-Doom no escuro",
+      "amount": 20,
+      "everyDays": 1,
+      "fromDay": 29,
+      "toDay": 29,
+      "isOptional": false,
+      "requires": [
+        { "caseId": "day29-blackout-shutter", "verdicts": ["denied"] },
+        { "caseId": "day29-blackout-attack", "verdicts": ["denied", "fraud", "settlement"] }
+      ],
+      "preventedBy": "armored-glass"
+    },
+    {
+      "id": "bia-cast",
+      "label": "Gesso da Bia",
+      "amount": 30,
+      "everyDays": 1,
+      "fromDay": 23,
+      "toDay": 23,
+      "isOptional": false,
+      "requires": {
+        "caseId": "day18-pedro-soares",
+        "verdicts": [
+          "denied",
+          "fraud"
+        ]
+      }
+    },
+    {
+      "id": "marlene-gas",
+      "label": "Gás da Dona Marlene",
+      "amount": 25,
+      "everyDays": 1,
+      "fromDay": 24,
+      "toDay": 24,
+      "isOptional": false,
+      "requires": {
+        "caseId": "day24-marlene-offer",
+        "verdicts": [
+          "approved"
+        ]
+      }
+    },
+    {
+      "id": "severino-meals",
+      "label": "Quatro pratos a mais (família do Severino)",
+      "amount": 10,
+      "everyDays": 1,
+      "fromDay": 26,
+      "toDay": 30,
+      "isOptional": false,
+      "requires": {
+        "caseId": "day26-severino-stairs",
+        "verdicts": [
+          "approved"
+        ]
+      }
     }
   ]
 }
