@@ -1,5 +1,6 @@
 import { rules, shiftConfig } from '../../data'
 import { getMemoWarning } from '../../engine/discipline'
+import { getMemoStress } from '../../engine/stress'
 import { getDayConfig } from '../../engine/economy'
 import { getPublicMood } from '../../engine/morale'
 import { getDayEdition, getMemo, getSmallPrint } from '../../engine/newspaper'
@@ -16,6 +17,7 @@ export function BriefingScreen() {
   const startShift = useGameStore((state) => state.startShift)
   const seed = useGameStore((state) => state.seed)
   const warning = useGameStore((state) => getMemoWarning(state.reports))
+  const sleep = useGameStore((state) => getMemoStress(state.guilt ?? 0, state.isSleepless ?? false))
 
   const { date, quota } = getDayConfig(day)
   const stories = getDayEdition(day, previousResults, mood, verdicts)
@@ -59,9 +61,19 @@ export function BriefingScreen() {
             <p className="mt-3 text-right text-xl leading-none">Sr. Vance</p>
           </article>
         </PaperDrop>
-        <PrimaryButton onClick={startShift} className="self-end">
-          ABRIR GUICHÊ
-        </PrimaryButton>
+        {/* Beside the button, where it pushes nothing: the memo of day 1 already fills the column. */}
+        <div className="flex items-end justify-between gap-4">
+          {sleep && (
+            <PaperDrop delay={0.4}>
+              <p className="whitespace-nowrap bg-[#cfe3ef] px-3 py-2 text-xl leading-none text-ink paper-shadow">
+                {sleep}
+              </p>
+            </PaperDrop>
+          )}
+          <PrimaryButton onClick={startShift} className="ml-auto shrink-0">
+            ABRIR GUICHÊ
+          </PrimaryButton>
+        </div>
       </div>
     </main>
   )

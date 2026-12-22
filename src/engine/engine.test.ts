@@ -11,6 +11,7 @@ import { getLastNight, getZeMonth } from './lastDay'
 import { getDayEdition, getFinalEdition, getMemo } from './newspaper'
 import { getCasesOnMap, isClosingTime } from './shift'
 import { getKnownSupers, isMet, isTrusted } from './story'
+import { getGuilt } from './stress'
 import { evaluateDecision, findViolatedRules, getExpectedVerdict } from './rules'
 
 const [ze, fakeWeb, frankie] = fixedCases
@@ -231,6 +232,18 @@ describe('case generator', () => {
     expect(fines({ ...audited, 'day14-reporter': 'denied' })).toBe(false)
     // No audit, no search.
     expect(fines({ 'day14-reporter': 'approved' })).toBe(false)
+  })
+
+  it('weighs on the conscience only the honest people hurt, as much as the city minds', () => {
+    const honest = { truth: { isLegitimate: true }, expectedVerdict: 'approved' } as ClaimCase
+    const swindler = { truth: { isLegitimate: false }, expectedVerdict: 'fraud' } as ClaimCase
+    expect(getGuilt(honest, { verdict: 'approved' })).toBe(0)
+    expect(getGuilt(honest, { verdict: 'denied', citedRuleId: '1-A' })).toBe(2)
+    expect(getGuilt(honest, { verdict: 'fraud' })).toBe(3)
+    expect(getGuilt({ ...honest, expectedVerdict: 'denied' }, { verdict: 'denied', citedRuleId: '1-A' })).toBe(1)
+    expect(getGuilt(swindler, { verdict: 'fraud' })).toBe(0)
+    // The city cheers when the boss is denied: no guilt there.
+    expect(getGuilt({ ...honest, publicOpinion: { denied: 6 } } as ClaimCase, { verdict: 'denied', citedRuleId: '1-B' })).toBe(0)
   })
 
   it('brings the last four supers of the GDD, each on its day', () => {

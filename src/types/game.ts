@@ -934,6 +934,24 @@ export interface DrawerSearch {
   papers: StoryCondition[]
 }
 
+/**
+ * Guilt for hurting honest people (stress.json, stress.ts). Never shown as a number: past
+ * `limit`, the closing brings a therapy bill. Skipping it costs a sleepless night.
+ */
+export interface StressConfig {
+  limit: number
+  /** Guilt that goes away by itself each night. */
+  fadesOvernight: number
+  /** One point of guilt for each of these points that the city's opinion lost in a decision. */
+  moraleLostPerGuilt: number
+  therapy: Expense
+  /** How late the next shift starts after a night without therapy. */
+  sleeplessMinutes: number
+  closingNote: string
+  memoTense: string
+  memoSleepless: string
+}
+
 /** Warnings on file, and what the boss writes about them (discipline.json, discipline.ts). */
 export interface DisciplineConfig {
   /** A bad day has at least this many errors, and this share of the stamps. */

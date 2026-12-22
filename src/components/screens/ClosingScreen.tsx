@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { bribe, days, economy, familyData } from '../../data'
+import { bribe, days, economy, familyData, stress } from '../../data'
 import { getClosingWarning } from '../../engine/discipline'
 import {
   buildDayReport,
@@ -56,13 +56,14 @@ export function ClosingScreen() {
   const balance = useGameStore((state) => state.balance)
   const verdicts = useGameStore((state) => state.storyVerdicts)
   const ownedItems = useGameStore((state) => state.ownedItems)
+  const guilt = useGameStore((state) => state.guilt ?? 0)
   const closeDay = useGameStore((state) => state.closeDay)
   const isLastWrong = results.at(-1)?.isCorrect === false
   const [isNoticeOpen, setIsNoticeOpen] = useState(true)
   const [skippedIds, setSkippedIds] = useState<string[]>([])
 
-  const report = buildDayReport(day, results, balance, skippedIds, verdicts, ownedItems)
-  const dueExpenses = getDueExpenses(day, verdicts).filter(
+  const report = buildDayReport(day, results, balance, skippedIds, verdicts, ownedItems, guilt)
+  const dueExpenses = getDueExpenses(day, verdicts, guilt).filter(
     ({ id }) => !report.preventedExpenses.some((prevented) => prevented.id === id),
   )
   const bills = dueExpenses.filter(({ id }) => !isFamilyRequest(id))
@@ -202,7 +203,12 @@ export function ClosingScreen() {
             />
           </PaperDrop>
         )}
-        {bills.some(({ isOptional }) => isOptional) && (
+        {bills.some(({ id }) => id === stress.therapy.id) && (
+          <PaperDrop delay={0.2}>
+            <p className={`bg-[#cfe3ef] ${noteSize} leading-tight text-ink paper-shadow`}>{stress.closingNote}</p>
+          </PaperDrop>
+        )}
+        {bills.some(({ id, isOptional }) => isOptional && id !== stress.therapy.id) && (
           <PaperDrop delay={0.2}>
             <p className={`bg-[#f3e27a] ${noteSize} leading-tight text-ink paper-shadow`}>
               Seu próprio seguro vence hoje. Cancelar economiza, mas deixa o apartamento

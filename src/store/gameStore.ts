@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { bribe, bulletinsData, days, economy, fixedCases, moraleConfig } from '../data'
+import { bribe, bulletinsData, days, economy, fixedCases, moraleConfig, stress } from '../data'
 import { isFoundAtClosing, isFoundAtShop, markFound } from '../engine/bribe'
 import {
   drawClient,
@@ -13,6 +13,7 @@ import { isFired } from '../engine/discipline'
 import { isAttacked } from '../engine/officeAttack'
 import { buildDayReport, getDayConfig } from '../engine/economy'
 import { applyMorale, forgetOvernight, getMoraleChange, getPublicMood } from '../engine/morale'
+import { getGuilt, sleepOn } from '../engine/stress'
 import { findDiscrepancy, getContested } from '../engine/inspection'
 import { evaluateDecision, getActiveRules, reviewCase } from '../engine/rules'
 import { getAiredBulletin, getTickerLine, scheduleBulletin } from '../engine/bulletins'
@@ -96,6 +97,10 @@ export interface GameState {
   familyChoices: FamilyChoices
   /** Steel shutter slammed down via the panic button during a hostile attack. */
   isShutterDown: boolean
+  /** Guilt for hurting honest people. Never shown as a number (see stress.ts). Missing in old saves. */
+  guilt?: number
+  /** Whether the inspector skipped therapy last night, and so starts this shift late. */
+  isSleepless?: boolean
 }
 
 export interface GameActions {
@@ -160,6 +165,8 @@ function createInitialState(seed: number): GameState {
     coffeeSeconds: null,
     familyChoices: {},
     isShutterDown: false,
+    guilt: 0,
+    isSleepless: false,
   }
 }
 
@@ -183,7 +190,7 @@ function openDay(state: GameState): GameState {
   return {
     ...state,
     phase: 'briefing',
-    clock: 0,
+    clock: state.isSleepless ? stress.sleeplessMinutes : 0,
     cases: [],
     calledAt: [],
     bulletin: scheduleBulletin(state.day, state.seed),
@@ -293,6 +300,7 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
         ...(claimCase.shutter && !state.isShutterDown && { [claimCase.shutter.caseId]: 'denied' as const }),
       },
       publicMorale: applyMorale(state.publicMorale, getMoraleChange(claimCase, decision)),
+      guilt: (state.guilt ?? 0) + getGuilt(claimCase, decision),
     })
   },
 
@@ -334,8 +342,10 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
       skippedExpenseIds,
       storyVerdicts,
       state.ownedItems,
+      state.guilt,
     )
     const closed = {
+      ...sleepOn(state.guilt ?? 0, skippedExpenseIds),
       storyVerdicts,
       familyChoices: {
         ...recordChoices(state.familyChoices, state.day, skippedExpenseIds, state.storyVerdicts),

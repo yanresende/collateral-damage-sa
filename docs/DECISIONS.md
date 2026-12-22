@@ -909,3 +909,23 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - A multa não muda a história nem os finais. O jogador não é avisado antes: a auditoria do dia 29 já é anunciada no memorando, e o fundo falso precisa ser comprado antes.
 - O texto do item na loja passou a citar os papéis.
 - `SAVE_VERSION` não mudou.
+
+## D-090 — Culpa e terapia (2026-12-21)
+
+**Decisão:** o autor pediu o estresse do GDD, com a terapia de $25 "quando o medidor de culpa passa do limite". O que pesa, o limite e o preço de pular foram escolhidos aqui e podem mudar. Números e textos em `src/data/stress.json`; contas em `src/engine/stress.ts`.
+
+- **O que pesa:** só ferir um cliente honesto, negando, acusando ou pagando pouco, pelo manual ou não. O peso sai da opinião pública: 1 ponto de culpa a cada 4 que a cidade perde com o carimbo. Negar pelo manual pesa 1; negar quem devia receber, 2; acusar de fraude, 3. Pagar um vilão irrita a cidade, mas não a consciência. Barrar o Sr. Vance, que a cidade aplaude, não pesa.
+- **Esquecer:** 2 pontos por noite. Com 10, o fechamento traz a terapia ($25), opcional e marcada para pagar, com um bilhete da Dra. Ivone que explica o preço de pular. Pagar zera a culpa.
+- **Pular:** a culpa fica inteira, e o turno seguinte começa às 10:30, uma hora e meia mais curto. Não às 11:00, para não começar dentro da janela do plantão da TV.
+- **Sem número na tela,** como a opinião pública. Um bilhete ao lado de ABRIR GUICHÊ avisa a mão trêmula (metade do limite) ou a noite em claro. Fica fora do memorando, porque o do dia 1 já ocupa a coluna inteira.
+- **Gravado:** `guilt` e `isSleepless` na partida. Partida salva antes começa sem culpa; `SAVE_VERSION` não mudou.
+- **Simulação,** 8 partidas por estilo, pagando tudo:
+
+| Estilo | 6 clientes por dia | 10 clientes por dia |
+| --- | --- | --- |
+| Pelo manual | 0,5 terapia no mês | 5 |
+| Poupa um honesto por dia | 0 | 2,6 |
+| Nega 15% dos honestos que deviam receber | 1,1 | 7,4 |
+
+- Quem atende mais gente nega mais gente, e paga mais terapia. Com limite 8 e 1 ponto por noite, o manual chegava a 9 sessões no mês.
+- Ficaram de fora: comida pulada como cansaço (D-007) e efeito nos finais.

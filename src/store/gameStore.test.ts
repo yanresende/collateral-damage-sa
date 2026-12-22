@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { bribe, days, economy, shopItems } from '../data'
+import { bribe, days, economy, shopItems, stress } from '../data'
 import { getVisits } from '../engine/caseGenerator'
 import { FACT_FIELDS } from '../engine/inspection'
 import { getMemo } from '../engine/newspaper'
@@ -59,6 +59,26 @@ function playDayAndSkipShop(choose: (claim: ClaimCase) => Decision) {
 
 describe('game store', () => {
   beforeEach(() => game().startGame(42))
+
+  it('bills therapy past the guilt limit, and a night without it starts the next shift late', () => {
+    useGameStore.setState({ guilt: stress.limit })
+    playDay(byTheManual)
+    expect(game().guilt).toBe(0)
+    expect(game().reports.at(-1)?.paidExpenses.some(({ id }) => id === stress.therapy.id)).toBe(true)
+
+    useGameStore.setState({ guilt: stress.limit })
+    game().startShift()
+    game().callNextClient()
+    for (let claim = selectCurrentCase(game()); claim; claim = selectCurrentCase(game())) {
+      wait(60)
+      contestSlips(claim)
+      game().decide(byTheManual(claim))
+      game().callNextClient()
+    }
+    game().closeDay([stress.therapy.id])
+    expect(game()).toMatchObject({ phase: 'briefing', isSleepless: true, clock: stress.sleeplessMinutes })
+    expect(game().guilt).toBeGreaterThanOrEqual(stress.limit)
+  })
 
   it('finishes every day when playing by the manual, creating a villain', () => {
     for (let day = 1; day <= days.length; day++) {

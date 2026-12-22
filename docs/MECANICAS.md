@@ -165,6 +165,7 @@ Tipos de plantão: licença de um herói suspensa (P-1), 4-B suspensa, limite da
 | 7.15 | Advertência | Um dia com 3 erros ou mais, se forem um terço dos carimbos, rende uma. O fechamento avisa, e o memorando da manhã diz quantas há na pasta. Um dia sem erro, com a cota cumprida, rasga uma. |
 | 7.16 | Demissão | A 3ª advertência acaba o jogo no fechamento, até o dia 29. |
 | 7.17 | Promoção | O final Funcionário do Mês exige 85% de acertos no mês e menos de 3 advertências. Abaixo disso, Contrato não renovado. |
+| 7.18 | Culpa e terapia | Negar, acusar ou pagar pouco a um cliente honesto pesa na consciência, na medida em que a cidade reprova: 1 a 3 pontos. Pagar um vilão não pesa. A cada noite, 2 pontos passam sozinhos. Com 10 pontos, o fechamento traz a terapia com a Dra. Ivone ($25, opcional), que zera a culpa. Sem ela, a culpa fica, e o turno seguinte começa às 10:30. O número nunca aparece: um bilhete ao lado do botão da manhã avisa quando a mão treme e quando a noite foi em claro. |
 | 7.18 | Ataque ao guichê | Fim de jogo na noite do dia 29, antes até do despejo, para quem entregou a Norma no dia 13 e negou ou acusou O Cobrador no dia 29. O Botão de Pânico na visita dele evita o ataque. |
 
 ## 8. Loja (a partir da noite do dia 4)
@@ -215,4 +216,4 @@ Golpista não mexe na opinião. Vilões, o Sr. Vance e alguns personagens têm v
 
 ## 12. No GDD, mas ainda não feito
 
-Estresse e terapia; medidor de conspiração.
+Medidor de conspiração.
