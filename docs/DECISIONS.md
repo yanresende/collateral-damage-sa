@@ -965,3 +965,12 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - **Sem cabelo:** Pedro Soares e o Mímico disfarçado (cabelo repartido) e Celso Bastos, Ademir e Cláudio (gomalina). "Repartido" usa o desenho do cabelo de lado; a gomalina ganhou desenho próprio, penteada para trás.
 - Os outros retratos saíram idênticos, pixel a pixel.
 - Receita nova com peça desconhecida continua passando em silêncio. Conferir o desenho ao criar um cliente.
+
+## D-094 — Fontes dentro do jogo (2026-12-22)
+
+**Decisão:** Press Start 2P, VT323 e Jersey 10 ficam em `src/assets/fonts/`, ligadas por `@font-face` em `src/index.css`. O link para o Google Fonts saiu de `index.html`.
+
+- **Motivo:** com a internet instável, as fontes não carregavam, o navegador usava outra letra, maior, e o memorando do dia 1 empurrava o botão ABRIR GUICHÊ uns 120 px para fora da tela. Sete testes E2E falharam assim. Quem jogasse sem internet, ou o jogo empacotado para itch.io e Steam, veria o mesmo.
+- **Só o alfabeto latino:** é o mesmo recorte que o Google entregava, e cobre os acentos do português. São cerca de 44 KB no total.
+- **`font-display: block`:** o texto espera a fonte, que agora chega na hora, em vez de aparecer antes com outra letra e mudar de tamanho.
+- **Licença:** as três são SIL Open Font License 1.1, que permite embutir e vender junto. O texto de cada licença fica ao lado do arquivo (`OFL-*.txt`) e precisa ir junto em qualquer distribuição.
