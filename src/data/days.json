@@ -471,7 +471,8 @@
       ],
       [
         "forged_evidence",
-        "map_mismatch"
+        "map_mismatch",
+        "unrecorded_super"
       ],
       [
         "missing_signature",
@@ -518,7 +519,8 @@
       ],
       [
         "forged_evidence",
-        "map_mismatch"
+        "map_mismatch",
+        "unrecorded_super"
       ],
       [
         "villain_covered",
@@ -573,7 +575,8 @@
       ],
       [
         "forged_evidence",
-        "map_mismatch"
+        "map_mismatch",
+        "unrecorded_super"
       ],
       [
         "villain_covered",
@@ -622,7 +625,8 @@
       ],
       [
         "forged_evidence",
-        "map_mismatch"
+        "map_mismatch",
+        "unrecorded_super"
       ],
       [
         "villain_covered",
@@ -668,7 +672,8 @@
       [
         "fake_police_report",
         "forged_evidence",
-        "map_mismatch"
+        "map_mismatch",
+        "unrecorded_super"
       ],
       [
         "unregistered_entity",
@@ -718,7 +723,8 @@
       ],
       [
         "fake_police_report",
-        "forged_evidence"
+        "forged_evidence",
+        "unrecorded_super"
       ],
       [
         "unregistered_entity",
@@ -770,7 +776,8 @@
       [
         "fake_id",
         "fake_police_report",
-        "forged_evidence"
+        "forged_evidence",
+        "unrecorded_super"
       ],
       [
         "unregistered_entity",
@@ -822,7 +829,8 @@
       [
         "fake_id",
         "fake_police_report",
-        "map_mismatch"
+        "map_mismatch",
+        "unrecorded_super"
       ],
       [
         "unregistered_entity",
@@ -926,7 +934,8 @@
       [
         "inflated_price",
         "fake_id",
-        "map_mismatch"
+        "map_mismatch",
+        "unrecorded_super"
       ],
       [
         "unregistered_entity",
@@ -1032,7 +1041,8 @@
       [
         "duplicate_claim",
         "fake_police_report",
-        "forged_evidence"
+        "forged_evidence",
+        "unrecorded_super"
       ],
       [
         "unregistered_entity",
@@ -1191,7 +1201,8 @@
       [
         "forged_evidence",
         "fake_police_report",
-        "duplicate_claim"
+        "duplicate_claim",
+        "unrecorded_super"
       ],
       [
         "settlement",
@@ -1405,7 +1416,8 @@
       [
         "fake_police_report",
         "forged_evidence",
-        "duplicate_claim"
+        "duplicate_claim",
+        "unrecorded_super"
       ],
       [
         "terrorism",

@@ -66,5 +66,9 @@
   "absurd_clause": {
     "question": "Anotaram uma coisa sobre você na fila.",
     "replies": ["Isso agora é motivo?", "Não fui eu. Foi o cansaço.", "Vocês anotam isso?"]
+  },
+  "unrecorded_super": {
+    "question": "O Voltagem esteve aqui, mas ninguém registrou.",
+    "replies": ["Ele nem parou para assinar nada.", "Eu vi o raio. Ele já tinha ido embora.", "Então o que vale é o papel, e não o raio?"]
   }
 }

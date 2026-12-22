@@ -66,6 +66,23 @@
     "verdictOnViolation": "fraud"
   },
   {
+    "id": "unrecorded-voltage",
+    "code": "3-B",
+    "title": "Voltagem sem registro",
+    "text": "O Voltagem age sem abrir ocorrência. Dano verdadeiro dele que não consta no Mapa de Incidentes não é FRAUDE: o pedido deve ser NEGADO, pois sem registro não há cobertura.",
+    "howToCheck": "Se o pedido cita o Voltagem e o mapa não tem nada no local e horário, confira a foto na lupa. Raio queimado de verdade: NEGADO pela 3-B. Raio desenhado ou cabo de bateria: FRAUDE.",
+    "summary": "Voltagem fora do mapa",
+    "activeFromDay": 11,
+    "condition": {
+      "type": "unrecorded_super",
+      "superId": "voltage"
+    },
+    "verdictOnViolation": "denied",
+    "replaces": [
+      "incident-on-record"
+    ]
+  },
+  {
     "id": "laser-exclusion",
     "code": "4-B",
     "title": "Exclusão de raio laser",

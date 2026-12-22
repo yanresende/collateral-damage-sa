@@ -858,7 +858,7 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - **Só no sorteio:** nenhum caso fixo usa os quatro, e nenhuma cláusula nova foi criada. A Mestra das Sombras cai na 5-A, como os outros do Sindicato.
 - **Fênix contra Piro-Maníaco:** os dois deixam fogo, um laranja e outro azul, como o GDD pede. A fuligem da Fênix assenta em penas; a cinza preta comum continua sendo fraude.
 - **Lugares nas fotos:** cada tipo de dano novo usa os lugares de um parecido em cada objeto (`damageSpots`): o raio, os do laser; a Fênix, os do fogo; a Mestra, os do impacto; o ácido, os do Cronos.
-- **Ficou de fora:** a Polaroid manchada pelo Ácido Vivo (feita depois, em D-087) e o Voltagem que age sem registro, citados no GDD. Os dois mexeriam nas provas e pedem regra própria.
+- **Ficou de fora:** a Polaroid manchada pelo Ácido Vivo e o Voltagem que age sem registro, citados no GDD. Os dois mexeriam nas provas e pedem regra própria. Foram feitos depois, em D-087 e D-088.
 - **Catálogo:** nome com mais de 16 letras fica com letra menor, para não encostar na equipe.
 - Retratos em `scripts/draw_super_portraits.py`; marcas em `damageMarks.ts`.
 - `SAVE_VERSION` não mudou: a fila salva continua a mesma, e os supers novos só aparecem nos clientes sorteados depois.
@@ -885,3 +885,15 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - **Dados:** o texto da lupa é `photoStain`, no modelo do super em `caseTemplates.json`. Outro super pode ganhar mancha só com esse campo. Na foto, `Polaroid.stain`.
 - O desenho é feito pelo próprio jogo (`Stain`, em `PhotoScene.tsx`): borda queimada, miolo verde e dois pingos.
 - `SAVE_VERSION` não mudou: foto salva sem mancha continua sem.
+
+## D-088 — O Voltagem age sem registro (2026-12-21)
+
+**Decisão:** o autor pediu o Voltagem do GDD, que age sem registrar a ocorrência. A cláusula e o veredito foram escolhidos aqui e podem mudar.
+
+- **Cláusula 3-B, desde o dia 11:** dano verdadeiro do Voltagem que não está no Mapa de Incidentes é NEGADO, e não FRAUDE. Segue D-062: quem teve dano de verdade não agiu de má-fé, mas sem registro não há cobertura.
+- **Vale no lugar da 3-A:** `Rule` ganhou `replaces`. Quando a 3-B é violada, a 3-A sai da lista, e o caso tem uma resposta só. A 3-A continua valendo para os outros supers.
+- **A lupa decide:** com o Voltagem fora do mapa, raio queimado de verdade é NEGADO; raio desenhado ou cabo de bateria continua FRAUDE pela 2-B.
+- **Caso sorteado `unrecorded_super`:** o Voltagem verdadeiro, sem registro no mapa. Entrou num grupo de cada dia de 11 a 29 em que a 3-A já aparecia, o que muda as filas sorteadas desses dias. O caso `map_mismatch` deixou de sortear o Voltagem, para continuar sendo FRAUDE.
+- No manual, a 3-B fica logo depois da 3-A, com aba própria. A escolha da cláusula ao negar ainda cabe na tela no dia 26, com 18 cláusulas.
+- O robô dos testes nega pela 3-B quando o Voltagem verdadeiro não está no mapa.
+- `SAVE_VERSION` não mudou: a fila salva continua a mesma.

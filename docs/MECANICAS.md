@@ -60,6 +60,7 @@ Lista de tudo o que existe no jogo **hoje**, para consultar e pedir mudanças. P
 | 2-A | Dia 2 | Dano verdadeiro, mas de outro super | NEGADO |
 | 2-B | Dia 2 | Prova fabricada na foto | FRAUDE |
 | 3-A | Dia 3 | Local, data ou horário fora do Mapa de Incidentes | FRAUDE |
+| 3-B | Dia 11 | Dano verdadeiro do Voltagem fora do Mapa de Incidentes. Vale no lugar da 3-A | NEGADO |
 | 4-B | Dia 3 | Raio laser abaixo de $15.000 | NEGADO |
 | 5-A | Dia 4 | Ataque do Sindicato da Fissura (terrorismo) | NEGADO |
 | 6-A | Dia 7 | Vilão com bem não declarado, ou ferido durante um crime | NEGADO |

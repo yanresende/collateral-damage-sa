@@ -235,7 +235,10 @@ export async function inspectClient(
     if (photo.details.some((detail) => !others.includes(detail))) return { stamp: 'FRAUDE' }
     isOtherSuper = photo.details.some((detail) => !genuine.includes(detail))
   }
-  if (day >= 3 && !(await isOnMap(page, form))) return { stamp: 'FRAUDE' }
+  // The Voltagem acts without a record: his real damage off the map is denied, not fraud.
+  const isUnrecorded = day >= 3 && !(await isOnMap(page, form))
+  const isVoltageOffRecord = isUnrecorded && day >= 11 && form.superName === 'Voltagem' && !isOtherSuper
+  if (isUnrecorded && !isVoltageOffRecord) return { stamp: 'FRAUDE' }
   if (day >= 13 && form.policeReport && !(await isPoliceReportValid(page))) return { stamp: 'FRAUDE' }
   if (day >= 15 && form.idCardName && form.idCardName !== form.claimant) return { stamp: 'FRAUDE' }
   if (day >= 17 && form.amount <= 20_000) {
@@ -243,6 +246,7 @@ export async function inspectClient(
     if (maxPrice !== null && form.amount > maxPrice) return { stamp: 'FRAUDE' }
   }
   if (day >= 19 && (await isInArchive(page, form.policyNumber))) return { stamp: 'FRAUDE' }
+  if (isVoltageOffRecord) return { stamp: 'NEGADO', clause: '3-B' }
   if (isOtherSuper) return { stamp: 'NEGADO', clause: '2-A' }
   if (form.signature === '') return { stamp: 'NEGADO', clause: '1-A' }
   if (form.amount > (bulletin?.limit ?? 20_000)) return { stamp: 'NEGADO', clause: '1-B' }

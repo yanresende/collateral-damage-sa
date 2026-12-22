@@ -68,6 +68,10 @@ function getPairs({ id, condition }: Rule, { form }: ClaimCase): Pair[] {
       return clauseWith('form:place')
     case 'absurd_clause':
       return clauseWith('form:absurd')
+    case 'unrecorded_super': {
+      const map = `map:${form.incident.district}`
+      return [[map, 'form:place'], [map, 'form:when'], ...clauseWith(map, catalog)]
+    }
   }
 }
 

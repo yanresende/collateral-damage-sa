@@ -205,6 +205,21 @@ describe('case generator', () => {
     }
   })
 
+  it('denies the real damage of the Voltagem off the map, but still calls a forged one fraud', () => {
+    const claims = SEEDS.flatMap((seed) => drawLine(14, seed, {}, 40))
+    const voltage = claims.filter(({ form }) => form.claimedSuperId === 'voltage')
+    const offRecord = voltage.filter(({ violatedRuleIds }) => violatedRuleIds.includes('unrecorded-voltage'))
+    expect(offRecord.length).toBeGreaterThan(0)
+    for (const claim of offRecord) {
+      expect(claim.mapRecord).toBeNull()
+      expect(claim.expectedVerdict).toBe('denied')
+      expect(claim.violatedRuleIds).not.toContain('incident-on-record')
+    }
+    for (const claim of voltage.filter(({ polaroid }) => polaroid?.hotspots.some(({ matchesSignatureId }) => !matchesSignatureId))) {
+      expect(claim.expectedVerdict).toBe('fraud')
+    }
+  })
+
   it('brings the last four supers of the GDD, each on its day', () => {
     const known = (day: GameDay) => getKnownSupers(day, {}).map(({ id }) => id)
     const arrivals = { voltage: 11, 'urban-phoenix': 14, 'shadow-mistress': 16, 'living-acid': 19 }

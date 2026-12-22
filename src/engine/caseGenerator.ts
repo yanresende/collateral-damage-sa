@@ -95,11 +95,18 @@ function pickClaimedSuper(rng: Rng, kind: ProceduralKind, day: GameDay, supers: 
     .map(({ damageType }) => damageType)
   const excludedTeam = findCondition(day, 'affiliation_exclusion')?.affiliation
   const excludedSuper = findCondition(day, 'super_exclusion')?.superId
+  const unrecordedSuper = findCondition(day, 'unrecorded_super')?.superId
+  if (kind === 'unrecorded_super') {
+    const unrecorded = supers.find(({ id }) => id === unrecordedSuper)
+    if (unrecorded) return unrecorded
+  }
   return pick(
     rng,
     supers.filter(({ id, damageType, affiliation }) => {
       if (kind === 'chronos_aging') return damageType === 'aging'
       if (isExclusionKind(kind)) return damageType === 'laser'
+      // A super that acts off the record would turn a map fraud into a denial.
+      if (id === unrecordedSuper && kind === 'map_mismatch') return false
       return (
         !excludedTypes.includes(damageType) &&
         (affiliation === excludedTeam) === (kind === 'terrorism') &&
@@ -256,7 +263,7 @@ function generateMapRecord(
   incident: Incident,
   actualSuper: Super | null,
 ): MapRecord | null {
-  if (!actualSuper) return null
+  if (!actualSuper || kind === 'unrecorded_super') return null
   if (kind !== 'map_mismatch') return { incident, superId: actualSuper.id }
 
   const elsewhere = caseTemplates.locations.filter(

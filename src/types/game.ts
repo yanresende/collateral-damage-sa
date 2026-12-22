@@ -147,6 +147,8 @@ export type RuleCondition =
   | { type: 'district_exclusion'; district: string }
   /** Violated on day 26 when Sr. Vance's absurd queue-behavior flag is on the form (15-A). */
   | { type: 'absurd_clause' }
+  /** Violated by the real damage of this super when the map has nothing at that place and time. */
+  | { type: 'unrecorded_super'; superId: string }
 
 export interface Rule {
   id: string
@@ -164,6 +166,8 @@ export interface Rule {
   activeToDay?: GameDay
   condition: RuleCondition
   verdictOnViolation: Exclude<Verdict, 'approved'>
+  /** Rules this one takes the place of when both are violated (3-B over 3-A). */
+  replaces?: string[]
 }
 
 /** A page of the manual. The one about the testimony has no stamp of its own, so it is not a rule. */
@@ -527,6 +531,8 @@ export type ProceduralKind =
   | 'wrong_super'
   /** Real photo, but the map places the super elsewhere at that time. */
   | 'map_mismatch'
+  /** Real damage of the super that acts without a record, and nothing on the map. */
+  | 'unrecorded_super'
   /** Falls under an active `damage_exclusion` rule. */
   | 'excluded_damage'
   /** Excluded damage type, but with an amount high enough to be covered. */

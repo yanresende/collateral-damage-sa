@@ -49,12 +49,7 @@ export function isRuleViolated(rule: Rule, { claimant, form, polaroid, mapRecord
     case 'evidence_forged':
       return (polaroid?.hotspots ?? []).some(({ matchesSignatureId }) => matchesSignatureId === null)
     case 'incident_must_match':
-      return (
-        mapRecord?.incident.district !== form.incident.district ||
-        mapRecord.incident.address !== form.incident.address ||
-        mapRecord.incident.date !== form.incident.date ||
-        mapRecord.incident.time !== form.incident.time
-      )
+      return isOffTheMap({ form, mapRecord })
     case 'damage_exclusion':
       return (
         claimedSuper?.damageType === condition.damageType &&
@@ -90,7 +85,26 @@ export function isRuleViolated(rule: Rule, { claimant, form, polaroid, mapRecord
       return form.incident.district === condition.district
     case 'absurd_clause':
       return Boolean(form.absurdFlag)
+    case 'unrecorded_super': {
+      const hotspots = polaroid?.hotspots ?? []
+      const isGenuine =
+        hotspots.length > 0 &&
+        hotspots.every(({ matchesSignatureId }) =>
+          claimedSuper?.visualSignatures.some(({ id }) => id === matchesSignatureId),
+        )
+      return form.claimedSuperId === condition.superId && isGenuine && isOffTheMap({ form, mapRecord })
+    }
   }
+}
+
+/** Nothing on the map at the place and time of the form. */
+function isOffTheMap({ form, mapRecord }: Pick<InspectedCase, 'form' | 'mapRecord'>): boolean {
+  return (
+    mapRecord?.incident.district !== form.incident.district ||
+    mapRecord.incident.address !== form.incident.address ||
+    mapRecord.incident.date !== form.incident.date ||
+    mapRecord.incident.time !== form.incident.time
+  )
 }
 
 export function findViolatedRules(
@@ -98,7 +112,9 @@ export function findViolatedRules(
   day: GameDay,
   bulletin: Bulletin | null = null,
 ): Rule[] {
-  const violated = getActiveRules(day, bulletin).filter((rule) => isRuleViolated(rule, inspected))
+  const broken = getActiveRules(day, bulletin).filter((rule) => isRuleViolated(rule, inspected))
+  const replaced = broken.flatMap(({ replaces = [] }) => replaces)
+  const violated = broken.filter(({ id }) => !replaced.includes(id))
   // The settlement is only for covered claims: whatever another clause bars is not settled.
   const barring = violated.filter(({ verdictOnViolation }) => verdictOnViolation !== 'settlement')
   return barring.length > 0 ? barring : violated

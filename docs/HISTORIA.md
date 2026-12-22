@@ -185,7 +185,7 @@ O final ainda muda em quatro detalhes:
 
 | Dia | O que acontece | Quem vem | Novidade |
 | --- | --- | --- | --- |
-| 11 | Auditoria surpresa: todo erro é multado. | Celso, auditor disfarçado, sem assinatura. Valdir, com gelo de isopor. | Voltagem no catálogo |
+| 11 | Auditoria surpresa: todo erro é multado. | Celso, auditor disfarçado, sem assinatura. Valdir, com gelo de isopor. | Voltagem no catálogo, 3-B |
 | 12 | Uma heroína sem registro salva uma rua. | Helena, com a vitrine atravessada pela Dama Espectral. | Luz UV, 8-A |
 | 13 | A delegacia ganha música de espera. À tarde, chega o bilhete da Norma ou a caderneta do Frankie. | Ademir, com o B.O. da cantina. | Telefone, 9-A |
 | 14 | Vera Lins deixa um bilhete: guardar ou fragmentar. | Vera Lins, com tudo certo. | Fragmentadora, Fênix Urbana no catálogo |
