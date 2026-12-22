@@ -60,6 +60,30 @@ function playDayAndSkipShop(choose: (claim: ClaimCase) => Decision) {
 describe('game store', () => {
   beforeEach(() => game().startGame(42))
 
+  it('starts the shift late after a day without food, and bills the doctor after two in a row', () => {
+    const playAndSkip = (skipped: string[]) => {
+      game().startShift()
+      game().callNextClient()
+      for (let claim = selectCurrentCase(game()); claim; claim = selectCurrentCase(game())) {
+        wait(60)
+        contestSlips(claim)
+        game().decide(byTheManual(claim))
+        game().callNextClient()
+      }
+      game().closeDay(skipped)
+      if (game().phase === 'shop') game().leaveShop()
+    }
+    const billed = (id: string) => game().reports.at(-1)?.paidExpenses.some((expense) => expense.id === id)
+    playAndSkip([stress.foodId])
+    expect(game()).toMatchObject({ hunger: 1, clock: stress.hungryMinutes })
+    expect(billed(stress.foodId)).toBe(false)
+    playAndSkip([stress.foodId])
+    expect(game().hunger).toBe(2)
+    playAndSkip([])
+    expect(billed(stress.doctor.id)).toBe(true)
+    expect(game()).toMatchObject({ hunger: 0, clock: 0 })
+  })
+
   it('bills therapy past the guilt limit, and a night without it starts the next shift late', () => {
     useGameStore.setState({ guilt: stress.limit })
     playDay(byTheManual)

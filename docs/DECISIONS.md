@@ -58,7 +58,7 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 **Escolhas de implementação, ajustáveis em `economy.json`:**
 - Saldo inicial de $40: dois erros no Dia 1 zeram o saldo sem encerrar o jogo.
 - O "1º erro é aviso" do GDD reinicia a cada dia.
-- Só o seguro residencial pode ser recusado. Pular comida fica para quando a penalidade for definida.
+- Só o seguro residencial pode ser recusado. Pular comida fica para quando a penalidade for definida. (Feito em D-092.)
 - Saldo abaixo de zero após as contas encerra o jogo; zero exato não.
 
 ## D-008 — Negar exige citar a cláusula (2026-12-16)
@@ -928,7 +928,7 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 | Nega 15% dos honestos que deviam receber | 1,1 | 7,4 |
 
 - Quem atende mais gente nega mais gente, e paga mais terapia. Com limite 8 e 1 ponto por noite, o manual chegava a 9 sessões no mês.
-- Ficaram de fora: comida pulada como cansaço (D-007) e efeito nos finais.
+- Ficou de fora: efeito nos finais. A comida pulada veio depois, em D-092.
 
 ## D-091 — Medidor de conspiração (2026-12-21)
 
@@ -943,3 +943,16 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - **Sem medidor na tela durante o jogo,** como a opinião pública. O jogador sente pelo memorando e pela auditoria.
 - No mapa da história, o fio "O que você sabe do esquema" fica ao lado da confiança.
 - `SAVE_VERSION` não mudou.
+
+## D-092 — Comida pulada gera cansaço (2026-12-22)
+
+**Decisão:** o autor pediu o "pular gera cansaço/penalidade" do GDD. O atraso, o médico e os valores foram escolhidos aqui e podem mudar. Ficam em `src/data/stress.json`, junto com a terapia (D-090).
+
+- **A comida virou opcional,** marcada para pagar. Ao desmarcá-la, um bilhete explica o preço.
+- **Um dia sem comer:** o turno seguinte começa às 10:00. Com a terapia pulada também, vale o atraso maior, 10:30, e não a soma, para não entrar na janela do plantão da TV.
+- **Dois dias seguidos:** o fechamento do dia seguinte cobra o médico ($40), obrigatório. Sem isso, quem atende acima da cota pularia a comida todo dia: uma hora a menos custa só os clientes extras, a $1 cada.
+- **Comida paga por outra pessoa** (o pastel da Dona Marlene, dia 26) não pode ser desmarcada.
+- **O memorando não muda:** o bilhete ao lado de ABRIR GUICHÊ diz "Estômago vazio: chegou às 10:00", ou o da noite em claro, que pesa mais.
+- **Fechamento cheio:** com 5 bilhetes ou mais, eles ficam menores e mais juntos, para o botão continuar na tela. O pior caso conferido: sem dinheiro, pedido de casa, terapia, comida desmarcada e seguro no dia seguinte.
+- **Gravado:** `hunger`, os dias seguidos sem comer. Partida salva antes começa com zero; `SAVE_VERSION` não mudou.
+- Com isso, tudo o que o GDD descreve está no jogo.

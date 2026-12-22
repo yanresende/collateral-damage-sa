@@ -157,7 +157,7 @@ Tipos de plantão: licença de um herói suspensa (P-1), 4-B suspensa, limite da
 | 7.7 | Multa por erro | $10. O primeiro erro do dia é só aviso. |
 | 7.8 | Dia de auditoria | Todo erro é multado, inclusive o primeiro. Dia 11 sempre, dia 9 se o suborno for descoberto e dia 29 se você barrou o Sr. Vance no dia 28 ou mandou a página da portaria ao jornal. |
 | 7.9 | Cota | 5 acertos nos dias 1 a 3, e 6 do dia 4 em diante |
-| 7.10 | Aluguel e comida | $40 e $20 por dia |
+| 7.10 | Aluguel e comida | $40 e $20 por dia. A comida pode ser desmarcada: o turno seguinte começa às 10:00. Dois dias seguidos sem comer, e o fechamento do dia seguinte cobra o médico ($40), porque você desmaiou no guichê. Com a terapia pulada também, vale o atraso maior. |
 | 7.11 | Transporte | $20 por dia, do dia 4 em diante |
 | 7.12 | Seguro residencial | $35 a cada 3 dias, opcional. Muda só uma notícia no final. |
 | 7.13 | Dinheiro da história | Recompensa de $150 por entregar O Cobrador (dia 13) e conserto de $40 depois disso (dia 21, nem o vidro blindado evita). O Frankie amigo paga o transporte do dia 25. Quem barra o Sr. Vance no dia 5 paga $10 pela moldura do pedido de desculpas ou, se não assinar, $5 por dia pela cadeira, dos dias 6 a 10 (mais $15 no dia 10 se usou FRAUDE). O balcão quebrado custa $25 no dia 20, e o soco no escuro, $20 no dia 29, para quem contraria o Mecha-Doom sem baixar a persiana. O vidro blindado evita os dois, e a Helena paga o balcão de quem a ajudou. Quem negou o Pedro paga $30 pelo gesso da Bia (dia 23). O gás da Dona Marlene custa $25 (dia 24), e o pastel dela paga a comida do dia 26. Abrir a porta ao Severino custa $10 por dia, dos dias 26 a 30. |
@@ -217,4 +217,4 @@ Golpista não mexe na opinião. Vilões, o Sr. Vance e alguns personagens têm v
 
 ## 12. No GDD, mas ainda não feito
 
-Comida pulada gerando cansaço.
+Nada.

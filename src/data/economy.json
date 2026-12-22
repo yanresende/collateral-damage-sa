@@ -28,7 +28,7 @@
       "label": "Comida",
       "amount": 20,
       "everyDays": 1,
-      "isOptional": false,
+      "isOptional": true,
       "waivers": [
         {
           "day": 26,

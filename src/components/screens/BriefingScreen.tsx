@@ -17,7 +17,7 @@ export function BriefingScreen() {
   const startShift = useGameStore((state) => state.startShift)
   const seed = useGameStore((state) => state.seed)
   const warning = useGameStore((state) => getMemoWarning(state.reports))
-  const sleep = useGameStore((state) => getMemoStress(state.guilt ?? 0, state.isSleepless ?? false))
+  const sleep = useGameStore((state) => getMemoStress(state.guilt ?? 0, state.isSleepless ?? false, state.hunger ?? 0))
 
   const { date, quota } = getDayConfig(day)
   const stories = getDayEdition(day, previousResults, mood, verdicts)

@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { bribe, bulletinsData, days, economy, fixedCases, moraleConfig, stress } from '../data'
+import { bribe, bulletinsData, days, economy, fixedCases, moraleConfig } from '../data'
 import { isFoundAtClosing, isFoundAtShop, markFound } from '../engine/bribe'
 import {
   drawClient,
@@ -11,9 +11,9 @@ import {
 import { getHomeAnswers, getLandedNotes, settleNotes } from '../engine/deskNotes'
 import { isFired } from '../engine/discipline'
 import { isAttacked } from '../engine/officeAttack'
-import { buildDayReport, getDayConfig } from '../engine/economy'
+import { buildDayReport, getDayConfig, getDueExpenses } from '../engine/economy'
 import { applyMorale, forgetOvernight, getMoraleChange, getPublicMood } from '../engine/morale'
-import { getGuilt, sleepOn } from '../engine/stress'
+import { getGuilt, getHunger, getLateStart, sleepOn } from '../engine/stress'
 import { findDiscrepancy, getContested } from '../engine/inspection'
 import { evaluateDecision, getActiveRules, reviewCase } from '../engine/rules'
 import { getAiredBulletin, getTickerLine, scheduleBulletin } from '../engine/bulletins'
@@ -101,6 +101,8 @@ export interface GameState {
   guilt?: number
   /** Whether the inspector skipped therapy last night, and so starts this shift late. */
   isSleepless?: boolean
+  /** Days in a row the inspector skipped food. Missing in old saves. */
+  hunger?: number
 }
 
 export interface GameActions {
@@ -167,6 +169,7 @@ function createInitialState(seed: number): GameState {
     isShutterDown: false,
     guilt: 0,
     isSleepless: false,
+    hunger: 0,
   }
 }
 
@@ -190,7 +193,7 @@ function openDay(state: GameState): GameState {
   return {
     ...state,
     phase: 'briefing',
-    clock: state.isSleepless ? stress.sleeplessMinutes : 0,
+    clock: getLateStart(state.isSleepless, state.hunger),
     cases: [],
     calledAt: [],
     bulletin: scheduleBulletin(state.day, state.seed),
@@ -343,9 +346,11 @@ export const useGameStore = create<GameState & GameActions>()((set, get) => ({
       storyVerdicts,
       state.ownedItems,
       state.guilt,
+      state.hunger,
     )
     const closed = {
       ...sleepOn(state.guilt ?? 0, skippedExpenseIds),
+      hunger: getHunger(state.hunger ?? 0, getDueExpenses(state.day, storyVerdicts), skippedExpenseIds),
       storyVerdicts,
       familyChoices: {
         ...recordChoices(state.familyChoices, state.day, skippedExpenseIds, state.storyVerdicts),

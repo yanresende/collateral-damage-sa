@@ -50,6 +50,9 @@ function OptionalLine({
   )
 }
 
+/** The only bill the note about one's own insurance talks about. */
+const INSURANCE = 'home-insurance'
+
 export function ClosingScreen() {
   const day = useGameStore((state) => state.day)
   const results = useGameStore((state) => state.results)
@@ -57,13 +60,14 @@ export function ClosingScreen() {
   const verdicts = useGameStore((state) => state.storyVerdicts)
   const ownedItems = useGameStore((state) => state.ownedItems)
   const guilt = useGameStore((state) => state.guilt ?? 0)
+  const hunger = useGameStore((state) => state.hunger ?? 0)
   const closeDay = useGameStore((state) => state.closeDay)
   const isLastWrong = results.at(-1)?.isCorrect === false
   const [isNoticeOpen, setIsNoticeOpen] = useState(true)
   const [skippedIds, setSkippedIds] = useState<string[]>([])
 
-  const report = buildDayReport(day, results, balance, skippedIds, verdicts, ownedItems, guilt)
-  const dueExpenses = getDueExpenses(day, verdicts, guilt).filter(
+  const report = buildDayReport(day, results, balance, skippedIds, verdicts, ownedItems, guilt, hunger)
+  const dueExpenses = getDueExpenses(day, verdicts, guilt, hunger).filter(
     ({ id }) => !report.preventedExpenses.some((prevented) => prevented.id === id),
   )
   const bills = dueExpenses.filter(({ id }) => !isFamilyRequest(id))
@@ -75,9 +79,16 @@ export function ClosingScreen() {
   // Without money for the bills, what comes is the eviction.
   const warning = isBroke ? null : getClosingWarning([...pastReports, report], day === days.at(-1)?.day)
 
-  // One more paper on the desk: the others shrink, to keep the button on the screen.
-  const isCrowded = isBroke || warning !== null
-  const noteSize = isCrowded ? 'px-4 py-3 text-xl' : 'p-5 text-2xl'
+  const hasTherapy = bills.some(({ id }) => id === stress.therapy.id)
+  const isSkippingFood = bills.some(({ id }) => id === stress.foodId) && skippedIds.includes(stress.foodId)
+  const hasInsurance = bills.some(({ id, isOptional }) => isOptional && id === INSURANCE)
+  const noteCount =
+    [isBroke, warning !== null, requests.length > 0, hasTherapy, isSkippingFood, hasInsurance].filter(Boolean)
+      .length + upcoming.length
+  // More papers on the desk: the others shrink, to keep the button on the screen.
+  const isPacked = noteCount >= 5
+  const isCrowded = isPacked || isBroke || warning !== null
+  const noteSize = isPacked ? 'px-3 py-2 text-lg' : isCrowded ? 'px-4 py-3 text-xl' : 'p-5 text-2xl'
 
   const toggleExpense = (id: string) =>
     setSkippedIds((current) =>
@@ -162,7 +173,7 @@ export function ClosingScreen() {
           </p>
         </article>
       </PaperDrop>
-      <div className={`flex w-[22rem] flex-col items-start ${isCrowded ? 'gap-4' : 'gap-8'}`}>
+      <div className={`flex w-[22rem] flex-col items-start ${isPacked ? 'gap-2.5' : isCrowded ? 'gap-4' : 'gap-8'}`}>
         {isBroke && (
           <PaperDrop delay={0.2}>
             <p className={`bg-[#f2b8ae] ${noteSize} leading-tight text-ink paper-shadow`}>
@@ -203,12 +214,17 @@ export function ClosingScreen() {
             />
           </PaperDrop>
         )}
-        {bills.some(({ id }) => id === stress.therapy.id) && (
+        {hasTherapy && (
           <PaperDrop delay={0.2}>
             <p className={`bg-[#cfe3ef] ${noteSize} leading-tight text-ink paper-shadow`}>{stress.closingNote}</p>
           </PaperDrop>
         )}
-        {bills.some(({ id, isOptional }) => isOptional && id !== stress.therapy.id) && (
+        {isSkippingFood && (
+          <PaperDrop delay={0.1}>
+            <p className={`bg-[#f2b8ae] ${noteSize} leading-tight text-ink paper-shadow`}>{stress.skipFoodNote}</p>
+          </PaperDrop>
+        )}
+        {hasInsurance && (
           <PaperDrop delay={0.2}>
             <p className={`bg-[#f3e27a] ${noteSize} leading-tight text-ink paper-shadow`}>
               Seu próprio seguro vence hoje. Cancelar economiza, mas deixa o apartamento

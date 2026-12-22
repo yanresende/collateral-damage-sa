@@ -11,7 +11,7 @@ import type {
 import { getBribeIncome, isAudited } from './bribe'
 import { getNoteIncome } from './deskNotes'
 import { getFamilyRequests, toExpense } from './family'
-import { getTherapy } from './stress'
+import { getBodyBills } from './stress'
 import { isMet } from './story'
 
 export function getDayConfig(day: GameDay): DayConfig {
@@ -21,7 +21,7 @@ export function getDayConfig(day: GameDay): DayConfig {
 }
 
 /** The bills of the day, with the requests from home last. */
-export function getDueExpenses(day: number, verdicts: StoryVerdicts = {}, guilt = 0): Expense[] {
+export function getDueExpenses(day: number, verdicts: StoryVerdicts = {}, guilt = 0, hunger = 0): Expense[] {
   return [
     ...economy.expenses
       .filter(
@@ -30,9 +30,9 @@ export function getDueExpenses(day: number, verdicts: StoryVerdicts = {}, guilt 
       )
       .map((expense) => {
         const waiver = expense.waivers?.find((entry) => entry.day === day && isMet(entry.requires, verdicts))
-        return waiver ? { ...expense, label: waiver.label, amount: 0 } : expense
+        return waiver ? { ...expense, label: waiver.label, amount: 0, isOptional: false } : expense
       }),
-    ...getTherapy(guilt),
+    ...getBodyBills(guilt, hunger),
     ...getFamilyRequests(day, verdicts).map(toExpense),
   ]
 }
@@ -54,6 +54,7 @@ export function buildDayReport(
   verdicts: StoryVerdicts = {},
   ownedItems: ShopItemId[] = [],
   guilt = 0,
+  hunger = 0,
 ): DayReport {
   const correct = results.filter((result) => result.isCorrect)
   const fraudsCaught = correct.filter(({ decision }) => decision.verdict === 'fraud').length
@@ -76,7 +77,7 @@ export function buildDayReport(
   const noteTotal = noteIncome.reduce((total, { amount }) => total + amount, 0)
   const isPrevented = ({ preventedBy }: Expense) =>
     preventedBy !== undefined && ownedItems.includes(preventedBy)
-  const dueExpenses = getDueExpenses(day, verdicts, guilt)
+  const dueExpenses = getDueExpenses(day, verdicts, guilt, hunger)
   const paidExpenses = dueExpenses.filter(
     (expense) =>
       !isPrevented(expense) && !(expense.isOptional && skippedExpenseIds.includes(expense.id)),

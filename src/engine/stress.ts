@@ -13,8 +13,21 @@ export function getGuilt(claimCase: Pick<ClaimCase, 'truth' | 'expectedVerdict' 
   return lost > 0 ? Math.ceil(lost / stress.moraleLostPerGuilt) : 0
 }
 
-/** The therapy bill, when the guilt has passed the limit. */
-export const getTherapy = (guilt: number): Expense[] => (guilt >= stress.limit ? [stress.therapy] : [])
+/** What the body bills: therapy past the guilt limit, the doctor after days without food. */
+export const getBodyBills = (guilt: number, hunger = 0): Expense[] => [
+  ...(guilt >= stress.limit ? [stress.therapy] : []),
+  ...(hunger >= stress.faintsAfter ? [stress.doctor] : []),
+]
+
+/** Days in a row without food, counting tonight. A free meal is not a skipped one. */
+export const getHunger = (hunger: number, dueExpenses: Expense[], skippedExpenseIds: string[]): number =>
+  dueExpenses.some(({ id, amount }) => id === stress.foodId && amount > 0 && skippedExpenseIds.includes(id))
+    ? hunger + 1
+    : 0
+
+/** How late the shift starts: the longest of the two reasons. */
+export const getLateStart = (isSleepless = false, hunger = 0): number =>
+  Math.max(isSleepless ? stress.sleeplessMinutes : 0, hunger > 0 ? stress.hungryMinutes : 0)
 
 /** Guilt for the next morning: therapy clears it, a night without it keeps it all. */
 export function sleepOn(guilt: number, skippedExpenseIds: string[]): { guilt: number; isSleepless: boolean } {
@@ -26,7 +39,8 @@ export function sleepOn(guilt: number, skippedExpenseIds: string[]): { guilt: nu
 }
 
 /** The line of the morning memo about how the inspector slept. Null on a calm morning. */
-export function getMemoStress(guilt: number, isSleepless: boolean): string | null {
+export function getMemoStress(guilt: number, isSleepless: boolean, hunger = 0): string | null {
   if (isSleepless) return stress.memoSleepless
+  if (hunger > 0) return stress.memoHungry
   return guilt >= stress.limit / 2 ? stress.memoTense : null
 }

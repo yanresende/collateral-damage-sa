@@ -12,5 +12,17 @@
   "sleeplessMinutes": 90,
   "closingNote": "A Dra. Ivone diz que você fala dormindo, e sempre de gente que saiu chorando do guichê. Sem a sessão, a noite vai ser em claro, e amanhã você chega às 10:30.",
   "memoTense": "A mão treme um pouco hoje.",
-  "memoSleepless": "Sem dormir: chegou às 10:30."
+  "memoSleepless": "Sem dormir: chegou às 10:30.",
+  "foodId": "food",
+  "hungryMinutes": 60,
+  "faintsAfter": 2,
+  "doctor": {
+    "id": "doctor",
+    "label": "Médico: você desmaiou no guichê",
+    "amount": 40,
+    "everyDays": 1,
+    "isOptional": false
+  },
+  "skipFoodNote": "Sem comida, amanhã você chega às 10:00, de estômago vazio. Dois dias seguidos, e você desmaia no guichê.",
+  "memoHungry": "Estômago vazio: chegou às 10:00."
 }

@@ -970,6 +970,14 @@ export interface StressConfig {
   closingNote: string
   memoTense: string
   memoSleepless: string
+  /** Food, among the bills: skipping it makes the next shift start `hungryMinutes` late. */
+  foodId: string
+  hungryMinutes: number
+  /** After this many days in a row without food, the next closing bills the doctor. */
+  faintsAfter: number
+  doctor: Expense
+  skipFoodNote: string
+  memoHungry: string
 }
 
 /** Warnings on file, and what the boss writes about them (discipline.json, discipline.ts). */
