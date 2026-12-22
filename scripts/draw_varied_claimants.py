@@ -79,7 +79,11 @@ def front_hair(p, style, color, light):
         if style == "bun":
             p.oval(44, 2, 64, 18, color)
             p.path([(48, 7), (58, 6)], light)
-    elif style == "sidepart":
+    elif style == "slick":
+        # Combed straight back with gel: close to the head, no fringe, a shine on top.
+        p.poly([(31, 42), (30, 30), (36, 20), (48, 15), (62, 15), (73, 20), (78, 30), (78, 42), (76, 32), (66, 26), (42, 26), (32, 32)], color)
+        p.paths([[(38, 22), (54, 18), (70, 22)], [(36, 27), (54, 23), (72, 27)]], light)
+    elif style in ("sidepart", "parted"):
         p.poly([(31, 44), (30, 29), (37, 19), (50, 15), (64, 16), (75, 22), (78, 32), (78, 44), (75, 33), (46, 31), (40, 27), (34, 34)], color)
         p.path([(40, 27), (46, 18)], p.shadow)
         p.paths([[(48, 24), (62, 20), (72, 25)], [(50, 28), (70, 29)]], light)
@@ -166,6 +170,33 @@ def outfit(p, kind, color, accent):
         p.neck()
         p.collar(dark(color, 1.2), 86)
         p.apron(accent, dark(accent))
+    elif kind == "cardigan":
+        # A knitted cardigan, open over a light blouse, with big buttons.
+        p.body(color, 2)
+        p.neck()
+        p.neckline(accent, 104, 12)
+        p.both([(42, 76), (46, 76), (52, BOTTOM), (47, BOTTOM)], shade)
+        p.pattern(color, shade, lambda x, y: y > 90 and y % 4 == 0)
+        for y in (92, 101, 110):
+            p.oval(43, y - 1, 46, y + 2, dark(shade))
+    elif kind == "jacket":
+        # A work jacket with a zip half down, over a shirt, and a pocket on the chest.
+        p.body(color, 1)
+        p.neck()
+        p.neckline(accent, 94, 9)
+        p.collar(shade, 88)
+        p.path([(54, 94), (54, BOTTOM)], dark(shade), 2)
+        p.rect(30, 94, 42, 102, shade)
+        p.path([(30, 94), (42, 94)], dark(shade))
+    elif kind == "vest":
+        # A shirt with rolled sleeves, and a buttoned vest over it.
+        p.body(accent, 1)
+        p.neck()
+        p.collar("#fffaf0", 86)
+        p.both([(26, 82), (44, 76), (52, 96), (52, BOTTOM), (24, BOTTOM)], color)
+        p.path([(54, 96), (54, BOTTOM)], shade)
+        for y in (100, 107):
+            p.dots([(51, y)], dark(color))
     elif kind == "chef":
         p.body("#f4f0e6", 2)
         p.neck()
@@ -250,6 +281,10 @@ def hat(p, person):
         p.poly([(25, 36), (27, 22), (38, 12), (54, 9), (70, 12), (81, 22), (83, 36)], person.color)
         p.rect(23, 34, 85, 37, dark(person.color))
         p.oval(48, 15, 60, 25, GOLD)
+    if "scarf" in person.extras:
+        # A silk scarf tied at the neck, one end hanging.
+        p.poly([(44, 72), (64, 72), (66, 79), (54, 83), (42, 79)], person.accent)
+        p.poly([(56, 80), (62, 80), (63, 92), (57, 90)], dark(person.accent))
     if "headscarf" in person.extras:
         scarf = person.accent
         p.poly([(28, 38), (31, 24), (42, 15), (64, 15), (76, 24), (80, 38), (68, 33), (54, 31), (40, 33)], scarf)

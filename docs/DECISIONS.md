@@ -956,3 +956,12 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - **Fechamento cheio:** com 5 bilhetes ou mais, eles ficam menores e mais juntos, para o botão continuar na tela. O pior caso conferido: sem dinheiro, pedido de casa, terapia, comida desmarcada e seguro no dia seguinte.
 - **Gravado:** `hunger`, os dias seguidos sem comer. Partida salva antes começa com zero; `SAVE_VERSION` não mudou.
 - Com isso, tudo o que o GDD descreve está no jogo.
+
+## D-093 — Roupas e cabelos que faltavam nos retratos (2026-12-22)
+
+**Decisão:** os retratos de `scripts/draw_villain_claimants.py` pediam peças que `draw_varied_claimants.py` não sabia desenhar, e o script não reclamava: a peça simplesmente não saía.
+
+- **Sem roupa:** Dona Lurdes (casaco de tricô), Vera Lins e o Mímico disfarçado (jaqueta) e Gilson (colete). Ganharam as três roupas, e a Dona Lurdes, o lenço no pescoço que a receita já pedia.
+- **Sem cabelo:** Pedro Soares e o Mímico disfarçado (cabelo repartido) e Celso Bastos, Ademir e Cláudio (gomalina). "Repartido" usa o desenho do cabelo de lado; a gomalina ganhou desenho próprio, penteada para trás.
+- Os outros retratos saíram idênticos, pixel a pixel.
+- Receita nova com peça desconhecida continua passando em silêncio. Conferir o desenho ao criar um cliente.
