@@ -1,0 +1,31 @@
+{
+  "caseId": "conspiracy",
+  "suspicionFrom": 3,
+  "clues": [
+    {
+      "label": "A caderneta do Frankie: o Sr. Vance quer a Rua das Engrenagens (dia 13)",
+      "anyOf": [{ "caseId": "day13-frankie-notebook", "verdicts": ["approved"] }]
+    },
+    {
+      "label": "O bilhete da Vera Lins sobre os terrenos (dia 14), ou o que a Helena colou (dia 17)",
+      "anyOf": [
+        { "caseId": "day14-reporter", "verdicts": ["approved"] },
+        { "caseId": "day17-helena-glue", "verdicts": ["approved"] }
+      ]
+    },
+    {
+      "label": "As escrituras do arquivo do Sr. Vance, guardadas para a Vera Lins (dia 27)",
+      "anyOf": [{ "caseId": "day27-dossier", "verdicts": ["approved"] }]
+    },
+    {
+      "label": "A página da portaria do Severino, no bolso ou no jornal (dia 28)",
+      "anyOf": [{ "caseId": "day28-severino-log", "verdicts": ["approved", "denied"] }]
+    }
+  ],
+  "levels": [
+    { "from": 0, "label": "Não viu nada" },
+    { "from": 1, "label": "Desconfiou" },
+    { "from": 2, "label": "Juntou provas" },
+    { "from": 4, "label": "Sabia de tudo" }
+  ]
+}

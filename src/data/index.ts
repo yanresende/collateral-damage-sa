@@ -24,6 +24,7 @@ import type {
   FamilyData,
   DrawerSearch,
   GrudgeConfig,
+  ConspiracyConfig,
   StressConfig,
   DisciplineConfig,
 } from '../types/game'
@@ -45,6 +46,7 @@ import deskNotesJson from './deskNotes.json'
 import trustJson from './trust.json'
 import disciplineJson from './discipline.json'
 import grudgeJson from './grudge.json'
+import conspiracyJson from './conspiracy.json'
 import stressJson from './stress.json'
 import drawerSearchJson from './drawerSearch.json'
 import lastDayJson from './lastDay.json'
@@ -70,6 +72,7 @@ export const deskNotes = deskNotesJson as DeskNote[]
 export const trust = trustJson as TrustConfig
 export const discipline: DisciplineConfig = disciplineJson
 export const grudge: GrudgeConfig = grudgeJson
+export const conspiracy = conspiracyJson as ConspiracyConfig
 export const stress: StressConfig = stressJson
 export const drawerSearch = drawerSearchJson as DrawerSearch
 export const lastDay: LastDayConfig = lastDayJson

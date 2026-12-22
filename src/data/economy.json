@@ -12,7 +12,8 @@
   "audits": [
     { "day": 11 },
     { "day": 29, "requires": { "caseId": "day28-metro-collateral-claim", "verdicts": ["denied", "fraud"] } },
-    { "day": 29, "requires": { "caseId": "day28-severino-log", "verdicts": ["approved"] } }
+    { "day": 29, "requires": { "caseId": "day28-severino-log", "verdicts": ["approved"] } },
+    { "day": 29, "requires": { "caseId": "conspiracy", "verdicts": ["approved"] } }
   ],
   "expenses": [
     {

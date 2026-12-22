@@ -161,6 +161,7 @@ O final ainda muda em quatro detalhes:
 - **Seguro residencial:** quem deixou de pagar vira notícia, dormindo de casaco sem janela.
 - **Último dia:** a notícia do Seu Zé, conforme o carimbo do dia 30. Se ele não veio, "BANCA DA PRAÇA DA MATRIZ NÃO ABRE MAIS", e o final ANJO DA GUARDA deixa de citá-lo: só a esquina da banca fica vazia.
 - **Sr. Vance:** quem o barrou nos dias 5 e 28 e chega a FUNCIONÁRIO DO MÊS é promovido contra a vontade dele, pelo regulamento que ele mesmo escreveu.
+- **Conspiração:** com 3 pistas do esquema guardadas (veja "O que você sabe do esquema"), o DENUNCIANTE entrega tudo e não sobra brecha à diretoria, e o FUNCIONÁRIO DO MÊS sabia, ficou quieto e esvazia a própria gaveta no cargo novo.
 
 ## 4. Roteiro dia a dia
 
@@ -262,6 +263,18 @@ São quatro sinais. Com **três ou mais**, o dossiê chega no dia 27, e só com 
 - **Com confiança:** ela conta o que viu: o envelope devolvido, a noite em que ninguém foi à oficina, ou a caderneta. Se você guardou a caderneta, ela confirma a data da escritura.
 - **Sem confiança:** "Eu tinha uma coisa para lhe entregar. Mudei de ideia." O jogo não explica. Quem quiser entender volta pelo calendário.
 - **Dia 28:** o jornal conta se a edição extra ganhou um documento, foi adiada ou foi cancelada por falta de fonte.
+
+### O que você sabe do esquema
+
+A confiança é da Vera Lins; a conspiração é sua. O jogo conta quatro pistas guardadas, sem gravar nada:
+
+1. A caderneta do Frankie, que viu o Sr. Vance querer a Rua das Engrenagens (dia 13).
+2. O bilhete da Vera Lins sobre os terrenos (dia 14), ou o que a Helena colou (dia 17).
+3. As escrituras do arquivo do Sr. Vance, guardadas para a Vera Lins (dia 27).
+4. A página da portaria do Severino, no bolso ou no jornal (dia 28).
+
+- **Com três ou mais, a firma desconfia:** o memorando do dia 29 avisa que "alguém anda guardando papéis que não são da firma", e a auditoria abre as gavetas. Sem fundo falso, a caderneta e o bilhete custam $40.
+- **No final:** a folha mostra o nível (Não viu nada, Desconfiou, Juntou provas, Sabia de tudo), e dois finais mudam de texto.
 
 ### O arco do Valdir
 

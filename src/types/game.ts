@@ -718,8 +718,15 @@ export interface CampaignEnding {
   subtitle: string
   epilogue: string
   newspaper: NewsStory
-  /** Another way to tell the same ending, when the story fits. */
-  variant?: { requires: StoryRequirement; epilogue: string; body: string }
+  /** Another way to tell the same ending, when the story fits. The first that fits counts. */
+  variant?: EndingVariant
+  variants?: EndingVariant[]
+}
+
+export interface EndingVariant {
+  requires: StoryRequirement
+  epilogue: string
+  body: string
 }
 
 export type EndingsData = Record<CampaignEndingId, CampaignEnding>
@@ -908,6 +915,19 @@ export interface NoteAnswer {
 }
 
 /** A paper that lands on the desk by itself. With a choice, it waits for the answer. */
+/**
+ * How much of the real-estate scheme the inspector knows and kept (conspiracy.json). Never stored.
+ * Conditions ask by `caseId`: `approved` from `suspicionFrom` clues on, when the company notices.
+ */
+export interface ConspiracyConfig {
+  caseId: string
+  suspicionFrom: number
+  /** Each one counts once, if any of its conditions is met. */
+  clues: { label: string; anyOf: StoryCondition[] }[]
+  /** What the final sheet says, by the number of clues: the last one whose `from` is reached. */
+  levels: { from: number; label: string }[]
+}
+
 /** Whether the reporter trusts the inspector (trust.json). Conditions ask for it by `caseId`. */
 export interface TrustConfig {
   /** Never stored: `approved` with enough signs, `denied` without. */

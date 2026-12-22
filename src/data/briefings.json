@@ -640,6 +640,10 @@
           "requires": { "caseId": "day28-metro-collateral-claim", "verdicts": ["denied", "fraud"] }
         },
         {
+          "text": "Alguém anda guardando papéis que não são da firma. Hoje a auditoria abre as gavetas.",
+          "requires": { "caseId": "conspiracy", "verdicts": ["approved"] }
+        },
+        {
           "text": "O mármore novo chega na quinta. O conselho agradece a quem não leu a 1-B em voz alta.",
           "requires": { "caseId": "day28-metro-collateral-claim", "verdicts": ["approved"] }
         }

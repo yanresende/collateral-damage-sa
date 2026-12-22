@@ -33,7 +33,8 @@ export function getCampaignEnding(
   reports: DayReport[] = [],
 ): CampaignEnding {
   const ending = endingsData[resolveEnding(verdicts, publicMorale, reports)]
-  const { variant, newspaper } = ending
-  if (!variant || !isMet(variant.requires, verdicts)) return ending
-  return { ...ending, epilogue: variant.epilogue, newspaper: { ...newspaper, body: variant.body } }
+  const { variant, variants = [], newspaper } = ending
+  const fitting = [variant, ...variants].find((option) => option && isMet(option.requires, verdicts))
+  if (!fitting) return ending
+  return { ...ending, epilogue: fitting.epilogue, newspaper: { ...newspaper, body: fitting.body } }
 }

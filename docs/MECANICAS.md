@@ -213,7 +213,8 @@ Golpista não mexe na opinião. Vilões, o Sr. Vance e alguns personagens têm v
 | 11.3 | Pausa | Esc ou PAUSA. Trocar de aba também pausa. |
 | 11.4 | Som | Volume de música e de efeitos, e mudo (tecla M). No menu inicial, barras de 12 segmentos, por clique ou ← →. |
 | 11.5 | Menu inicial | CONTINUAR, NOVO JOGO e CALENDÁRIO, por mouse ou teclado (↑ ↓ e Enter). Sem partida salva, CONTINUAR fica desligado. NOVO JOGO avisa antes de apagar uma partida. |
+| 11.6 | Conspiração | Conta as pistas do esquema imobiliário que você guardou: a caderneta do Frankie (dia 13), o bilhete da Vera Lins ou o que a Helena colou (14 ou 17), as escrituras guardadas para a Vera Lins (27) e a página da portaria do Severino, no bolso ou no jornal (28). Com 3, a firma desconfia: a auditoria do dia 29 vem e abre as gavetas. Muda o texto dos finais Denunciante e Funcionário do Mês, e a folha final mostra o nível: Não viu nada, Desconfiou, Juntou provas ou Sabia de tudo. |
 
 ## 12. No GDD, mas ainda não feito
 
-Medidor de conspiração.
+Comida pulada gerando cansaço.

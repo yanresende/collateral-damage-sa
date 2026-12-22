@@ -10,7 +10,7 @@ import { getCampaignEnding } from './endings'
 import { getLastNight, getZeMonth } from './lastDay'
 import { getDayEdition, getFinalEdition, getMemo } from './newspaper'
 import { getCasesOnMap, isClosingTime } from './shift'
-import { getKnownSupers, isMet, isTrusted } from './story'
+import { countClues, getKnownSupers, isMet, isTrusted } from './story'
 import { getGuilt } from './stress'
 import { evaluateDecision, findViolatedRules, getExpectedVerdict } from './rules'
 
@@ -232,6 +232,26 @@ describe('case generator', () => {
     expect(fines({ ...audited, 'day14-reporter': 'denied' })).toBe(false)
     // No audit, no search.
     expect(fines({ 'day14-reporter': 'approved' })).toBe(false)
+  })
+
+  it('counts the clues of the scheme kept, and from three the company opens the drawers on day 29', () => {
+    const three: StoryVerdicts = {
+      'day13-frankie-notebook': 'approved',
+      'day14-reporter': 'approved',
+      'day28-severino-log': 'denied',
+    }
+    expect(countClues({})).toBe(0)
+    expect(countClues({ 'day14-reporter': 'approved', 'day17-helena-glue': 'approved' })).toBe(1)
+    expect(countClues(three)).toBe(3)
+    expect(isAudited(29, three)).toBe(true)
+    expect(isAudited(29, { 'day13-frankie-notebook': 'approved', 'day14-reporter': 'approved' })).toBe(false)
+    expect(getMemo(29, three).some((line) => line.includes('gavetas'))).toBe(true)
+  })
+
+  it('tells the endings another way for whoever knew of the scheme', () => {
+    const knew: StoryVerdicts = { 'day13-frankie-notebook': 'approved', 'day14-reporter': 'approved', 'day28-severino-log': 'approved' }
+    expect(getCampaignEnding({ ...knew, 'day27-dossier': 'approved' }, 50).epilogue).toContain('fundo da gaveta')
+    expect(getCampaignEnding({ 'day27-dossier': 'approved' }, 50).epilogue).not.toContain('fundo da gaveta')
   })
 
   it('weighs on the conscience only the honest people hurt, as much as the city minds', () => {

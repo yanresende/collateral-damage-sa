@@ -7,6 +7,11 @@
     "newspaper": {
       "headline": "ESQUEMA IMOBILIÁRIO DA METRO COLLATERAL CAI APÓS VAZAMENTO INTERNO",
       "body": "Por Vera Lins. Documentos entregues por um perito anônimo provaram a parceria entre a diretoria e o Sindicato da Fissura. O prédio foi lacrado; a fila finalmente acabou."
+    },
+    "variant": {
+      "requires": { "caseId": "conspiracy", "verdicts": ["approved"] },
+      "epilogue": "As escrituras chegaram à Vera Lins junto com tudo o que você guardou no fundo da gaveta. Não sobrou brecha: a diretoria caiu inteira, e o Sr. Vance foi preso tentando negar a própria fiança pela Seção 1-B. Você perdeu o guichê, mas a cidade inteira sabe quem abriu o arquivo.",
+      "body": "Por Vera Lins. Um perito anônimo entregou escrituras, anotações e uma página de portaria. Os advogados da diretoria procuraram a noite toda uma cláusula que as negasse. O prédio foi lacrado; a fila finalmente acabou."
     }
   },
   "corrupt": {
@@ -60,6 +65,13 @@
       ],
       "epilogue": "O Sr. Vance passou o mês procurando um motivo para demitir você. Só achou dois formulários barrados, os dois dele. Pelo regulamento, quem barra a diretoria duas vezes vira Supervisor de Exclusões. Ele escreveu o regulamento também.",
       "body": "A placa de Funcionário do Mês foi parafusada na parede pelo próprio Sr. Vance, que errou o prego três vezes. O anúncio da vaga do Guichê 1 saiu do mural da copa."
-    }
+    },
+    "variants": [
+      {
+        "requires": { "caseId": "conspiracy", "verdicts": ["approved"] },
+        "epilogue": "Você sabia. Guardou as provas no fundo da gaveta e carimbou por trinta dias como se não soubesse. O Sr. Vance o promoveu a Supervisor de Exclusões, e a primeira tarefa no cargo novo foi esvaziar aquela gaveta.",
+        "body": "A placa de Funcionário do Mês foi parafusada na parede. Na mesma tarde, chegou uma fragmentadora nova à sala do supervisor."
+      }
+    ]
   }
 }

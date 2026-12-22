@@ -60,6 +60,7 @@
 - [x] **34. Voltagem sem registro, cláusula 3-B** (D-088; aguarda teste do autor)
 - [x] **35. Fundo falso esconde papéis na auditoria do dia 29** (D-089; aguarda teste do autor)
 - [x] **36. Culpa e terapia** (D-090; aguarda teste do autor)
+- [x] **37. Medidor de conspiração** (D-091; aguarda teste do autor)
 
 ### Tela inicial (`tela/COMECE-AQUI.md`, D-065)
 
@@ -169,3 +170,4 @@
 - **2026-12-21 (Claude Code):** cláusula 3-B desde o dia 11: dano verdadeiro do Voltagem fora do mapa é NEGADO, e não FRAUDE. 163 testes de unidade, 37 E2E e `npm run build` sem erros.
 - **2026-12-21 (Claude Code):** a auditoria do dia 29 abre as gavetas: caderneta do Frankie ou bilhete da Vera Lins guardados custam $40, a não ser que estejam no fundo falso. 164 testes de unidade, 37 E2E e `npm run build` sem erros.
 - **2026-12-21 (Claude Code):** culpa por ferir clientes honestos e terapia de $25 quando ela passa do limite; sem a sessão, o turno seguinte começa às 10:30. 166 testes de unidade, 37 E2E e `npm run build` sem erros.
+- **2026-12-21 (Claude Code):** medidor de conspiração: quatro pistas do esquema guardadas; com três, a auditoria do dia 29 abre as gavetas, e os finais Denunciante e Funcionário do Mês mudam de texto. 168 testes de unidade, 37 E2E e `npm run build` sem erros.

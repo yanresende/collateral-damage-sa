@@ -1,4 +1,4 @@
-import { drawerSearch, economy, grudge, lastDay, supers, trust } from '../data'
+import { conspiracy, drawerSearch, economy, grudge, lastDay, supers, trust } from '../data'
 import type { ClaimCase, GameDay, StoryCondition, StoryRequirement, StoryVerdicts, Super, Verdict } from '../types/game'
 import { getZeMonth } from './lastDay'
 
@@ -9,12 +9,23 @@ const isStamped = ({ caseId, verdicts: accepted }: StoryCondition, verdicts: Sto
 export const isTrusted = (verdicts: StoryVerdicts): boolean =>
   trust.signs.filter(({ anyOf }) => anyOf.some((sign) => isStamped(sign, verdicts))).length >= trust.needed
 
+/** Clues of the real-estate scheme that the inspector knows and kept. */
+export const countClues = (verdicts: StoryVerdicts): number =>
+  conspiracy.clues.filter(({ anyOf }) => anyOf.some((clue) => isStamped(clue, verdicts))).length
+
+/** What the final sheet says about it. */
+export const getConspiracyLabel = (verdicts: StoryVerdicts): string => {
+  const count = countClues(verdicts)
+  return conspiracy.levels.filter(({ from }) => count >= from).at(-1)?.label ?? ''
+}
+
 /** Answers that no stamp gives alone: they sum up several of them. */
 const SUMMARIES: Record<string, (verdicts: StoryVerdicts) => Verdict | undefined> = {
   [trust.caseId]: (verdicts) => (isTrusted(verdicts) ? 'approved' : 'denied'),
   [lastDay.ze.caseId]: getZeMonth,
   [grudge.caseId]: (verdicts) => grudge.visits.map((caseId) => verdicts[caseId]).find(Boolean),
   [drawerSearch.caseId]: (verdicts) => (isPaperFound(verdicts) ? 'approved' : 'denied'),
+  [conspiracy.caseId]: (verdicts) => (countClues(verdicts) >= conspiracy.suspicionFrom ? 'approved' : 'denied'),
 }
 
 /** Whether the audit that opens the drawers happens, and finds a paper the inspector kept. */

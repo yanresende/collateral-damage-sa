@@ -5,6 +5,7 @@ import { getCampaignEnding } from '../../engine/endings'
 import { getFamilyMood } from '../../engine/family'
 import { getPublicMood } from '../../engine/morale'
 import { getFinalEdition } from '../../engine/newspaper'
+import { getConspiracyLabel } from '../../engine/story'
 import { useGameStore } from '../../store/gameStore'
 import { formatMoney } from '../format'
 import { PrimaryButton } from '../PrimaryButton'
@@ -51,7 +52,7 @@ export function EndingScreen() {
             <h2 className="mt-2.5 border-b-[0.1875rem] border-ink pb-3 font-pixel text-sm leading-normal">
               FINAL: {ending.title}
             </h2>
-            <dl className="mt-4 grid grid-cols-[1fr_auto] gap-y-1.5 text-2xl leading-tight">
+            <dl className="mt-4 grid grid-cols-[1fr_auto] gap-y-1 text-xl leading-tight">
               <dt>Decisões corretas</dt>
               <dd>
                 {correct} de {correct + errors}
@@ -62,6 +63,8 @@ export function EndingScreen() {
               </dd>
               <dt>Opinião pública</dt>
               <dd>{moraleConfig.moods[mood].label}</dd>
+              <dt>Conspiração</dt>
+              <dd>{getConspiracyLabel(storyVerdicts)}</dd>
               <dt>Saldo final</dt>
               <dd>{formatMoney(balance)}</dd>
             </dl>

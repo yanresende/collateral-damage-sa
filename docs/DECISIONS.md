@@ -929,3 +929,17 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 
 - Quem atende mais gente nega mais gente, e paga mais terapia. Com limite 8 e 1 ponto por noite, o manual chegava a 9 sessões no mês.
 - Ficaram de fora: comida pulada como cansaço (D-007) e efeito nos finais.
+
+## D-091 — Medidor de conspiração (2026-12-21)
+
+**Decisão:** o autor pediu o terceiro medidor do GDD. O que conta, o limite e os efeitos foram escolhidos aqui e podem mudar. Dados em `src/data/conspiracy.json`; contas em `src/engine/story.ts`.
+
+- **Não repete a confiança da Vera Lins (D-074):** a confiança diz se ela conta com você; a conspiração, o quanto você sabe do esquema imobiliário e guardou.
+- **Quatro pistas:** a caderneta do Frankie (dia 13), o bilhete da Vera Lins ou o colado pela Helena (14 ou 17), as escrituras guardadas no dia 27 e a página da portaria do Severino (28), no bolso ou no jornal. Rasgar, devolver ou triturar não conta.
+- **Nada gravado:** como a confiança, sai dos carimbos. Qualquer `requires` pergunta pelo id `conspiracy`: `approved` a partir de 3 pistas.
+- **Com 3, a firma desconfia:** a auditoria do dia 29 também vem por isso, com uma linha no memorando, e abre as gavetas (D-089). O fundo falso passa a valer mais.
+- **Finais:** `CampaignEnding` ganhou `variants`, além de `variant`; vale a primeira que servir. DENUNCIANTE e FUNCIONÁRIO DO MÊS têm um texto para quem juntou 3 pistas.
+- **Folha final:** uma linha a mais, Conspiração, com o nível. A tabela passou para letra menor, para a folha caber na tela.
+- **Sem medidor na tela durante o jogo,** como a opinião pública. O jogador sente pelo memorando e pela auditoria.
+- No mapa da história, o fio "O que você sabe do esquema" fica ao lado da confiança.
+- `SAVE_VERSION` não mudou.

@@ -220,7 +220,42 @@ def effects(case_id, verdict, data):
         for condition in sign['anyOf']
         if condition['caseId'] == case_id and verdict in condition['verdicts']
     ]
+    found += [
+        {
+            'kind': 'sign',
+            'day': 30,
+            'title': 'Uma pista do esquema',
+            'text': f"É uma das {len(data['conspiracy']['clues'])}. Com {data['conspiracy']['suspicionFrom']}, a firma desconfia.",
+        }
+        for clue in data['conspiracy']['clues']
+        for condition in clue['anyOf']
+        if condition['caseId'] == case_id and verdict in condition['verdicts']
+    ]
+    found += [
+        {'kind': 'news', 'day': 31, 'title': f"Final {ending['title']}, de outro jeito", 'text': option['epilogue']}
+        for ending in data['endings'].values()
+        for option in [ending.get('variant'), *ending.get('variants', [])]
+        if option and follows(option, case_id, verdict)
+    ]
     return sorted(found, key=lambda effect: effect['day'])
+
+
+def conspiracy_thread(data):
+    """Not a choice: the clues the inspector kept."""
+    conspiracy = data['conspiracy']
+    return {
+        'caseId': conspiracy['caseId'],
+        'day': 29,
+        'title': 'O que você sabe do esquema',
+        'text': f"Ninguém pergunta: o jogo conta {len(conspiracy['clues'])} pistas guardadas. Com {conspiracy['suspicionFrom']}, a firma desconfia. "
+        + '; '.join(clue['label'] for clue in conspiracy['clues'])
+        + '.',
+        'isDerived': True,
+        'branches': [
+            {'verdicts': ['approved'], 'label': 'A FIRMA DESCONFIA', 'cards': effects(conspiracy['caseId'], 'approved', data)},
+            {'verdicts': ['denied'], 'label': 'NINGUÉM DESCONFIA', 'cards': effects(conspiracy['caseId'], 'denied', data)},
+        ],
+    }
 
 
 def note_thread(note, data):
@@ -381,6 +416,8 @@ def build():
         'bribe': load('bribe.json'),
         'notes': load('deskNotes.json'),
         'trust': load('trust.json'),
+        'conspiracy': load('conspiracy.json'),
+        'endings': load('endings.json'),
         'last_day': load('lastDay.json'),
     }
     data['cases_by_id'] = {case['id']: case for case in data['cases']}
@@ -396,7 +433,7 @@ def build():
     remembered = {COLLECTOR, REPORTER, BUILDING, *data['last_day']['ze']['visits'], *(visit for person in people for visit in person['visits'])}
     threads = [case_thread(case, data) for case in data['cases'] if case['id'] in asked or case['id'] in remembered]
     threads.append(bribe_thread(data))
-    threads += [trust_thread(data), ze_thread(data)]
+    threads += [trust_thread(data), ze_thread(data), conspiracy_thread(data)]
     # The dossier has its own place, next to the endings.
     threads += [note_thread(note, data) for note in data['notes'] if 'choice' in note and note['caseId'] != DOSSIER]
     # The envelope comes before the florist it is about.
