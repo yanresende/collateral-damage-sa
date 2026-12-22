@@ -924,6 +924,16 @@ export interface GrudgeConfig {
   visits: string[]
 }
 
+/**
+ * The audit of `day` opens the drawers (drawerSearch.json). Conditions ask by `caseId` whether it
+ * found one of the `papers` kept: `approved` if so. The false bottom hides them from the bill.
+ */
+export interface DrawerSearch {
+  caseId: string
+  day: GameDay
+  papers: StoryCondition[]
+}
+
 /** Warnings on file, and what the boss writes about them (discipline.json, discipline.ts). */
 export interface DisciplineConfig {
   /** A bad day has at least this many errors, and this share of the stamps. */

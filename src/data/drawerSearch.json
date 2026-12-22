@@ -1,0 +1,18 @@
+{
+  "caseId": "drawer-search",
+  "day": 29,
+  "papers": [
+    {
+      "caseId": "day13-frankie-notebook",
+      "verdicts": ["approved"]
+    },
+    {
+      "caseId": "day14-reporter",
+      "verdicts": ["approved"]
+    },
+    {
+      "caseId": "day17-helena-glue",
+      "verdicts": ["approved"]
+    }
+  ]
+}

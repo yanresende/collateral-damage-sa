@@ -867,7 +867,7 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 
 **Decisão:** o autor pediu os itens do GDD que faltavam na loja. Preços, efeitos e textos foram escolhidos aqui e podem mudar.
 
-- **Fundo falso na gaveta ($80):** quem o comprou antes não é descoberto ao gastar na loja o dinheiro do envelope (D-047). Só vale se já estiver na gaveta: comprado na noite do envelope, com o dinheiro dele, ainda denuncia. A descoberta pela reclamação do empresário continua. O GDD também fala em esconder documentos numa auditoria; o jogo não tem documento para esconder, então ficou de fora.
+- **Fundo falso na gaveta ($80):** quem o comprou antes não é descoberto ao gastar na loja o dinheiro do envelope (D-047). Só vale se já estiver na gaveta: comprado na noite do envelope, com o dinheiro dele, ainda denuncia. A descoberta pela reclamação do empresário continua. O GDD também fala em esconder documentos numa auditoria: feito depois, em D-089.
 - **Carimbo giratório ($110):** o GDD fala em reduzir o tempo de troca de carimbo. Aqui, a gaveta abre com o turno e não fecha depois de carimbar. A aba CARIMBOS ainda a fecha, porque aberta ela cobre parte da mesa.
 - **Lupa com luz UV ($130):** com a lupa ligada, a foto mostra também as marcas que só a Luz UV revela. A Luz UV continua na mesa.
 - **Preços:** abaixo do vidro e do terminal, que mudam mais o jogo. Com a economia de D-083, quem atende 8 clientes por dia termina o mês com cerca de $500, o bastante para alguns itens.
@@ -897,3 +897,15 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - No manual, a 3-B fica logo depois da 3-A, com aba própria. A escolha da cláusula ao negar ainda cabe na tela no dia 26, com 18 cláusulas.
 - O robô dos testes nega pela 3-B quando o Voltagem verdadeiro não está no mapa.
 - `SAVE_VERSION` não mudou: a fila salva continua a mesma.
+
+## D-089 — O fundo falso esconde papéis da auditoria (2026-12-21)
+
+**Decisão:** o autor pediu a segunda parte do fundo falso do GDD. O que conta como papel, o valor e o texto foram escolhidos aqui e podem mudar.
+
+- **Quais papéis:** os que o jogador escolheu guardar e que comprometem: a caderneta do Frankie (dia 13), o bilhete da Vera Lins (dia 14) e o bilhete colado da Helena (dia 17). Ficam em `src/data/drawerSearch.json`.
+- **Quando:** só na auditoria do dia 29, que vem para quem barrou o Sr. Vance no dia 28 ou mandou o caderno do Severino ao jornal. A do dia 11 vem antes de qualquer desses papéis.
+- **Preço:** $40 no fechamento do dia 29, na linha "Multa: papéis da imprensa na sua gaveta". Quem tem o fundo falso não paga (`preventedBy`).
+- **Nada gravado:** como a confiança da Vera Lins (D-074), qualquer `requires` pergunta pelo id `drawer-search`, que sai dos carimbos e das auditorias.
+- A multa não muda a história nem os finais. O jogador não é avisado antes: a auditoria do dia 29 já é anunciada no memorando, e o fundo falso precisa ser comprado antes.
+- O texto do item na loja passou a citar os papéis.
+- `SAVE_VERSION` não mudou.

@@ -210,6 +210,17 @@
       "preventedBy": "armored-glass"
     },
     {
+      "id": "drawer-fine",
+      "label": "Multa: papéis da imprensa na sua gaveta",
+      "amount": 40,
+      "everyDays": 1,
+      "fromDay": 29,
+      "toDay": 29,
+      "isOptional": false,
+      "requires": { "caseId": "drawer-search", "verdicts": ["approved"] },
+      "preventedBy": "false-bottom"
+    },
+    {
       "id": "bia-cast",
       "label": "Gesso da Bia",
       "amount": 30,

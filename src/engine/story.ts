@@ -1,4 +1,4 @@
-import { grudge, lastDay, supers, trust } from '../data'
+import { drawerSearch, economy, grudge, lastDay, supers, trust } from '../data'
 import type { ClaimCase, GameDay, StoryCondition, StoryRequirement, StoryVerdicts, Super, Verdict } from '../types/game'
 import { getZeMonth } from './lastDay'
 
@@ -14,6 +14,13 @@ const SUMMARIES: Record<string, (verdicts: StoryVerdicts) => Verdict | undefined
   [trust.caseId]: (verdicts) => (isTrusted(verdicts) ? 'approved' : 'denied'),
   [lastDay.ze.caseId]: getZeMonth,
   [grudge.caseId]: (verdicts) => grudge.visits.map((caseId) => verdicts[caseId]).find(Boolean),
+  [drawerSearch.caseId]: (verdicts) => (isPaperFound(verdicts) ? 'approved' : 'denied'),
+}
+
+/** Whether the audit that opens the drawers happens, and finds a paper the inspector kept. */
+function isPaperFound(verdicts: StoryVerdicts): boolean {
+  const isAudited = economy.audits.some(({ day, requires }) => day === drawerSearch.day && isMet(requires, verdicts))
+  return isAudited && drawerSearch.papers.some((paper) => isStamped(paper, verdicts))
 }
 
 export function isMet(required: StoryRequirement | undefined, verdicts: StoryVerdicts): boolean {

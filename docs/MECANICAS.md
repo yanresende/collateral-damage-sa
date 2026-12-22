@@ -175,7 +175,7 @@ Tipos de plantão: licença de um herói suspensa (P-1), 4-B suspensa, limite da
 | 8.2 | Café da firma | $120 | Uma xícara por dia. Por 2 minutos, o relógio anda na metade da velocidade. |
 | 8.3 | Vidro blindado | $140 | Evita a conta do estrago que vilão faz no guichê. |
 | 8.4 | Terminal de busca | $200 | Procura uma palavra nas cláusulas e nos supers. |
-| 8.5 | Fundo falso na gaveta | $80 | Quem já o tem não é descoberto ao gastar na loja o dinheiro do envelope do dia 8. |
+| 8.5 | Fundo falso na gaveta | $80 | Quem já o tem não é descoberto ao gastar na loja o dinheiro do envelope do dia 8. Na auditoria do dia 29, esconde a caderneta do Frankie e os bilhetes da Vera Lins guardados; sem ele, a multa é de $40. |
 | 8.6 | Carimbo giratório | $110 | A gaveta de carimbos fica aberta o dia inteiro e não fecha depois de carimbar. A aba CARIMBOS ainda a fecha. |
 | 8.7 | Lupa com luz UV | $130 | A lupa mostra também o que só a Luz UV revela. |
 

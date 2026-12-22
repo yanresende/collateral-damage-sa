@@ -22,6 +22,7 @@ import type {
   StreetSign,
   Super,
   FamilyData,
+  DrawerSearch,
   GrudgeConfig,
   DisciplineConfig,
 } from '../types/game'
@@ -43,6 +44,7 @@ import deskNotesJson from './deskNotes.json'
 import trustJson from './trust.json'
 import disciplineJson from './discipline.json'
 import grudgeJson from './grudge.json'
+import drawerSearchJson from './drawerSearch.json'
 import lastDayJson from './lastDay.json'
 import officeAttackJson from './officeAttack.json'
 import manualGuideJson from './manualGuide.json'
@@ -66,6 +68,7 @@ export const deskNotes = deskNotesJson as DeskNote[]
 export const trust = trustJson as TrustConfig
 export const discipline: DisciplineConfig = disciplineJson
 export const grudge: GrudgeConfig = grudgeJson
+export const drawerSearch = drawerSearchJson as DrawerSearch
 export const lastDay: LastDayConfig = lastDayJson
 export const officeAttack = officeAttackJson as OfficeAttack
 export const briefings = briefingsJson as Briefings

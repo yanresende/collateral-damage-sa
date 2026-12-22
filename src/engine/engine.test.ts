@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { briefings, caseTemplates, days, deskNotes, districts, fixedCases, lastDay, rules, supers } from '../data'
-import type { CaseResult, ClaimCase, GameDay, StoryVerdicts, Verdict } from '../types/game'
+import type { CaseResult, ClaimCase, GameDay, ShopItemId, StoryVerdicts, Verdict } from '../types/game'
 import { drawClient, getVisits, LINE_LENGTH, nameSwindler, rememberClients, type RunHistory } from './caseGenerator'
 import { buildDayReport, getDueExpenses } from './economy'
 import { isAudited } from './bribe'
@@ -218,6 +218,19 @@ describe('case generator', () => {
     for (const claim of voltage.filter(({ polaroid }) => polaroid?.hotspots.some(({ matchesSignatureId }) => !matchesSignatureId))) {
       expect(claim.expectedVerdict).toBe('fraud')
     }
+  })
+
+  it('fines on day 29 the papers the audit finds in the drawer, unless they hide in a false bottom', () => {
+    const fines = (verdicts: StoryVerdicts, owned: ShopItemId[] = []) =>
+      buildDayReport(29, [], 500, [], verdicts, owned).paidExpenses.some(({ id }) => id === 'drawer-fine')
+    const audited: StoryVerdicts = { 'day28-severino-log': 'approved' }
+    expect(isAudited(29, audited)).toBe(true)
+    expect(fines({ ...audited, 'day14-reporter': 'approved' })).toBe(true)
+    expect(fines({ ...audited, 'day13-frankie-notebook': 'approved' })).toBe(true)
+    expect(fines({ ...audited, 'day14-reporter': 'approved' }, ['false-bottom'])).toBe(false)
+    expect(fines({ ...audited, 'day14-reporter': 'denied' })).toBe(false)
+    // No audit, no search.
+    expect(fines({ 'day14-reporter': 'approved' })).toBe(false)
   })
 
   it('brings the last four supers of the GDD, each on its day', () => {
