@@ -366,6 +366,16 @@ export interface Polaroid {
   /** Degrees the camera was turned. The marks stay where they are. */
   tilt?: number
   hotspots: PhotoHotspot[]
+  /** A burn on the photo paper itself, away from the details. It hides, but proves nothing. */
+  stain?: PhotoStain
+}
+
+/** Center and radius as a percentage of the photo, like a detail. */
+export interface PhotoStain {
+  x: number
+  y: number
+  radius: number
+  description: string
 }
 
 /** An occurrence on the incident map. */
@@ -1008,6 +1018,8 @@ export interface SuperTemplate {
   signatureEvidence: Record<string, PhotoClue>
   /** Exactly one of them is the `main` mark. */
   forgedEvidence: PhotoClue[]
+  /** What the lens says over the stain this super leaves on the photo paper, if any. */
+  photoStain?: string
 }
 
 export interface CaseTemplates {

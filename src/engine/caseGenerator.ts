@@ -12,6 +12,7 @@ import type {
   MapRecord,
   PhotoClue,
   PhotoHotspot,
+  PhotoStain,
   Polaroid,
   ProceduralKind,
   PublicMood,
@@ -208,6 +209,12 @@ function generatePolaroid(
       }))
     : pickForgedClues(rng, claimedSuper).map((clue) => ({ ...clue, matchesSignatureId: null }))
   const spots = subject.damageSpots[(actualSuper ?? claimedSuper).damageType]
+  const hotspots = clues.map(({ spot, ...clue }, index): PhotoHotspot => {
+    const position = spots[spot]
+    if (!position) throw new Error(`No "${spot}" spot for this damage on "${subject.id}"`)
+    return { id: `hotspot-${index + 1}`, ...position, ...clue }
+  })
+  const stain = placeStain(claimedSuper, hotspots)
 
   return {
     imageId: actualSuper
@@ -215,12 +222,31 @@ function generatePolaroid(
       : `polaroid-${subject.id}-${claimedSuper.id}-forged`,
     subjectId: subject.id,
     caption: subject.caption,
-    hotspots: clues.map(({ spot, ...clue }, index): PhotoHotspot => {
-      const position = spots[spot]
-      if (!position) throw new Error(`No "${spot}" spot for this damage on "${subject.id}"`)
-      return { id: `hotspot-${index + 1}`, ...position, ...clue }
-    }),
+    hotspots,
+    ...(stain && { stain }),
   }
+}
+
+const STAIN_RADIUS = 15
+const STAIN_CORNERS = [
+  [16, 16],
+  [84, 16],
+  [16, 84],
+  [84, 84],
+] as const
+
+/**
+ * A super that stains the photo paper does it to every photo that names it, forged or not, so the
+ * stain is never a clue. It goes to the first corner that hides no detail, and draws no random
+ * number, so that the rest of the line stays the same.
+ */
+export function placeStain(claimedSuper: Super, hotspots: PhotoHotspot[]): PhotoStain | undefined {
+  const description = caseTemplates.superTemplates[claimedSuper.id]?.photoStain
+  if (!description) return undefined
+  const corner = STAIN_CORNERS.find(([x, y]) =>
+    hotspots.every((spot) => Math.hypot(spot.x - x, spot.y - y) > spot.radius + STAIN_RADIUS),
+  )
+  return corner && { x: corner[0], y: corner[1], radius: STAIN_RADIUS, description }
 }
 
 /** Staged damage leaves no record; a mismatch puts the super in another district. */

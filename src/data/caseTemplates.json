@@ -4226,6 +4226,7 @@
       ]
     },
     "living-acid": {
+      "photoStain": "O ácido respingou na própria foto. A mancha esconde o que havia ali, mas não prova nada.",
       "descriptions": [
         "O Ácido Vivo encostou em {subject} para amarrar o sapato.",
         "Foi o Ácido Vivo. Ele chorou de emoção, e a lágrima furou {subject}.",

@@ -858,7 +858,7 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - **Só no sorteio:** nenhum caso fixo usa os quatro, e nenhuma cláusula nova foi criada. A Mestra das Sombras cai na 5-A, como os outros do Sindicato.
 - **Fênix contra Piro-Maníaco:** os dois deixam fogo, um laranja e outro azul, como o GDD pede. A fuligem da Fênix assenta em penas; a cinza preta comum continua sendo fraude.
 - **Lugares nas fotos:** cada tipo de dano novo usa os lugares de um parecido em cada objeto (`damageSpots`): o raio, os do laser; a Fênix, os do fogo; a Mestra, os do impacto; o ácido, os do Cronos.
-- **Ficou de fora:** a Polaroid manchada pelo Ácido Vivo e o Voltagem que age sem registro, citados no GDD. Os dois mexeriam nas provas e pedem regra própria.
+- **Ficou de fora:** a Polaroid manchada pelo Ácido Vivo (feita depois, em D-087) e o Voltagem que age sem registro, citados no GDD. Os dois mexeriam nas provas e pedem regra própria.
 - **Catálogo:** nome com mais de 16 letras fica com letra menor, para não encostar na equipe.
 - Retratos em `scripts/draw_super_portraits.py`; marcas em `damageMarks.ts`.
 - `SAVE_VERSION` não mudou: a fila salva continua a mesma, e os supers novos só aparecem nos clientes sorteados depois.
@@ -874,3 +874,14 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - **Loja numa folha só:** com sete itens, a folha de duas colunas passava da tela. Agora são quatro colunas, e o saldo, as contas de amanhã e o botão PRÓXIMO DIA ficam na oitava casa.
 - Desenhos em `scripts/draw_shop_items.py`.
 - `SAVE_VERSION` não mudou.
+
+## D-087 — A foto manchada pelo Ácido Vivo (2026-12-21)
+
+**Decisão:** o autor pediu a Polaroid manchada, do GDD. Como ela funciona foi escolhido aqui e pode mudar.
+
+- **Toda foto que cita o Ácido Vivo,** verdadeira ou forjada, chega com uma mancha de ácido num canto. Se só as verdadeiras tivessem mancha, ela seria a resposta.
+- **Esconde, mas não prova:** a mancha fica no primeiro canto que não cobre nenhum detalhe, e a lupa diz que ela não prova nada. Assim todo caso continua com uma resposta só, e o robô dos testes não muda.
+- **Sem sorteio:** o canto sai da posição dos detalhes, sem gastar número da semente. As outras filas continuam iguais.
+- **Dados:** o texto da lupa é `photoStain`, no modelo do super em `caseTemplates.json`. Outro super pode ganhar mancha só com esse campo. Na foto, `Polaroid.stain`.
+- O desenho é feito pelo próprio jogo (`Stain`, em `PhotoScene.tsx`): borda queimada, miolo verde e dois pingos.
+- `SAVE_VERSION` não mudou: foto salva sem mancha continua sem.

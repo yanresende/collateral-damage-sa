@@ -56,6 +56,7 @@
 - [x] **30. Ataque ao guichê**: O Cobrador destrói o escritório na noite do dia 29, no caminho mais cruel (D-084; aguarda teste do autor)
 - [x] **31. Os quatro supers que faltavam**: Voltagem, Fênix Urbana, Mestra das Sombras e Ácido Vivo (D-085; aguarda teste do autor)
 - [x] **32. Três itens novos na loja**: fundo falso na gaveta, carimbo giratório e lupa com luz UV (D-086; aguarda teste do autor)
+- [x] **33. Foto manchada pelo Ácido Vivo** (D-087; aguarda teste do autor)
 
 ### Tela inicial (`tela/COMECE-AQUI.md`, D-065)
 
@@ -161,3 +162,4 @@
 - **2026-12-21 (Claude Code):** final prematuro Ataque ao guichê: O Cobrador destrói o escritório na noite do dia 29 se a Norma foi entregue e ele foi negado de novo. 159 testes de unidade, 37 E2E e `npm run build` sem erros.
 - **2026-12-21 (Claude Code):** Voltagem (dia 11), Fênix Urbana (14), Mestra das Sombras (16) e Ácido Vivo (19) no catálogo, com retratos, 18 marcas nas fotos e relatos. 160 testes de unidade, 37 E2E e `npm run build` sem erros.
 - **2026-12-21 (Claude Code):** loja com sete itens: fundo falso na gaveta ($80), carimbo giratório ($110) e lupa com luz UV ($130), e a folha da loja em quatro colunas para caber na tela. 161 testes de unidade, 37 E2E e `npm run build` sem erros.
+- **2026-12-21 (Claude Code):** foto manchada pelo Ácido Vivo: toda foto que cita o vilão chega com uma mancha de ácido num canto, que a lupa descreve. 162 testes de unidade, 37 E2E e `npm run build` sem erros.

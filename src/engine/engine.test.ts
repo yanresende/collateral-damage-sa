@@ -188,6 +188,23 @@ describe('case generator', () => {
     }
   })
 
+  it('stains every photo that names the Ácido Vivo, forged or not, and never over a detail', () => {
+    const claims = SEEDS.flatMap((seed) => drawLine(22, seed, {}, 40)).filter(({ polaroid }) => polaroid)
+    const acid = claims.filter(({ form }) => form.claimedSuperId === 'living-acid')
+    expect(acid.length).toBeGreaterThan(0)
+    expect(acid.some(({ expectedVerdict }) => expectedVerdict === 'fraud')).toBe(true)
+    for (const { polaroid } of acid) {
+      const stain = polaroid!.stain!
+      expect(stain).toBeDefined()
+      for (const spot of polaroid!.hotspots) {
+        expect(Math.hypot(spot.x - stain.x, spot.y - stain.y)).toBeGreaterThan(spot.radius + stain.radius)
+      }
+    }
+    for (const { form, polaroid } of claims.filter(({ form }) => form.claimedSuperId !== 'living-acid')) {
+      expect(polaroid!.stain, form.claimedSuperId).toBeUndefined()
+    }
+  })
+
   it('brings the last four supers of the GDD, each on its day', () => {
     const known = (day: GameDay) => getKnownSupers(day, {}).map(({ id }) => id)
     const arrivals = { voltage: 11, 'urban-phoenix': 14, 'shadow-mistress': 16, 'living-acid': 19 }

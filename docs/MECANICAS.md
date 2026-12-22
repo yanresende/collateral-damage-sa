@@ -81,7 +81,7 @@ Lista de tudo o que existe no jogo **hoje**, para consultar e pedir mudanças. P
 | 5.1 | Formulário | Dia 1 | Segurado, apólice, data, valor, local, causador, relato e assinatura. |
 | 5.2 | Manual | Dia 1 | Uma página por cláusula, com abas. |
 | 5.3 | Interfone | Dia 1 | Chama o próximo cliente. |
-| 5.4 | Foto (Polaroid) e Lupa | Dia 2 | A lupa descreve cada detalhe do dano. |
+| 5.4 | Foto (Polaroid) e Lupa | Dia 2 | A lupa descreve cada detalhe do dano. Toda foto que cita o Ácido Vivo, verdadeira ou forjada, chega com uma mancha de ácido num canto. Ela nunca cobre um detalhe e não prova nada. |
 | 5.5 | Catálogo de supers | Dia 2 | Marcas, equipe e tipo de dano de cada super. Começa com quatro e chega a dezesseis: Titã de Ferro (dia 4), Piro-Maníaco (5), Voltagem (11), Dama Espectral (12), Fênix Urbana (14), O Mímico (15), Mestra das Sombras (16), Ácido Vivo (19), Cronos (22), Doutor Isótopo (24) e Terremoto (25). O Cobrador entra no dia 5, só se existir. Nomes longos ficam com letra menor. |
 | 5.6 | Mapa de Incidentes | Dia 3 | O que aconteceu em cada bairro, com data, hora e super. |
 | 5.7 | Apólice de vilão | Dia 7 | Bens declarados e atividade na hora, grampeados no formulário. |

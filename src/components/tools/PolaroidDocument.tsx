@@ -55,6 +55,10 @@ export function PolaroidDocument({
       }))
       .filter(({ distance, radius }) => distance <= radius)
       .sort((a, b) => a.distance - b.distance)[0]
+  const stain = polaroid.stain
+  const isOverStain =
+    activeLens && stain && Math.hypot(stain.x - activeLens.x, stain.y - activeLens.y) <= stain.radius
+  const lensText = detail?.description ?? (isOverStain ? stain.description : null)
 
   const moveLens = (clientX: number, clientY: number) => {
     const photo = photoRef.current?.getBoundingClientRect()
@@ -106,7 +110,7 @@ export function PolaroidDocument({
         style={{ ...box(24, 396, 360, 120), fontSize: px(30), lineHeight: px(30) }}
         aria-live="polite"
       >
-        {detail?.description ?? polaroid.caption}
+        {lensText ?? polaroid.caption}
       </p>
 
       {activeLens &&
@@ -153,7 +157,7 @@ export function PolaroidDocument({
                 filter: isUvOn ? 'hue-rotate(250deg) saturate(1.8)' : undefined,
               }}
             />
-            {detail && activeLens.y > COVERS_CAPTION_FROM && (
+            {lensText && activeLens.y > COVERS_CAPTION_FROM && (
               <p
                 aria-hidden
                 className="-translate-x-1/2 border-outline bg-page text-center text-page-ink"
@@ -167,7 +171,7 @@ export function PolaroidDocument({
                   lineHeight: px(28),
                 }}
               >
-                {detail.description}
+                {lensText}
               </p>
             )}
           </div>,
