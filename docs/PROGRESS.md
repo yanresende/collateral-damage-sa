@@ -64,6 +64,7 @@
 - [x] **38. Comida pulada gera cansaço** (D-092; aguarda teste do autor)
 - [x] **39. Retratos sem corpo ou sem cabelo** (D-093; aguarda teste do autor)
 - [x] **40. Fontes dentro do jogo** (D-094)
+- [x] **41. Pacote pronto para subpasta e com as licenças das fontes** (D-095)
 
 ### Tela inicial (`tela/COMECE-AQUI.md`, D-065)
 
@@ -177,3 +178,4 @@
 - **2026-12-22 (Claude Code):** a comida pode ser desmarcada: o turno seguinte começa às 10:00, e dois dias seguidos sem comer custam o médico ($40). 169 testes de unidade, 37 E2E e `npm run build` sem erros.
 - **2026-12-22 (Claude Code):** oito retratos corrigidos: Dona Lurdes, Vera Lins, Gilson e o Mímico disfarçado ganharam roupa, e Pedro Soares, Celso Bastos, Ademir e Cláudio ganharam cabelo. Testes de unidade e `npm run build` sem erros.
 - **2026-12-22 (Claude Code):** as três fontes passaram a vir do próprio jogo, e não do Google Fonts: com a internet instável, o texto crescia e empurrava o ABRIR GUICHÊ para fora da tela, e 7 testes E2E falharam por isso. Testes de unidade, E2E e `npm run build` sem erros.
+- **2026-12-26 (Claude Code):** o pacote final abre em qualquer pasta (antes ficava em branco fora da raiz do site, como no itch.io) e leva as licenças das fontes. Conferido numa subpasta local. 169 testes de unidade, 37 E2E e `npm run build` sem erros.

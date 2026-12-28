@@ -973,4 +973,12 @@ Registro em ordem cronológica. Acrescente novas entradas no fim; se uma decisã
 - **Motivo:** com a internet instável, as fontes não carregavam, o navegador usava outra letra, maior, e o memorando do dia 1 empurrava o botão ABRIR GUICHÊ uns 120 px para fora da tela. Sete testes E2E falharam assim. Quem jogasse sem internet, ou o jogo empacotado para itch.io e Steam, veria o mesmo.
 - **Só o alfabeto latino:** é o mesmo recorte que o Google entregava, e cobre os acentos do português. São cerca de 44 KB no total.
 - **`font-display: block`:** o texto espera a fonte, que agora chega na hora, em vez de aparecer antes com outra letra e mudar de tamanho.
-- **Licença:** as três são SIL Open Font License 1.1, que permite embutir e vender junto. O texto de cada licença fica ao lado do arquivo (`OFL-*.txt`) e precisa ir junto em qualquer distribuição.
+- **Licença:** as três são SIL Open Font License 1.1, que permite embutir e vender junto. O texto de cada licença (`OFL-*.txt`) precisa ir junto em qualquer distribuição. Desde D-095, fica em `public/licenses/`.
+
+## D-095 — Pacote para publicar (2026-12-26)
+
+**Decisão:** `base: './'` em `vite.config.ts`, e as licenças das fontes em `public/licenses/`.
+
+- **Caminhos relativos:** com o padrão do Vite, o `index.html` pedia os arquivos na raiz do site. Numa subpasta, como no itch.io, o jogo abria em branco. Não use caminho começado por `/` para arquivos do jogo.
+- **Licenças:** o build só leva o que o código usa, e os textos ficavam de fora. O que está em `public/` vai inteiro para `dist/`.
+- **Conferido** com a `dist` servida de uma subpasta local, até o primeiro cliente: sem arquivo faltando, com as três fontes. No itch.io mesmo, ainda não.
